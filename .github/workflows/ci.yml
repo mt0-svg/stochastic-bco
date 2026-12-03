@@ -1,0 +1,581 @@
+name: CI
+
+# The Lean package: Mathlib from its cache, then the modules of the dependencies outside Mathlib's cache (TauCeti,
+# LeanMachineLearning, Statlib, LMLExplore) and the package's own modules, compiled by code/formal-proof/clean_build.sh in
+# dependency order, the heavy modules a few at a time (its header lists its settings). The package's .lake/build and the
+# builds of those dependencies are restored first, from the actions cache (the last build on this toolchain and
+# manifest), else the package's from the Lake build archive of the latest release, so only the modules that changed and
+# those that import them are compiled. Then the checks: the challenge copies the statement file, every target up to
+# date, the axioms of the theorem of config.json, a scan of the sources, and `lake comparator` (the toolchain's
+# Comparator, in its bwrap sandbox), which compares the theorem of config.json with the challenge, checks its axioms
+# and replays it and every declaration it depends on in the Lean kernel, whatever was restored; then its negative
+# controls (.github/comparator-controls.tsv, when present).
+# The build runs as a chain of up to five jobs. Each one continues the build of the previous one (handed over
+# as the artifact lake-build) for at most 300 minutes, under the 6 hour limit of a job, and the chain stops at
+# the first job that ends it. The last job fails if the build is still not complete.
+#
+# Every job uploads the complete output of each check and one result line per check as an artifact verify-*, which
+# release.yml collects into the verification archive of a release. A run started by hand on the default branch ends
+# with the job badges, which writes the two badges of the README to the branch badges, with the page run.html that
+# their links open, which forwards to this run.
+# Only commits that touch the build run it; a newer push cancels the older run on the same branch.
+# On a push to an existing branch the job changes reads the files of the pushed commits, and the Lean jobs run only when
+# they touch the Lean sources, the Lake files, config.json, code/formal-proof/ or the controls. A change of this file, a
+# run by hand, a pull request and a new branch run everything. A release takes a run started by hand on its tagged
+# commit (release.yml).
+on:
+  push:
+    branches-ignore: [main]
+    paths: &build-paths
+      - "**.lean"
+      - lakefile.toml
+      - lake-manifest.json
+      - lean-toolchain
+      - config.json
+      - code/formal-proof/**
+      - .github/comparator-controls.tsv
+      - .github/workflows/ci.yml
+  pull_request:
+    paths: *build-paths
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ROOT: BcoDim
+  PACKAGE: stochastic-bco
+
+jobs:
+  changes:
+    name: Changed parts
+    runs-on: ubuntu-latest
+    outputs:
+      lean: ${{ steps.diff.outputs.lean }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Files of the pushed commits
+        id: diff
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          zero=0000000000000000000000000000000000000000
+          if [ "$EVENT" != push ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "$zero" ] ||
+            ! files=$(git diff --name-only --no-renames "$BEFORE" "$SHA"); then
+            echo "$EVENT${BEFORE:+ from $BEFORE}: every job runs"
+            echo lean=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          lean=false
+          while IFS= read -r f; do
+            case "$f" in .github/workflows/ci.yml) lean=true ;; esac
+            case "$f" in *.lean | lakefile.toml | lake-manifest.json | lean-toolchain | config.json | code/formal-proof/* | .github/comparator-controls.tsv) lean=true ;; esac
+          done <<< "$files"
+          printf '%s\n' "$files"
+          echo "lean=$lean"
+          echo "lean=$lean" >> "$GITHUB_OUTPUT"
+
+  scan:
+    name: Source scan
+    needs: changes
+    if: needs.changes.outputs.lean == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: sorry, admit and native_decide outside comments and strings
+        shell: bash
+        run: |
+          set -u
+          mkdir -p verify/lean verify/results
+          cat > scan.awk <<'EOF'
+          FNR == 1 { depth = 0 }
+          {
+            s = $0; out = ""; i = 1; n = length(s)
+            while (i <= n) {
+              two = substr(s, i, 2)
+              if (depth > 0) {
+                if (two == "/-") { depth++; i += 2 } else if (two == "-/") { depth--; i += 2 } else i++
+                continue
+              }
+              if (two == "/-") { depth = 1; i += 2; continue }
+              if (two == "--") break
+              c = substr(s, i, 1)
+              if (c == "\"") {
+                j = i + 1
+                while (j <= n) { d = substr(s, j, 1); if (d == "\\") { j += 2; continue }; if (d == "\"") break; j++ }
+                out = out " "; i = j + 1; continue
+              }
+              out = out c; i++
+            }
+            if (match(out, "(^|[^A-Za-z0-9_.'!?])(" W ")([^A-Za-z0-9_'!?]|$)")) print FILENAME ":" FNR ": " $0
+          }
+          EOF
+          { find "$ROOT" -name '*.lean' ! -path "$ROOT/Challenge.lean"; [ ! -f "$ROOT.lean" ] || echo "$ROOT.lean"; } | LC_ALL=C sort > files.txt
+          {
+            echo "# Uses of sorry, admit and native_decide outside comments and string literals, in the $(wc -l < files.txt) files of $ROOT/ other than Challenge.lean, and of admit and native_decide in Challenge.lean (whose statements end in sorry)."
+            xargs awk -v W='sorry|admit|native_decide' -f scan.awk < files.txt
+            awk -v W='admit|native_decide' -f scan.awk "$ROOT/Challenge.lean"
+          } > scan.txt
+          cat scan.txt
+          hits=$(($(wc -l < scan.txt) - 1))
+          echo "# $hits uses" >> scan.txt
+          cp scan.txt verify/lean/source-scan.txt
+          if [ "$hits" -eq 0 ]; then r=PASS; else r=FAIL; fi
+          printf 'source-scan\tscan of %s/ for sorry, admit and native_decide outside comments\t%s uses\t%s\tlean/source-scan.txt\n' "$ROOT" "$hits" "$r" > verify/results/source-scan.tsv
+          [ "$r" = PASS ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-source-scan
+          path: verify/
+
+  build-1:
+    name: Lean build, part 1
+    needs: changes
+    if: needs.changes.outputs.lean == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PART: "1"
+      LAST: "false"
+    outputs:
+      done: ${{ steps.build.outputs.done }}
+    steps: &build-steps
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/checkout@v5
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build of the previous part
+        if: env.PART != '1'
+        uses: actions/download-artifact@v4
+        with:
+          name: lake-build
+          path: .lake
+      - name: Earlier build from the cache
+        id: cache
+        if: env.PART == '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages/LMLExplore/.lake/build
+            .lake/packages/LeanMachineLearning/.lake/build
+            .lake/packages/Statlib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+            !.lake/**/*.setup.json
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Earlier build from the latest release
+        if: env.PART == '1' && steps.cache.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -u
+          a=$PACKAGE-x86_64-unknown-linux-gnu.tar.gz
+          if gh release download --pattern "$a" -D /tmp 2> /dev/null; then
+            mkdir -p .lake/build && tar -xzf "/tmp/$a" -C .lake/build && rm "/tmp/$a"
+            echo "Restored the build of the latest release."
+          else
+            echo "No release build archive: a build from scratch."
+          fi
+      - name: Build
+        id: build
+        shell: bash
+        run: |
+          set -u
+          # Each part writes its own clean_build.out and clean_build_modules.txt; parts 2 to 5 continue (RESUME=1)
+          # on the build handed over by the previous part.
+          rm -f code/formal-proof/clean_build.out code/formal-proof/clean_build_modules.txt
+          # Part 1 starts from scratch unless an earlier build was restored; the traces decide what is rebuilt.
+          if [ "$PART" = 1 ] && [ ! -d .lake/build/lib ]; then resume=0; else resume=1; fi
+          rc=0
+          # A restored build that is already up to date needs no pass of clean_build.sh (one lake call per few modules).
+          if [ "$resume" = 1 ] && lake build --no-build Statement Main Challenge Solution > /dev/null 2>&1; then
+            echo "# result: ok, the restored build is up to date (lake build --no-build)" | tee code/formal-proof/clean_build.out
+            : > code/formal-proof/clean_build_modules.txt
+          else
+          timeout -k 2m 300m env RUN_WRAP= HB=1 LB=2 PEAK_HEAVY=9G PEAK_LIGHT=4G MEM_MARGIN=1G MIN_DISK_GB=3 RESUME=$resume \
+            code/formal-proof/clean_build.sh || rc=$?
+          fi
+          mkdir -p "verify/build/part-$PART" verify/results
+          cp code/formal-proof/clean_build.out code/formal-proof/clean_build_modules.txt "verify/build/part-$PART/" || true
+          last=$(tail -1 code/formal-proof/clean_build.out 2> /dev/null || true)
+          if [ "$rc" -eq 0 ]; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            printf 'build\tcode/formal-proof/clean_build.sh, parts 1 to %s\t%s\tPASS\tbuild/\n' "$PART" "$last" > verify/results/build.tsv
+          elif [ "$rc" -eq 124 ] && [ "$LAST" != true ]; then
+            echo "done=false" >> "$GITHUB_OUTPUT"
+            echo "Part $PART stopped at its time limit; the next part continues the build."
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+            echo "Build failed (exit $rc): $last"
+            exit 1
+          fi
+      - name: Save the build to the cache
+        if: always() && steps.build.outputs.done == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .lake/build
+            .lake/packages/LMLExplore/.lake/build
+            .lake/packages/LeanMachineLearning/.lake/build
+            .lake/packages/Statlib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+            !.lake/**/*.setup.json
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+      # The package's build and the builds of the dependencies outside Mathlib's cache; the artifact is rooted at .lake.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lake-build
+          path: |
+            .lake/build
+            .lake/packages/LMLExplore/.lake/build
+            .lake/packages/LeanMachineLearning/.lake/build
+            .lake/packages/Statlib/.lake/build
+            .lake/packages/TauCeti/.lake/build
+          include-hidden-files: true
+          overwrite: true
+          compression-level: 1
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-build-part-${{ env.PART }}
+          path: verify/
+
+  build-2:
+    name: Lean build, part 2
+    needs: build-1
+    if: needs.build-1.outputs.done != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PART: "2"
+      LAST: "false"
+    outputs:
+      done: ${{ steps.build.outputs.done }}
+    steps: *build-steps
+
+  build-3:
+    name: Lean build, part 3
+    needs: build-2
+    if: needs.build-2.outputs.done != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PART: "3"
+      LAST: "false"
+    outputs:
+      done: ${{ steps.build.outputs.done }}
+    steps: *build-steps
+
+  build-4:
+    name: Lean build, part 4
+    needs: build-3
+    if: needs.build-3.outputs.done != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PART: "4"
+      LAST: "false"
+    outputs:
+      done: ${{ steps.build.outputs.done }}
+    steps: *build-steps
+
+  build-5:
+    name: Lean build, part 5
+    needs: build-4
+    if: needs.build-4.outputs.done != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      PART: "5"
+      LAST: "true"
+    outputs:
+      done: ${{ steps.build.outputs.done }}
+    steps: *build-steps
+
+  lean:
+    name: Lean checks
+    needs: [changes, build-1, build-2, build-3, build-4, build-5]
+    if: ${{ !cancelled() && !failure() && needs.changes.outputs.lean == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      built: ${{ steps.up-to-date.outputs.built }}
+      hypotheses: ${{ steps.facts.outputs.hypotheses }}
+      axioms: ${{ steps.facts.outputs.axioms }}
+      sorryAx: ${{ steps.facts.outputs.sorryAx }}
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/checkout@v5
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lake-build
+          path: .lake
+      - name: The challenge copies the statement file verbatim
+        shell: bash
+        run: |
+          set -u
+          mkdir -p verify/lean verify/results
+          rc=0; bash code/formal-proof/challenge.sh > verify/lean/challenge.txt 2>&1 || rc=$?
+          cat verify/lean/challenge.txt
+          if [ "$rc" -eq 0 ]; then r=PASS; else r=FAIL; fi
+          printf 'challenge\tbash code/formal-proof/challenge.sh\t%s\t%s\tlean/challenge.txt\n' "$(tail -1 verify/lean/challenge.txt)" "$r" > verify/results/challenge.tsv
+          [ "$r" = PASS ]
+      - name: Every target up to date, no sorry warning outside Challenge.lean
+        id: up-to-date
+        shell: bash
+        run: |
+          set -u
+          mkdir -p verify/lean verify/results verify/versions
+          rc=0
+          lake build --no-build Statement Main Challenge Solution > up-to-date.txt 2>&1 || rc=$?
+          cat up-to-date.txt
+          cp up-to-date.txt verify/lean/up-to-date.txt
+          n=$(grep -E "declaration uses [\`']sorry[\`']" up-to-date.txt | grep -vc "$ROOT/Challenge.lean" || true)
+          if [ "$rc" -eq 0 ] && [ "$n" -eq 0 ]; then r=PASS; else r=FAIL; fi
+          printf 'up-to-date\tlake build --no-build Statement Main Challenge Solution\t%s sorry warnings outside Challenge.lean\t%s\tlean/up-to-date.txt\n' "$n" "$r" > verify/results/up-to-date.tsv
+          [ "$rc" -ne 0 ] || echo "built=true" >> "$GITHUB_OUTPUT"
+          [ "$r" = PASS ]
+      - name: '#print axioms'
+        shell: bash
+        run: |
+          set -u
+          rc=0
+          lake env lean code/formal-proof/main_axioms.lean > axioms.txt 2>&1 || rc=$?
+          cat axioms.txt
+          cp axioms.txt verify/lean/axioms.txt
+          # Lean wraps a long list of axioms onto lines that start with a space: one line per theorem.
+          sed -e :a -e N -e '$!ba' -e 's/\n / /g' axioms.txt > axioms-joined.txt
+          lean --version > verify/versions/lean.txt
+          r=PASS
+          [ "$rc" -eq 0 ] || r=FAIL
+          for t in $(jq -r '.theorem_names[]' config.json); do
+            grep -q "^'$t' depends on axioms: \[" axioms.txt || { echo "no axioms line for $t"; r=FAIL; }
+          done
+          other=$(sed -n "s/^'[^']*' depends on axioms: \[\(.*\)\]$/\1/p" axioms-joined.txt | tr ',' '\n' | tr -d ' ' \
+            | grep -vxE 'propext|Classical\.choice|Quot\.sound' | sort -u | tr '\n' ' ' || true)
+          [ -z "$other" ] || { echo "axioms outside propext, Classical.choice, Quot.sound: $other"; r=FAIL; }
+          printf 'axioms\tlake env lean code/formal-proof/main_axioms.lean\t%s theorems\t%s\tlean/axioms.txt\n' \
+            "$(grep -c 'depends on axioms' axioms.txt)" "$r" > verify/results/axioms.tsv
+          [ "$r" = PASS ]
+      # For the badges: the hypotheses of the theorem of config.json and its axioms.
+      - name: code/formal-proof/facts.lean
+        id: facts
+        shell: bash
+        run: |
+          set -eu
+          lake env lean code/formal-proof/facts.lean | tee facts.txt
+          awk '$1 == "hypotheses" || $1 == "axioms" || $1 == "sorryAx" { print $1 "=" $2 }' facts.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-lean
+          path: verify/
+
+  comparator:
+    name: Comparator
+    needs: [changes, lean]
+    if: ${{ !cancelled() && needs.changes.outputs.lean == 'true' && needs.lean.outputs.built == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/checkout@v5
+
+      # lake comparator builds and exports in a bwrap sandbox, which needs unprivileged user namespaces; Ubuntu 24.04
+      # restricts them through AppArmor.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --version
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: lake-build
+          path: .lake
+      # Comparator trusts the challenge module, so it is compiled again from its source inside the sandbox.
+      - name: Drop the build outputs of the challenge module
+        run: |
+          rm -rfv ".lake/build/lib/lean/$ROOT/Challenge" .lake/build/lib/lean/"$ROOT"/Challenge.* \
+            ".lake/build/ir/$ROOT/Challenge" .lake/build/ir/"$ROOT"/Challenge.*
+
+      - name: Start time
+        run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
+
+      # config.json: the theorem of the solution module against the statement of the challenge module, the permitted
+      # axioms, then the Lean kernel on the export of the solution (the closure of the theorem), and the external
+      # kernels the configuration names, if any.
+      - name: Run Comparator
+        id: run
+        shell: bash
+        run: |
+          set -uo pipefail
+          rc=0
+          lake comparator --config config.json --json > comparator.json || rc=$?
+          jq -r '"judgement: \(.judgement)", (.report | to_entries[] | select(.value | type == "object" and has("judgement"))
+            | "\(.key): \(.value.judgement)"), (.report.kernel_reports // {} | to_entries[] | "kernel \(.key): \(.value.judgement)")' \
+            comparator.json | tee comparator.log || cat comparator.json
+          echo "exit $rc" | tee -a comparator.log
+          exit "$rc"
+
+      # The negative controls of .github/comparator-controls.tsv, when the repository has one, after a pass: each
+      # changes one line of the challenge in place, and Comparator must reject it with the expected message (at the
+      # comparison, before any kernel); the file is restored after each control.
+      - name: Negative controls
+        id: controls
+        if: steps.run.outcome == 'success' && hashFiles('.github/comparator-controls.tsv') != ''
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p verify/lean
+          : > controls.tsv
+          fail=0
+          while IFS=$'\t' read -r name file old new expect; do
+            case $name in '#'* | '') continue ;; esac
+            s0=$(date +%s); rc=none
+            log=verify/lean/comparator-$name.txt
+            n=$(grep -cxF -- "$old" "$file" || true)
+            if [ "$n" = 1 ]; then
+              cp "$file" "$RUNNER_TEMP/original"
+              awk -v o="$old" -v n="$new" '$0 == o { print n; next } { print }' "$RUNNER_TEMP/original" > "$file"
+              rm -rf ".lake/build/lib/lean/$ROOT/Challenge" .lake/build/lib/lean/"$ROOT"/Challenge.* \
+                ".lake/build/ir/$ROOT/Challenge" .lake/build/ir/"$ROOT"/Challenge.*
+              { echo "control $name: in $file only, the line"; echo "  $old"; echo "is changed to"; echo "  $new"
+                echo "lines that differ from the original: $(diff "$RUNNER_TEMP/original" "$file" | grep -c '^>')"
+              } > "$log"
+              rc=0
+              lake comparator --config config.json --json > "$RUNNER_TEMP/control.json" || rc=$?
+              jq . "$RUNNER_TEMP/control.json" >> "$log" || cat "$RUNNER_TEMP/control.json" >> "$log"
+              cp "$RUNNER_TEMP/original" "$file"
+              if [ "$rc" != 0 ] && grep -qF -- "$expect" "$RUNNER_TEMP/control.json"; then r=PASS; else r=FAIL; fi
+            else
+              echo "control $name: the line to change is found $n times in $file" > "$log"; r=FAIL
+            fi
+            echo "control $name: $r (exit $rc, expected a rejection with: $expect)" | tee -a "$log"
+            printf 'comparator-%s\tlake comparator --config config.json, %s changed in one line (negative control)\t%s s\t%s\t%s\n' \
+              "$name" "$file" "$(($(date +%s) - s0))" "$r" "lean/comparator-$name.txt" >> controls.tsv
+            [ "$r" = PASS ] || fail=1
+          done < .github/comparator-controls.tsv
+          exit "$fail"
+
+      - name: Record the result
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p verify/lean verify/results
+          secs=$(($(date +%s) - ${START:-$(date +%s)}))
+          cp comparator.log verify/lean/comparator.txt || true
+          cp comparator.json verify/lean/comparator.json || true
+          ext=$(jq -r '[(.external_kernels // {} | keys[]), (if .enable_nanoda then "nanoda" else empty end)] | unique | join(", ")' config.json)
+          if [ -n "$ext" ]; then kernels="the Lean kernel and $ext"; else kernels="the Lean kernel"; fi
+          if [ "${{ steps.run.outcome }}" = success ]; then r=PASS; else r=FAIL; fi
+          printf 'comparator\tlake comparator --config config.json (%s against %s, %s)\t%s s\t%s\t%s\n' \
+            "$(jq -r .challenge_module config.json)" "$(jq -r .solution_module config.json)" "$kernels" \
+            "$secs" "$r" "lean/comparator.txt lean/comparator.json" > verify/results/comparator.tsv
+          if [ -f controls.tsv ]; then cat controls.tsv >> verify/results/comparator.tsv; fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-comparator
+          path: verify/
+
+  # The two badges of the README, from a run started by hand on the default branch: shields.io endpoint files on the
+  # branch badges, and run.html, which sends the links of the README to this run (GitHub Pages serves the branch).
+  badges:
+    name: Badges
+    needs: [changes, scan, build-1, build-2, build-3, build-4, build-5, lean, comparator]
+    if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Badge files
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        shell: bash
+        run: |
+          set -eu
+          mkdir out
+          result() { jq -r --arg j "$1" '.[$j].result' <<< "$NEEDS"; }
+          fact() { jq -r --arg j "$1" --arg k "$2" '.[$j].outputs[$k] // ""' <<< "$NEEDS"; }
+          # The Lean logo of vscode-lean4 at a pinned commit, without its editor metadata, drawn in white.
+          logo=$(curl -fsSL https://raw.githubusercontent.com/leanprover/vscode-lean4/7a1bb55441807380aa710fd39141971dc532298b/vscode-lean4/images/lean_logo.svg \
+            | tr '\n\t' '  ' | sed -e 's/<?xml[^>]*>//' -e 's/<metadata.*<\/metadata>//' -e 's/<sodipodi:namedview[^>]*>//' \
+              -e 's/#000000/#ffffff/g' -e 's/#0000ff/#ffffff/g' -e 's/  */ /g')
+          badge() {
+            jq -n --arg l "$2" --arg m "$3" --arg c "$4" --arg logo "${5:-}" \
+              '{schemaVersion: 1, label: $l, message: $m, color: $c, style: "flat"} + (if $logo == "" then {} else {logoSvg: $logo} end)' > "out/$1.json"
+            echo "$2: $3 ($4)"
+          }
+          hyps=$(fact lean hypotheses) axioms=$(fact lean axioms) sorry=$(fact lean sorryAx)
+          if [ "$(result lean)" = success ] && [ "$(result scan)" = success ] && [ "$sorry" = false ] && [ -n "$hyps" ]; then
+            if [ "$hyps" -eq 0 ]; then badge lean "Lean Proved" "0 sorry · $axioms axioms" brightgreen "$logo"
+            else badge lean "Lean Proved" "from $hyps hypotheses" orange "$logo"; fi
+          else
+            badge lean "Lean Proved" failed red "$logo"
+          fi
+          if [ "$(result comparator)" = success ]; then
+            n=$(jq -r '[(.external_kernels // {} | keys[]), (if .enable_nanoda then "nanoda" else empty end)] | unique | length' config.json)
+            if [ "$n" -eq 0 ]; then m="statement checked · Lean kernel"; else m="statement checked · $((n + 1)) kernels"; fi
+            badge comparator "Lean Comparator" "$m" brightgreen
+          else
+            badge comparator "Lean Comparator" failed red
+          fi
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          printf '<!doctype html>\n<meta charset="utf-8">\n<title>Run %s</title>\n<meta http-equiv="refresh" content="0; url=%s">\n<a href="%s">%s</a>\n' \
+            "$GITHUB_RUN_ID" "$run" "$run" "$run" > out/run.html
+          touch out/.nojekyll
+      - name: Commit to the branch badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git config --global "http.https://github.com/.extraheader" "$auth"
+          git clone -q --depth 1 --branch badges "$url" b 2> /dev/null || { git init -q -b badges b && git -C b remote add origin "$url"; }
+          cp -a out/. b/
+          cd b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.json run.html .nojekyll
+          git diff --cached --quiet && { echo "badges unchanged"; exit 0; }
+          git commit -qm "Badges of run $GITHUB_RUN_ID ($GITHUB_SHA)"
+          git push -q origin badges

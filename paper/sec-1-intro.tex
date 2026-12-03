@@ -1,0 +1,223 @@
+\section{Introduction}\label{sec:intro}
+
+In stochastic bandit convex optimisation a learner minimises an unknown convex function from noisy evaluations at points of its choice, and pays at every round the excess of the function at the point it queries. On the unit ball of $\R^d$, for $1$-Lipschitz losses, the best bound on the minimax regret over $n$ rounds has been of order $d^{3/2}\sqrt n$ up to logarithms, since the second-order methods of Lattimore and Gy\"orgy \cite[Theorem~1]{LG23} and of Fokkema, van der Hoeven, Lattimore and Mayo \cite[Theorem~2]{FHLM24}, and the largest lower bound is of order $d^{4/3}\sqrt n$, due to Rajaraman and Han \cite[Theorem~1.2]{RH26}. This paper proves the upper bound $d^{22/15}\sqrt n$ up to logarithmic factors (Theorem~\ref{thm:main}). The exponent $\frac{22}{15}=\frac32-\frac1{30}$ is below the exponent $\frac32$ of the same ball against an adaptive adversary (Section~\ref{sec:intro-earlier}), and the bound contradicts the conjecture of Rajaraman and Han \cite[Conjecture~4.4]{RH26}, which predicts the order $d^{3/2}\sqrt n$ for $n\ge d^4$.
+
+\subsection{The game}\label{sec:intro-game}
+
+Let $\Ball$ be the closed unit ball of $\R^d$ and $\mathscr F_d$ the set of the convex functions $f:\Ball\to\R$ that are $1$-Lipschitz for the Euclidean norm. Let $\mathcal N$ be the set of the probability laws $\nu$ on $\R$ such that $x\mapsto e^{\lambda x}$ is $\nu$-integrable and $\int e^{\lambda x}\,d\nu(x)\le e^{\lambda^2/2}$ for every real $\lambda$. Every law of $\mathcal N$ is centred with variance at most $1$, and the standard Gaussian law and the point mass at $0$ belong to $\mathcal N$ (Lemma~\ref{lem:noise}); so does the law of a uniform random sign, since $\cosh\lambda\le e^{\lambda^2/2}$. A \emph{noise sequence} is a sequence $(\nu_1,\nu_2,\dots)$ of laws of $\mathcal N$.
+
+A loss $f\in\mathscr F_d$ and a noise sequence are fixed before the game, and neither is known to the learner. In round $t=1,\dots,n$ the learner chooses $x_t\in\Ball$ and observes
+\[
+ y_t=f(x_t)+\xi_t,
+\]
+where $\xi_1,\xi_2,\dots$ are independent, $\xi_t$ has the law $\nu_t$, and the sequence is independent of the learner's randomness. A \emph{learner} is a probability space $(\Omega,\mu)$, its seed, and measurable maps $\pi_t:\Omega\times\R^{t-1}\to\Ball$ with $x_t=\pi_t(\omega,y_1,\dots,y_{t-1})$; it may depend on $d$ and $n$ but not on $f$ or the noise sequence. Its regret is
+\[
+ \Reg_n=\sum_{t=1}^n\bigl(f(x_t)-\fs\bigr),\qquad\fs=\min_\Ball f,
+\]
+and the minimax expected regret $R_d(n)$ is the infimum over the learners of the supremum of $\E\Reg_n$ over $f\in\mathscr F_d$ and the noise sequences.
+
+The noise laws may differ from round to round and may depend on $f$ but not on the plays. Unit Gaussian noise, the model of the lower bound of \cite[Theorem~1.2]{RH26}, is one noise sequence, and so are noiseless reads. The analyses of \cite[Section~1, eq.~(1)]{LG23} and \cite[Section~1, paragraph Noise]{FHLM24} allow a noise that is conditionally subgaussian given the history, a larger class than the one here.
+
+\subsection{The result}\label{sec:intro-results}
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C$ and $s\in\mathbb N$ such that for every $d\ge1$ and $n\ge2$ some learner has, against every loss $f\in\mathscr F_d$ and every noise sequence, an integrable regret with
+\[
+ \E\Reg_n\le C\,d^{22/15}\sqrt n\,\ln^s(2dn).
+\]
+In particular $R_d(n)\le C\,d^{22/15}\sqrt n\,\ln^s(2dn)$.
+\end{theorem}
+
+The proof is in Section~\ref{sec:octave}, from the bound $Q_d(G)\le Cd^{44/15}\ln^{s'}(2d/G)$ on the octave price of Section~\ref{sec:intro-learner}, the cost of halving the excess of a supplied point (Theorems~\ref{thm:near} and~\ref{thm:octave}, Proposition~\ref{prop:alone}). The constants are not explicit. The main construction serves only for $d$ above an absolute threshold $d_0$, which the proof takes at least $10^{32}$ and does not compute; for smaller $d$ the second-order learner alone, of octave price $Cd^3\ln^8(2d/G)$, is absorbed in the constant. The paper does not bound the computation time of the learner.
+
+By convexity the mean $\bar x_n$ of the plays of the learner of Theorem~\ref{thm:main} has $\E f(\bar x_n)-\fs\le\E\Reg_n/n\le Cd^{22/15}n^{-1/2}\ln^s(2dn)$, so a precision $\varepsilon$ is reached with $d^{44/15}/\varepsilon^2$ noisy evaluations up to logarithmic factors. Bubeck, Eldan and Lee write, of zeroth-order optimisation from noisy evaluations, in the dimension that they denote $n$: ``Furthermore, we conjecture that a modification of our new algorithm (whose pseudo-code is given on the last page) could need as few as $O(n^3/\varepsilon^2)$ queries, which we conjecture to be optimal even without adversarial noise'' \cite[Section~1, p.~25:2]{BEL21}. Their functions are bounded and convex on a general convex body and their noise is not specified there; for $1$-Lipschitz convex functions on the unit ball with noise of the class $\mathcal N$, $d^{44/15}/\varepsilon^2$ evaluations suffice, fewer than $d^3/\varepsilon^2$ by a power of $d$.
+
+Rajaraman and Han state the following, ``a slight refinement of a conjecture posed by'' Bubeck, Eldan and Lee \cite[Section~4]{RH26}:
+\begin{quote}
+\textsc{Conjecture 4.4} (Minimax Regret) \cite[Conjecture~4.4]{RH26}. The minimax expected regret of stochastic bandit convex optimization, in both the unconstrained setting $\mathcal A=\R^d$, and the Euclidean ball action space $\mathcal A=\Ball^d$ satisfies
+\[
+ \mathfrak R_n^\star(d;\mathcal A)=\widetilde\Theta(d^{3/2}\sqrt n\wedge\sqrt d\,n^{3/4}\wedge n).
+\]
+\end{quote}
+There $\mathfrak R_n^\star(d;\Ball^d)$ is the minimax expected regret of the game of Section~\ref{sec:intro-game} under unit Gaussian noise, one noise sequence of $\mathcal N$, with the same class of losses; so it is at most $R_d(n)$. For $n\ge d^4$ the first of the three terms is the least, and Theorem~\ref{thm:main} is below it by the factor $d^{1/30}$ up to logarithms; so the conjecture does not hold on the ball at $n=d^4$ for large $d$. More generally, $d^{22/15}\sqrt n$ is below the conjectured order by a power of $d$ whenever $n\ge d^{58/15+\epsilon}$ for some $\epsilon>0$, since $d^{22/15}\sqrt n=\sqrt d\,n^{3/4}$ at $n=d^{58/15}$.
+
+Let $\alpha_{\mathrm{sto}}$ be the infimum of the reals $b$ for which there are $C$ and $s$ with $R_d(n)\le Cd^b\sqrt n\ln^s(2dn)$ for all $d\ge1$ and $n\ge2$; its value is not determined. Rajaraman and Han \cite[Theorem~1.2]{RH26} prove $R_d(n)\ge c\,d^{4/3}\sqrt n$ for $d\ge C$ and $n\ge Cd^{10/3}$, under unit Gaussian noise, so that $\frac43\le\alpha_{\mathrm{sto}}\le\frac{22}{15}$.
+
+\subsection{The learner}\label{sec:intro-learner}
+
+The learner works by octaves of the excess $\Delta(x)=f(x)-\fs$ (Figure~\ref{fig:chain}). It holds a centre, at first the origin, whose excess is at most $1$ since $f$ is $1$-Lipschitz. At the scale $G_j=(\frac34)^j$ it runs a \emph{stage}, which receives a centre of excess at most $G_j$ and returns, except with probability at most $2/n^2$, a point of excess at most $G_{j+1}$; that point is the next centre. After the last scale it plays the last centre until round $n$. The cost of a stage at scale $G$ is measured by the \emph{octave price} $Q_d(G)$ (Definition~\ref{def:price}), $G$ times the least expected sum of the excesses at its plays, and Proposition~\ref{prop:reduction} turns a bound $Q_d(G)\le Cd^{2b}$ up to logarithms into the regret $d^b\sqrt n$ up to logarithms. The whole paper is a bound on the octave price.
+
+The stage at scale $G$ depends on the range of $G$. For $G\ge d^{-7/15}$ it is projected stochastic gradient descent on a Gaussian smoothing of the loss, with two-point estimates after Nesterov and Spokoiny \cite[eq.~(30)]{NS17}; for $G<\exp(-d^{c_1})$ it is a run of the second-order learner of Lattimore and Gy\"orgy \cite[Algorithm~1]{LG23}, with a damped precision step. In between, which is where the exponent is decided, it runs twenty times the following procedure and keeps the best candidate by screened comparisons with the centre (Algorithm~\ref{alg:run}). A short run of the same second-order learner, to the level $\kappa G$ with $\kappa=d^{1/15}$, gives a Gaussian cloud whose mean and factor serve as an affine \emph{frame}. In that frame an accelerated gradient method runs on a free energy of the loss smoothed at the scale $1/\kappa$. Each gradient is estimated by a Langevin chain at a centre fixed before its plays. The part of the estimate that the chain does not control is removed by a threshold oracle, which finds a point of the level set of the loss that leads in a given direction. In the hard case that oracle is itself a sequence of octaves, run in a second frame bought once per run, whose own oracles read a bandit learner as a black box.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=1.6mm]},
+  box/.style={draw=figink,rounded corners=2pt,align=center,inner sep=3pt,fill=white},
+  pt/.style={inner sep=1pt},
+  hot/.style={box,draw=figblue,fill=figblue!8},
+  ok/.style={box,draw=figaqua,fill=figaqua!8},
+  zoom/.style={figgrid!60!figink,dashed,thin}]
+% row 1: the octaves
+\node[pt] (c0) at (0,0) {$c_0=0$};
+\node[box,right=3mm of c0] (s0) {stage\\at $G_0$};
+\node[pt,right=3mm of s0] (c1) {$c_1$};
+\node[box,right=3mm of c1] (s1) {stage\\at $G_j$};
+\node[pt,right=3mm of s1] (c2) {$c_{j+1}$};
+\node[pt,right=3mm of c2] (dots) {$\cdots$};
+\node[box,right=3mm of dots] (sJ) {stage\\at $G_{J-1}$};
+\node[pt,right=3mm of sJ] (cJ) {$c_J$};
+\node[box,right=3mm of cJ] (play) {plays $c_J$\\until round $n$};
+\foreach \a/\b in {c0/s0,s0/c1,c1/s1,s1/c2,c2/dots,dots/sJ,sJ/cJ,cJ/play} \draw[->,figink] (\a) -- (\b);
+\node[anchor=east,figink] at ($(c0.west)+(-0.1,0)$) {learner};
+% row 2: the three ranges
+\node[box] (near) at (1.2,-1.9) {near learner\\$G\ge d^{-7/15}$\\Theorem~\ref{thm:near}};
+\node[box,minimum width=5.6cm] (mid) at (6.6,-1.9) {twenty runs and a selection\\$\exp(-d^{c_1})\le G<d^{-7/15}$\\Algorithm~\ref{alg:run}, Lemma~\ref{lem:pickbest}};
+\node[box] (alone) at (12.0,-1.9) {second-order learner\\$G<\exp(-d^{c_1})$\\Proposition~\ref{prop:alone}};
+\draw[zoom] (s1.south west) -- (near.north west);
+\draw[zoom] (s1.south east) -- (alone.north east);
+% row 3: one run
+\node[hot] (f1) at (0.9,-3.75) {first frame\\level $\kappa G/80$};
+\node[box,right=3mm of f1] (lev) {level\\$\Lambda$};
+\node[box,right=3mm of lev] (f2) {second frame\\level $5\kappa_2G$};
+\node[box,right=3mm of f2] (agd) {accelerated method\\in the first frame};
+\node[box,right=3mm of agd] (cand) {final stage,\\candidate};
+\foreach \a/\b in {f1/lev,lev/f2,f2/agd,agd/cand} \draw[->,figink] (\a) -- (\b);
+\node[anchor=east,figink] at ($(f1.west)+(-0.1,0)$) {one run};
+\draw[zoom] (mid.south west) -- (f1.north west);
+\draw[zoom] (mid.south east) -- (cand.north east);
+% row 4: one step of the accelerated method
+\node[box] (yk) at (1.4,-5.6) {centre $y_k$\\fixed in advance};
+\node[hot,right=4mm of yk] (chain) {stage: Langevin chain,\\estimate of $\nabla\Phi(y_k)$};
+\node[box,right=4mm of chain] (peel) {peel on the polar of $\Kout$:\\threshold oracle calls};
+\node[box,right=4mm of peel] (step) {accelerated\\step};
+\foreach \a/\b in {yk/chain,chain/peel,peel/step} \draw[->,figink] (\a) -- (\b);
+\draw[->,figink] (step.south) -- ++(0,-0.25) -| (yk.south);
+\node[anchor=east,figink] at ($(yk.west)+(-0.1,0)$) {step $k$};
+\draw[zoom] (agd.south west) -- (yk.north west);
+\draw[zoom] (agd.south east) -- (step.north east);
+% row 5: the oracle
+\node[box] (caseN) at (3.2,-7.55) {Case N: a black-box leader\\on the online near learner};
+\node[box,right=6mm of caseN] (caseS) {Case S: twelve octaves at lag one in the second frame,\\their oracles black-box leaders on a loss with a hinge};
+\draw[zoom] (peel.south west) -- (caseN.north west);
+\draw[zoom] (peel.south east) -- (caseS.north east);
+\node[anchor=east,figink] at ($(caseN.west)+(-0.1,0)$) {oracle};
+\end{tikzpicture}
+\caption{The learner. Top: the octaves, each stage taking a centre of excess at most $G_j$ to one of excess at most $G_{j+1}=\frac34G_j$. Below, from top to bottom: the stage chosen by the range of the scale $G$; one run of the stage of the middle range, with $\kappa=d^{1/15}$ and $\kappa_2=d^{11/30}$; one step of its accelerated method, on the free energy $\Phi$ of Definition~\ref{def:free} with the far body $\Kout$ of Algorithm~\ref{alg:run}; and the threshold oracle of Section~\ref{sec:oracles}, by the size of $\kappa_2G$. In blue, the two parts of a run that set its price $d^{44/15}$ up to logarithms: the first frame and the stages.}\label{fig:chain}
+\end{figure}
+
+\subsection{Earlier bounds}\label{sec:intro-earlier}
+
+Tables~\ref{tab:upper} and~\ref{tab:lower} set Theorem~\ref{thm:main} beside the earlier bounds, in the stochastic game and against an adversary; the prose below gives their conditions.
+
+\begin{table}[ht]
+\centering\small
+\caption{Upper bounds on the regret in $d$ dimensions over $n$ rounds, up to logarithmic factors. Stochastic: one loss, observed with a noise; fixed: losses fixed in advance, observed without noise; adaptive: each loss a function of the earlier plays, in \cite{BEL21} by its proof, and observed with a noise in \cite{BJLR26,AdvBco25}. The bounds of \cite{BE18,Lat20,LG21a} and of Theorem~\ref{thm:main} hold in expectation, the others with high probability (\cite{AdvBco25} also in expectation). The losses and the body differ by source; the row of \cite{LG23} is for a minimiser in a known ball of radius $r\le d$, with a factor $1+r/d$ in general, and \cite{Lat20} gives no algorithm. Lean: a formal proof in Lean~4.}\label{tab:upper}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Source & Game & Regret & Lean\\
+\midrule
+Agarwal et al.\ 2013 \cite[Theorem~2]{AFHKR13} & stochastic & $\mathrm{poly}(d)\sqrt n$ & no\\
+Bubeck and Eldan 2018 \cite[Theorem~1.3]{BE18} & fixed & $d^{11}\sqrt n$ & no\\
+Bubeck, Eldan and Lee 2021 \cite[Theorem~1]{BEL21} & adaptive & $d^{9.5}\sqrt n$ & no\\
+Lattimore 2020 \cite[Theorem~1]{Lat20} & fixed & $d^{5/2}\sqrt n$ & no\\
+Lattimore and Gy\"orgy 2021 \cite[Theorem~1]{LG21a} & stochastic & $d^{4.5}\sqrt n$ & no\\
+Lattimore and Gy\"orgy 2023 \cite[Theorem~1]{LG23} & stochastic & $d^{3/2}\sqrt n+d^3$ & no\\
+Fokkema et al.\ 2024 \cite[Theorem~2]{FHLM24} & stochastic & $d^{3/2}\sqrt n$ & no\\
+Bakhtiari et al.\ 2026 \cite[Theorem~2 and Proposition~13]{BJLR26}, preprint & adaptive & $d^{3/2}\sqrt n$ & no\\
+mt0-svg 2026 \cite[Theorem~1.2]{AdvBco25}, preprint & adaptive & $d^{3/2}\sqrt n$ & yes\\
+Theorem~\ref{thm:main} & stochastic & $d^{22/15}\sqrt n$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Lower bounds on the expected regret in $d$ dimensions over $n$ rounds, up to constant and logarithmic factors: against every learner, some loss of the class makes the expected regret at least the bound. Stochastic: one loss, observed with a noise; adaptive: each loss a function of the earlier plays, observed without noise. The two games are different, and a lower bound in one does not transfer to the other without an argument. In \cite{DHK08} the costs have values in $\{-1,1\}$ and a linear mean, on a product of $d/2$ circles. In \cite{RH26} the noise is unit Gaussian, the losses are convex and $1$-Lipschitz on the unit ball, and $d\ge C$, for an absolute constant $C$. In \cite{AdvBco25} the losses are convex and $1$-Lipschitz, with values in $[0,1]$, on the unit ball, for $d$ large and $n$ at least a power of $d$.}\label{tab:lower}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Source & Game & Bound & Lean\\
+\midrule
+Dani, Hayes and Kakade 2008 \cite[Theorem~3]{DHK08} & stochastic & $d\sqrt n$ & no\\
+Rajaraman and Han 2026 \cite[Theorem~1.2]{RH26}, preprint & stochastic & $\sqrt d\,n^{3/4}$ ($Cd^2\le n\le Cd^{10/3}$) & no\\
+Rajaraman and Han 2026 \cite[Theorem~1.2]{RH26}, preprint & stochastic & $d^{4/3}\sqrt n$ ($n\ge Cd^{10/3}$) & no\\
+mt0-svg 2026 \cite[Theorem~1.4~(iv)]{AdvBco25}, preprint & adaptive & $d^{3/2}\sqrt n$ & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the stochastic game the first regret bound of order $\sqrt n$ with a factor polynomial in $d$ is due to Agarwal, Foster, Hsu, Kakade and Rakhlin \cite[Theorem~2]{AFHKR13}, with a learner that runs in polynomial time. The exponent then came down to $4.5$, for losses with values in $[0,1]$ on a body holding a unit ball \cite[Theorem~1]{LG21a}, and to $\frac32$. Lattimore and Gy\"orgy \cite[Theorem~1]{LG23} prove $d^{3/2}\sqrt n$ up to logarithms and the lower-order term $d^3$, for Lipschitz losses on all of $\R^d$ whose minimiser lies in a known ball of radius $r$, with a further factor $1+r/d$; their learner, a Gaussian exploration with a mean step and a rank-one precision step, is the one this paper runs for its frames. Fokkema, van der Hoeven, Lattimore and Mayo \cite[Theorem~2]{FHLM24} prove $Md^2\sqrt n$ up to logarithms for bounded losses on a convex body $\cK$, where $M=d^{-1/2}$ is allowed on every body, by a learner that is then not necessarily efficient, and on symmetric bodies with sampling and membership oracles. Rajaraman and Han \cite[Theorem~1.2]{RH26} prove the two lower bounds of Table~\ref{tab:lower}, and describe the second, $d^{4/3}\sqrt n$, as the first nontrivial bound that exceeds the $d\sqrt n$ dependence of linear bandits \cite[Theorem~3]{DHK08}; they write that the best known upper bounds have leading term $d^{3/2}\sqrt n$ in both the unconstrained and the ball settings, and conjecture that this term is the right one for large $n$ \cite[Conjecture~4.4]{RH26}. For the optimisation error after $n$ queries, their construction also gives a lower bound in the number of queries \cite[Theorem~1.1]{RH26}, which Loginov, Dvinskikh, Tupitsa, Osmanov, Dorn and Gasnikov \cite[Theorem~5(a)]{LDTODG26} extend to losses that are H\"older smooth of an order $\beta>2$: for $d$ large and $\varepsilon$ small, an error at most $\varepsilon$ under Gaussian noise of variance $\sigma^2$ needs at least of the order of $\sigma^2d^{5/2}/\varepsilon^2$ queries. On the upper side, Carpentier \cite[Theorem~3.1]{Car25} reaches the error $d^2n^{-1/2}$ up to logarithms, for observations in $[0,1]$ and a minimiser at a positive distance from the boundary.
+
+Against an adversary, the exponent has come down from $11$ \cite[Theorem~1.3]{BE18}, for losses fixed in advance, and $9.5$ \cite[Theorem~1]{BEL21}, against an adaptive adversary, through $\frac52$ \cite[Theorem~1]{Lat20}, for losses fixed in advance, to $\frac32$, against an adaptive adversary, first in \cite[Theorem~2 and Proposition~13]{BJLR26} and then in \cite[Theorem~1.2]{AdvBco25}; the monograph \cite[Chapter~2]{Lat24} surveys these methods. The lower bound \cite[Theorem~1.4~(iv)]{AdvBco25} makes $\frac32$ the exponent of the adaptive game: for $d$ large and $n$ at least a power of $d$, its adversary forces the expected regret $d^{3/2}\sqrt n$ up to logarithmic factors on $\Ball$, with losses that are convex and $1$-Lipschitz there, chosen from the earlier plays and observed without noise. Each of these losses, fixed once, lies in $\mathscr F_d$, and the learner of Theorem~\ref{thm:main} pays at most $d^{22/15}\sqrt n$ against it up to logarithmic factors, under every noise sequence: a factor $d^{1/30}$ less. The dimension exponent of the stochastic problem is therefore strictly smaller than that of the adaptive one. For the information-theoretic route to upper bounds, \cite[Theorem~12]{BLS25} gives, on the unit ball in large dimension, a law on convex losses under which every exploratory law has regret at least of the order of $d/\ln d$ times the square root of the variance of the loss, which its authors read as a sign that this route, at least naively, does not go below $d^{3/2}\sqrt n$. The proof of Theorem~\ref{thm:main} does not go through that route.
+
+\subsection{The proof}\label{sec:intro-proof}
+
+Section~\ref{sec:octave} reduces Theorem~\ref{thm:main} to the bound $Q_d(G)\le Cd^{44/15}$ up to logarithms, uniform in $0<G\le1$, and splits the scale into three ranges (Lemma~\ref{lem:ranges}). Figure~\ref{fig:arch} shows how the statements of the paper depend on one another.
+\begin{enumerate}[label=(\arabic*)]
+\item For $G\ge d^{-7/15}$, projected stochastic gradient descent on a Gaussian smoothing of the loss, with two-point estimates after Nesterov and Spokoiny \cite[eq.~(30)]{NS17}, has octave price of the order of $d^2/G^2\le d^{44/15}$ (Theorem~\ref{thm:near}, Appendix~\ref{app:near}).
+\item For $G<\exp(-d^{c_1})$ the second-order learner of \cite[Algorithm~1]{LG23}, with a damped precision step and a wide start, has octave price at most $Cd^3\ln^8(2d/G)$ (Proposition~\ref{prop:alone}), and $d^{1/15}$ is then a power of $\ln(2d/G)$.
+\item In between, the first frame is a cloud of the same learner, run to the level $h_1=\kappa G/80$ at the price $d^3/\kappa$ up to logarithms and selected among its clouds by noisy comparisons (Algorithm~\ref{alg:anchor}). In the frame the minimiser lies at depth at most $D_1\le Cd\ln^{3/2}(2d/h_1)$, and every level set at height $\ell_0-\fs$, cut at that depth, has Gaussian width at most $C\ln^6(2d/h_1)((\ell_0-\fs)/h_1+1)d$ (Theorem~\ref{thm:frame}, Appendices~\ref{app:mod} and~\ref{app:frame}). The width bound follows the potential argument of the proof of \cite[Theorem~1]{LG23} at a general point, with the method of mixtures of Abbasi-Yadkori, P\'al and Szepesv\'ari \cite[Lemma~9]{APS11} and the Steiner point of the level set.
+\item In the frame, Nesterov's accelerated method \cite[method~(3)--(5)]{Nes83} runs on the free energy $\Phi$ of the loss smoothed at the scale $1/\kappa$, under a Gaussian padding at the scale $R_0$ (Section~\ref{sec:stage}). Its gradient at a centre fixed in advance is the mean of a Gibbs law, estimated by a damped Langevin chain; Langevin sampling estimates such gradients in the local-entropy method of Chaudhari et al.\ \cite[eq.~(7) and Algorithm~1]{CCSL17}, which averages the iterates instead of damping them. The noise laws are unknown, so half of the plays of each step read one point twice and the chain is padded from these pairs to a fixed temperature. The error of the estimate is small only in the dual norm of a far body $\Kout$ and on a subspace fixed before the chain (Lemma~\ref{lem:stage}, Appendix~\ref{app:stage}). Accelerated methods with inexact gradients are studied by Devolder, Glineur and Nesterov \cite[Definition~1 and Section~5]{DGN14}, and with a gradient error measured on the feasible set by d'Aspremont \cite[condition (2.3) and Theorem~2.2]{dAs08}.
+\item The part of each estimate off the span of the earlier steps is peeled on the polar of the far body with a threshold oracle, and a Pythagorean count of the peeled parts, of the form of Maurey's empirical method \cite[Lemme~2]{Pis81}, bounds the number of oracle calls by the number of steps plus $389940(D_1/R_0)^2$ (Theorem~\ref{thm:count}). One octave of the method then costs $\frac{D_1}{R_0}\kappa^2dR_0^2$ up to logarithms in its stages, and on its good event it leaves a point at which the loss exceeds $\fs$ by at most $0.34\,G$ in mean (Theorem~\ref{thm:octf}).
+\item The threshold oracle finds, in a given direction, a point of the far body that leads by a fixed fraction of $G$, or certifies that the comparator does not lead by more than that fraction (Section~\ref{sec:oracles}). When $\kappa_2G\ge d^{-7/16}$, with $\kappa_2=d^{11/30}$, it reads the online near learner as a black box through its mean play \cite[Corollary~2]{CCG04}. Otherwise it runs twelve octaves at a lag of order one in a second frame, bought once per run at the price $d^3/\kappa_2$ (Lemma~\ref{lem:frame2}), whose own oracles are black-box leaders for the loss plus a hinge (Lemmas~\ref{lem:hinge-frame} and~\ref{lem:bb-leader-h}). Each call costs $d^{23/8}/\kappa_2$ up to logarithms (Lemma~\ref{lem:fa-leader}).
+\end{enumerate}
+The price of one run of the stage is, up to logarithms,
+\[
+ \frac{d^3}\kappa+\frac{d^3}{\kappa_2}+\frac{D_1}{R_0}\kappa^2dR_0^2+\Bigl(\frac{D_1}{R_0}\Bigr)^2\frac{d^{23/8}}{\kappa_2},
+\]
+for the first frame, the second frame, the stages and the oracle calls. At $\kappa=d^{1/15}$, $\kappa_2=d^{11/30}$, $R_0=d^{4/5}$ and $D_1=d$ up to logarithms, the four exponents are $3-\frac1{15}=\frac{44}{15}$, $3-\frac{11}{30}=\frac{79}{30}$, $2+\frac2{15}+\frac45=\frac{44}{15}$ and $\frac25+\frac{23}8-\frac{11}{30}=\frac{349}{120}$, so the first frame and the stages set the exponent. A run returns a point of excess above a fixed fraction of $G$ with probability bounded away from $1$ (Lemma~\ref{lem:run}), and twenty runs with a screened selection make the stage valid.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=1.6mm]},
+  st/.style={draw=figink,rounded corners=2pt,align=center,inner sep=3pt,text width=3.0cm,minimum height=0.95cm},
+  done/.style={st,draw=figaqua,fill=figaqua!10},
+  text1/.style={st,draw=figink,dashed,fill=white},
+  ext/.style={st,draw=figgrid!60!figink,fill=figgrid!25},
+  dep/.style={->,figink!80}]
+\node[done] (main) at (7.0,0) {Thm.~\ref{thm:main}\\the regret};
+\node[done] (red) at (1.6,-1.75) {Prop.~\ref{prop:reduction}\\reduction to $Q_d(G)$};
+\node[done] (ranges) at (8.8,-1.75) {Lem.~\ref{lem:ranges}\\three ranges};
+\node[done] (near) at (1.6,-3.5) {Thm.~\ref{thm:near}\\near learner, App.~\ref{app:near}};
+\node[done] (alone) at (5.2,-3.5) {Prop.~\ref{prop:alone}\\learner alone};
+\node[done] (oct) at (8.8,-3.5) {Thm.~\ref{thm:octave}, Lem.~\ref{lem:run}\\assembly, Sec.~\ref{sec:proof}};
+\node[done] (onl) at (1.6,-5.25) {Cors.~\ref{cor:online-near}, \ref{cor:reg32}\\black boxes};
+\node[done] (frame) at (5.2,-5.25) {Thm.~\ref{thm:frame}, Lem.~\ref{lem:frame2}\\frames, App.~\ref{app:frame}};
+\node[done] (octf) at (8.8,-5.25) {Thms.~\ref{thm:count}, \ref{thm:octf}\\count and octave};
+\node[done] (fa) at (12.4,-5.25) {Lem.~\ref{lem:fa-leader}\\leader, Cases N, S};
+\node[done] (mod) at (5.2,-7.0) {Thm.~\ref{thm:mod}\\the learner, App.~\ref{app:mod}};
+\node[done] (stage) at (8.8,-7.0) {Lem.~\ref{lem:stage}\\the stage, App.~\ref{app:stage}};
+\node[done] (bb) at (12.4,-7.0) {Lems.~\ref{lem:bb-leader}, \ref{lem:hinge-frame}, \ref{lem:bb-leader-h}\\black-box leaders};
+\draw[dep] (red) -- (main);
+\draw[dep] (ranges) -- (main);
+\draw[dep] (near) -- (ranges);
+\draw[dep] (alone) -- (ranges);
+\draw[dep] (oct) -- (ranges);
+\draw[dep] (near) -- (onl);
+\draw[dep] (mod) -- (frame);
+\draw[dep] (mod.north west) -- ++(-0.25,0) |- (alone.west);
+\draw[dep] (mod.west) -- ($(onl.south)+(0.5,0)$);
+\draw[dep] ($(onl.south)+(-0.5,0)$) |- (12.4,-7.85) -- (bb.south);
+\draw[dep] (frame) -- (oct);
+\draw[dep] (octf) -- (oct);
+\draw[dep] (fa) -- (oct);
+\draw[dep] ($(frame.south)+(1.0,0)$) -- ++(0,-0.3) -| ($(fa.south)+(-1.0,0)$);
+\draw[dep] (octf) -- (fa);
+\draw[dep] (stage) -- (octf);
+\draw[dep] (bb) -- (fa);
+\end{tikzpicture}
+\caption{The architecture of the proof. An arrow goes from a statement to a statement whose proof uses it. Green: proved in Lean.}\label{fig:arch}
+\end{figure}
+
+\subsection{What is new, and what is not}\label{sec:intro-new}
+
+Theorem~\ref{thm:main} is the first upper bound below $d^{3/2}\sqrt n$ for general convex Lipschitz losses in any model of bandit convex optimisation. It leaves $\alpha_{\mathrm{sto}}$ open in $[\frac43,\frac{22}{15}]$. The exponent $\frac{22}{15}$ comes from balancing the price of the first frame against that of the stages, the first and third terms of the price above, and we do not know whether it is the value of $\alpha_{\mathrm{sto}}$.
+
+The new parts are the following. The first frame turns a short run of a second-order learner into an affine chart in which every cut level set of the loss has Gaussian width of order $d$ up to logarithms, measured at the height of the level; the proof of this bound at a general point is Proposition~\ref{prop:anchor-width}, through a centring term that the Steiner point of the level set controls (Lemma~\ref{lem:width-c}). The stage estimates the gradient of a free energy by a Langevin chain, with an error controlled only in the dual norm of a far body and on a subspace, and the polar peel with its count (Theorem~\ref{thm:count}) makes an accelerated method run on such errors. The threshold oracle is solved as a halving problem at a lag of order one in a second frame. Section~\ref{sec:octave} turns the octave price into the regret with explicit constants, for the noise class $\mathcal N$.
+
+The rest is taken from the literature, with credit where it is used. The learner of the frames and its analysis are those of Lattimore and Gy\"orgy \cite[Algorithm~1 and Theorem~1]{LG23}, with a damped precision step and a wide start; three steps of their proof need a different argument at large dimension, and Appendix~\ref{app:mod} states each, with the replacement it uses, which changes only the absolute constants of their theorem. The method of mixtures is that of \cite[Lemma~9]{APS11}, closed by Ville's inequality \cite[Chapter~V, Th\'eor\`eme~1]{Vil39}; the two-point Gaussian smoothing of the near learner follows \cite[eq.~(30)]{NS17}, with each point read several times since the reads are noisy; the accelerated method is that of \cite[method~(3)--(5)]{Nes83}, with inexact gradients as in \cite[Section~5]{DGN14} and \cite[Theorem~2.2]{dAs08}; the Langevin estimate of the gradient of a local entropy is that of \cite[eq.~(7) and Algorithm~1]{CCSL17}. The chain of a stage runs at a fixed step, and its bias is bounded in three moves: the backward iteration of random contractions (Letac \cite[the Principle, p.~264]{Let86}, Diaconis and Freedman \cite[Proposition~1.1 and Theorem~1.1]{DF99}) gives its invariant laws; the coupling of one step with two half steps by the same Gaussians, as in the multilevel methods of Giles \cite[Section~2]{Gil08} and of Giles, Majka, Szpruch, Vollmer and Zygalakis \cite[Algorithm~1 and Theorem~3.4]{GMSVZ20}, with the orthogonality of the centred noise used by Dalalyan and Karagulyan \cite[proof of Proposition~2]{DK19}, compares the steps; and the gradient form of the preconditioned Crank-Nicolson proposal, due to Beskos, Roberts, Stuart and Voss \cite[eqs.~(4.4) and (4.5)]{BRSV08} and called pCNL by Cotter, Roberts, Stuart and White \cite[(4.13)]{CRSW13}, identifies the limit. The form of the count of the oracle calls, of order $(D_1/R_0)^2$ whatever the dimension, is that of Maurey's empirical method \cite[Lemme~2]{Pis81}. The black-box leaders read a learner through its mean play, the Jensen step of Cesa-Bianchi, Conconi and Gentile \cite[Corollary~2]{CCG04}. The Gaussian interpolation of Maurey and Pisier \cite[Theorem~2.2]{Pis86} bounds the fluctuation of the estimate of a stage in the dual norm of the far body.
+
+\emph{Formalization.} The proof of Theorem~\ref{thm:main} is formalized in Lean~4 with Mathlib, the results of the literature it uses included, with no hypothesis and only the standard axioms. Section~\ref{sec:formal} says what the formal statement writes out and what the formal proof trusts.
+
+\subsection{Conventions}
+
+Throughout, $|\cdot|$ is the Euclidean norm, $\ip{\cdot,\cdot}$ the inner product, $\|\cdot\|$ the operator norm, $\Ball$ the closed unit ball, $B(x,r)$ the closed ball, $\ln$ the natural logarithm and $\lnp t=\max(1,\ln t)$. The Gaussian law of mean $b$ and covariance $A$ is $N(b,A)$, and $W$ always denotes a standard Gaussian vector of $\R^d$ independent of everything else. Constants written $C$, $C'$, $c$ are absolute and may change from line to line; $d_0$ is an absolute constant, fixed in Section~\ref{sec:proof}.

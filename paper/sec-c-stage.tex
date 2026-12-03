@@ -1,0 +1,143 @@
+\section{Proof of Lemma~\ref{lem:stage}}\label{app:stage}
+
+Fix the parameters in the regime, a stage frame $F$, $F_\star$, $\Kout$ and the centre $y$. Write $\ell=\frac52C_Ld^{-1/2}$, $g(x)=\nabla\hat F(y+x)$, $U(x)=\hat F(y+x)+|x|^2/(2\gamma)$, $V_0=\frac{17}2d\ell^2=53.125\,C_L^2$, so that $\E|\delta^{\rm fd}|^2\le V_0$ by Lemma~\ref{lem:anticonc}, and recall $h'=h/2$, $a'=1/(2T_B)=h'/\gamma\le\frac1{20}$, $b=M\lceil2T/B_0\rceil$. Then $h'b\ge M\gamma$ and $(1-a')^b\le e^{-M}$. The regime gives $M\ge\ln(4\cdot10^4)>10$, so $M\ge11$, and $d^2\ge384Kr^2\ge384$, so $B_0\ge4$.
+
+\subsection{The calibration statistic}
+
+Let $D_4=3(e^2-1)<19.2$.
+The padding of Algorithm~\ref{alg:stage}, the proof of item 2 of Lemma~\ref{lem:stage} and Lemma~\ref{lem:chains} use the following bounds on its statistic $X_m$.
+
+\begin{lemma}[Calibration]\label{lem:calib}
+Under every noise sequence, the variable $X_m$ of a step satisfies $\E X_m\le1+D_4/(32B_0)$ and $\E(X_m-1)^2\le3D_4/(16B_0)$.
+\end{lemma}
+
+\begin{proof}
+For $\xi$ of a law in $\mathcal N$, $\cosh(2\xi)\ge1+2\xi^2+\frac23\xi^4$ and $\E\cosh(2\xi)\le e^2$ give $\E\xi^4\le\frac32(e^2-1)-3\E\xi^2$. For two rounds $t\ne u$, independence and Lemma~\ref{lem:noise} give $\E(\xi_t-\xi_u)^4=\E\xi_t^4+6\E\xi_t^2\E\xi_u^2+\E\xi_u^4\le D_4$, since $6st\le3s+3t$ for $s,t\in[0,1]$.
+
+Let $S$ and $C$ be the sums of the squared noise differences of the stage pairs and of the calibration pairs of the step, and $\chi_i$ the difference of the squared noise differences of the two pairs of block $i$. Then $S-C=\sum_i\epsilon_i\chi_i$ with independent signs $\epsilon_i=\pm1$ given by the coins, and, distinguishing $C\le4B_0$ from $C>4B_0$,
+\[
+ X_m-1=\frac{S-C}{4B_0}+\Bigl(\frac C{4B_0}-1\Bigr)_+,\qquad(X_m-1)^2\le\Bigl(\frac{S-C}{4B_0}\Bigr)^2+\Bigl(\frac S{4B_0}-1\Bigr)_+^2.
+\]
+Over the coins, $\frac{S-C}{4B_0}$ has mean $0$ and second moment $\frac1{16B_0^2}\sum_i\chi_i^2$, and $\E\chi_i^2\le2D_4$, so its second moment is at most $D_4/(8B_0)$. For either choice of the coins, $S$ (and likewise $C$) is a sum of $B_0$ independent squared pair differences, of mean $\bar S\le2B_0$ and variance at most $B_0D_4$. From $\frac S{4B_0}\le\frac{S-\bar S}{4B_0}+\frac12$: $(\frac S{4B_0}-1)_+\le\frac12(\frac{S-\bar S}{4B_0})^2$ and $(\frac S{4B_0}-1)_+^2\le(\frac{S-\bar S}{4B_0})^2$, of means at most $D_4/(32B_0)$ and $D_4/(16B_0)$. Adding up gives both bounds.
+This is \decl{BcoDim.Oct30.Stage.N3.integral_statX_le} in the formalization.
+\end{proof}
+
+\subsection{The plays and the bill}
+
+A step makes $4B_0$ plays and the stage $2b$ steps, so it makes $8B_0b=8MB_0\lceil2T/B_0\rceil\le8M(2\lceil T\rceil+B_0)\le16M(\lceil T\rceil+B_0)$ plays.
+
+\begin{proof}[Proof of Lemma~\ref{lem:stage}, item 2]
+Fix $w$. Given the past at step $m$, a play of a stage pair at $y+x_m\pm W_i/\kappa$ is billed $\hat F(y+x_m)-F_\star$ in mean over $W_i$, and a play of a calibration pair, at $y+x_m$, is billed $F(y+x_m)-F_\star\le\hat F(y+x_m)-F_\star$ (Jensen's inequality). So the step is billed at most $4B_0(\hat F(y+x_m)-F_\star)$ in mean.
+
+Write $x_{m+1}-w=\bigl((1-a')x_m-w-h'g(x_m)\bigr)-\frac{h'}{B_0}\sum_i\bigl(\frac\kappa2\Delta_iW_i-g(x_m)\bigr)-\frac{\eta\kappa}4\sum_i\zeta_iW_i+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\Xi$, with $\Delta_i$ the noise-free difference and $\zeta_i$ the noise difference of the stage pair of block $i$. Given the past, the last three terms are centred and uncorrelated: $\Xi$ is independent of the rest; the $\zeta_i$ are centred, independent of the directions and of each other given the coins; the finite-difference errors are independent and centred, of second moment at most $V_0$. Since $(\frac{\eta\kappa}4)^2\,4B_0=\frac{h'^2}{B_0}\kappa^2$, the noise terms have second moment $\frac{h'^2}{B_0}\kappa^2d\,\E X_m$, and Lemma~\ref{lem:calib} gives
+\[
+ \E\bigl[|x_{m+1}-w|^2\bigm|x_m\bigr]\le|(1-a')x_m-w-h'g(x_m)|^2+\frac{h'^2}{B_0}\Bigl(V_0+\kappa^2d\Bigl(1+\frac{D_4}{32B_0}\Bigr)\Bigr).
+\]
+By convexity $\hat F(y+x_m)-\hat F(y+w)\le\ip{g(x_m),x_m-w}$ and $|g|\le\ell$. Young's inequality $2a'h'\ip{x,g}\le\frac{a'^2}2|x|^2+2h'^2|g|^2$ and the square in $x$ completed give
+\begin{multline*}
+ \hat F(y+x_m)+\frac{\E[|x_{m+1}-w|^2\mid x_m]}{2h'}\le\frac{|x_m-w|^2}{2h'}+\hat F(y+w)+\frac{|w|^2}{\gamma(4-3a')}\\
+ +\frac32h'\ell^2+\frac{h'}{2B_0}\Bigl(V_0+\kappa^2d\Bigl(1+\frac{D_4}{32B_0}\Bigr)\Bigr).
+\end{multline*}
+Sum over the $2b$ steps from $x_0=0$ and divide by $2b$. The start leaves $|w|^2/(4h'b)\le|w|^2/(4M\gamma)$, and $\frac1{4M}+\frac1{4-3a'}\le\frac1{44}+\frac{10}{37}\le\frac3{10}$. As $B_0\ge4$, $D_4/(32B_0)\le\frac16$, so the term in $\kappa^2d$ is at most $\frac{h\kappa^2d}{4B_0}\cdot\frac76=\frac7{24}\frac G{C_0}$; the others are half of $\frac32h\ell^2+\frac h{2B_0}V_0\le\frac{575}{16}\frac{C_L^2G}{C_0d}\le\frac G{12C_0}$ (with $B_0\le d$, $\kappa\ge1$ and $432C_L^2\le d$); the sum is at most $\frac G{3C_0}$. So the mean of $\hat F(y+x_m)-F_\star$ over the steps is at most $\hat F(y+w)-F_\star+\frac3{10}|w|^2/\gamma+G/(3C_0)$, and the bill at most $8B_0b\le16M(\lceil T\rceil+B_0)$ times this.
+This is \decl{BcoDim.Oct30.Stage.N3.stageN_ecostN_le} in the formalization.
+\end{proof}
+
+\subsection{Three chains at fixed coins and noise}
+
+Let $\zeta$ be the coins and the noises of all the plays of the stage. The noise is independent of the learner's draws, so given $\zeta$ the directions $W_{m,i}$, $\Xi_m$ are independent standard Gaussian vectors, and the law of $\bar x$ is the mixture over $\zeta$ of its law given $\zeta$. Given $\zeta$, the injected noise of step $m$ is linear in the directions, of covariance $2h'\nu X_mI$, so it equals $(2h'\nu X_m)^{1/2}Z_m$ with $Z_m$ a unit combination of the directions of step $m$; the $Z_m$ are independent standard Gaussian vectors given $\zeta$. Define from $\tilde x_0=\hat x_0=0$
+\[
+ \tilde x_{m+1}=(1-a')\tilde x_m-h'g(\tilde x_m)+(2h'\nu X_m)^{1/2}Z_m,\qquad\hat x_{m+1}=(1-a')\hat x_m-h'g(\hat x_m)+(2h'\nu)^{1/2}Z_m,
+\]
+the chain with the exact gradient and the noise of the stage, and the unadjusted Langevin chain of $U$ at temperature $\nu$ and step $h'$; let $\bar{\tilde x}$, $\bar{\hat x}$ be the means of their points $b+1,\dots,2b$. Given $\zeta$, $\hat x$ is that Langevin chain driven by independent standard Gaussians, whatever $\zeta$.
+
+The function $\hat F$ is convex with a $\sqrt{2/\pi}\,\kappa\ell$-Lipschitz gradient, and $16hL_U\le1$, so by the co-coercivity of such gradients (Baillon and Haddad \cite[Corollaire~10]{BH77}) the map $x\mapsto(1-a')x-h'g(x)$ is a $(1-a')$-contraction. Two chains driven by the same inputs, whose steps bring the mean squared distance of their points from $\delta$ to at most $(1-a')^2\delta+c_m$, have second-half means within $\sum_{m<2b}c_m/((1-(1-a')^2)b)$ in mean square: the distances obey $\delta_{m+1}\le(1-a')^2\delta_m+c_m$ from $\delta_0=0$, and Jensen's inequality bounds the distance of the means by the mean of the distances.
+The proof of item 1 of Lemma~\ref{lem:stage} compares the three chains by the following lemma.
+
+\begin{lemma}[Items 3 and 4]\label{lem:chains}
+\begin{enumerate}
+\item For every $\zeta$, $\Prob\bigl(|\bar x-\bar{\tilde x}|>\gamma G/(4000D)\bigm|\zeta\bigr)\le(R/D)^2/(64K)$.
+\item Let $\cE_\zeta$ be the event $\sum_{m<2b}X_m\le\frac52b$ and $\sum_{m<2b}(X_m^{1/2}-1)^2\le7.8\,b/B_0$. Then $\Prob(\cE_\zeta^c)\le(R/D)^2/(128K)$, and on $\cE_\zeta$, $|\E[\bar{\tilde x}\mid\zeta]-\E\bar{\hat x}|\le\gamma G/(4000D)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The stage and $\tilde x$ have the same noise, so a step moves their difference by the contraction and by $-\frac{h'}{B_0}\sum_i(\frac\kappa2\Delta_iW_i-g(x_m))$, centred given the past, of second moment at most $h'^2V_0/B_0$. So $\E[|\bar x-\bar{\tilde x}|^2\mid\zeta]\le2h'^2V_0/(B_0(1-(1-a')^2))\le2h'^2V_0/(B_0a')=\eta\gamma V_0\le75C_L^2\eta\gamma$, and Markov's inequality on the second moment with the second part of \ref{Rb} gives the bound.
+
+(2) The variables $X_m$ are independent across steps (disjoint rounds, independent coins). By Lemma~\ref{lem:calib} and $B_0\ge4$, $\E X_m\le1.15$ and $\mathrm{Var}\,X_m\le\E(X_m-1)^2\le3.6/B_0$; and $(X^{1/2}-1)^2\le(X-1)^2$, $(X^{1/2}-1)^4\le(X-1)^2$. Chebyshev's inequality bounds the failure of the two conditions by $\frac{180}{B_0b}$ and $\frac{20B_0}b$, and $B_0b\ge2MT$, $B_0\ge4$ and $2200Kr^2B_0^2\le MT$ give at most $(R/D)^2/(128K)$. Given $\zeta$, a step moves $\tilde x-\hat x$ by the contraction and by $(2h'\nu)^{1/2}(X_m^{1/2}-1)Z_m$, with $Z_m$ independent of the past, so $c_m=2h'\nu d(X_m^{1/2}-1)^2$, and on $\cE_\zeta$, with $1-(1-a')^2\ge1.95\,a'$ and $\gamma\nu d=R^2/(4C_0)$,
+\[
+ \E\bigl[|\bar{\tilde x}-\bar{\hat x}|^2\bigm|\zeta\bigr]\le\frac{2h'\nu d\cdot7.8}{1.95\,a'B_0}=\frac{8\gamma\nu d}{B_0}=\frac{2R^2}{C_0B_0}.
+\]
+As $\E[\bar{\hat x}\mid\zeta]=\E\bar{\hat x}$, the first part of \ref{Rc} gives the bound.
+This is \decl{BcoDim.Oct30.Stage.N3.item3N_le} in the formalization.
+\end{proof}
+
+\subsection{The Langevin chain}
+
+Let $L=L_U$, $\Lambda_U$ and $\Upsilon$ be as in Definition~\ref{def:regime}; $U$ is $\frac1\gamma$-strongly convex with an $L$-Lipschitz gradient. For a step $\tau\le h'$ let $Q_\tau$ be the kernel $x\mapsto x-\tau\nabla U(x)+(2\tau\nu)^{1/2}\xi$, $\xi\sim N(0,I)$, so that $\hat x$ runs $Q_{h'}$ from $0$.
+The proof of item 1 of Lemma~\ref{lem:stage} uses the following bound on the bias of this chain.
+
+\begin{lemma}[Item 5]\label{lem:ula}
+If $\Phi(y)-F_\star\le4G$, then $|\E\bar{\hat x}-m(y)|\le4\Upsilon+e^{-M}\bigl((R^2/(2C_0)+16R^2)^{1/2}+4\Upsilon\bigr)\le\gamma G/(4000D)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Gaussian inputs.} Write $\hat F_s$ for the smoothing of $F$ at the scale $s$, so $\hat F=\hat F_{1/\kappa}$. The rotation of a pair of independent standard Gaussian vectors gives $\E\hat F_s(z+\sigma\xi)=\hat F_r(z)$ and $\E\nabla\hat F_s(z+\sigma\xi)=\nabla\hat F_r(z)$ for $r^2=s^2+\sigma^2$. Since $\frac d{dt}\hat F_t(z)=\E\ip{\nabla F(z+t\xi),\xi}\le\ell\sqrt d$ and $r-s\le\sigma^2/(2s)$, the heat bound $\E U(z+\sigma\xi)-U(z)\le\frac{\sigma^2}2\Lambda_U$ follows. Splitting $s^2=t^2+u^2$ with $t=u=s/\sqrt2$ and rotating once more, $\E\ip{\nabla U(z+\sigma\xi),\xi}\le\sigma\Lambda_{U,\theta}$ with $\Lambda_{U,\theta}=\sqrt2\kappa\ell\sqrt d+d/\gamma\le2\Lambda_U$, and, as $\nabla\hat F_t$ is $\sqrt{2/\pi}\,\ell/t$-Lipschitz, $|\E\nabla U(z+\sigma\xi)-\nabla U(z)|\le\frac{\sigma^2}2K$ with $K=2\sqrt{2/\pi}\,\kappa^2\ell\sqrt d$, $K^2\le18C_L^2\kappa^4$. No derivative of $F$ beyond the gradient of $\hat F$ enters.
+
+\emph{Invariant laws.} For $\tau\le h'$, $x\mapsto x-\tau\nabla U(x)$ is a $(1-\tau/\gamma)$-contraction, so the backward iteration of independent copies of $Q_\tau$ converges almost surely (Letac's principle \cite[p.~264]{Let86}, \cite[Proposition~1.1]{DF99}); its limit has a law $\pi_\tau$ with $\pi_\tau Q_\tau=\pi_\tau$ and a second moment, and $\pi_\tau$ is the only invariant law of $Q_\tau$ with a first moment, since $Q_\tau^k$ maps a bounded $C$-Lipschitz function to a $(1-\tau/\gamma)^kC$-Lipschitz one. The $L$-smoothness of $U$ gives $U(x-\tau\nabla U(x))\le U(x)-\tau(1-\frac{\tau L}2)|\nabla U(x)|^2$, and with the heat bound, under $\pi_\tau$, $(1-\frac{\tau L}2)\E_{\pi_\tau}|\nabla U|^2\le\nu\Lambda_U$.
+
+\emph{Halving the step.} Couple one step of $Q_\tau$ from $x$ with two steps of $Q_{\tau/2}$ from $y$ by the same Gaussians: the fine steps read $\xi_1$ and $\xi_2$, the coarse step $(\xi_1+\xi_2)/\sqrt2$, as in the multilevel method of Giles \cite[Section~2]{Gil08}, applied to invariant laws of Langevin chains by Giles, Majka, Szpruch, Vollmer and Zygalakis \cite[Algorithm~1 and Theorem~3.4]{GMSVZ20}. The noises cancel: with $\sigma=(\tau\nu)^{1/2}$ and $z=y-\frac\tau2\nabla U(y)$, the first fine point is $y_1=z+\sigma\xi_1$, and the second fine point $y_2$ and the coarse point $x'$ satisfy
+\[
+ x'-y_2=D+\tfrac\tau2\bigl(\nabla U(y_1)-\nabla U(y)\bigr),\qquad D=\bigl(x-\tau\nabla U(x)\bigr)-\bigl(y-\tau\nabla U(y)\bigr),\quad|D|\le\Bigl(1-\frac\tau\gamma\Bigr)|x-y|.
+\]
+Split the second term into its mean given $(x,y)$, $R=\frac\tau2(\E_{\xi_1}\nabla U(z+\sigma\xi_1)-\nabla U(y))$, and the centred rest $N=\frac\tau2(\nabla U(y_1)-\E_{\xi_1}\nabla U(y_1))$. As $D$ and $R$ are fixed given $(x,y)$ and $N$ is centred, $\E_{\xi_1}|x'-y_2|^2=|D+R|^2+\E_{\xi_1}|N|^2$, with no cross term: this orthogonality is the device of Dalalyan and Karagulyan \cite[proof of Proposition~2]{DK19}. The bias bound and the Lipschitz gradient give $|R|\le\frac\tau2(\frac{\sigma^2}2K+\frac\tau2L|\nabla U(y)|)$, so $|R|^2\le\frac{\tau^4}8(L^2|\nabla U(y)|^2+\nu^2K^2)$; co-coercivity and the Stein bound give $\E|N|^2\le\frac{\tau^2}4\E|\nabla U(y_1)-\nabla U(z)|^2\le\frac{\tau^2}4L\sigma\E\ip{\nabla U(z+\sigma\xi_1),\xi_1}\le\frac{\tau^3}4\nu L\Lambda_{U,\theta}$. With Young's inequality $|D+R|^2\le(1+\frac\tau\gamma)|D|^2+(1+\frac\gamma\tau)|R|^2$ and $(1-\frac\tau\gamma)^2(1+\frac\tau\gamma)\le1-\frac\tau\gamma$,
+\[
+ \E_{\xi_1}|x'-y_2|^2\le\Bigl(1-\frac\tau\gamma\Bigr)|x-y|^2+\frac{\tau^3}4\nu L\Lambda_{U,\theta}+\Bigl(1+\frac\gamma\tau\Bigr)\frac{\tau^4}8\bigl(L^2|\nabla U(y)|^2+\nu^2K^2\bigr).
+\]
+The pair map is a random $(1-\frac\tau{2\gamma})$-contraction, so it has an invariant law, whose marginals are $\pi_\tau$ and $\pi_{\tau/2}$: the coarse noise is standard Gaussian, two steps of $Q_{\tau/2}$ leave $\pi_{\tau/2}$ invariant, and each law is the only invariant one. Under it, with $(1-\frac{\tau L}4)\E_{\pi_{\tau/2}}|\nabla U|^2\le\nu\Lambda_U$, the means satisfy $|\E_{\pi_\tau}x-\E_{\pi_{\tau/2}}x|^2\le\E|x-y|^2\le\tau^2S$ with
+\[
+ S=\frac{\gamma\nu L\Lambda_{U,\theta}}4+\Bigl(1+\frac\tau\gamma\Bigr)\frac{\gamma^2}8\Bigl(\frac{L^2\nu\Lambda_U}{1-\tau L/4}+\nu^2K^2\Bigr),
+\]
+increasing in $\tau$; and $16hL\le1$ gives $h'^2S\le4\Upsilon^2$.
+
+\emph{The limit.} In the coordinates $x=\sigma_0u$, $\sigma_0^2=\nu\gamma$, the law $\pi^y$ has a density $e^{-\Psi(u)}$ with respect to $N(0,I)$, $\Psi(u)=\hat F(y+\sigma_0u)/\nu$ up to a constant, and $Q_\tau$ is the step $u\mapsto(1-\theta)u-\theta\nabla\Psi(u)+(2\theta)^{1/2}\xi$, $\theta=\tau/\gamma$. The Metropolis-Hastings kernel with the proposal $v=(1-\theta)u+\beta(\xi-\frac\theta\beta\nabla\Psi(u))$, $\beta=(\theta(2-\theta))^{1/2}$, the gradient form of the preconditioned Crank-Nicolson proposal (P-MALA in Beskos, Roberts, Stuart and Voss \cite[p.~332]{BRSV08}, pCNL in Cotter, Roberts, Stuart and White \cite[(4.13)]{CRSW13}), leaves $\pi^y$ invariant: by the Cameron-Martin formula the pair $(u,v)$, $u\sim\pi^y$, has a density $e^{r(u,v)}$ with respect to the law of $(u,(1-\theta)u+\beta\xi)$ under $N(0,I)\otimes N(0,I)$, which is symmetric, and the acceptance probability $\min(1,e^{r(v,u)-r(u,v)})$ gives detailed balance.
+By the symmetry, the part $\min(e^{r(u,v)},e^{r(v,u)})$ of the density contributes nothing to $\E[H(v)-H(u)]$, and the rest of the density, $(e^{r(u,v)}-e^{r(v,u)})_+$, is at most $e^{r(u,v)}|\varrho|$, where $\varrho=r(v,u)-r(u,v)$ is the log acceptance ratio. So for a $C$-Lipschitz $H$ the unadjusted proposal move $u\mapsto v$, $u\sim\pi^y$, changes $\pi^y(H)$ by at most $C\,\E[|\varrho|\,|v-u|]$. Written out, with $\kappa_\theta=\theta/\beta^2=1/(2-\theta)$,
+\[
+ \varrho=\Psi(u)-\Psi(v)+\kappa_\theta\bigl(\ip{\nabla\Psi(u),v-(1-\theta)u}-\ip{\nabla\Psi(v),u-(1-\theta)v}\bigr)+\tfrac{\theta\kappa_\theta}2\bigl(|\nabla\Psi(u)|^2-|\nabla\Psi(v)|^2\bigr),
+\]
+and the trapezoid rule for the convex $\Psi$ with an $L_\Psi$-Lipschitz gradient of norm at most $\ell_\Psi$, with no third derivative, gives $|\varrho|\le\frac{L_\Psi}4|v-u|^2+\theta|v-u|(2\ell_\Psi+L_\Psi|u|+L_\Psi\ell_\Psi)$. Since $|v-u|\le\theta^{1/2}c_0(1+|u|+|\xi|)$ with $c_0=1+\ell_\Psi+\sqrt2$, and the density of $\pi^y$ against $N(0,I)$ is at most $e^{-\inf\Psi-\ln Z}$, the proposal move changes $\pi^y(H)$ by at most $Ce^{-\inf\Psi-\ln Z}\theta^{3/2}K_\Psi M_3$, with $K_\Psi=\frac{L_\Psi}4c_0^3+c_0^2(2\ell_\Psi+L_\Psi\ell_\Psi+L_\Psi)$ and $M_3=\E(1+|u|+|\xi|)^3$ under $N(0,I)\otimes N(0,I)$. The step $Q_\tau$ differs from the proposal by $((2\theta)^{1/2}-\beta)|\xi|\le\theta^{3/2}|\xi|$, so $|\pi^y(Q_\tau H)-\pi^y(H)|\le Ce^{-\inf\Psi-\ln Z}\theta^{3/2}(K_\Psi M_3+\E|\xi|)$. Write $\epsilon_\theta$ for this bound with $C=1$. An invariant law $\pi_\tau$ of the $\rho_\theta$-contraction $Q_\tau$ has $\pi_\tau(H)=\pi_\tau(Q_\tau^kH)$, and $Q_\tau^kH$ is $\rho_\theta^kC$-Lipschitz; telescoping gives $|\pi_\tau(H)-\pi^y(H)|\le C\epsilon_\theta/(1-\rho_\theta)$. With $\rho_\theta\le1-\theta$ and the coordinates $x=\sigma_0u$, this is $|\E_{\pi_\tau}x-m(y)|\le\theta^{1/2}\sigma_0e^{-\inf\Psi-\ln Z}(K_\Psi M_3+\E|\xi|)$, which tends to $0$ with $\tau$.
+
+\emph{Assembly.} Summing over $\tau=h'2^{-j}$, $j<J$, and letting $J\to\infty$, $|\E_{\pi_{h'}}x-m(y)|\le\sum_jh'2^{-j}S^{1/2}\le2h'S^{1/2}\le4\Upsilon$. The chain $\hat x$ from $0$ and a stationary chain driven by the same Gaussians contract at the rate $1-a'$, so $|\E\hat x_k-\E_{\pi_{h'}}x|\le(1-a')^k\E_{\pi_{h'}}|x|\le e^{-M}\E_{\pi_{h'}}|x|$ for $k\ge b$. Finally $\E_{\pi_{h'}}|x-\E_{\pi_{h'}}x|^2\le2\nu\gamma d=R^2/(2C_0)$ by the contraction, and $|m(y)|^2\le2\gamma(\Phi(y)-F_\star)\le8R^2$ (Lemma~\ref{lem:smooth-phi}), so $\E_{\pi_{h'}}|x|\le(R^2/(2C_0))^{1/2}+3R+4\Upsilon\le(R^2/(2C_0)+16R^2)^{1/2}+4\Upsilon$. The last inequality of the lemma is the second part of \ref{Rc}.
+This is \decl{BcoDim.Oct30.Stage.N3.itemFiveN} in the formalization.
+\end{proof}
+
+\subsection{The fluctuation}
+
+For a nonempty bounded $A\subseteq\R^d$ write $q_A(x)=\sup_{p\in A}\ip{p,x}$.
+The proof of item 1 of Lemma~\ref{lem:stage} bounds the fluctuation of the mean of the chain by the following inequality.
+
+\begin{lemma}[Item 6]\label{lem:pisier}
+\begin{enumerate}
+\item Let $\Psi$ be an $L$-Lipschitz map from a Euclidean space to $\R^d$, $\omega$ a standard Gaussian vector of that space, $A\subseteq\R^d$ nonempty with $|p|\le\rho$ on $A$, and $Z\sim N(0,I_d)$. Then $\E q_A(\Psi(\omega)-\E\Psi(\omega))\le\frac\pi2L\,\E q_A(Z)$, and for $t\ge0$
+\[
+ \Prob\Bigl(q_A\bigl(\Psi(\omega)-\E\Psi(\omega)\bigr)\ge\frac\pi2L\,\E q_A(Z)+t\Bigr)\le e^{-t^2/(2\rho^2L^2)}.
+\]
+\item Given $\zeta\in\cE_\zeta$, the map from the directions to $\bar{\tilde x}/\gamma$ is $L_0$-Lipschitz.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) This is the interpolation of Maurey and Pisier \cite[Theorem~2.2]{Pis86} for the seminorm $q_A$. For $\Psi$ with a continuous derivative $D\Psi$: by Jensen's inequality $q_A(\Psi(w)-\E\Psi)\le\E'q_A(\Psi(w)-\Psi(\omega'))$ with $\omega'$ an independent copy; $\Psi(w)-\Psi(w')=\int_0^{\pi/2}D\Psi(w_\theta)w'_\theta\,d\theta$ along $w_\theta=w\sin\theta+w'\cos\theta$, $w'_\theta=w\cos\theta-w'\sin\theta$; $q_A$ passes under the integral; and $(\omega_\theta,\omega'_\theta)$ has the law of $(\omega,\omega')$, so the mean is at most $\frac\pi2\E q_A(D\Psi(\omega)\omega')\le\frac\pi2L\E q_A(Z)$, as $D\Psi(w)\omega'$ is a Gaussian vector with covariance below $L^2I$. A Lipschitz $\Psi$ is the limit of its Gaussian smoothings, which have continuous derivatives of norm at most $L$. The tail is Gaussian concentration \cite[Theorem~1]{TIS76} for the $\rho L$-Lipschitz function $q_A\circ\Psi$.
+
+(2) A chain whose step contracts at the rate $1-a'$ moves its second-half mean by at most $(a'b)^{-1}\sum_m\varsigma_m$ when its input at step $m$ moves by $\varsigma_m$, and the noise of step $m$ is $(2h'\nu X_m)^{1/2}$ times a unit combination of its directions. So the Lipschitz constant is at most $\frac{2T_B}{\gamma b}(2h'\nu\sum_mX_m)^{1/2}$, and on $\cE_\zeta$, with $2T_B=\gamma/h'$ and $h'b\ge M\gamma$, its square is at most $5\nu/(h'b)\le5\nu/(M\gamma)=L_0^2$.
+This is \decl{BcoDim.Oct30.Stage.integral_supportFn_sub_le} in the formalization.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:stage}, item 1}
+
+Let $u=\E\bar{\hat x}$, $\mu_\zeta=\E[\bar{\tilde x}\mid\zeta]/\gamma$ and $\xi=\bar{\tilde x}/\gamma-\mu_\zeta$. Given $\zeta\in\cE_\zeta$, apply Lemma~\ref{lem:pisier} to $\Psi=\bar{\tilde x}/\gamma$ with $L=L_0$ and $t=\rho L_0(2\ln d^2)^{1/2}$, so that each of the following fails with probability at most $d^{-2}$:
+\begin{itemize}
+\item $A=\Kout\cup(-\Kout)$, $\rho=3D$: $\E q_A(Z)\le2w(\Kout)$ as $0\in\Kout$, so $\pi L_0w(\Kout)\le G/320$ by the padding condition and $C_{\rm pad}\ge160\sqrt5\,\pi$, and $3DL_0(2\ln d^2)^{1/2}\le3G/4000$ by \ref{Re}: $q_A(\xi)\le G/160$;
+\item $A$ the unit ball of $S$, $\rho=1$: $\E q_A(Z)\le(K+1)^{1/2}$, so $D|\Pi_S\xi|\le G/4000$ by \ref{Re};
+\item $A=\Ball$, $\rho=1$: $\E|Z|\le\sqrt d$ and $(2\ln d^2)^{1/2}\le2\sqrt d$, so $\gamma|\xi|\le4\gamma L_0\sqrt d\le4R$ by the second part of \ref{Re}.
+\end{itemize}
+Off these three events, off the event of Lemma~\ref{lem:chains}~(1), and on $\cE_\zeta$, write $(m(y)-\bar x)/\gamma=r-\xi$ with $r=\frac1\gamma\bigl((m(y)-u)+(u-\gamma\mu_\zeta)+(\bar{\tilde x}-\bar x)\bigr)$. By Lemmas~\ref{lem:ula} and~\ref{lem:chains}, $|r|\le3G/(4000D)$. Hence $|\ip{r-\xi,p}|\le3D|r|+q_A(\xi)\le\frac{9G}{4000}+\frac G{160}=0.0085\,G$ on $\Kout\subseteq3D\Ball$; $D|\Pi_S(r-\xi)|\le\frac{3G}{4000}+\frac G{4000}=0.001\,G$; and, with $|m(y)|\le2\sqrt2R$ and $\gamma|r|\le3R^2/(4000D)\le R/1000$, $|\bar x|\le3R+R/1000+4R\le12R$. The failure probability is at most $\frac{(R/D)^2}{64K}+3d^{-2}+\frac{(R/D)^2}{128K}\le\frac{(R/D)^2}{32K}$, since $3d^{-2}\le\frac{(R/D)^2}{128K}$ by $384Kr^2\le d^2$. This is \decl{BcoDim.Oct30.Stage.N3.stage_goodN} in the formalization. \qed

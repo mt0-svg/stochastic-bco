@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BcoDim.Challenge",
+  "solution_module": "BcoDim.Solution",
+  "theorem_names": ["BcoDim.Oct30.theoremOct30", "BcoDim.Sanity.hyps_satisfiable"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,383 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "stochastic-bco"
+  description: >-
+    Stochastic bandit convex optimisation on the unit ball of R^d over n rounds, with convex 1-Lipschitz losses
+    observed through independent centred 1-subgaussian noise of unknown laws. Some learner has expected regret at most
+    a constant times d^(22/15) sqrt(n) log^C(2dn) against every loss and every sequence of noise laws, chosen after the
+    learner. This contradicts Conjecture 4.4 of Rajaraman and Han, which predicts the order d^(3/2) sqrt(n) for
+    n >= d^4; with the adversarial lower bound of adversarial-bco and the upper bound of Bakhtiari, Jamieson, Lattimore
+    and Ratliff, the dimension exponent of the stochastic problem is strictly below that of the adversarial one.
+  authors: [mt0-svg]
+  license: "Apache-2.0"
+
+sources:
+  - title: "The price of hidden curvature: improved lower bounds for bandit convex optimization"
+    authors: ["Nived Rajaraman", "Yanjun Han"]
+    id: "https://arxiv.org/abs/2607.18652"
+    type: article
+    location: "Conjecture 4.4, which predicts the order d^(3/2) sqrt(n) for n >= d^4; Theorem 1.1 contradicts it"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Kernel-based methods for bandit convex optimization"
+    authors: ["Sébastien Bubeck", "Ronen Eldan", "Yin Tat Lee"]
+    id: "https://doi.org/10.1145/3453721"
+    type: article
+    location: "the conjecture that Conjecture 4.4 of Rajaraman and Han refines"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Breaking the d^{3/2} sqrt n barrier in stochastic bandit convex optimisation"
+    authors: [mt0-svg]
+    id: "https://github.com/mt0-svg/stochastic-bco"
+    type: original-proof
+    location: "paper/main.tex, Theorem 1.1, in the form of Section 10.1"
+    relationship: formalizes
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/mt0-svg/adversarial-bco"
+    relationship: "adapts"
+    note: "lemmas of its Lean proof are ported into BcoDim/Vendor/AdversarialBco"
+
+classification:
+  arxiv: ["cs.LG", "math.OC", "stat.ML"]
+  msc2020: ["68Q32", "90C25", "62L05", "03B35"]
+
+status:
+  scope: "Theorem 1.1 with its exponent 22/15, with no hypothesis beyond those of the statement; the other numbered statements as steps of its proof, in the form the paper states them (alignment)"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "BcoDim.Oct30.theoremOct30"
+      file: "BcoDim/Oct30/Model/Top/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config.json"
+      literature_dependencies: []
+    - declaration: "BcoDim.Sanity.hyps_satisfiable"
+      file: "BcoDim/Sanity.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+
+fidelity:
+  divergences: >-
+    The rounds are numbered from 0 to n - 1, a point of R^d is a real function on {0, ..., d - 1}, and the ball and
+    the Lipschitz condition are written with the dot product. A loss is a real function on R^d that is convex and
+    1-Lipschitz on the ball; its values off the ball never enter. A noise law is a probability measure on R that is
+    1-subgaussian in the sense of the moment generating function as Mathlib defines it, which includes the
+    integrability of x -> exp(lambda x) for every real lambda. A learner is a probability space and, for each round, a
+    jointly measurable map from the seed and the earlier observations to the ball. The noises of the first n rounds
+    are drawn from the product of their laws, in product with the law of the seed. The theorem asserts the
+    integrability of the regret and the bound on its expectation, with d^(22/15) a real power; the loss and the laws
+    are chosen after the learner. The other statements are proved as steps of this proof (Section 10.2 of the paper).
+
+review:
+  status: agent-reviewed
+  notes: "the proof was refereed by agents with fresh context; Comparator checks the main theorem and the witness against their challenge file, which imports only Mathlib."
+alignment:
+  namespace: "BcoDim"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "BcoDim.Oct30.theoremOct30"
+      module: "BcoDim/Oct30/Model/Top/Main.lean"
+      status: proved
+      note: "BcoDim.Oct30.theoremOct30 : BcoDim.TheoremOct30 (BcoDim/Oct30/Model/Top/Main.lean); the statement BcoDim.TheoremOct30 (BcoDim/Statement.lean); axioms propext, Classical.choice, Quot.sound"
+    - source: "Lemma 2.1"
+      lean: "BcoDim.Oct30.subG_integral_eq_zero"
+      module: "BcoDim/Oct30/Model/N3/Class.lean"
+      status: proved
+      note: "BcoDim.Oct30.subG_integral_eq_zero, BcoDim.Oct30.subG_integral_sq_le, BcoDim.Oct30.complPM_mem, BcoDim.Oct30.noiseOf_wsum_ge, BcoDim.Oct30.noiseOf_wsum_abs (BcoDim/Oct30/Model/N3/Class.lean, BcoDim/Oct30/Model/N3/Moments.lean)"
+    - source: "Lemma 2.2"
+      lean: "BcoDim.Oct30.radialExtFacts"
+      module: "BcoDim/Oct30/Model/Extension.lean"
+      status: proved
+      note: "BcoDim.Oct30.radialExtFacts (BcoDim/Oct30/Model/Extension.lean)"
+    - source: "Definition 2.3"
+      lean: "BcoDim.Oct30.OctaveSucceedsN"
+      module: "BcoDim/Oct30/Model/Octave.lean"
+      status: proved
+      note: "BcoDim.Oct30.OctaveSucceedsN, BcoDim.Oct30.stagePriceN, BcoDim.Oct30.octavePriceN (BcoDim/Oct30/Model/Octave.lean)"
+    - source: "Lemma 2.4"
+      lean: "BcoDim.Oct30.ScreenPar.noiseOf_not_good_le"
+      module: "BcoDim/Oct30/Model/Screen.lean"
+      status: proved
+      note: "BcoDim.Oct30.ScreenPar.noiseOf_not_good_le, BcoDim.Oct30.ScreenPar.est_spec, BcoDim.Oct30.ScreenPar.est_of_le, BcoDim.Oct30.ScreenPar.le_of_AB_succ, BcoDim.Oct30.Machine.screen_olawN_compl_le, BcoDim.Oct30.Machine.screen_ecostN_le (BcoDim/Oct30/Model/Screen.lean)"
+    - source: "Lemma 2.5"
+      lean: "BcoDim.Oct30.pickBest_olaw_bad"
+      module: "BcoDim/Oct30/Model/PickBest.lean"
+      status: proved
+      note: "BcoDim.Oct30.pickBest_olaw_bad, BcoDim.Oct30.pickBest_ecost_le (BcoDim/Oct30/Model/PickBest.lean)"
+    - source: "Lemma 2.6"
+      lean: "BcoDim.Oct30.exists_stage_of_octavePrice_le"
+      module: "BcoDim/Oct30/Model/Boost.lean"
+      status: proved
+      note: "BcoDim.Oct30.exists_stage_of_octavePrice_le, BcoDim.Oct30.boostPar_noise_le, BcoDim.Oct30.boostPar_scr_le, BcoDim.Oct30.boostStage_spec (BcoDim/Oct30/Model/Boost.lean)"
+    - source: "Proposition 2.7"
+      lean: "BcoDim.Oct30.exists_machine_of_octaveBound"
+      module: "BcoDim/Oct30/Model/Equivalence.lean"
+      status: proved
+      note: "BcoDim.Oct30.exists_machine_of_octaveBound, BcoDim.Oct30.regretBound_of_octaveBound (BcoDim/Oct30/Model/Equivalence.lean), BcoDim.Oct30.learner_of_machine (BcoDim/Oct30/Model/Compile.lean)"
+    - source: "Theorem 2.8"
+      lean: "BcoDim.Oct30.nearStage_spec"
+      module: "BcoDim/Oct30/Model/Near/Stage.lean"
+      status: proved
+      note: "BcoDim.Oct30.nearStage_spec, BcoDim.Oct30.octavePriceN_le_near (BcoDim/Oct30/Model/Near/Stage.lean)"
+    - source: "Corollary 2.9"
+      lean: "BcoDim.Oct30.exists_machine_nearN"
+      module: "BcoDim/Oct30/Model/Near/Online.lean"
+      status: proved
+      note: "BcoDim.Oct30.exists_machine_nearN (BcoDim/Oct30/Model/Near/Online.lean)"
+    - source: "Proposition 2.10"
+      lean: "BcoDim.Oct30.octaveBound_anchorAloneN"
+      module: "BcoDim/Oct30/Model/Top/AnchorAlone.lean"
+      status: proved
+      note: "BcoDim.Oct30.octaveBound_anchorAloneN (BcoDim/Oct30/Model/Top/AnchorAlone.lean)"
+    - source: "Lemma 2.11"
+      lean: "BcoDim.Oct30.octaveBound_of_ranges"
+      module: "BcoDim/Oct30/Model/Top/Ranges.lean"
+      status: proved
+      note: "BcoDim.Oct30.octaveBound_of_ranges (BcoDim/Oct30/Model/Top/Ranges.lean)"
+    - source: "Theorem 2.12"
+      lean: "BcoDim.Oct30.TopOct.stageRangeN"
+      module: "BcoDim/Oct30/Model/Top/RangeC.lean"
+      status: proved
+      note: "BcoDim.Oct30.TopOct.stageRangeN : StageRangeBound c1 D0 C s (BcoDim/Oct30/Model/Top/RangeC.lean), through stageRange_of_asymp (BcoDim/Oct30/Model/Top/Stage.lean); statement StageRangeBound (BcoDim/Oct30/Model/Top/Ranges.lean)"
+    - source: "Algorithm 4.1"
+      lean: "BcoDim.Oct30.Anchor.LGConst"
+      module: "BcoDim/Oct30/Anchor/Defs.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.LGConst, LGPar, anchorPar, LGState, LGPar.run (BcoDim/Oct30/Anchor/Defs.lean)"
+    - source: "Theorem 4.2"
+      lean: "BcoDim.Oct30.Anchor.theoremMODN"
+      module: "BcoDim/Oct30/Anchor/Learner/Mod.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.theoremMODN : TheoremMODN (BcoDim/Oct30/Anchor/Learner/Mod.lean); constants BcoDim.Oct30.Anchor.existsValid (BcoDim/Oct30/Anchor/Learner/Exists.lean)"
+    - source: "Lemma 4.3"
+      lean: "BcoDim.Oct30.Anchor.lemmaREGTN"
+      module: "BcoDim/Oct30/Anchor/Learner/Reg.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.lemmaREGTN : LemmaREGTN (BcoDim/Oct30/Anchor/Learner/Reg.lean)"
+    - source: "Corollary 4.4"
+      lean: "BcoDim.Oct30.regThreeHalves_anchorN"
+      module: "BcoDim/Oct30/Model/Top/RegAnchor.lean"
+      status: proved
+      note: "BcoDim.Oct30.regThreeHalves_anchorN, with BcoDim.Oct30.Anchor.existsValid and lemmaREGTN for AnchorAloneInputsN (BcoDim/Oct30/Model/Top/RegAnchor.lean)"
+    - source: "Lemma 4.5"
+      lean: "BcoDim.Oct30.Anchor.lemmaAnchorMN"
+      module: "BcoDim/Oct30/Anchor/Learner/AnchorM.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.lemmaAnchorMN : LemmaAnchorMN (BcoDim/Oct30/Anchor/Learner/AnchorM.lean)"
+    - source: "Algorithm 4.6"
+      lean: "BcoDim.Oct30.Link1.link1Machine"
+      module: "BcoDim/Oct30/Model/Top/Link1.lean"
+      status: proved
+      note: "BcoDim.Oct30.Link1.link1Machine, recMachine, selMachine, selK, selN (BcoDim/Oct30/Model/Top/Link1Run.lean, Link1Sel.lean, Link1Good.lean, Link1.lean)"
+    - source: "Theorem 4.7"
+      lean: "BcoDim.Oct30.Link1N"
+      module: "BcoDim/Oct30/Interfaces/Model/Link1.lean"
+      status: proved
+      note: "BcoDim.Oct30.Link1.link1N (BcoDim/Oct30/Model/Top/Link1.lean) at BcoDim.Oct30.Width.propAnchorWidthN (BcoDim/Oct30/Width/AnchorWidth.lean); statement Link1N (BcoDim/Oct30/Interfaces/Model/Link1.lean)"
+    - source: "Lemma 4.8"
+      lean: "BcoDim.Oct30.Count.frame2N"
+      module: "BcoDim/Oct30/Count/Frame2Machine.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.frame2N : Link1N k C a -> Frame2N k C a (BcoDim/Oct30/Count/Frame2Machine.lean); statement BcoDim.Oct30.Frame2N (BcoDim/Oct30/Interfaces/Count/Frame2.lean)"
+    - source: "Definition 5.1"
+      lean: "BcoDim.Oct30.Count.partitionFn"
+      module: "BcoDim/Oct30/Count/Defs.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.partitionFn, freeEnergy, gibbsMean (BcoDim/Oct30/Count/Defs.lean)"
+    - source: "Lemma 5.2"
+      lean: "BcoDim.Oct30.Stage.lemmaSmoothPhi"
+      module: "BcoDim/Oct30/Stage/SmoothPhi/Lemma.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.lemmaSmoothPhi : LemmaSmoothPhi (BcoDim/Oct30/Stage/SmoothPhi/Lemma.lean); GibbsHyp.convexOn_freeEnergy, freeEnergy_descent, firstOrder_freeEnergy, fh_add_gibbsMean_le, freeEnergy_le, sq_norm_gibbsMean_le (BcoDim/Oct30/Stage/SmoothPhi/*.lean)"
+    - source: "Lemma 5.3"
+      lean: "BcoDim.Oct30.Stage.hasGradientAt_smoothed"
+      module: "BcoDim/Oct30/Stage/AntiConc/Gradient.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.hasGradientAt_smoothed (BcoDim/Oct30/Stage/AntiConc/Gradient.lean); integrable_pairEst, integral_pairEst, integral_norm_sub_pairEst_le (BcoDim/Oct30/Stage/AntiConc/Lemma.lean)"
+    - source: "Algorithm 5.4"
+      lean: "BcoDim.Oct30.Stage.N3.stageN"
+      module: "BcoDim/Oct30/Stage/N3/Machine.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.N3.stageN, stageStepN, stepPtN, stepXN, padP, statX (BcoDim/Oct30/Stage/N3/Machine.lean, Stat.lean)"
+    - source: "Definition 5.5"
+      lean: "BcoDim.Oct30.Count.OctParams"
+      module: "BcoDim/Oct30/Count/Defs.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.OctParams, Regime (BcoDim/Oct30/Count/Defs.lean)"
+    - source: "Lemma 5.6"
+      lean: "BcoDim.Oct30.Stage.N3.lemmaStageN"
+      module: "BcoDim/Oct30/Stage/N3/Good.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.N3.lemmaStageN : LemmaStageN (BcoDim/Oct30/Stage/N3/Good.lean), statement in BcoDim/Oct30/Interfaces/Stage/BatchUla.lean; stageN_bound_le, stage_goodN, stageN_ecostN_le"
+    - source: "Lemma 5.7"
+      lean: "BcoDim.Oct30.Count.finalM"
+      module: "BcoDim/Oct30/Count/FinalStage.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.finalM, prox_step, pair_coreN, finalM_valueN, finalM_costN (BcoDim/Oct30/Count/FinalStage.lean, FinalBound.lean, FinalIter.lean)"
+    - source: "Algorithm 6.1"
+      lean: "BcoDim.Oct30.Count.runM"
+      module: "BcoDim/Oct30/Count/RunM.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.runM, stageM, slotM, center, peelInit, peelPoint, callUpd, finish (BcoDim/Oct30/Count/RunM.lean); octM, finParOct (BcoDim/Oct30/Count/OctF.lean); finalM (BcoDim/Oct30/Count/FinalStage.lean)"
+    - source: "Theorem 6.2"
+      lean: "BcoDim.Oct30.Count.runM_goodN"
+      module: "BcoDim/Oct30/Count/RunProb.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.runM_goodN (BcoDim/Oct30/Count/RunProb.lean); PathHyp.ninv_zero, PathHyp.ninv_succ, PathHyp.energy_le, PathHyp.pot_le_of, PathHyp.z_dist_le, PathHyp.z_norm_le, PathHyp.center_le, PathHyp.step_norm_le, PathHyp.output_le (BcoDim/Oct30/Count/CountPath.lean); rgood_init, pgood_init, pgood_setDone, calls_lt_of_pgood, pgood_callUpd, rgood_finish, count_le_g, sign_of_pgood (BcoDim/Oct30/Count/RunInv.lean); cproj_pythag, peel_step_gt (BcoDim/Oct30/Count/Peel.lean); dist_center_le (BcoDim/Oct30/Count/RunCost.lean); OctBase.dist_last_le (BcoDim/Oct30/Count/OctF.lean)"
+    - source: "Theorem 6.3"
+      lean: "BcoDim.Oct30.Count.octFN"
+      module: "BcoDim/Oct30/Count/OctF.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.octFN (BcoDim/Oct30/Count/OctF.lean), hypotheses OctHypN; octM_bad_leN, octGood_dist, octM_valueN, octM_callsN, octM_costN, finOK_finParOct, finParOct_bills, OctHypN.stage_cost_goodN, OctHypN.stage_cost_farN"
+    - source: "Corollary 6.4"
+      lean: "BcoDim.Oct30.Count.octFreeN"
+      module: "BcoDim/Oct30/Count/OctFree.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.octFreeN (BcoDim/Oct30/Count/OctFree.lean), hypotheses OctHyp0N; runM_free_badN, FreeHyp.energy_le, dist_center_le0, runM_cost_freeN (BcoDim/Oct30/Count/RunFree.lean, CostFree.lean)"
+    - source: "Algorithm 7.1"
+      lean: "BcoDim.Oct30.Count.nOracle"
+      module: "BcoDim/Oct30/Count/FaLeaderN.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.nOracle, nVP, nLead (BcoDim/Oct30/Count/FaLeaderN.lean); bbLeader, bbAtt, bbTest (BcoDim/Oct30/Count/BBLeader.lean); runMean (BcoDim/Oct30/Count/Leader.lean); leaderOut (BcoDim/Oct30/Count/LeaderRep.lean)"
+    - source: "Lemma 7.2"
+      lean: "BcoDim.Oct30.Count.nOracle_thresholdN"
+      module: "BcoDim/Oct30/Count/FaLeaderN.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.nOracle_thresholdN, nOracle_ecostN (BcoDim/Oct30/Count/FaLeaderN.lean); bbLeader_returned, bbLeader_badInN, bbLeader_stopN, bbLeader_ecostN (BcoDim/Oct30/Count/BBLeader.lean); runMean_lintegral_excessN (BcoDim/Oct30/Count/Leader.lean)"
+    - source: "Corollary 7.3"
+      lean: "BcoDim.Oct30.Count.faLeader_caseN3"
+      module: "BcoDim/Oct30/Count/FaLeaderNC.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.faLeader_caseN3, nNum_of_large, near_ok, fail_le (BcoDim/Oct30/Count/FaLeaderNC.lean)"
+    - source: "Lemma 7.4"
+      lean: "BcoDim.Oct30.Count.hingeSq_convex"
+      module: "BcoDim/Oct30/Count/HingeFrame.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.hingeSq_convex, hingeSq_lip, hingeSq_level, hingeSq_zero, hingeSq_comparator, hingeSq_width (BcoDim/Oct30/Count/HingeFrame.lean), hypotheses HingeHyp"
+    - source: "Lemma 7.5"
+      lean: "BcoDim.Oct30.Machine.vtest_olawN_compl_le"
+      module: "BcoDim/Oct30/Model/ValueTest.lean"
+      status: proved
+      note: "BcoDim.Oct30.Machine.vtest_olawN_compl_le, VTestPar.noiseOf_not_good_le, vtest_ecostN_le (BcoDim/Oct30/Model/ValueTest.lean); BcoDim.Oct30.Count.geomVP, geomVP_not_good_le, geomVP_hL, geomVP_N_le, geomVP_bill_le (BcoDim/Oct30/Count/GeomTest.lean)"
+    - source: "Lemma 7.6"
+      lean: "BcoDim.Oct30.Count.sOrc"
+      module: "BcoDim/Oct30/Count/CaseSOracle.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.sOrc, sOracle (BcoDim/Oct30/Count/CaseSOracle.lean); sOrc_bound, sOrc_badN, sOrc_stopN, sOrc_threshold, sOrc_ecostN, sOracle_good; bbPhi_convex, bbPhi_lip, norm_Rinv_le, bbPhi_neg, bbPhi_accept, bbPsi_sub_le (BcoDim/Oct30/Count/BBLeaderH.lean)"
+    - source: "Lemma 7.7"
+      lean: "BcoDim.Oct30.Count.faLeaderN3"
+      module: "BcoDim/Oct30/Count/FaLeaderS.lean"
+      status: proved
+      note: "BcoDim.Oct30.Count.faLeaderN3 : FaLeaderN3 k C a (BcoDim/Oct30/Count/FaLeaderS.lean), from LemmaStageN, RegThreeHalvesN and LemmaSmoothPhi; faLeader_caseN3 (BcoDim/Oct30/Count/FaLeaderNC.lean); faLeader_caseS3, sCase_threshold, sTop_threshold, sTop_ecostN, SRange.price_le, SRange.plays_le (BcoDim/Oct30/Count/FaLeaderS.lean, CaseSNumbers.lean, CaseSTop.lean, CaseSTotal.lean); statement FaLeaderN3 (BcoDim/Oct30/Interfaces/Count/FaLeader.lean)"
+    - source: "Algorithm 8.1"
+      lean: "BcoDim.Oct30.TopOct.runM"
+      module: "BcoDim/Oct30/Model/Top/Run.lean"
+      status: proved
+      note: "BcoDim.Oct30.TopOct.runM, levelM, topP, topKout, topX0, topComp (BcoDim/Oct30/Model/Top/Run.lean, Level.lean, TopParams.lean, TopFrame.lean)"
+    - source: "Lemma 8.2"
+      lean: "BcoDim.Oct30.TopOct.run_fail_cost"
+      module: "BcoDim/Oct30/Model/Top/Stage.lean"
+      status: proved
+      note: "BcoDim.Oct30.TopOct.run_fail_cost (BcoDim/Oct30/Model/Top/Stage.lean); goodT1, goodT3, link1_bad, level_bad, frame2_bad, faHyp_of, oct_at (Stage.lean); topOctFrame (TopFrame.lean); run_olawN_le, run_ecostN_le (Run.lean); hypotheses TopAsympAt (TopBill.lean)"
+    - source: "Lemma 8.3"
+      lean: "BcoDim.Oct30.TopOct.exists_topAsymp"
+      module: "BcoDim/Oct30/Model/Top/TopAsymp.lean"
+      status: proved
+      note: "BcoDim.Oct30.TopOct.exists_topAsymp, bill_exit_le (BcoDim/Oct30/Model/Top/TopAsymp.lean); bill_BO, bill_Mb (TopBillB.lean); eventually_h2_le, eventually_rho1, eventually_rho2, eventually_regime, eventually_ntot, eventually_fail (TopSmall.lean); eventually_polylog_le (AsympBasic.lean)"
+    - source: "Lemma A.1"
+      lean: "BcoDim.Oct30.Anchor.existsValid"
+      module: "BcoDim/Oct30/Anchor/Learner/Exists.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.existsValid : ExistsValid, kStar_valid, kStar_horizonOK (BcoDim/Oct30/Anchor/Learner/Exists.lean)"
+    - source: "Lemma A.2"
+      lean: "BcoDim.Oct30.Anchor.Blk.measure_not_stabRun_le"
+      module: "BcoDim/Oct30/Anchor/Learner/Stab.lean"
+      status: proved
+      note: "BcoDim.Oct30.Anchor.Blk.measure_not_stabRun_le (BcoDim/Oct30/Anchor/Learner/Stab.lean); Blk.measure_badRead_le (StabC.lean), Blk.measure_badTrace_le (StabTr.lean), Blk.measure_badNet_le, lower_of_net (StabNet.lean)"
+    - source: "Proposition B.1"
+      lean: "BcoDim.Oct30.Width.propAnchorWidthN"
+      module: "BcoDim/Oct30/Width/AnchorWidth.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.propAnchorWidthN : PropAnchorWidthN, propAnchorWidthN_of_p1N (BcoDim/Oct30/Width/AnchorWidth.lean); statement BcoDim.Oct30.Anchor.PropAnchorWidthN (BcoDim/Oct30/Anchor/Statements.lean)"
+    - source: "Lemma B.2"
+      lean: "BcoDim.Oct30.Width.Blk.lemmaS"
+      module: "BcoDim/Oct30/Width/Sandwich.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.Blk.lemmaS (BcoDim/Oct30/Width/Sandwich.lean); Sandwich, StabRun, rhoS, Blk.rhoS_le, Blk.sandwich_of_net (SandPath.lean); SandStep.lean, SandDet.lean, Bern.lean"
+    - source: "Lemma B.3"
+      lean: "BcoDim.Oct30.Width.mgf_centred_le_of_dom"
+      module: "BcoDim/Oct30/Width/MGF.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.mgf_centred_le_of_dom (BcoDim/Oct30/Width/MGF.lean)"
+    - source: "Lemma B.4"
+      lean: "BcoDim.Oct30.Width.Blk.lemmaU_path"
+      module: "BcoDim/Oct30/Width/ULemma.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.Blk.lemmaU_path, Blk.measure_GJ_compl_le, uMart, uJ, uMn (BcoDim/Oct30/Width/ULemma.lean); integral_exp_inner_xJ_sub_le, gamU (UStep.lean); Blk.measure_mix_le (URun.lean); measure_exists_selfNorm_ge_le (SelfNorm.lean); Blk.log_det_ratio_le, Blk.inner_gsum_le (UPath.lean); integral_one_sub_jInd_le, abs_inner_integral_uVec_le (UPieces.lean)"
+    - source: "Lemma B.5"
+      lean: "BcoDim.Oct30.Width.Blk.awGood"
+      module: "BcoDim/Oct30/Width/AWGood.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.Blk.awGood (BcoDim/Oct30/Width/AWGood.lean); Blk.centreSum_path (CentreSum.lean); CentreIneq, xiCS, cOne, cTwo, Blk.centreSum_det (CSPath.lean); Blk.measure_GA_compl_le, Blk.measure_GB_compl_le, nA, thrB (CSEvents.lean); linAbar_le (CSRound.lean)"
+    - source: "Lemma B.6"
+      lean: "BcoDim.Oct30.Width.gaussianWidth_le_trL"
+      module: "BcoDim/Oct30/Width/AWFrame.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.gaussianWidth_le_trL, frame_isSymmetric, frame_psd, cloudGrad_frame_mem, trL_start_le, trL_comp_mono (BcoDim/Oct30/Width/AWFrame.lean); width_sub_le_sum_sM, sum_sM_adjoint_le', sum_sV_le' (AWStein.lean)"
+    - source: "Lemma B.7"
+      lean: "BcoDim.Oct30.Width.widthC_cloud"
+      module: "BcoDim/Oct30/Width/WidthCCloud.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.widthC_cloud (BcoDim/Oct30/Width/WidthCCloud.lean); widthC_one (WidthC.lean); widthC_smooth (WidthCSmooth.lean); corr_markov (Corr.lean); Chaos.lean, ChaosIBP.lean, CorrSeries.lean, MarkovPoly.lean, SVD.lean, Hess.lean, SteinFin.lean"
+    - source: "Lemma B.8"
+      lean: "BcoDim.Oct30.Width.Blk.trace_sum_le"
+      module: "BcoDim/Oct30/Width/AWLogDet.lean"
+      status: proved
+      note: "BcoDim.Oct30.Width.Blk.trace_sum_le, cLD (BcoDim/Oct30/Width/AWLogDet.lean)"
+    - source: "Lemma C.1"
+      lean: "BcoDim.Oct30.Stage.N3.integral_statX_le"
+      module: "BcoDim/Oct30/Stage/N3/Stat.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.N3.integral_statX_le, integral_statX_sub_one_sq_le (BcoDim/Oct30/Stage/N3/Stat.lean); subG1_integral_pow_four_le, integral_noiseOf_pair_pow_four_le, D4_lt (BcoDim/Oct30/Stage/N3/Fourth.lean)"
+    - source: "Lemma C.2"
+      lean: "BcoDim.Oct30.Stage.N3.item3N_le"
+      module: "BcoDim/Oct30/Stage/N3/Item34.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.N3.item3N_le, lintegral_out_tilde_ula_le, item4N_const_le, item4N_mean_le (BcoDim/Oct30/Stage/N3/Item34.lean, Item5.lean); lintegral_cOut_le (Couple.lean); noiseN_not_good_le, noiseN_fail_le (NoiseEv.lean)"
+    - source: "Lemma C.3"
+      lean: "BcoDim.Oct30.Stage.N3.itemFiveN"
+      module: "BcoDim/Oct30/Stage/N3/Item5.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.N3.itemFiveN, item5N_le, ulaN_burnin, pow_burnN_le (BcoDim/Oct30/Stage/N3/Item5.lean, Burnin.lean); Item5: Pot.mean_bias, Pot.id_defect, Pot.id_mean, dyS_le_W2, mala_defect, ula_defect, Pot.integral_norm_le (BcoDim/Oct30/Stage/Item5/*.lean)"
+    - source: "Lemma C.4"
+      lean: "BcoDim.Oct30.Stage.integral_supportFn_sub_le"
+      module: "BcoDim/Oct30/Stage/Gauss/Pisier.lean"
+      status: proved
+      note: "BcoDim.Oct30.Stage.integral_supportFn_sub_le, measureReal_supportFn_ge_le, integral_supportFn_symm_le (BcoDim/Oct30/Stage/Gauss/Pisier.lean); BcoDim.Oct30.Stage.N3.fluctN_lip, lipZN_le_L0, fluctN_tail, tailEvN_le (BcoDim/Oct30/Stage/N3/Fluct.lean, Good.lean)"
+    - source: "Algorithm D.1"
+      lean: "BcoDim.Oct30.nearStep"
+      module: "BcoDim/Oct30/Model/Near/Step.lean"
+      status: proved
+      note: "BcoDim.Oct30.nearStep, BcoDim.Oct30.nearStage, BcoDim.Oct30.nearPar, BcoDim.Oct30.nearN (BcoDim/Oct30/Model/Near/Step.lean, BcoDim/Oct30/Model/Near/Stage.lean)"
+    - source: "Lemma D.2"
+      lean: "BcoDim.Oct30.smooth_sub_ge"
+      module: "BcoDim/Oct30/Model/Near/Smooth.lean"
+      status: proved
+      note: "BcoDim.Oct30.smooth_sub_ge, BcoDim.Oct30.smooth_lipschitz, BcoDim.Oct30.smooth_fderiv, BcoDim.Oct30.integral_norm_four (BcoDim/Oct30/Model/Near/Smooth.lean, BcoDim/Oct30/Model/Near/Potential.lean)"
+    - source: "Lemma D.3"
+      lean: "BcoDim.Oct30.NearPar.grad_hist"
+      module: "BcoDim/Oct30/Model/Near/Iter.lean"
+      status: proved
+      note: "BcoDim.Oct30.NearPar.grad_hist, BcoDim.Oct30.NearPar.integral_noise_step, BcoDim.Oct30.nearStep_ecost_le, BcoDim.Oct30.gauss_step, BcoDim.Oct30.nearStep_potential (BcoDim/Oct30/Model/Near/Iter.lean, BcoDim/Oct30/Model/Near/Potential.lean)"

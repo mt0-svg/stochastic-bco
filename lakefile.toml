@@ -1,0 +1,47 @@
+name = "stochastic-bco"
+version = "1.0.0"
+description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(22/15) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws"
+keywords = ["math", "formal verification", "bandit convex optimisation", "online learning", "minimax regret"]
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "NOTICE"]
+preferReleaseBuild = true
+releaseRepo = "https://github.com/mt0-svg/stochastic-bco"
+# The challenge, whose theorem ends in `sorry`, is built by name only (lake build Challenge), never by default.
+defaultTargets = ["Statement", "Main", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+# Ville's inequality, Freedman's and Bernstein's inequalities, the self-normalised deviation bound and the online
+# Newton step; brings TauCeti and LeanMachineLearning.
+[[require]]
+name = "LMLExplore"
+git = "https://github.com/LeanMachineLearning/LMLExplore"
+rev = "e2b4c53fb446645d0e125099f66b092c58d09abf"
+
+# The statement of Theorem 1.1.
+[[lean_lib]]
+name = "Statement"
+roots = ["BcoDim.Statement"]
+
+# The proof: Oct30/ and the lemmas of adversarial-bco that it uses, in Vendor/.
+[[lean_lib]]
+name = "Main"
+globs = ["BcoDim.Oct30.+", "BcoDim.Vendor.+"]
+
+# The statement with `sorry`, which nothing imports, and the module that proves it: the pair
+# Comparator checks (config.json).
+[[lean_lib]]
+name = "Challenge"
+roots = ["BcoDim.Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["BcoDim.Solution", "BcoDim.Sanity"]

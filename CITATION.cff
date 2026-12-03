@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Breaking the d^{3/2}√n barrier in stochastic bandit convex optimisation"
+authors:
+  - name: mt0-svg
+repository-code: "https://github.com/mt0-svg/stochastic-bco"
+license: Apache-2.0
+version: v1.0.0
+doi: 10.5281/zenodo.24766209
+keywords:
+  - Lean 4
+  - formal verification
+  - bandit convex optimisation
+  - stochastic bandits
+  - zeroth-order optimisation
+  - minimax regret
+  - dimension dependence
+preferred-citation:
+  type: article
+  title: "Breaking the d^{3/2}√n barrier in stochastic bandit convex optimisation"
+  authors:
+    - name: mt0-svg
+  doi: 10.5281/zenodo.24766209
+  url: "https://github.com/mt0-svg/stochastic-bco"

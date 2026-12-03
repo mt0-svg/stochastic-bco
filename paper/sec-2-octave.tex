@@ -1,0 +1,167 @@
+\section{The octave price, and the proof of Theorem~\ref{thm:main}}\label{sec:octave}
+
+Throughout, $\Ball=\{x\in\R^d:|x|\le1\}$, $f\in\mathscr F_d$, $\fs=\min_\Ball f$, $x^\circ$ is a minimiser fixed once and for all, and $Px=x/\max(1,|x|)$ is the radial projection onto $\Ball$. We write $\ln$ for the natural logarithm and $|\cdot|$ for the Euclidean norm.
+
+\subsection{Noise, learners and plays}
+
+As in Section~\ref{sec:intro-game}, $\mathcal N$ is the set of the probability laws $\nu$ on $\R$ with $\int e^{\lambda x}\,d\nu(x)\le e^{\lambda^2/2}$ for every real $\lambda$, the exponential being integrable, and a \emph{noise sequence} is a sequence $N=(\nu_1,\nu_2,\dots)$ of laws of $\mathcal N$; under it the noise $\xi_1,\xi_2,\dots$ of the successive plays is independent, $\xi_t$ has the law $\nu_t$, and the whole sequence is independent of the learner's randomness. Every statement on learners below holds for every noise sequence, and the learner does not know it. Several learners below start a sub-run at a round $\tau$ that depends on their past; given the past at $\tau$, the sub-run faces the noise sequence $(\nu_{\tau+t})_{t\ge1}$, which is again a sequence of laws of $\mathcal N$ independent of that past, so every bound on a learner applies to the sub-run conditionally on the past at $\tau$.
+Every bound of the paper on a sum of noises rests on the following lemma.
+
+\begin{lemma}[The noise class]\label{lem:noise}
+Every law of $\mathcal N$ is centred and has variance at most $1$; $N(0,1)$ and the point mass at $0$ belong to $\mathcal N$. If $\xi\sim\nu\in\mathcal N$ and $\xi'\sim N(0,1)$ are independent and $r^2+\sigma^2\le1$, the law of $r\xi+\sigma\xi'$ belongs to $\mathcal N$. Under every noise sequence, for reals $a_t$, a finite set $S$ of rounds and $u\ge0$, $\Prob\{\sum_{t\in S}a_t\xi_t\ge u\}\le\exp(-u^2/(2\sum_{t\in S}a_t^2))$.
+\end{lemma}
+
+\begin{proof}
+The function $\lambda\mapsto e^{\lambda^2/2}-\E e^{\lambda\xi}$ is nonnegative and vanishes at $0$, so its derivative $-\E\xi$ vanishes there. From $1+x^2/2\le\cosh x$, $1+\lambda^2\E\xi^2/2\le\E\cosh(\lambda\xi)\le e^{\lambda^2/2}$ for every $\lambda>0$, and $\E\xi^2\le1$ as $\lambda\to0$. The moment generating function of $r\xi+\sigma\xi'$ is at most $e^{r^2\lambda^2/2}e^{\sigma^2\lambda^2/2}$. The tail bound is the Chernoff bound, from the product of the moment generating functions of the independent $a_t\xi_t$.
+This is \decl{BcoDim.Oct30.noiseOf_wsum_abs} in the formalization.
+\end{proof}
+
+A \emph{learner} is a state machine: a seed drawn from a probability law, a state at the start that is a measurable function of the input and the seed, a measurable rule giving the point to play in each state, a measurable update of the state by each observation, a measurable set of halted states, and a measurable output. It halts within a deterministic number of plays. A learner may play any $x\in\R^d$: the game plays $Px$, returns $f(Px)+\xi_t$, and bills $f(Px)-\fs$. On the game of Theorem~\ref{thm:main}, a learner of this kind that never halts before round $n$ is a learner in the sense of Section~\ref{sec:intro-game}, and its regret over the first $n$ rounds is its bill.
+
+\subsection{The radial extension}
+
+Every learner of this paper reads the following convex extension of $f$ to $\R^d$.
+
+\begin{lemma}[Radial extension]\label{lem:ext}
+Let $\beta(t)=2(t-1)+(t-1)^2/(2t)$ for $t>0$ and $e(x)=f(Px)+\beta(\max(1,|x|))$ for $x\in\R^d$. Then $e=f$ on $\Ball$; $e$ is convex and $\frac52$-Lipschitz on $\R^d$; and $e(x)\ge f(Px)+2(|x|-1)$ for $|x|\ge1$, so that $\min e=\fs$ and the minimisers of $e$ are those of $f$.
+\end{lemma}
+
+\begin{proof}
+For $t\ge1$, $\beta(t)-2(t-1)=(t-1)^2/(2t)\ge0$, which is the last claim. The rest comes from writing $e$ as the upper envelope of a family of convex $\frac52$-Lipschitz functions.
+
+\emph{Minorants.} The function $\bar f(x)=\inf_{y\in\Ball}(f(y)+|x-y|)$ is convex and $1$-Lipschitz on $\R^d$ and equals $f$ on $\Ball$. So for every $y\in\Ball$ and $\epsilon>0$ there are $c_0\in\R$ and $g\in\R^d$ with $|g|\le1$, $c_0+\ip{g,z}\le f(z)$ for $z\in\Ball$, and $c_0+\ip{g,y}\ge f(y)-\epsilon$: an affine minorant of $\bar f$ through $(y,\bar f(y)-\epsilon)$, whose slope is at most $1$ since $\bar f$ is $1$-Lipschitz.
+
+\emph{The family.} For such a minorant $(c_0,g)$ put $\sigma=(1-|g|^2)^{1/2}$, $\ell(x)=c_0+\ip{g,x}$, and for $p\in\R^d$, $q\in\R$ with $s=|p|^2+q^2\le4$,
+\[
+ \rho_{p,q}(x)=c_0+\ip{p,x+g}+q\sigma+\bigl(2-\tfrac s2\bigr)|x|-3.
+\]
+Each $\rho_{p,q}$ is an affine function plus a nonnegative multiple of $|x|$, hence convex; its Lipschitz constant $|p|+2-|p|^2/2$ is at most $\frac52$. Each $\ell$ is $1$-Lipschitz.
+
+\emph{Below $e$.} Let $|x|=r\ge1$. Since $|g|^2+\sigma^2=1$ and $2r\beta(r)=5r^2-6r+1$, expanding gives
+\[
+ 2r\bigl(c_0+\ip{g,x}/r+\beta(r)-\rho_{p,q}(x)\bigr)=|x+g-rp|^2+(\sigma-rq)^2\ge0,
+\]
+and $c_0+\ip{g,x/r}\le f(x/r)$, so $\rho_{p,q}(x)\le e(x)$; also $\ell(x)\le c_0+\ip{g,x/r}+(r-1)\le e(x)$. Let $|x|\le1$. With $A=1+\frac s2-\ip{p,g}-q\sigma$ one checks $A^2-|p-g|^2=(A-1)^2+(q-\sigma)^2$, and $A\ge1+\frac s2-s^{1/2}>0$, so $|p-g|\le A$ and
+\[
+ \rho_{p,q}(x)-\ell(x)\le|x|\bigl(|p-g|+2-\tfrac s2\bigr)+\ip{p,g}+q\sigma-3\le(|x|-1)\bigl(3-\ip{p,g}-q\sigma\bigr)\le0,
+\]
+as $\ip{p,g}+q\sigma\le s^{1/2}\le2$; so $\rho_{p,q}\le\ell\le f=e$ on $\Ball$.
+
+\emph{Touching.} At $|x|\le1$, the minorants through $x$ give $\sup\ell(x)\ge f(x)$. At $|x|=r>1$, take a minorant through $x/r$ and $p=(x+g)/r$, $q=\sigma/r$, which have $s=(r^2+2\ip{x,g}+1)/r^2\le(1+1/r)^2\le4$; the identity above gives $\rho_{p,q}(x)=c_0+\ip{g,x/r}+\beta(r)\ge e(x)-\epsilon$. So $e$ is the supremum of the family, a supremum of convex $\frac52$-Lipschitz functions that is finite everywhere, hence convex and $\frac52$-Lipschitz.
+This is \decl{BcoDim.Oct30.radialExtFacts} in the formalization.
+\end{proof}
+
+A \emph{read of $e$ at $x\in\R^d$} plays $x$ (so the game plays $Px$) and adds the known number $\beta(\max(1,|x|))$ to the observation. It returns $e(x)+\xi_t$ and is billed $f(Px)-\fs\le e(x)-\fs$. So a learner may read $e$ anywhere in $\R^d$ at one play per read, its bill is at most the sum of $e(x)-\fs$ over its reads, and a point $x$ it returns has excess $f(Px)-\fs\le e(x)-\fs$. We write $\Delta(x)=f(Px)-\fs$ for $x\in\R^d$.
+
+\subsection{The octave price}
+
+Theorem~\ref{thm:main} is proved through the following price of halving the excess.
+
+\begin{definition}[Octave price]\label{def:price}
+Let $0<G\le1$. A \emph{stage} is a learner whose input is a point $c\in\R^d$, the \emph{centre}, and whose output is a point $Y\in\R^d$. It is \emph{valid at scale $G$} if, for every $f\in\mathscr F_d$, every noise sequence and every centre with $\Delta(c)\le G$, $\Prob\{\Delta(Y)\le G/2\}\ge\frac34$. Its \emph{price} at scale $G$ is the supremum of $G\,\E\sum_t\Delta(X_t)$, the sum over its plays $X_t$, over $f\in\mathscr F_d$, the noise sequences and the centres with $\Delta(c)\le G$. The octave price $Q_d(G)$ is the infimum of the prices of the stages valid at scale $G$.
+\end{definition}
+
+The price is $G$ times the expected bill of the stage, and the stage is chosen before the loss and the noise. A stage that plays at excess about $G$ for $m$ rounds has price about $G^2m$, and resolving a difference $G$ of means under unit noise takes about $G^{-2}$ rounds, so that the price of a stage that halves the excess with few reads at each scale is of order $1$.
+
+\subsection{Screens and selection}
+
+The reduction to the regret and the stages of Section~\ref{sec:proof} compare a candidate point with the centre by the following screen. Fix an integer $L\ge0$, integers $n_0,\dots,n_L\ge1$, numbers $w_0,\dots,w_L\ge0$ and a threshold $\theta$. A \emph{screen} of a candidate $y$ against a centre $c$ runs the levels $k=0,\dots,L$ in turn; level $k$ reads $n_k$ pairs, the candidate then the centre, and \emph{passes} if the mean of its $n_k$ differences of observations is at most $\theta+w_k$. Once a level has failed, the candidate's plays are made at the centre. The output is the mean of level $L$ if every level passed, and $2\theta$ otherwise. Write $\Delta_{y,c}=f(Py)-f(Pc)$ and let $\mathcal G$ be the event that at every level $k$ the mean of the noise differences $\xi_{2u}-\xi_{2u+1}$ over the pairs of the level is at most $w_k$ in absolute value; the plays are fixed in advance round by round, so $\mathcal G$ is an event of the noise alone.
+
+\begin{lemma}[Screen]\label{lem:screen}
+Under every noise sequence, $\Prob(\mathcal G^c)\le\sum_{k\le L}2e^{-n_kw_k^2/4}$. On $\mathcal G$, the output is $2\theta$ or within $w_L$ of $\Delta_{y,c}$, and within $w_L$ of $\Delta_{y,c}$ if $\Delta_{y,c}\le\theta$; and the candidate is read at level $k+1$ only if $\Delta_{y,c}\le\theta+2w_k$.
+\end{lemma}
+
+\begin{proof}
+The noise mean of level $k$ is a sum of $2n_k$ independent noises with weights $\pm1/n_k$, so Lemma~\ref{lem:noise}, applied to it and to its negative, bounds the probability that it exceeds $w_k$ in absolute value by $2e^{-n_kw_k^2/4}$. While the candidate is read, the mean of level $k$ is $\Delta_{y,c}$ plus that noise mean, which is within $w_k$ on $\mathcal G$. So a level that passes has $\Delta_{y,c}\le\theta+2w_k$; if $\Delta_{y,c}\le\theta$ every level passes and the output is the mean of level $L$; and if every level passed the output is within $w_L$ of $\Delta_{y,c}$.
+This is \decl{BcoDim.Oct30.Machine.screen_olawN_compl_le} in the formalization.
+\end{proof}
+
+The boosted stage of Lemma~\ref{lem:boost} and the stage of the proof of Theorem~\ref{thm:octave} keep the best of several runs by the following selection.
+
+\begin{lemma}[Selection]\label{lem:pickbest}
+Let $S$ be a stage, $c$ a centre, $M\ge1$, and fix a screen with a threshold $\theta\ge0$. The selection runs $M$ rounds; a round runs $S$ from $c$ with fresh randomness, screens its output $y$ against $c$, and keeps $y$ if its estimate is below the best estimate so far, the centre counting as a candidate of estimate $0$; it returns the point kept last. Suppose that under every noise sequence $\Prob(\mathcal G^c)\le\delta$ for a screen and $\Prob\{\Delta(Y)>\theta/2\}\le q$ for the output $Y$ of $S$ from $c$. Then under every noise sequence the selection returns a point of excess above $\theta/2+2w_L$ with probability at most $M\delta+q^M$. If moreover $\theta\le G$, $\Delta(c)\le G$ and the expected bill of $S$ from $c$ is at most $B_S$, the expected bill of the selection is at most $M(B_S+B_{\rm scr})$, with $B_{\rm scr}=n_0(2+G)+\sum_{1\le k\le L}n_k(3G+2w_{k-1})+4\delta\sum_{k\le L}n_k$.
+\end{lemma}
+
+\begin{proof}
+On the event that every screen lies in $\mathcal G$, the best estimate stays at most $0$, a kept candidate has an estimate below $2\theta$, so by Lemma~\ref{lem:screen} the kept point is at most $w_L$ above its estimate in $\Delta_{\cdot,c}$; and if some candidate $y^\ast$ of excess at most $\theta/2$ was screened, $\Delta_{y^\ast,c}\le\theta/2-\Delta(c)\le\theta$, its estimate is at most $\Delta_{y^\ast,c}+w_L$, the final best estimate is at most that, and the point returned has $\Delta_{\cdot,c}\le\Delta_{y^\ast,c}+2w_L$, that is excess at most $\theta/2+2w_L$ (if the centre is returned, $0\le\Delta_{y^\ast,c}+w_L$). The $M$ runs of $S$ are independent and start from the same centre, so none of them returns a point of excess at most $\theta/2$ with probability at most $q^M$; the screens leave $\mathcal G$ with probability at most $M\delta$. For the bill: a play costs at most $2$ on $\Ball$; the centre costs at most $G$; on $\mathcal G$ the candidate is read at level $k\ge1$ only if $\Delta_{y,c}\le\theta+2w_{k-1}\le G+2w_{k-1}$, so at cost at most $2G+2w_{k-1}$; off $\mathcal G$, of probability at most $\delta$, each pair costs at most $4$.
+This is \decl{BcoDim.Oct30.pickBest_olaw_bad} in the formalization.
+\end{proof}
+
+Boosting a valid stage by the selection lowers its failure probability and keeps its output below $\frac34G$.
+
+\begin{lemma}[Boosted stage]\label{lem:boost}
+Let $0<G\le1$ and $X\ge0$ with $Q_d(G)\le X$. There is a stage $S$ valid at scale $G$ whose expected bill is at most $(X+1)/G$ from every centre of excess at most $G$, under every noise sequence. Let $m\ge1$ with $\frac{36}Ge^{-m/4}\le G$ and $M\ge1$, and run the selection of Lemma~\ref{lem:pickbest} with this $S$, $M$ rounds and the screen with $\theta=G$, $n_k=m4^k$, $w_k=2^{-k}$, and $L$ the least integer with $2^L\ge\lceil8/G\rceil$, so that $8/G\le2^L\le18/G$. From every centre of excess at most $G$ and under every noise sequence, its expected bill is at most $M(X+1+3168m)/G$, and it returns a point of excess above $\frac34G$ with probability at most $M\frac{36}Ge^{-m/4}+4^{-M}$.
+\end{lemma}
+
+\begin{proof}
+The stage exists by the definition of the infimum. Here $n_kw_k^2=m$, so Lemma~\ref{lem:screen} gives $\Prob(\mathcal G^c)\le2(L+1)e^{-m/4}\le\frac{36}Ge^{-m/4}$; $w_L\le G/8$, so $G/2+2w_L\le\frac34G$; and $q=\frac14$ in Lemma~\ref{lem:pickbest}. With $\delta\le G$ and $\sum_{k\le L}4^k\le\frac43\cdot(18/G)^2$, the bound $B_{\rm scr}$ of Lemma~\ref{lem:pickbest} is at most $3168m/G$.
+This is \decl{BcoDim.Oct30.exists_stage_of_octavePrice_le} in the formalization.
+\end{proof}
+
+\subsection{From the octave price to the regret}
+
+Theorem~\ref{thm:main} follows from a bound on the octave price by the following reduction, which chains boosted stages over the scales $(\frac34)^j$.
+
+\begin{proposition}[Reduction]\label{prop:reduction}
+Let $b\ge0$, $C$ and $s\in\mathbb N$ be such that $Q_d(G)\le Cd^{2b}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$. Then for every $d\ge1$ and $n\ge2$ some learner has
+\[
+ \E\Reg_n\le57\,\bigl(\max(C,0)+1308385\bigr)^{1/2}d^b\sqrt n\,\ln^{s+2}(2dn)
+\]
+against every $f\in\mathscr F_d$ and every noise sequence.
+\end{proposition}
+
+\begin{proof}
+Put $G_j=(\frac34)^j$, $H_j=1/G_j$, $\Lambda=\ln(2dn)$, $M=\lfloor\log_2n\rfloor+1$ (so $4^{-M}\le n^{-2}$) and $m=\lceil4\ln(100n^4)\rceil$ (so $e^{-m/4}\le1/(100n^4)$). At scale $G_j\ge1/n$, the stage of Lemma~\ref{lem:boost} with $X=\max(C,0)d^{2b}\Lambda^s$ has expected bill at most $AH_j$, $A=M(X+1+3168m)$, from every centre of excess at most $G_j$, and returns a point of excess above $G_{j+1}=\frac34G_j$ with probability at most $2/n^2$. The learner starts at the centre $0$, of excess at most $1=G_0$ since $f$ is $1$-Lipschitz, runs these stages at the scales $G_0,\dots,G_{J-1}$, each from the output of the one before, with $J$ the least integer such that $n\le3AH_J^2$, and plays the last output until round $n$. From a centre of excess at most $G_j$ the stage at scale $j$ costs at most $AH_j$; a failure, of probability at most $2/n^2$ at each of the at most $4n$ scales, costs at most $2n$; and the last phase costs at most $nG_J$. So the first $n$ plays cost at most $A\sum_{j<J}H_j+16+nG_J\le19(3An)^{1/2}$, which is at most the bound stated, since $M\le2\ln n+1$ and $m\le397+16\ln n$. The learner never halts before round $n$, so its bill is its regret.
+This is \decl{BcoDim.Oct30.exists_machine_of_octaveBound} in the formalization.
+\end{proof}
+
+\subsection{The three ranges of the scale}
+
+The octave price is bounded by three learners, one for each range of $G$.
+
+\begin{theorem}[Near learner]\label{thm:near}
+For every $d\ge1$ and $0<G\le1$, $Q_d(G)\le2\cdot10^7d^2/G^2$.
+\end{theorem}
+
+The stage is projected stochastic gradient descent on a Gaussian smoothing of $e$ with the two-point estimate after Nesterov and Spokoiny \cite[eq.~(30)]{NS17}; it is described and the theorem proved in Appendix~\ref{app:near}. Boosted and chained over the scales as in Proposition~\ref{prop:reduction}, it gives an online learner of regret $d^{1/2}n^{3/4}$ up to a logarithm, which Section~\ref{sec:oracles} uses as a black box.
+
+\begin{corollary}[Online near learner]\label{cor:online-near}
+For every $d\ge1$ and $n\ge2$ there is a learner, which never halts before round $n$, whose first $n$ plays cost at most $1710\,(d^2n^3)^{1/4}\ln(2dn)$ in expectation, against every $f\in\mathscr F_d$ and every noise sequence.
+\end{corollary}
+
+\begin{proof}
+As in the proof of Proposition~\ref{prop:reduction}, with the stage of Lemma~\ref{lem:boost} at scale $G_j$ built on the near stage, $X=2\cdot10^7d^2H_j^2$: its bill is at most $A'H_j^3$ with $A'=M(2\cdot10^7d^2+1+3168m)$. With $J$ the least integer such that $n\le A'H_J^4$, the stages cost at most $A'\sum_{j<J}H_j^3\le2(A'n^3)^{1/4}$, the last phase at most $nG_J\le(A'n^3)^{1/4}$, and the failures at most $16$.
+This is \decl{BcoDim.Oct30.exists_machine_nearN} in the formalization.
+\end{proof}
+
+For the dimensions below a constant and the scales below $\exp(-d^{c_1})$, the proof of Lemma~\ref{lem:ranges} uses the learner of Section~\ref{sec:anchor} alone, at a price of order $d^3$.
+
+\begin{proposition}[Anchor alone]\label{prop:alone}
+There is an absolute constant $C$ such that $Q_d(G)\le Cd^3\ln^8(2d/G)$ for every $d\ge1$ and $0<G\le1$.
+\end{proposition}
+
+The proof is in Section~\ref{sec:anchor}, after Lemma~\ref{lem:regt}. The three ranges are put together as follows.
+
+\begin{lemma}[Ranges]\label{lem:ranges}
+Let $c_1>0$, $d_0\ge1$, $C_A,C_S$ and $s_A,s_S\in\mathbb N$ be such that $Q_d(G)\le C_Ad^3\ln^{s_A}(2d/G)$ for every $d\ge1$ and $0<G\le1$, and $Q_d(G)\le C_Sd^{44/15}\ln^{s_S}(2d/G)$ for every $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-7/15}$. Then $Q_d(G)\le Cd^{44/15}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, with $s=\max(s_A+\lceil1/(15c_1)\rceil,s_S)$ and $C=(2\cdot10^7+\max(C_A,0)(d_0+1)+\max(C_S,0))/\ln^s2$.
+\end{lemma}
+
+\begin{proof}
+For $G\ge d^{-7/15}$, Theorem~\ref{thm:near} gives $2\cdot10^7d^2/G^2\le2\cdot10^7d^{44/15}$. For $d<d_0$, $d^3\le d_0d^{44/15}$. For $G<\exp(-d^{c_1})$, $\ln(2d/G)\ge d^{c_1}$, so $d^{1/15}\le\ln^{\lceil1/(15c_1)\rceil}(2d/G)$. The remaining $(d,G)$ are those of the second hypothesis. Every power of $\ln(2d/G)$ at most $s$ is at most $\ln^s(2d/G)/\ln^s2$, since $\ln(2d/G)\ge\ln2$.
+This is \decl{BcoDim.Oct30.octaveBound_of_ranges} in the formalization.
+\end{proof}
+
+The second hypothesis is the main theorem of the paper on the octave price.
+
+\begin{theorem}[Middle range]\label{thm:octave}
+There are absolute constants $c_1>0$, $d_0$, $C$ and $s\in\mathbb N$ such that $Q_d(G)\le Cd^{44/15}\ln^s(2d/G)$ for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-7/15}$.
+\end{theorem}
+
+Its proof occupies Sections~\ref{sec:extension} to~\ref{sec:proof}.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:ranges}, with Proposition~\ref{prop:alone} and Theorem~\ref{thm:octave}, gives $Q_d(G)\le Cd^{44/15}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, and Proposition~\ref{prop:reduction} with $b=\frac{22}{15}$ gives the theorem.
+This is \decl{BcoDim.Oct30.theoremOct30} in the formalization.
+\end{proof}

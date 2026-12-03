@@ -1,0 +1,5 @@
+\section{Frames and Gaussian widths}\label{sec:extension}
+
+A \emph{frame} is a pair $(m,L)$ with $m\in\R^d$ and $L$ an invertible $d\times d$ matrix; its coordinates are $z\leftrightarrow m+Lz$, and its cloud is the law of $m+LW$, $W\sim N(0,I)$. A loss $\psi$ is seen in the frame as $z\mapsto\psi(m+Lz)$, and its smoothing at the probe scale $1/\kappa$, for $\kappa>0$, is $\hat\psi(z)=\E\psi(m+L(z+W/\kappa))$, convex when $\psi$ is. The \emph{depth} of a point $x$ in the frame is $|L^{-1}(x-m)|$.
+
+The \emph{Gaussian width} of a bounded set $A\subseteq\R^d$ is $w(A)=\E\sup_{p\in A}\ip{W,p}$; it is monotone, positively homogeneous, and nonnegative when $0\in A$. The width of a set $X$ of points \emph{in the frame} $(m,L)$ is $w(L^{-1}(X-m))$.

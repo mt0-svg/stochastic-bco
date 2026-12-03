@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\newcommand{\rowsep}{\arrayrulecolor{black!30}\specialrule{0.4pt}{2pt}{2pt}\arrayrulecolor{black}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc}
+\definecolor{figblue}{HTML}{2A78D6}
+\definecolor{figorange}{HTML}{EB6834}
+\definecolor{figaqua}{HTML}{1BAF7A}
+\definecolor{figink}{HTML}{52514E}
+\definecolor{figgrid}{HTML}{D9D8D3}
+\definecolor{leangreen}{RGB}{0,122,61}
+\definecolor{paperorange}{RGB}{190,90,0}
+\newcommand{\badge}[2]{\colorbox{#1}{\strut\textcolor{white}{\sffamily\bfseries\small #2}}}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\usepackage[pdfauthor={311859884+mt0-svg@users.noreply.github.com},
+            pdftitle={Breaking the d\textasciicircum(3/2) sqrt(n) barrier in stochastic bandit convex optimisation},
+            pdfkeywords={bandit convex optimisation, stochastic bandits, zeroth-order optimisation, minimax regret, dimension dependence, Langevin sampling, accelerated gradient method},
+            bookmarksnumbered=true]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\numberwithin{equation}{section}
+
+% The one declaration named at the end of a formalized proof; breaks at the dots.
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+% Repository of the release.
+\newcommand{\repo}{https://github.com/mt0-svg/stochastic-bco}
+% robust, so that amsart does not uppercase the address in the author line
+\DeclareRobustCommand{\authorlink}{\href{\repo/issues/new/choose}{\nolinkurl{311859884+mt0-svg@users.noreply.github.com}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\Reg}{\mathfrak{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\lnp}{\ln_{+}}
+\newcommand{\Kout}{K_{\mathrm{out}}}
+\newcommand{\fs}{f^\star}
+\newcommand{\Ball}{\mathbb{B}}
+
+\begin{document}
+
+\title[Breaking the $d^{3/2}\sqrt n$ barrier]{Breaking the $d^{3/2}\sqrt n$ barrier in stochastic bandit convex optimisation}
+\author{\authorlink}
+\thanks{2020 {\em Mathematics Subject Classification.} Primary: 68Q32; Secondary: 90C25, 62L05, 90C56.\\\indent
+{\em Key words and phrases.} Bandit convex optimisation; stochastic bandits; zeroth-order optimisation; minimax regret; dimension dependence; Langevin sampling; accelerated gradient method.}
+
+\input{sec-0-abstract}
+
+\maketitle
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
+\rowcolor{black!6}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
+\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (\texttt{BcoDim.Oct30.theoremOct30}).\\
+\rowcolor{black!6}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/stochastic-bco}}}\\
+\end{tabular}
+\end{center}
+
+\clearpage
+
+\input{sec-1-intro}
+\input{sec-2-octave}
+\input{sec-3-extension}
+\input{sec-4-anchor}
+\input{sec-5-stage}
+\input{sec-6-count}
+\input{sec-7-oracles}
+\input{sec-8-proof}
+\input{sec-9-open}
+\input{sec-10-formal}
+
+\appendix
+\input{sec-a-mod}
+\input{sec-b-frame}
+\input{sec-c-stage}
+\input{sec-d-near}
+
+\section*{Contact}
+Questions, corrections and comments are welcome as issues on the repository: \url{\repo/issues/new/choose}.
+
+\bibliographystyle{amsplain-names}
+\bibliography{refs}
+
+
+\end{document}

@@ -1,0 +1,107 @@
+\section{The stage between the ranges, and the proof of Theorem~\ref{thm:octave}}\label{sec:proof}
+
+This section assembles one stage for $\exp(-d^{c_1})\le G<d^{-7/15}$ from the first frame (Theorem~\ref{thm:frame}), the second frame (Lemma~\ref{lem:frame2}), the octave of Theorem~\ref{thm:octf} with the stage of Lemma~\ref{lem:stage} and the leader of Lemma~\ref{lem:fa-leader}, and proves Theorem~\ref{thm:octave}.
+
+\subsection{Parameters}
+
+Let $C,a$ be the constants of Theorem~\ref{thm:frame}, and $d_0^{\rm FA}$, $C_o$, $C_b$, $c^{\rm FA}$ and $c_1^{\rm FA}=1/(400(a+1))$ those of Lemma~\ref{lem:fa-leader}. For $d\ge2$ and $0<G<d^{-7/15}$ write $\ell=\ln(2d/G)$ and put
+\[
+ \kappa=d^{1/15},\quad\kappa_2=d^{11/30},\quad h_1=\frac{\kappa G}{80},\quad h_2=\frac{5\kappa_2G}{2c_E},\quad\delta=\frac G{d^6},\quad N_r=\Bigl\lceil\frac{32\ln(4/\delta)}{h_1^2}\Bigr\rceil .
+\]
+Then $\kappa G\le1$, $\kappa_2G\le d^{-1/10}$, $G/80\le h_1\le1/80$, $h_2\ge G/5$, $\ln(2d/h_1)\le8\ell$, $\ln(2d/h_2)\le4\ell$ and $\kappa_2/\kappa=d^{3/10}$. Every phase of a run has the confidence $\delta$. Let $n_1=n_1(h_1)$ and $n_2=n_1(h_2)$ be the horizons of the two anchors, and $D_1$ the depth of Theorem~\ref{thm:frame} at the level $h_1$, so that $d\le D_1\le Cd\ell^{3/2}$. The octave runs at the parameters of Definition~\ref{def:regime} with the probe scale $1/\kappa$ and
+\begin{gather*}
+ D=D_1,\qquad C_{\rm pad}=1130,\\
+ R=R_0=\frac{C_{\rm pad}\bigl(3C\ln^a(2d/h_1)(7.5+160d^{3/10})d+3.2D_1\bigr)}{5d^{1/2}}+d^{4/5},
+\end{gather*}
+$C_0=\max(25,25\ln(250C_LR_0/(G\sqrt d)))$, $M=\max(6,\lceil\ln(4\cdot10^4D_1/R_0)\rceil)$, $B_0=\lceil d^{3/4}\rceil$ and $C_L=\sqrt2$, with $K$, $N_{\rm tot}$, $T$, $N_{\rm st}$ and $T_{\rm f}$ as in Sections~\ref{sec:stage} and~\ref{sec:count}. So $R_0\ge d^{4/5}$, and $R_0\le Cd^{4/5}\ell^{a+3}$.
+The stage of the proof of Theorem~\ref{thm:octave} selects among runs of the following algorithm.
+
+\begin{algorithm}[One run of the stage]\label{alg:run}
+Input: a point $c$, at a scale $G$ with $d\ge d_0^{\rm FA}$ and $\exp(-d^{c_1^{\rm FA}})\le G<d^{-7/15}$, the range of Lemma~\ref{lem:fa-leader}. All phases use fresh plays, and a read of $e$ at a point $x$ is one play at $Px$ (Lemma~\ref{lem:ext}).
+\begin{enumerate}
+\item \emph{First frame.} Run the anchor of Algorithm~\ref{alg:anchor} at the level $h_1$ and the confidence $\delta$. Let $(m_1,L_1)$ be its frame; frame coordinates are $z\leftrightarrow m_1+L_1z$.
+\item \emph{Level.} Read $e$ at $N_r$ points $m_1+L_1W_i$ with fresh standard Gaussian vectors $W_i$, and let $\Lambda$ be the mean of the reads plus $4h_1$.
+\item \emph{Second frame.} Run the anchor of Lemma~\ref{lem:frame2} from the first frame, with $r=1.1\,D_1$, at the level $h_2$ and the confidence $\delta$. Let $(m_\star,L_\star)$ be its frame and $x'_0=L_1^{-1}(m_\star-m_1)$.
+\item \emph{The octave.} Run Algorithm~\ref{alg:agd} in the first frame at the parameters above, on $F(z)=e(m_1+L_1z)$, from the start $x_0=(1-\frac1\kappa)L_1^{-1}(Pc-m_1)$ with the direction $x'_0$; with the stages of Lemma~\ref{lem:stage}; with the oracle of Lemma~\ref{lem:fa-leader} at the confidence $\delta$, for the far body
+\[
+ \Kout=\{z:\ |z|\le3D_1,\ e(m_1+L_1z)\le\Lambda+2\kappa_2G\};
+\]
+and with the final stage of Lemma~\ref{lem:final}. Return $m_1+L_1\bar z$ for the point $\bar z$ it returns.
+\end{enumerate}
+\end{algorithm}
+
+Every direction along which the octave calls the oracle is orthogonal to $x_0$ and $x'_0$ (\ref{F5}), so orthogonal to $L_1^{-1}(m_\star-m_1)$, as Lemma~\ref{lem:fa-leader} asks, and it is fixed before the call. All three phases before the octave hand on a frame or a level on every path: the anchor returns the first cloud when its checks fail.
+
+\subsection{One run}
+
+The run is analysed under the following conditions on $(d,G)$, which Lemma~\ref{lem:large} below provides for large $d$. Let $C_S$ and $s_S$ be numbers. The pair $(d,G)$ is \emph{large} if
+\begin{enumerate}[label=(A\arabic*)]
+\item\label{A1} $d\ge13$, $\delta<1$ and $h_2\le\frac1{10}$;
+\item\label{A2} $\frac{c_\eta}{C_DC_F}\bigl(C_{\rm hor}^{1/2}\ln^4(2d/h_1)/h_1+1\bigr)\frac25G\le1$ and $\frac{c_\eta}{C_DC_F}\bigl(C_{\rm hor}^{1/2}\ln^4(2d/h_2)/h_2+1\bigr)\frac25\cdot\frac{2h_1}{c_E}\le\frac1{100}$;
+\item\label{A3} the parameters of the octave are in the regime;
+\item\label{A4} $C/n_1+C/n_2+(N_{\rm tot}+3)\delta\le0.029$;
+\item\label{A5} $20\,G\bigl(B_{\rm run}+200000\,m/G\bigr)\le C_Sd^{44/15}\ell^{s_S}$, with $B_{\rm run}$ the bound of Lemma~\ref{lem:run} and $m=\lceil4\ln(28800/G^2)\rceil$.
+\end{enumerate}
+
+The proof of Theorem~\ref{thm:octave} bills one run of Algorithm~\ref{alg:run} by the following lemma.
+
+\begin{lemma}[One run]\label{lem:run}
+Let $(d,G)$ be large with $d\ge d_0^{\rm FA}$ and $\exp(-d^{c_1^{\rm FA}})\le G<d^{-7/15}$, let $f\in\mathscr F_d$, and let $c$ be a point with $\Delta(c)\le G$. Under every noise sequence of the class $\mathcal N$, one run of Algorithm~\ref{alg:run} returns a point of excess above $0.46\,G$ with probability at most $\frac45$, and its expected bill is at most
+\[
+ B_{\rm run}=B_L+2P_L(N_r+X_F+X_O)+2h_1N_r+2\delta(X_F+X_O)+B_F+2P_FX_O+B_O,
+\]
+where $P_L=C/n_1+\delta$ and $P_F=C/n_2+\delta$; $B_L=(1+C\ln^2(2/\delta)/(h_1^2n_1))(\frac12h_1n_1+12)$ and $B_F=c_E(1+C\ln^2(2/\delta)/(h_2^2n_2))(\frac12h_2n_2+12)$ are the bills of the two anchors, and $X_F=n_2+C\ln^2(2/\delta)/h_2^2$ bounds the plays of the second; $X_O=K(N_{\rm st}+(N_{\rm tot}+1)X_c)+2T_{\rm f}$ bounds the plays of the octave, with $X_c=C_bd^5\ell_O^{c^{\rm FA}}/G^2$ and $\ell_O=\ln(2d/(\delta G))$; and $B_O$ is the bill of Theorem~\ref{thm:octf}, item 5, with $\mu=(R_0/D_1)^2/32+N_{\rm tot}\delta$ and $c_o=C_od^{23/8}\ell_O^{c^{\rm FA}}/(\kappa_2G)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Phases and good sets.} The run is a chain of four phases, each reading $c$ and the outputs before it. Let $T_1$ be the set of first frames that pass the checks of Algorithm~\ref{alg:anchor} and satisfy (a) to (c) of Theorem~\ref{thm:frame} at the level $h_1$ with $v=Pc$; $T_2$ the set of levels with $\mu_1+3.5\,h_1\le\Lambda\le\mu_1+4.5\,h_1$, $\mu_1=\E e(m_1+L_1W)$; and $T_3$ the set of second frames with (a) to (c) of Lemma~\ref{lem:frame2} and the bound on every path stated there. If a phase hands on an output in its good set except with probability $p$, and from a good output the rest of the run misses with probability at most $q$, the whole misses with probability at most $p+q$; the rest of the run after a bad output is billed at most $2$ per play, since a play lies in $\Ball$.
+
+\emph{First frame.} As $\Delta(c)\le G$, $\varphi(Pc)-\varphi(x^\circ)\le\frac25G$, so $\rho_{Pc}\le1$ by \ref{A2}, as $\eta n/F_{\max}\le\frac{c_\eta}{C_DC_F}(C_{\rm hor}^{1/2}\ln^4(2d/h)/h+1)$ at the horizon $n=n_1(h)$; and $|Pc|\le1\le d^{1/2}$. Theorem~\ref{thm:frame} at $v=Pc$ gives $\Prob(T_1^c)\le P_L$ and the bill $B_L$; on every path the frame passes the checks, so $\|L_1\|\le(2/d)^{1/2}$.
+
+\emph{Level.} A read of $e$ at $m_1+L_1W_i$ is $e(m_1+L_1W_i)$ plus a noise of the class $\mathcal N$. The function $w\mapsto e(m_1+L_1w)$ is $\frac52(2/d)^{1/2}$-Lipschitz, so by Gaussian concentration \cite[Theorem~5.5]{BLM13} and the Chernoff bound the mean of its $N_r$ values is more than $h_1/4$ from $\mu_1$ with probability at most $2\exp(-N_rh_1^2d/400)$, and by Lemma~\ref{lem:noise} the mean noise is more than $h_1/4$ from $0$ with probability at most $2\exp(-N_rh_1^2/32)$. As $N_rh_1^2\ge32\ln(4/\delta)$ and $d\ge13$, each term is at most $\delta/2$, so $\Prob(T_2^c)\le\delta$. On $T_1$ the level is billed $N_r(\mu_1-\fs)\le2h_1N_r$.
+
+\emph{Second frame.} On $T_1$, $x^\circ$ lies in the ellipsoid $E''$ of Lemma~\ref{lem:frame2} at $r=1.1\,D_1$: $|x^\circ-m_1|\le2+h_1\le3$ since $|m_1|\le1+h_1$ (by Theorem~\ref{thm:frame}~(a) and Jensen's inequality $e(m_1)\le\mu_1\le\fs+2h_1$, and $e(m_1)\ge\fs+2(|m_1|-1)$ when $|m_1|\ge1$, by Lemma~\ref{lem:ext}), and $|L_1^{-1}(x^\circ-m_1)|\le D_1$, so $N(x^\circ-m_1)^2\le\frac9{18}+\frac1{2\cdot1.21}\le1$. As $e(m_1)\le\fs+2h_1$, $\rho_1\le\frac1{100}$ by \ref{A2}, and $h_2\le\frac1{10}$ by \ref{A1}. Lemma~\ref{lem:frame2} gives $\Prob(T_3^c)\le P_F$, the bill $B_F$ and the plays $X_F$.
+
+\emph{The octave on the good sets.} Let the first frame lie in $T_1$, the level in $T_2$ and the second frame in $T_3$. These are the standing assumptions of Section~\ref{sec:oracles}, and $d\ge d_0^{\rm FA}$ and $\exp(-d^{c_1^{\rm FA}})\le G<d^{-7/15}$, so Lemma~\ref{lem:fa-leader} provides the threshold oracle \ref{F5} at the confidence $\delta$, with plays at most $X_c$ and expected bill at most $c_o$ per call. With $F(z)=e(m_1+L_1z)$, $F_\star=\fs$, the comparator $u=(1-\frac1\kappa)z^\circ$, $z^\circ=L_1^{-1}(x^\circ-m_1)$, the hypotheses of Theorem~\ref{thm:octf} hold:
+
+\ref{F1}: $e$ is convex and $\frac52$-Lipschitz (Lemma~\ref{lem:ext}) and $\|L_1\|\le(2/d)^{1/2}$, so $F$ is $\frac52C_Ld^{-1/2}$-Lipschitz; $F\ge\fs$.
+
+\ref{F2}: $u+W/\kappa=(1-\frac1\kappa)z^\circ+\frac1\kappa W$, so by convexity $\hat F(u)\le(1-\frac1\kappa)e(x^\circ)+\frac1\kappa\mu_1\le\fs+2h_1/\kappa=\fs+G/40$; and $|u|\le D_1$.
+
+\ref{F3}: in the same way $\hat F(x_0)\le(1-\frac1\kappa)e(Pc)+\frac1\kappa(\fs+2h_1)\le\fs+1.025\,G$; and $|x_0-u|\le|L_1^{-1}(Pc-m_1)|+|z^\circ|\le(1+\rho_{Pc})^{1/2}D_1+D_1\le(1+\sqrt2)D_1$.
+
+\ref{F4}: $\Kout$ is convex, lies in $3D_1\Ball$, and holds $0$ and $u$, since $F(0)=e(m_1)\le\fs+2h_1<\Lambda$ and $F(u)\le\max(F(0),e(x^\circ))$; it is fixed before the stages. Let $K'=\{z:\ |z|\le D_1,\ F(z)\le\ell_0\}$ with $\ell_0=\Lambda+2\kappa_2G$. For $z\in\Kout$, $|z/3|\le D_1$ and $F(z/3)\le\frac13F(z)+\frac23F(0)\le\ell_0$, so $\Kout\subseteq3K'$ and $w(\Kout)\le3w(K')$. As $(\ell_0-\fs)/h_1\le6.5+2\kappa_2G/h_1=6.5+160d^{3/10}$, Theorem~\ref{thm:frame}~(c) gives $w(K')\le C\ln^a(2d/h_1)(7.5+160d^{3/10})d$. With $C_0\ge25$ and $\sqrt{2\ln128}\le3.2$, the padding condition $C_{\rm pad}(w(\Kout)+D_1\sqrt{2\ln128})\le R_0(C_0d)^{1/2}$ follows from the definition of $R_0$.
+
+(R) is \ref{A3}, and \ref{C1} is Lemma~\ref{lem:smooth-phi}. Theorem~\ref{thm:octf} gives $\Prob(\cH^c)\le(R_0/D_1)^2/32+N_{\rm tot}\delta$ and $\E[\mathbf1_\cH(F(\bar z)-\fs)]\le0.34\,G$. A play at $m_1+L_1\bar z$ has excess at most $F(\bar z)-\fs$ (Lemma~\ref{lem:ext}), so by Markov's inequality the returned point has excess above $0.46\,G$ with probability at most $(R_0/D_1)^2/32+N_{\rm tot}\delta+\frac{0.34}{0.46}$. The octave plays at most $X_O$ times and is billed at most $B_O$, by Theorem~\ref{thm:octf}, items 4 and 5, with $\min(1,\mu)\le\mu$.
+
+\emph{Total.} The run misses with probability at most
+\[
+ P_L+\delta+P_F+\frac{(R_0/D_1)^2}{32}+N_{\rm tot}\delta+\frac{0.34}{0.46}\le0.029+\frac1{32}+0.73914<\frac45,
+\]
+by \ref{A4} and $R_0\le D_1$, which the regime gives. The bill adds the phases on their good sets and, after each bad set, at most $2$ per remaining play: $N_r+X_F+X_O$ plays after the first frame, $X_F+X_O$ after the level and $X_O$ after the second frame.
+This is \decl{BcoDim.Oct30.TopOct.run_fail_cost} in the formalization.
+\end{proof}
+
+\subsection{Large dimension}
+
+The proof of Theorem~\ref{thm:octave} needs every pair $(d,G)$ of the middle range at large $d$ to be large, which the following lemma gives.
+
+\begin{lemma}[Large dimension]\label{lem:large}
+Let $0<c_1\le1/(200(a+3))$ and $s_S=2a+c^{\rm FA}+12$. There are $d_0$ and $C_S$ such that every $(d,G)$ with $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-7/15}$ is large.
+\end{lemma}
+
+\begin{proof}
+On this range $\ell\le(2+1/c_1)d^{c_1}$, so a term $Kd^\alpha\ell^j$ is at most $d^\beta$ for $d$ large as soon as $\alpha+jc_1<\beta$; with $c_1\le1/(200(a+3))$ every power of $\ell$ below is absorbed this way. Condition \ref{A1} holds for large $d$ since $h_2\le\frac5{2c_E}d^{-1/10}$. In \ref{A2}, $\frac25G\cdot\ln^4(2d/h_1)/h_1=32\ln^4(2d/h_1)/\kappa$, and $\frac25\cdot\frac{2h_1}{c_E}/h_2=d^{-3/10}/250$, both of which decay like a power of $d$. For \ref{A3}, at $\kappa=d^{1/15}$ and $D_1/R_0\le Cd^{1/5}\ell^{3/2}$ the left sides of \ref{Rb} to \ref{Re} decay like powers of $d$, and the remaining conditions of the regime hold for large $d$. For \ref{A4}, $n_1,n_2\ge d^3$ and $N_{\rm tot}\delta\le Cd^{2/5}\ell^3G/d^6$.
+
+For \ref{A5}, each piece of $B_{\rm run}$ is bounded by a constant times a power of $d$ and of $\ell$ on $2\le d$, $0<G\le1$, $G<d^{-7/15}$: $GB_L$ and $GB_F$ by $d^{44/15}\ell^{10}$, since $h_1n_1\le Cd^3\ell^8/h_1$ and $\kappa G/h_1=80$; $G\cdot2h_1N_r$ by $C\ell$; $GB_O$ by $d^{44/15}\ell^{s_S}$, since $KR_0^2\le8\sqrt2D_1R_0+R_0^2$, $D_1\le Cd\ell^{3/2}$, $R_0\le Cd^{4/5}\ell^{a+3}$ and $\kappa^2d=d^{17/15}$, while the term $(D_1/R_0)^2$ of the bill is paid by the factor $(R_0/D_1)^2/32$ of $\mu$ beside it; $G^2X_O$ by $d^{28/5}\ell^{s_S}$; and $P_L$, $P_F$ and $\delta$ by $CGd^{4/15}/d^3$, so that the terms after a bad set are at most $Cd^{4/15-3+28/5}\ell^{s_S}=Cd^{43/15}\ell^{s_S}$. The selection adds $200000\,m\le C\ell$. In the units of Section~\ref{sec:intro-proof}, the first frame, the second frame, the stages and the oracle calls have the exponents $\frac{44}{15}$, $\frac{79}{30}$, $\frac{44}{15}$ and $\frac{349}{120}$. So \ref{A5} holds for some $C_S$ and every $d\ge2$, with $s_S=2a+c^{\rm FA}+12$.
+This is \decl{BcoDim.Oct30.TopOct.exists_topAsymp} in the formalization.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:octave}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:octave}]
+Let $c_1=\min(c_1^{\rm FA},1/(200(a+3)))$, $s_S=2a+c^{\rm FA}+12$, and $d_0$, $C_S$ as in Lemma~\ref{lem:large}, with $d_0\ge d_0^{\rm FA}$. Let $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-7/15}$. Then $(d,G)$ is large by Lemma~\ref{lem:large}, $d\ge d_0^{\rm FA}$, and $\exp(-d^{c_1^{\rm FA}})\le\exp(-d^{c_1})\le G$ since $c_1\le c_1^{\rm FA}$ and $d\ge1$, so Lemma~\ref{lem:run} applies. Let the stage be the selection of Lemma~\ref{lem:pickbest} on Algorithm~\ref{alg:run} with $20$ rounds and the screen with threshold $\theta=0.92\,G$, $n_k=m4^k$ pairs and half-width $w_k=2^{-k}$ at level $k$, $m=\lceil4\ln(28800/G^2)\rceil$, and $L$ the least integer with $2^L\ge\lceil64/G\rceil$, so that $w_L\le G/64$ and $2^L\le144/G$. By Lemma~\ref{lem:screen} a screen leaves $\mathcal G$ with probability at most $2(L+1)e^{-m/4}\le\frac{288}Ge^{-m/4}\le\frac G{100}$. Let $c$ have $\Delta(c)\le G$. By Lemma~\ref{lem:run}, a run returns a point of excess above $\theta/2=0.46\,G$ with probability at most $\frac45$, so the selection returns a point of excess above $0.46\,G+2w_L\le G/2$ with probability at most $20\cdot\frac G{100}+(\frac45)^{20}<\frac14$; its expected bill is at most $20(B_{\rm run}+B_{\rm scr})\le20(B_{\rm run}+200000\,m/G)$, where $B_{\rm scr}$ is the bound of Lemma~\ref{lem:pickbest} at these $n_k$, $w_k$ and $\delta\le G/100$. The stage is valid at scale $G$, and by \ref{A5} its price is at most $C_Sd^{44/15}\ln^{s_S}(2d/G)$, which is Theorem~\ref{thm:octave} with $C=C_S$ and $s=s_S$.
+
+The proof does not compute $d_0$. It takes $d_0\ge10^{32}$ for Case~S of Lemma~\ref{lem:fa-leader}, and otherwise obtains it from finitely many conditions of the form ``for $d$ large enough'', those of Lemma~\ref{lem:large} and of the regime of the inner octaves of Case~S.
+This is \decl{BcoDim.Oct30.TopOct.stageRangeN} in the formalization.
+\end{proof}

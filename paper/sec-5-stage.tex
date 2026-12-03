@@ -1,0 +1,143 @@
+\section{One stage at a frozen centre}\label{sec:stage}
+
+A stage estimates the gradient of a smooth convex function, the free energy of the smoothed loss under a Gaussian padding, at a centre fixed before its plays. It does so by running a damped Langevin chain on the padding variable, whose stationary mean is the gradient up to the factor $-\gamma$. The read noise enters the chain as part of its Langevin noise; since the noise laws are unknown, half of the plays of each step read one point twice, and the chain is padded from these reads to a fixed temperature. Gradients of such free energies, estimated by Langevin sampling at a fixed centre, appear in the local-entropy method of Chaudhari et al.\ \cite[eq.~(7) and Algorithm~1]{CCSL17}, without acceleration and without rates in the dimension.
+
+\subsection{The smoothed loss and its free energy}
+
+Throughout this section $C_L>0$ ($C_L=\sqrt2$ at the top level), $F:\R^d\to\R$ is convex and $\ell_F$-Lipschitz with $\ell_F\le\frac52C_Ld^{-1/2}$, and $F_\star\le\inf F$. A \emph{read} of $F$ at a point returns its value plus the noise of the round (Section~\ref{sec:octave}) and is billed $F-F_\star$ there. Fix $\kappa\ge1$, $0<G\le1$, $R>0$ and $C_0\ge25$, and put
+\[
+ \hat F(y)=\E F(y+W/\kappa),\quad W\sim N(0,I),\qquad \gamma=\frac{R^2}G,\qquad \nu=\frac G{4C_0d}.
+\]
+
+The stage of Algorithm~\ref{alg:stage} estimates at its centre the gradient of the following free energy, on which the count of Section~\ref{sec:count} descends.
+
+\begin{definition}[Free energy]\label{def:free}
+For $y\in\R^d$, $\pi^y$ is the law on $\R^d$ with density proportional to $e^{-\hat F(y+x)/\nu}$ with respect to $N(0,\nu\gamma I)$, $m(y)=\E_{\pi^y}x$, and $\Phi(y)=-\nu\ln\E_{X\sim N(0,\nu\gamma I)}e^{-\hat F(y+X)/\nu}$.
+\end{definition}
+
+Theorem~\ref{thm:count} uses $\Phi$ through the following properties, which are its hypothesis~\ref{C1}.
+
+\begin{lemma}[The free energy]\label{lem:smooth-phi}
+Let $\hat F$ be convex and $\frac52C_Ld^{-1/2}$-Lipschitz with $\hat F\ge F_\star$, and $C_0\ge25$ with $C_0\ge25\ln(250C_LR/(G\sqrt d))$. Then $\Phi$ is convex and differentiable with $\nabla\Phi(y)=-m(y)/\gamma$, and for all $y,\delta\in\R^d$
+\begin{gather*}
+ \Phi(y+\delta)\le\Phi(y)+\ip{\nabla\Phi(y),\delta}+\frac{|\delta|^2}{2\gamma},\\
+ F_\star\le\hat F(y+m(y))\le\Phi(y)\le\hat F(y)+\frac G{50},\qquad|m(y)|^2\le2\gamma\bigl(\Phi(y)-F_\star\bigr).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Write $Z(y)=\E e^{-\hat F(y+X)/\nu}$, $X\sim N(0,\nu\gamma I)$, so $\Phi=-\nu\ln Z$. The function $(y,x)\mapsto e^{-\hat F(y+x)/\nu}$ times the density of $N(0,\nu\gamma I)$ is log-concave, so its marginal $Z$ is log-concave by the Pr\'ekopa and Leindler inequality \cite[Theorem~6]{Pre73}, and $\Phi$ is convex. The change of variables $x\mapsto x+\delta$ gives
+\[
+ e^{-\Phi(y+\delta)/\nu}=e^{-\Phi(y)/\nu-|\delta|^2/(2\nu\gamma)}\,\E_{\pi^y}e^{\ip{\delta,x}/(\nu\gamma)}\ge e^{-\Phi(y)/\nu-|\delta|^2/(2\nu\gamma)+\ip{\delta,m(y)}/(\nu\gamma)}
+\]
+by Jensen's inequality, that is the quadratic upper bound with the linear term $\ip{-m(y)/\gamma,\delta}$. A convex function with such an upper bound at every point is differentiable, with that gradient. Since $e^{-\hat F/\nu}\le e^{-F_\star/\nu}$, $\Phi\ge F_\star$; and the upper bound at $\delta=-\gamma\nabla\Phi(y)=m(y)$ gives $F_\star\le\Phi(y)-|m(y)|^2/(2\gamma)$. From $q\ln q\ge q-1$ for the density $q$ of $\pi^y$, $\E_{\pi^y}\hat F(y+x)\le\Phi(y)$, and Jensen's inequality gives $\hat F(y+m(y))\le\Phi(y)$. For the upper bound, the density of $N(0,\nu\gamma I)$ is at least $\lambda^d$ times that of $N(0,\lambda^2\nu\gamma I)$ for $0<\lambda\le1$, so Jensen's inequality and the Lipschitz bound give
+\[
+ \Phi(y)\le\hat F(y)+\nu d\ln\frac1\lambda+\frac52C_Ld^{-1/2}\lambda(\nu\gamma d)^{1/2}=\hat F(y)+\frac G{4C_0}\ln\frac1\lambda+\frac{5C_LR\lambda}{4(C_0d)^{1/2}}.
+\]
+At $\lambda=\min(1,G(C_0d)^{1/2}/(125C_LR))$ each term is at most $G/100$, the first by the condition on $C_0$.
+This is \decl{BcoDim.Oct30.Stage.lemmaSmoothPhi} in the formalization.
+\end{proof}
+
+\subsection{Probes}
+
+A \emph{probe} at $z\in\R^d$ draws $W\sim N(0,I)$, reads $F$ at $z+W/\kappa$ and at $z-W/\kappa$, and returns $\hat g=\frac\kappa2(Y^+-Y^-)W$, where $Y^\pm$ are the two reads. With $\Delta(z,W)=F(z+W/\kappa)-F(z-W/\kappa)$ and $\zeta$ the difference of the two read noises, $\hat g=\frac\kappa2(\Delta(z,W)+\zeta)W$; by Lemma~\ref{lem:noise}, $\zeta$ is centred, independent of $W$, with $\E\zeta^2\le2$. Write $\delta^{\rm fd}=\frac\kappa2\Delta(z,W)W-\nabla\hat F(z)$. The stage of Lemma~\ref{lem:stage} and the final stage of Lemma~\ref{lem:final} use the probe through the following lemma.
+
+\begin{lemma}[Probes and the smoothed loss]\label{lem:anticonc}
+Let $F$ be $\ell$-Lipschitz with $\ell>0$. Then $\hat F$ is differentiable with $\nabla\hat F(z)=\kappa\E[F(z+W/\kappa)W]$, and for every $z$ the noise-free estimate $\frac\kappa2\Delta(z,W)W$ is integrable, with mean $\nabla\hat F(z)$ and $\E|\delta^{\rm fd}|^2\le\frac{17}2d\ell^2$. For $\ell=\frac52C_Ld^{-1/2}$ the bound is $53.125\,C_L^2$.
+\end{lemma}
+
+\begin{proof}
+For $h\in\R^d$ with $|h|\le1/\kappa$ put $v=\kappa h$. The Cameron and Martin formula gives
+\[
+ \hat F(z+h)-\hat F(z)-\ip{\kappa\E[F(z+W/\kappa)W],h}=\E\Bigl[F(z+W/\kappa)\bigl(e^{\ip{v,W}-|v|^2/2}-1-\ip{v,W}\bigr)\Bigr],
+\]
+and $0\le e^t-1-t\le t^2(1+e^t)$ bounds the bracket by $2|v|^2(1+|W|)^2(1+e^{\ip{v,W}-|v|^2/2})$. Since $e^{\ip{v,W}-|v|^2/2}$ is the density of the shift by $v$, the right side is at most a constant times $|h|^2$, the constant depending on $|F(0)|$, $\ell$, $|z|$ and $\kappa$; so $\hat F$ is differentiable with the stated gradient, and the symmetry $W\mapsto-W$ gives its two-point form, the mean of the estimate. The function $W\mapsto\Delta(z,W)$ is odd, so centred, and $L$-Lipschitz with $L=2\ell/\kappa$, so Gaussian concentration \cite[Theorem~5.5]{BLM13} gives $\E e^{t\Delta}\le e^{t^2L^2/2}$ for every real $t$; since $t^4\Delta^4\le24(e^{t\Delta}+e^{-t\Delta})$, the choice $t=2/L$ gives $\E\Delta^4\le48e^2/t^4=3e^2L^4$; and $\E|W|^4=d(d+2)\le3d^2$. With $\Delta^2|W|^2\le\frac\lambda2\Delta^4+\frac1{2\lambda}|W|^4$ at $\lambda=d\kappa^2/(12\ell^2)$ and $e^2\le8$, $\E|\delta^{\rm fd}|^2\le\frac{\kappa^2}4\E[\Delta^2|W|^2]\le\bigl(\frac{e^2}2+\frac92\bigr)d\ell^2\le\frac{17}2d\ell^2$.
+This is \decl{BcoDim.Oct30.Stage.integral_norm_sub_pairEst_le} in the formalization.
+\end{proof}
+
+\subsection{The sampler}
+
+The parameters of a stage are
+\[
+ \eta=\frac G{C_0\kappa^2d},\quad T=\frac\gamma\eta=\frac{C_0\kappa^2R^2d}{G^2},\quad B_0=\lceil d^{3/4}\rceil,\quad h=B_0\eta,\quad T_B=\frac T{B_0},
+\]
+and an integer $M$ of relaxation times. Note $\nu=\eta\kappa^2/4$. The stage runs at the step $h'=h/2$ with the relaxation $a'=1/(2T_B)=h'/\gamma$, for $2b$ steps, $b=M\lceil2T/B_0\rceil$.
+Lemma~\ref{lem:stage} analyses the following stage.
+
+\begin{algorithm}[A stage]\label{alg:stage}
+Input: a centre $y$. Put $x_0=0$. At step $m=0,1,\dots,2b-1$, draw fair coins $c_1,\dots,c_{B_0}$ and directions $W_1,\dots,W_{B_0},\Xi\sim N(0,I)$, all independent of each other and of the past. Block $i$ of the step makes four plays: if $c_i$ is heads, at $y+x_m+W_i/\kappa$, $y+x_m-W_i/\kappa$, $y+x_m$, $y+x_m$; if tails, at $y+x_m$, $y+x_m$, $y+x_m+W_i/\kappa$, $y+x_m-W_i/\kappa$. Let $D_i$ be the difference of the two reads at $y+x_m\pm W_i/\kappa$ (the \emph{stage pair}) and $C_i$ that of the two reads at $y+x_m$ (the \emph{calibration pair}). Put
+\begin{gather*}
+ \hat g_m=\frac1{B_0}\sum_{i\le B_0}\frac\kappa2D_iW_i,\qquad P_m=\Bigl(2-\frac1{2B_0}\sum_{i\le B_0}C_i^2\Bigr)_+,\\
+ x_{m+1}=(1-a')x_m-h'\hat g_m+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\,\Xi.
+\end{gather*}
+Return the mean $\bar x$ of $x_{b+1},\dots,x_{2b}$.
+\end{algorithm}
+
+A stage makes $8B_0b\le16M(\lceil T\rceil+B_0)$ plays. The chain is a discretised Langevin dynamics for $\pi^y$. With $U(x)=\hat F(y+x)+|x|^2/(2\gamma)$, the step moves $x_m$ by $-h'(x_m/\gamma+\hat g_m)$ plus the padding, of mean drift $-h'\nabla U(x_m)$. A calibration pair reads one point twice, so $C_i$ is the difference of two noises and $\frac1{2B_0}\sum_iC_i^2$ estimates the mean variance of the pair noises of the step, at most $2$; the coins make the calibration pairs a fair sample of the rounds of the step, whose noise laws the learner does not know. Given the coins and the noises, the injected noise $-\frac{\eta\kappa}4\sum_i\zeta_iW_i+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\Xi$, with $\zeta_i$ the noise part of $D_i$, is Gaussian with covariance $2h'\nu X_mI$, where
+\[
+ X_m=\frac{\sum_i\zeta_i^2+2B_0P_m}{4B_0},
+\]
+so the padding $\Xi$ brings the temperature of the step to $\nu X_m$, and $X_m$ is close to $1$ (Lemma~\ref{lem:calib}).
+
+\subsection{The regime and the stage lemma}
+
+Lemma~\ref{lem:stage} holds in the following regime, which Theorem~\ref{thm:octf} assumes as its hypothesis~(R).
+
+\begin{definition}[The regime]\label{def:regime}
+The parameters of an octave are $d\ge1$, $G$, the probe scale $1/\kappa$, $D$, $R$, $C_0$, the integers $M$ and $B_0$, and $C_L$, $C_{\rm pad}$. Put $r=D/R$, $K=\lceil8\sqrt2\,r\rceil$, the stage parameters above,
+\begin{gather*}
+ L_0=\frac{\sqrt5\,G}{2\sqrt{MC_0d}\,R},\qquad L_U=\frac52C_L\kappa\Bigl(\frac2{\pi d}\Bigr)^{1/2}+\frac1\gamma,\qquad\Lambda_U=\frac52C_L\kappa+\frac d\gamma,\\
+ \Upsilon^2=\frac43h^2\nu L_U\Lambda_U\gamma+h^2\gamma^2(L_U^2\nu\Lambda_U+9C_L^2\kappa^4\nu^2).
+\end{gather*}
+The parameters are in the \emph{regime} if $0<G\le1$, $1\le\kappa\le d^{1/4}$, $0<R\le D$, $r\le d^{1/4}$, $C_L>0$, $C_0\ge25$ and $C_0\ge25\ln(250C_LR/(G\sqrt d))$, $M\ge6$ and $M\ge\ln(4\cdot10^4r)$, $B_0=\lceil d^{3/4}\rceil$, $T_B\ge10$, $432C_L^2\le d$, $C_{\rm pad}\ge160\sqrt5\,\pi$, $384Kr^2\le d^2$, $2200Kr^2B_0^2\le MT$, $16hL_U\le1$, and
+\begin{enumerate}[label=(\alph*)]
+\item\label{Rb} $4000K\frac D\gamma\frac{(75C_L^2\eta\gamma)^{1/2}}G\le\frac1{64}$ and $4000^2K\bigl(\frac D\gamma\bigr)^2\frac{75C_L^2\eta\gamma}{G^2}r^2\le\frac1{64}$;
+\item\label{Rc} $\frac D\gamma\bigl(2R^2/(C_0B_0)\bigr)^{1/2}\le\frac G{4000}$ and $\frac D\gamma\bigl(4\Upsilon+e^{-M}((R^2/(2C_0)+16R^2)^{1/2}+4\Upsilon)\bigr)\le\frac G{4000}$;
+\item\label{Re} $DL_0\bigl(\frac\pi2(K+1)^{1/2}+(2\ln d^2)^{1/2}\bigr)\le\frac G{4000}$ and $\gamma L_0\sqrt d\le R$.
+\end{enumerate}
+\end{definition}
+
+In the units of the proof, \ref{Rb} says $\kappa^{-1}r^2\ll d^{1/2}$ and $\kappa^{-2}r^5\ll C_0d$, the first part of \ref{Rc} says $r\ll d^{3/8}$, and the first part of \ref{Re} says $r^{3/2}\ll d^{1/2}$; the second part of \ref{Rc} holds for every $G\le1$ once $d$ is large. At the parameters of Section~\ref{sec:proof}, $\kappa=d^{1/15}$ and $r=d^{1/5}$ up to logarithms, the ratios of these left sides to their right sides are $d^{-1/15+2/5-1/2}=d^{-1/6}$, $d^{-2/15}$, $d^{1/5-3/8}=d^{-7/40}$ and $d^{3/10-1/2}=d^{-1/5}$ up to logarithms; the proof needs only this decay (Lemma~\ref{lem:large}), and does not compute the dimension from which the regime holds.
+
+A \emph{stage frame} is a loss $F$ with $F_\star$ as at the start of this section and a bounded set $\Kout\subseteq\R^d$ with $0\in\Kout\subseteq3D\Ball$ and the \emph{padding condition}
+\[
+ C_{\rm pad}\bigl(w(\Kout)+D\sqrt{2\ln128}\bigr)\le R(C_0d)^{1/2},
+\]
+with $w$ the Gaussian width of Section~\ref{sec:extension}. The count of Section~\ref{sec:count}, the leaders of Section~\ref{sec:oracles} and the run of Section~\ref{sec:proof} use the stage through the following lemma, proved in Appendix~\ref{app:stage}.
+
+\begin{lemma}[The stage]\label{lem:stage}
+Let the parameters be in the regime, and let $F$, $F_\star$, $\Kout$ be a stage frame. Under every noise sequence, Algorithm~\ref{alg:stage} makes at most $16M(\lceil T\rceil+B_0)$ plays, and:
+\begin{enumerate}
+\item Let $y$ and a subspace $S$ of dimension at most $K+1$ be fixed before the plays, with $\Phi(y)-F_\star\le4G$, and put $\vartheta=(m(y)-\bar x)/\gamma$. Except on an event of probability at most $(R/D)^2/(32K)$,
+\[
+ |\ip{\vartheta,p}|\le0.0085\,G\ \text{for every }p\in\Kout,\qquad D|\Pi_S\vartheta|\le0.001\,G,\qquad|\bar x|\le12R.
+\]
+\item For all $y,w\in\R^d$, the expected bill of the stage from $y$ is at most
+\[
+ 16M(\lceil T\rceil+B_0)\Bigl(\hat F(y+w)-F_\star+\frac3{10}\frac{|w|^2}\gamma+\frac G{3C_0}\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+The stage is fixed by the parameters before $F$, $F_\star$ and $\Kout$. By Lemma~\ref{lem:smooth-phi}, $\vartheta=-\bar x/\gamma-\nabla\Phi(y)$ is the error of $-\bar x/\gamma$ as an estimate of the gradient of $\Phi$ at $y$. The proof is in Appendix~\ref{app:stage}.
+
+\subsection{The final stage}
+
+The last step of the accelerated method, the end of Algorithm~\ref{alg:agd}, is the following final stage.
+
+\begin{lemma}[Final stage]\label{lem:final}
+Let $F$ be convex and $\ell$-Lipschitz with $F\ge F_\star$, let $c$ be fixed before the final stage, and let $\lambda,\rho,\eta>0$ and an integer $T\ge1$ be given. Put $F_c(z)=\hat F(z)+\frac\lambda2|z-c|^2$ and $V=(\frac{17}2d+1)\ell^2+\frac{\kappa^2d}2$. The final stage starts at $z_0=c$; at $z_j$ it draws $W_j\sim N(0,I)$, reads $F$ at $z_j\pm W_j/\kappa$, forms $\hat g_j=\frac\kappa2(Y_j^+-Y_j^-)W_j$ from the two reads, and moves to the projection on $B(c,\rho)$ of $c+(z_j-\eta\hat g_j-c)/(1+\eta\lambda)$. After $T$ pairs it returns the mean $\bar z$ of $z_0,\dots,z_{T-1}$. Under every noise sequence of the class, for every $w\in B(c,\rho)$,
+\[
+ \E F_c(\bar z)-F_\star\le F_c(w)-F_\star+\frac{|c-w|^2}{2\eta T}+\frac{\eta V}2,
+\]
+and the expected bill of its $2T$ plays is at most $|c-w|^2/\eta+T\bigl(2(F_c(w)-F_\star)+\eta V\bigr)$.
+\end{lemma}
+
+\begin{proof}
+The proximal step is exact on the damping and the projection moves towards every point of the ball, so on every path, with $A(z)=|z-w|^2/(2\eta)+\frac\lambda2|z-c|^2$,
+\[
+ A(z_{j+1})\le\frac{|z_j-w|^2}{2\eta}+\frac\lambda2|w-c|^2-\ip{\hat g_j,z_j-w}+\frac\eta2|\hat g_j|^2.
+\]
+Given the past, $\hat g_j$ is the noise-free estimate of Lemma~\ref{lem:anticonc} plus $\frac\kappa2(\xi-\xi')W_j$; the first has mean $\nabla\hat F(z_j)$ and second moment about it at most $\frac{17}2d\ell^2$, $|\nabla\hat F|\le\ell$, and the second is centred with second moment at most $\frac{\kappa^2}4\cdot2\cdot d$ (Lemma~\ref{lem:noise}). With the convexity of $\hat F$, $F_c(z_j)-F_\star+\E A(z_{j+1})\le A(z_j)+F_c(w)-F_\star+\frac{\eta V}2$. Summing over $j<T$ and the convexity of $F_c$ give the first bound. A pair at $z_j$ is billed $2(\hat F(z_j)-F_\star)$ in mean, at most $2(F_c(z_j)-F_\star)$, and the same sum bounds the bill.
+This is \decl{BcoDim.Oct30.Count.finalM_valueN} in the formalization.
+\end{proof}

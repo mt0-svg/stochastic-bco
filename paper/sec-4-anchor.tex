@@ -1,0 +1,132 @@
+\section{The anchor and the two frames}\label{sec:anchor}
+
+The frames of the stage are clouds of a second-order bandit learner, the algorithm of Lattimore and Gy\"orgy \cite[Algorithm~1]{LG23}, run with a damped precision step and a wide start. This section states what the stage uses of it. The proofs are in Appendices~\ref{app:mod} and~\ref{app:frame}.
+
+\subsection{The learner}
+
+Both frames, the anchor alone of Proposition~\ref{prop:alone} and the black-box leaders of Section~\ref{sec:oracles} run the following learner.
+
+\begin{algorithm}[The learner $\cA(\frac12,d^{1/2})$]\label{alg:learner}
+The absolute constants are $(C_W,C_D,c_\eta,c_\lambda,C_F,m)=(3,15,\frac15,\frac1{10},10^8,400)$ (Lemma~\ref{lem:constants}). Given the dimension $d$ and the horizon $n\ge2$, put $c_P=\max(2,n,d)^m$, $L_P=\ln c_P$ and
+\begin{gather*}
+ W_{\max}=C_W(dL_P)^{1/2},\quad D_{\max}=C_D(1+d^{-1/2})L_P^{1/2},\quad\eta=\frac{c_\eta}{D_{\max}}\min\Bigl(\Bigl(\frac dn\Bigr)^{1/2},\frac1{dL_P^{1/2}}\Bigr),\\
+ F_{\max}=C_Fd^2L_P^3,\quad\lambda=\frac{c_\lambda}{(F_{\max}L_P)^{1/2}},\quad\Sigma_{\max}^{-1}=(nd+dn^2/4+n)^2,\quad D_1=(2F_{\max})^{1/2}.
+\end{gather*}
+The learner reads a function $\varphi$ on $\R^d$ with noise. It keeps a centre $\mu_t$ and a factor $A_t$ of the covariance $\Sigma_t=A_tA_t^{\mathsf T}$, with inverse $S_t=A_t^{-1}$. Start with $\mu_1=\mu_2=0$ and $A_1=A_2=d^{-1/2}I$. In round $t$ it reads $\varphi$ at $X_t=\mu_t+A_tW_t$, $W_t\sim N(0,I)$ fresh, and observes $Y_t$. Round $1$ makes no update. For $t\ge2$ let $T_t=\mathbf 1\{|Y_t-Y_{t-1}|\le D_{\max},\ |W_t|\le W_{\max}\}$, $D_t=T_t(Y_t-Y_{t-1})$, $c_t=\eta\lambda D_t/8$, and
+\[
+ \mu_{t+1}=\mu_t-\eta D_tA_tW_t,\qquad A_{t+1}=A_t\bigl(I+c_t(W_tW_t^{\mathsf T}-I)\bigr)^{-1/2}.
+\]
+\end{algorithm}
+
+The matrix $I+c_t(W_tW_t^{\mathsf T}-I)$ has the eigenvalues $1-c_t$ and $1-c_t+c_t|W_t|^2$, and $|c_t|(1+|W_t|^2)\le\frac1{4d}$ on every path (Appendix~\ref{app:mod}), so the step is defined, and its square roots are explicit rank-one updates of multiples of $I$. With $P_t=\Sigma_t^{-1}=S_t^{\mathsf T}S_t$, $g_t=D_tS_t^{\mathsf T}W_t$ and $H_t=\lambda D_tS_t^{\mathsf T}(W_tW_t^{\mathsf T}-I)S_t$ the step reads
+\[
+ \mu_{t+1}=\mu_t-\eta\Sigma_tg_t,\qquad P_{t+1}=P_t+\frac\eta8H_t ,
+\]
+and since $|W_t|=|S_t(X_t-\mu_t)|$, it depends on the plays and not on the factor. Against \cite[Algorithm~1]{LG23} at the radius $r=d^{1/2}$ and the start $x_\circ=0$, there are two changes: the factor $\frac12$ in the precision step, which is $\frac\eta4H_t$ there, and the mean step, which uses $\Sigma_t$ where \cite[Algorithm~1]{LG23} uses $\Sigma_{t+1}$ (Appendix~\ref{app:mod}). In this paper the learner reads $\varphi=\frac25e$: a read at $x$ is a read of $e$ (Section~\ref{sec:octave}) multiplied by $\frac25$, so $\varphi$ is convex and $1$-Lipschitz, $\min\varphi=\frac25\fs$, and the noise of round $t$ is $\frac25\xi_t$. Write $P_t=\Sigma_t^{-1}$, $\|x\|_t=|x|_{P_t}$, and $F_t=\E\varphi(\mu_t+\Sigma_t^{1/2}W)$ for the mean of $\varphi$ on the cloud $(\mu_t,\Sigma_t)$. The regret bound of Lemma~\ref{lem:regt} and the proofs of Appendix~\ref{app:frame} rest on the following theorem.
+
+\begin{theorem}[The modified learner]\label{thm:mod}
+Let $d\ge1$, $n\ge2$, $\varphi:\R^d\to\R$ convex and $1$-Lipschitz, read with the noise $\sigma\xi_t$ for a number $0\le\sigma\le1$, and $v\in\R^d$ fixed before the run with $|v|\le d^{1/2}$ and $\rho_v:=\eta n(\varphi(v)-\inf\varphi)/F_{\max}\le9.9$. Except on an event of probability at most $6/n$, for every $t\le n+1$,
+\begin{enumerate}
+\item $\Sigma_t\preceq(2/d)I$ and $\tr\Sigma_t^{-1}\le\Sigma_{\max}^{-1}$, and $|\E_{t-1}[Y_t]-Y_{t-1}|\le D_{\max}/2$ for $2\le t\le n$;
+\item $\frac12\|\mu_t-v\|_t^2+\eta\sum_{s<t}\bigl(F_s-\varphi(v)\bigr)<F_{\max}$.
+\end{enumerate}
+\end{theorem}
+
+Since $F_s\ge\inf\varphi$, item 2 puts $v$ at depth $\|\mu_t-v\|_t<(1+\rho_v)^{1/2}D_1$ in every cloud; at a minimiser of $\varphi$, $\rho_v=0$. The proof is in Appendix~\ref{app:mod}. The anchor alone, the frames and the black-box leaders use the learner through the following bound on its regret.
+
+\begin{lemma}[Regret at a horizon]\label{lem:regt}
+Run at the horizon $T\ge2$ on $\varphi=\frac25e$ through reads of $e$, the learner's $T$ plays have expected regret $\E\sum_{t\le T}\Delta(X_t)\le\frac52F_{\max}/\eta+12$, against every $f\in\mathscr F_d$ and every noise sequence.
+\end{lemma}
+
+\begin{proof}
+The minimiser $x^\circ$ of $f$ minimises $\varphi$ and $|x^\circ|\le1$. Write $c_t=\E_{t-1}\Delta(X_t)$; then $0\le c_t\le2$ and $c_t\le\frac52(F_t-\varphi(x^\circ))$, since $\Delta(x)\le e(x)-\fs$. On the event of Theorem~\ref{thm:mod} at $v=x^\circ$ (where $\rho_v=0$), item 2 at $t=T+1$ gives $\sum_{t\le T}(F_t-\varphi(x^\circ))<F_{\max}/\eta$; off it, of probability at most $6/T$, the sum of the $c_t$ is at most $2T$. The tower property gives the expectation.
+This is \decl{BcoDim.Oct30.Anchor.lemmaREGTN} in the formalization.
+\end{proof}
+
+The black boxes of the leaders of Section~\ref{sec:oracles} are this learner run as a learner of the game, with the following regret.
+
+\begin{corollary}[Regret of the learner]\label{cor:reg32}
+There is an absolute constant $C$ such that for every $d\ge1$ and $n\ge2$ the learner, run at the horizon $n$ on $\varphi=\frac25e$, is a learner of the game of Theorem~\ref{thm:main} with $\E\Reg_n\le Cd^{3/2}\sqrt n\ln^4(2dn)$ against every $f\in\mathscr F_d$ and every noise sequence.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:regt}. For $n\ge d^3L_P$ the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, with $L_P\le m\ln(2dn)$. For $n<d^3L_P$ the trivial bound $2n\le2d^{3/2}(nL_P)^{1/2}$ serves.
+This is \decl{BcoDim.Oct30.regThreeHalves_anchorN} in the formalization.
+\end{proof}
+
+At a level $0<h\le1$ the anchor runs the learner at the horizon
+\[
+ n_1=n_1(h)=\bigl\lceil C_{\rm hor}\,d^3\ln^8(2d/h)/h^2\bigr\rceil,\qquad C_{\rm hor}=2^{200},
+\]
+which has $n_1\ge2$, $5F_{\max}/\eta\le hn_1$ and $n_1\ge3dL_P$ at $n=n_1$, for every $d\ge1$ and $0<h\le1$ (Appendix~\ref{app:mod}).
+
+\begin{proof}[Proof of Proposition~\ref{prop:alone}]
+The stage ignores its centre, runs the learner on $\varphi=\frac25e$ for $n_1(h)$ rounds at $h=G/8$, and returns the mean $Y$ of the played points $PX_t$. By Lemma~\ref{lem:regt} and $5F_{\max}/\eta\le hn_1$, the expected bill is at most $\frac{hn_1}2+12$. By convexity of $f$ on $\Ball$, $\Delta(Y)\le\frac1{n_1}\sum_t\Delta(PX_t)$, so $\E\Delta(Y)\le\frac h2+\frac{12}{n_1}\le\frac G8$, and $\Prob\{\Delta(Y)>G/2\}\le\frac14$ by Markov's inequality. The price is $G(\frac{hn_1}2+12)\le\frac{G^2n_1}{16}+12G\le(4^9C_{\rm hor}+13/\ln^82)\,d^3\ln^8(2d/G)$.
+This is \decl{BcoDim.Oct30.octaveBound_anchorAloneN} in the formalization.
+\end{proof}
+
+\subsection{The first frame}
+
+The anchor's run carries more than its regret. Write $\Delta_\varphi(x)=\frac52(\varphi(x)-\varphi(x^\circ))=e(x)-\fs$.
+The proof of Theorem~\ref{thm:frame} in Appendix~\ref{app:frame} uses the following bounds on that run.
+
+\begin{lemma}[The anchor's run]\label{lem:anchor-m}
+Run the learner on $\varphi=\frac25e$ for $n_1=n_1(h)$ rounds. On the event of Theorem~\ref{thm:mod} at $v=x^\circ$: every cloud $t\le n_1+1$ has $\Sigma_t\preceq(2/d)I$ and holds $x^\circ$ at depth $\|\mu_t-x^\circ\|_t<D_1$; and at least half of the rounds $t\le n_1$ have $\frac52F_t-\fs\le h$.
+\end{lemma}
+
+\begin{proof}
+At $v=x^\circ$ the sum in item 2 of Theorem~\ref{thm:mod} is nonnegative, which gives the depth, and it is less than $F_{\max}/\eta\le hn_1/5$, so fewer than half of the $n_1$ rounds have $\frac52(F_t-\varphi(x^\circ))>h$.
+This is \decl{BcoDim.Oct30.Anchor.lemmaAnchorMN} in the formalization.
+\end{proof}
+
+The first frame of the run of Section~\ref{sec:proof} is bought by the following procedure.
+
+\begin{algorithm}[The anchor]\label{alg:anchor}
+Input: a level $0<h\le1$ and a confidence $\delta\in(0,1)$. Run the learner of Algorithm~\ref{alg:learner} at the horizon $n_1(h)$ on $\varphi=\frac25e$ and record its clouds. Draw $k=\lceil2\ln(2/\delta)\rceil$ rounds uniformly among them, independently of the run; for each, take the mean of $N=\lceil400\ln(8k/\delta)/h^2\rceil$ reads of $e$ at fresh points of the cloud; keep the cloud $(\mu_t,A_t)$ of least mean. Return the frame $(m_1,L_1)=(\mu_t,A_t)$, with $\Sigma=A_tA_t^{\mathsf T}$, if
+\[
+ \Sigma\preceq\tfrac2dI,\qquad\tr\Sigma^{-1}\le\Sigma_{\max}^{-1},\qquad|m_1|\le r_\star:=1+(2/d)^{1/2}D_1,
+\]
+and the first cloud $(0,d^{-1/2}I)$ otherwise.
+\end{algorithm}
+
+Section~\ref{sec:proof} and the leaders of Section~\ref{sec:oracles} use the first frame through the following theorem. For a point $v$ write $\rho_v=\eta n_1(\varphi(v)-\varphi(x^\circ))/F_{\max}$, at the horizon $n_1$.
+
+\begin{theorem}[First frame]\label{thm:frame}
+There are absolute constants $C$ and $a\in\mathbb N$ (the proof gives $a=6$, by Proposition~\ref{prop:anchor-width}) such that for every $d\ge1$, $0<h\le1$ and $0<\delta<1$ the anchor at level $h$ and confidence $\delta$ has the following properties. On every path the returned frame passes the three checks of Algorithm~\ref{alg:anchor}, and the anchor plays at most $n_1+C\ln^2(2/\delta)/h^2$ times. Let $f\in\mathscr F_d$, $x^\circ$ a minimiser of $f$ on $\Ball$ and $v$ a point fixed before the run. Under every noise sequence, the expected bill of the anchor is at most $(1+C\ln^2(2/\delta)/(h^2n_1))(\frac12hn_1+12)$; and if $|v|\le d^{1/2}$ and $\rho_v\le9.9$, then except with probability at most $C/n_1+\delta$:
+\begin{enumerate}[label=(\alph*)]
+\item $\E e(m_1+L_1W)\le\fs+2h$;
+\item $|L_1^{-1}(x^\circ-m_1)|\le D_1$ and $|L_1^{-1}(v-m_1)|\le(1+\rho_v)^{1/2}D_1$;
+\item for every $\ell_0\ge\fs$, the set $\{x:e(x)\le\ell_0,\ |L_1^{-1}(x-m_1)|\le D_1\}$ has Gaussian width at most $C\ln^a(2d/h)\bigl((\ell_0-\fs)/h+1\bigr)d$ in the frame $(m_1,L_1)$.
+\end{enumerate}
+\end{theorem}
+
+Here $D_1=(2C_F)^{1/2}dL_P^{3/2}\le Cd\ln^{3/2}(2d/h)$ at the horizon $n_1$. The proof is in Appendix~\ref{app:frame}. The returned frame has $\|L_1\|\le(2/d)^{1/2}$ and $|m_1|\le r_\star$ on every path, so the stage of Section~\ref{sec:proof} never handles a degenerate frame.
+
+\subsection{The second frame}
+
+The stage needs a second frame at the level $h_\star=5\kappa_2G$ of the band, inside the localiser of the stage. Let $(m_1,L_1)$ be a first frame and $r>0$; at the top level $r=1.1\,D_1$. Put
+\[
+ N(y)=\Bigl(\frac{|y|^2}{18}+\frac{|L_1^{-1}y|^2}{2r^2}\Bigr)^{1/2},\qquad E''=\{x:N(x-m_1)\le1\},\qquad c_E=\tfrac{15}2\sqrt2 .
+\]
+The ellipsoid $E''$ holds every $x$ with $|x-m_1|\le3$ and $|L_1^{-1}(x-m_1)|\le r$; it lies in $\{|x-m_1|\le3\sqrt2\}\cap\{|L_1^{-1}(x-m_1)|\le\sqrt2r\}$. Let $T_E=(\frac1{18}I+\frac1{2r^2}L_1^{-\mathsf T}L_1^{-1})^{-1/2}$, so $|T_E^{-1}y|=N(y)$ and $\|T_E\|\le3\sqrt2$. The function $\varepsilon(w)=e(m_1+T_Ew)/c_E$ is convex and $1$-Lipschitz on $\Ball$, with minimum $\fs/c_E$ when $x^\circ\in E''$. Its radial extension (Lemma~\ref{lem:ext}), carried back to $x$, is
+\[
+ E_2(x)=e\Bigl(m_1+\frac{x-m_1}{\max(1,N(x-m_1))}\Bigr)+c_E\,\beta\bigl(\max(1,N(x-m_1))\bigr).
+\]
+So $E_2$ is convex, equal to $e$ on $E''$ and at least $\fs$ everywhere, and $e_2(w)=E_2(m_1+T_Ew)/c_E$ is the radial extension of $\varepsilon$, convex and $\frac52$-Lipschitz. A read of $\varepsilon$ at $w\in\Ball$ is a read of $e$ at $m_1+T_Ew$, divided by $c_E$, plus an independent $N(0,1-c_E^{-2})$ variable drawn by the learner; by Lemma~\ref{lem:noise} its noise is again of the class $\mathcal N$. The function $E_2$ is $\frac52c_E$-Lipschitz in the coordinates $w=T_E^{-1}(x-m_1)$; off $E''$ its slope in $x$ is not bounded. Write $n_2$ and $D_\star$ for the horizon and the depth of the anchor at the level $h_2=h_\star/(2c_E)$, and $\rho_1=\eta n_2\frac25(e(m_1)-\fs)/(c_EF_{\max})$, the number $\rho_v$ of the loss $\varepsilon$ at $v=0$.
+The run of Section~\ref{sec:proof} and the leaders of Section~\ref{sec:oracles} use the second frame through the following lemma.
+
+\begin{lemma}[Second frame]\label{lem:frame2}
+Let $C,a$ be the constants of Theorem~\ref{thm:frame}, $r>0$, $0<h_2\le\frac1{10}$ and $0<\delta<1$. Run the anchor at level $h_2$ and confidence $\delta$ on the loss $\varepsilon$ through reads of $e$ as above, and carry its frame $(m_w,L_w)$ back to $(m_\star,L_\star)=(m_1+T_Em_w,T_EL_w)$. On every path $N(L_\star y)\le(2/d)^{1/2}|y|$ for every $y$, and the run plays at most $n_2+C\ln^2(2/\delta)/h_2^2$ times. Let $f\in\mathscr F_d$ with a minimiser $x^\circ\in E''$. Under every noise sequence the expected bill is at most $c_E(1+C\ln^2(2/\delta)/(h_2^2n_2))(\frac12h_2n_2+12)$, and if $\rho_1\le9.9$, then except with probability at most $C/n_2+\delta$:
+\begin{enumerate}[label=(\alph*)]
+\item $\E E_2(m_\star+L_\star W)\le\fs+2c_Eh_2$ and $N(m_\star-m_1)\le1.1$;
+\item $|L_\star^{-1}(x^\circ-m_\star)|\le D_\star$ and $|L_\star^{-1}(m_1-m_\star)|\le(1+\rho_1)^{1/2}D_\star$;
+\item for every $\ell_0\ge\fs$, the set $\{x:E_2(x)\le\ell_0,\ |L_\star^{-1}(x-m_\star)|\le D_\star\}$ has Gaussian width at most $C\ln^a(2d/h_2)\bigl((\ell_0-\fs)/(c_Eh_2)+1\bigr)d$ in the frame $(m_\star,L_\star)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The run is the anchor of Theorem~\ref{thm:frame} on the loss $\varepsilon$ of $\mathscr F_d$, read with a noise sequence of the class $\mathcal N$, at the input $v=0$, which is fixed before the run; the map $w\mapsto m_1+T_Ew$ carries its frame, its cut level sets and its depths to those of the statement, and multiplies the levels of $\varepsilon$ by $c_E$. A play of the run at $w$ is played at $m_1+T_EPw\in E''$ and is billed $f$ there, at most $c_E$ times the bill of $\varepsilon$ since $x^\circ\in E''$. Item (a) of Theorem~\ref{thm:frame} gives the first part of (a), and the second follows by Jensen and $e_2(w)\ge\min\varepsilon+2(|w|-1)$ off $\Ball$: $N(m_\star-m_1)=|m_w|\le1+h_2\le1.1$. Item (b) is Theorem~\ref{thm:frame}~(b) at the minimiser $T_E^{-1}(x^\circ-m_1)$ of $\varepsilon$ and at $v=0$, where $\varepsilon(0)-\min\varepsilon=(e(m_1)-\fs)/c_E$. The bound on every path is the first check of Algorithm~\ref{alg:anchor} for $L_w$.
+This is \decl{BcoDim.Oct30.Count.frame2N} in the formalization.
+\end{proof}
+
+The two points used in (b) are fixed before the second run. A point chosen later is not covered; Lemma~\ref{lem:fa-leader} takes its comparators on the segment from $m_1$ to $x^\circ$, at depth at most $\max(1,(1+\rho_1)^{1/2})D_\star$ in the second frame by convexity of the norm.

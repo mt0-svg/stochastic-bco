@@ -1,0 +1,120 @@
+\section{Proof of Theorem~\ref{thm:mod}}\label{app:mod}
+
+The proof follows that of \cite[Theorem~1]{LG23}, at a comparator $v$ in place of the minimiser, with two differences: Algorithm~\ref{alg:learner} updates the mean with $\Sigma_t$, where \cite[Algorithm~1]{LG23} uses $\Sigma_{t+1}$, and Step~2 below bounds the three quadratic terms of $B_t(v)$ in probability, where \cite[Lemma~9]{LG23} bounds a single quadratic term deterministically. Parts (a), (b), (c), (d), (g) of \cite[Lemma~3]{LG23} (the surrogate loss) are used as stated, and so is its Lemma~13 (Bernstein's inequality for a stopped adapted sequence of conditional $\psi_1$ norm at most $\alpha$, with the constant $66$). The proof of \cite[Lemma~13]{LG23} refers to that of \cite[Theorem~2.8.1]{Ver18}, whose constants are not explicit; the constant $66$ follows from $\E_{t-1}e^{s(X_t-\E_{t-1}X_t)}\le e^{6s^2\alpha^2}$ for $|s|\le1/(4\alpha)$, which follows from $e^x\le1+x+\frac{x^2}2e^{|x|}$ and the $\psi_1$ bound, and from the choice $s=1/(4\alpha)$ if $n\le484\ln(1/\delta)$ and $s=11(n\ln(1/\delta))^{1/2}/(2n\alpha)$ otherwise. Three steps of the proofs of \cite[Lemmas~3 and~5 and Theorem~1]{LG23} are replaced, and each replacement changes only the absolute constants of \cite[Theorem~1]{LG23}.
+\begin{itemize}
+\item Lemma~3(f) states $\nabla^2s(z)\preceq2\nabla^2s(w)+\|\Sigma^{-1/2}\|P^{-1}I$ whenever $\varepsilon=\frac\lambda{1-\lambda}(z-w)$ has $\|\varepsilon\|^2_{\Sigma^{-1}}\le(\ln2)^2/(2\ln P)$, where $P=c_P$. Its proof bounds the remainder by $\frac\lambda{1-\lambda}\|\Sigma^{-1/2}\|$ times the square root of a Gaussian tail, the tail by $\exp(-(\ln2-e)^2/(2e))$ with $e=\|\varepsilon\|^2_{\Sigma^{-1}}$, and this exponential by $1/P$. At the largest allowed $e$ the exponential equals $\frac2Pe^{-(\ln2)^2/(4\ln P)}$, which exceeds $1/P$; under the hypothesis it is at most $2/P$. With the square root kept, what the proof gives is the bound with $\frac\lambda{1-\lambda}(2/P)^{1/2}\|\Sigma^{-1/2}\|$ in place of $\|\Sigma^{-1/2}\|/P$. Below, a comparison of Hessians that follows from the proof of \cite[Proposition~12.5]{Lat24} is used in its place; its remainders are of order $c_P^{-1/2}$, which a larger $m$ absorbs, and the condition \ref{APc} below bounds them.
+\item Step~4 of the proof of Theorem~1 bounds $\sum_t\tr(\Sigma_tH_t)$ through $\tr X\le2\ln\det(I+X)$, which holds for positive semidefinite $X$ with $\|X\|\le1$; the matrices $\frac\eta4\Sigma_t^{1/2}H_t\Sigma_t^{1/2}=\frac{\eta\lambda D_t}4(W_tW_t^{\mathsf T}-I)$ to which it is applied are indefinite, and the inequality fails for $X=-xI$, $0<x<1$. Below, the elementary inequality $x\le\ln(1+x)+x^2$ for $|x|\le\frac12$ is used eigenvalue by eigenvalue, and the squares are summed.
+\item Step~4 of the proof of Lemma~5 bounds the quadratic remainder $\sum_t\zeta_t^2$ of $\ln(1+\zeta_t)\ge\zeta_t-\zeta_t^2$ by $n\eta^2\lambda^2D_{\max}^2\ln^2(2n^2|\mathcal C|)$, with $\mathcal C$ a net of the sphere. With $\ln|\mathcal C|$ of order $d\ln c_P$, at the parameters of \cite[Theorem~1]{LG23} this is of order $d/\ln^2c_P$, so it exceeds the constant the step needs once $d$ is large. Below, $\sum_t|\zeta_t|$ is bounded by Bernstein's inequality on the same net, and the square is bounded by $\max_t|\zeta_t|\sum_t|\zeta_t|$.
+\end{itemize}
+The noise enters only through the read $Y_t=\varphi(X_t)+\sigma\xi_t$: $\xi_t$ is centred and independent of $W_t$ and of the past, and $\E e^{s\xi_t}\le e^{s^2/2}$ for all $s$.
+
+\subsection{Constants}
+
+Fix the absolute constants $(C_W,C_D,c_\eta,c_\lambda,C_F,m)$ of Algorithm~\ref{alg:learner} subject to
+\begin{enumerate}[label=(R\arabic*)]
+\item\label{AR1} $C_W\ge3$; \item\label{AR2} $C_D\ge15$; \item\label{AR3} $m\ge6$; \item\label{AR4} $c_\eta C_W\le2^{-1/2}$; \item\label{AR5} $c_\lambda\le\frac1{10}$; \item\label{AR6} $c_\eta c_\lambda C_W^2\le C_F^{1/2}$ and $137c_\lambda\le C_F^{1/2}$;
+\item\label{AR7} $\dfrac{16/c_\lambda+1100(1+9.9)c_\eta}{C_F^{1/2}}+\dfrac{31(1+9.9)c_\eta^2+1}{C_F}+\dfrac{10c_\eta^2c_\lambda}{4C_F^{3/2}}\le\dfrac12$;
+\item\label{AR8} $\dfrac{124c_\eta c_\lambda}{C_F^{1/2}}+\dfrac{1.1c_\eta^2c_\lambda^2}{C_F}+\dfrac{c_\eta c_\lambda}{8C_DC_F^{1/2}}\le\dfrac1{20}$, and $c_\eta\le\frac14$.
+\end{enumerate}
+At given $d\ge1$ and $n\ge2$ put $\bar\eta=\eta/8$, $\bar y=\bar\eta\lambda D_{\max}(W_{\max}^2+1)$, $\varepsilon_B=330\,\bar\eta\lambda D_{\max}(3ndL_P)^{1/2}$ and $\varepsilon_2=\varepsilon_B(1+\bar y)+\bar\eta\lambda/d+0.97\,n\bar\eta\lambda D_{\max}\bar y$. The size conditions at $(d,n)$ are
+\begin{enumerate}[label=(P-\alph*)]
+\item\label{APa} $6D_{\max}(2(1+9.9)F_{\max})^{1/2}c_P^{-1/4}\le\lambda/n$;
+\item\label{APb} $6\lambda D_{\max}(d+1)c_P^{-1/4}\le\min\bigl(\lambda/(2nF_{\max}),\lambda/(dn),1/(n\Sigma_{\max}^{-1})\bigr)$;
+\item\label{APc} $r_{\rm foc}\le2/n$, for the remainder $r_{\rm foc}$ of the focus inequality, written out in Step~1 below;
+\item\label{APd} $(\Sigma_{\max}^{-1})^{1/2}\le0.26\,d^{1/2}c_P$;
+\end{enumerate}
+and (K2) $c_P\ge2n^3$ and $c_P\ge10^4n\Sigma_{\max}^{-1}$, (K3) $\varepsilon_2\le\frac15$, with (K4) of Appendix~\ref{app:frame}.
+The proof of Theorem~\ref{thm:mod} below uses these conditions, and the proofs of Section~\ref{sec:anchor} use the horizon $n_1(h)$; the following lemma gives both at the constants of Section~\ref{sec:anchor}.
+
+\begin{lemma}[The constants]\label{lem:constants}
+The constants $(3,15,\frac15,\frac1{10},10^8,400)$ satisfy \ref{AR1} to \ref{AR8}, the size conditions hold at every $d\ge1$ and $n\ge2$, and the horizon $n_1(h)$ of Section~\ref{sec:anchor} at $C_{\rm hor}=2^{200}$ has $n_1\ge2$, $5F_{\max}/\eta\le hn_1$ and $n_1\ge3dL_P$ at $n=n_1$, for every $d\ge1$ and $0<h\le1$.
+\end{lemma}
+
+\begin{proof}
+\ref{AR1} to \ref{AR8} are numerical inequalities between the six constants. Each size condition is an inequality between explicit functions of $n$ and $d$ in which $c_P=M^{400}$, $M=\max(2,n,d)$, and $L_P=400\ln M$ enter; it reduces to a comparison of powers of $M$ and of $L_P$, and $m=400$ leaves a wide margin. For the horizon let $x=2d/h\ge2$. Since $d\le x$, $1/h\le x$ and $\ln x\le x$, at $n=n_1$ one has $M\le x^{214}$, so $L_P\le2^{17}\ln x$, and $n_1\ge d^3L_P$. In that range the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, so $5F_{\max}/\eta\le hn$ follows from $2^{73}d^3L_P^7\le h^2n$. At $n_1$ the left side is at most $2^{192}d^3\ln^7x\le2^{193}d^3\ln^8x$, below $h^2n_1$.
+This is \decl{BcoDim.Oct30.Anchor.existsValid} in the formalization.
+\end{proof}
+
+From the definitions: $\eta D_{\max}\le c_\eta(d/n)^{1/2}$ and $\eta D_{\max}\le c_\eta/(dL_P^{1/2})$; $\lambda=c_\lambda/(C_F^{1/2}dL_P^2)$; and $|c_t|(1+|W_t|^2)\le\bar y\le\frac1{4d}$ on every path, by \ref{AR4} and \ref{AR6}, so the step of Algorithm~\ref{alg:learner} is defined and $S_tA_t=I$ along the run.
+
+\subsection{The events}
+
+Write $\Phi_t(v)=\frac12\|\mu_t-v\|_t^2=\frac12|S_t(\mu_t-v)|^2$. Call round $t$ \emph{stable} if $\Sigma_t\preceq(2/d)I$ and $\tr P_t\le\Sigma_{\max}^{-1}$, and, for $t\ge2$, $|F_t-Y_{t-1}|\le D_{\max}/2$; call it \emph{gated} if it is stable and $\|\mu_t-v\|_t^2\le2(1+9.9)F_{\max}$. Both read the state before the round only. Four events carry the proof:
+\begin{itemize}
+\item $\mathcal S$: every round $t\le n+1$ is stable (Lemma~\ref{lem:stab} below: $\Prob(\mathcal S^c)\le3/n$);
+\item $\mathcal E_W$: $|W_t|^2\le4dL_P$ for every $t\le n$ (the $\chi^2$ tail: $\Prob(\mathcal E_W^c)\le1/(2n)$);
+\item $\mathcal G_X$ and $\mathcal G_B$, the bad events of Steps~1 and~2 below, each of probability at most $1/n$.
+\end{itemize}
+Off their union, of probability at most $\frac3n+\frac1{2n}+\frac1n+\frac1n\le\frac6n$, item 1 of Theorem~\ref{thm:mod} is $\mathcal S$, and item 2 is proved in Step~4.
+
+\subsection{The potential}
+
+Fix a gated round $t\ge2$, write $x=S_t(\mu_t-v)$ and $y=\ip{W_t,x}$. Expanding $|S_{t+1}(\mu_{t+1}-v)|^2=|(I+X_t)^{1/2}(x-\eta D_tW_t)|^2$, $X_t=c_t(W_tW_t^{\mathsf T}-I)$, gives $\Phi_{t+1}(v)-\Phi_t(v)=A_t(v)+B_t(v)$ with the linear part $A_t(v)=D_t\bigl(-\eta y+\frac{\bar\eta\lambda}2(y^2-|x|^2)\bigr)$ and a part $B_t(v)$ quadratic in $\eta D_t$. Let $\bar H_t=\E_{t-1}[\varphi(X_t)S_t^{\mathsf T}(W_tW_t^{\mathsf T}-I)S_t]$ and $M_t=A_t^{\mathsf T}\bar H_tA_t$, so that $\lambda\bar H_t$ is the mean Hessian of the surrogate of \cite[Lemma~3(d)]{LG23} and $\tr M_t=\E_{t-1}[\varphi(X_t)(|W_t|^2-d)]$.
+
+\emph{The reads (\cite[Lemma~6]{LG23}).} For $u=\ip{W_t,a}$ and for $u=\ip{W_t,a}^2-|a|^2$, $a$ fixed given the past, $\E_{t-1}[(Y_t-Y_{t-1})u]=\E_{t-1}[\varphi(X_t)u]$, since the noise is centred and independent of $W_t$ and $\E u=0$. The truncation $T_t$ fails with probability at most $1/c_P$ by \ref{AR1} to \ref{AR3}, as $w\mapsto\varphi(\mu_t+A_tw)$ is $(2/d)^{1/2}$-Lipschitz on a stable round; and $\E_{t-1}(Y_t-Y_{t-1})^4\le(6D_{\max})^4$, since the round is stable and $Y_t-F_t$ is sub-Gaussian with variance proxy $2/d+\sigma^2\le3$ (Gaussian concentration for $\varphi(X_t)$ \cite[Theorem~5.5]{BLM13}, and the noise class). Cauchy and Schwarz twice give $|\E_{t-1}[D_tu]-\E_{t-1}[\varphi(X_t)u]|\le6D_{\max}c_P^{-1/4}(\E u^2)^{1/2}$, and \ref{APa}, \ref{APb} turn this into the errors used below.
+
+\emph{Step 1: the linear part.} Let $\xi_t(v)=A_t(v)-2\eta D_t(|W_t|^2-d)$. Then
+\[
+ \E_{t-1}\xi_t(v)\le-\eta\bigl(F_t-\varphi(v)\bigr)+\frac{6\eta}n .
+\]
+The main term is the focus inequality: for a stable cloud holding $v$ at depth $\|\mu_t-v\|_t\le3.31D_1$,
+\[
+ \E_{t-1}[\varphi(X_t)\,y]\ge F_t-\varphi(v)+\frac\lambda8|\mu_t-v|^2_{\bar H_t}-(2-\lambda)\tr M_t-r_{\rm foc}.
+\]
+It is Taylor's formula for the surrogate $s_t$ of \cite[Lemma~3]{LG23} at $Z=\mu_t+\beta A_tW'$, $\beta^2=(2-\lambda)/\lambda$, $W'\sim N(0,I)$, towards $v$, with parts (a), (b), (c), (g) of that lemma and a comparison of Hessians that follows from the proof of \cite[Proposition~12.5]{Lat24}: for $z,w,u\in\R^d$, with $\kappa_f=2^{1/2}\lambda/(1-\lambda)$, $c=\kappa_fS_t(z-w)$ and $g\sim N(0,I)$,
+\[
+ \nabla^2s_t(z)[u,u]\le2\nabla^2s_t(w)[u,u]+\kappa_f|u|\,|S_tu|\,\Prob\bigl(\ip{c,g}>\ln2-\tfrac12|c|^2\bigr).
+\]
+At the focus level $q=(\ln2)^2/L_P$, \ref{AR5} and \ref{AR6} give $\kappa_f^2\|\mu_t-v\|_t^2\le q$ at depth $3.31D_1$; splitting $W'$ at $|W'|^2=T:=q/(\kappa_f^2\beta^2)$ gives the remainder
+\[
+ r_{\rm foc}=\kappa_f\Bigl(\frac2d\Bigr)^{1/2}\Bigl(\tau_q\bigl(\rho^2+\beta^2d\bigr)+8\cdot2^{d/2}e^{-T/8}\Bigl(\frac{\rho^2}T+\beta^2\Bigr)\Bigr),\qquad\tau_q=\tfrac12e^{-(\ln2-q/2)^2/(2q)},\ \rho=3.31D_1,
+\]
+with $\tau_q\le(2c_P)^{-1/2}$. Since $\varphi$ is convex, $\tr M_t\ge0$ (\cite[Lemma~3(g)]{LG23}, and the monotonicity of $\nabla s_t$, which the convexity of part (a) gives), so $(2-\lambda)\tr M_t\le2\tr M_t$. In $\E_{t-1}A_t(v)$ the term $-\eta\E[D_ty]$ brings $-\frac{\eta\lambda}8|\mu_t-v|^2_{\bar H_t}$ and the curvature term brings $+\frac{\eta\lambda}{16}|\mu_t-v|^2_{\bar H_t}$; their sum is nonpositive since $\bar H_t\succeq0$ and is dropped. The trace term $2\eta\tr M_t$ is that of $2\eta\E_{t-1}[D_t(|W_t|^2-d)]$, which $\xi_t$ removes. The errors are $r_{\rm foc}\le2/n$ by \ref{APc} and the read errors: of both forms of $u$ at $a=x$, and of the second form at the columns of $A_t$, whose sum is the trace term.
+
+The increment has $\E_{t-1}\exp(|\xi_t(v)|/\alpha_\xi)\le2$ with $\alpha_\xi=6(1+9.9)\eta D_{\max}F_{\max}^{1/2}+16\eta D_{\max}d$, by \cite[Fact~11]{LG23}, the depth of a gated round, and $\E e^{s|W|^2}=(1-2s)^{-d/2}$. Let $\mathcal G_X$ be the event that for some $T\le n+1$ the sum of $\xi_t(v)-\E_{t-1}\xi_t(v)$ over the gated rounds $2\le t<T$ reaches $N_X=66\,\alpha_\xi(n\ln(n(n+1)))^{1/2}$. By \cite[Lemma~13]{LG23} at $\delta=1/(n(n+1))$ for each $T$, $\Prob(\mathcal G_X)\le1/n$.
+
+\emph{Step 2: the quadratic part.} On a gated round with $|W_t|^2\le4dL_P$ and $\ip{W_t,x}^2\le4L_P|x|^2$, the three terms of $B_t(v)$ are at most $(2+\frac58+\frac12)\eta^2D_{\max}^2dL_P$, using $\lambda|\ip{W_t,x}|\le1$, which \ref{AR5} gives at the gated depth. Each of the two conditions fails with probability at most $n^{-2}/2$ given the past, so the event $\mathcal G_B$ that $B_t(v)\ge31d\eta^2D_{\max}^2L_P$ at some gated round has $\Prob(\mathcal G_B)\le1/n$.
+
+\emph{Step 3: the trace.} The step multiplies the precision by $I+X_t$ in whitened coordinates, $S_{t+1}=(I+X_t)^{1/2}S_t$, and $\det(I+X_t)=(1-c_t)^{d-1}(1-c_t+c_t|W_t|^2)$. With $x\le\ln(1+x)+x^2$ for $|x|\le\frac12$ at the eigenvalues $-c_t$ and $c_t(|W_t|^2-1)$,
+\[
+ c_t(|W_t|^2-d)\le\ln\det(I+X_t)+c_t^2\bigl((|W_t|^2-1)^2+d-1\bigr).
+\]
+The log determinants telescope to $\ln\det P_{T}-\ln\det P_2\le d\ln(\tr P_T/d)-d\ln d$, by the inequality of the arithmetic and geometric means and $\det P_2=d^d$, and this is at most $dL_P$ when $\tr P_T\le\Sigma_{\max}^{-1}\le c_P$ (K2). On $\mathcal E_W$ each square term is at most $(\eta\lambda D_{\max}/8)^2\,17(dL_P)^2$. Since $2\eta D_t(|W_t|^2-d)=\frac{16}\lambda c_t(|W_t|^2-d)$, on $\mathcal S\cap\mathcal E_W$, for every $T\le n+1$,
+\[
+ \sum_{t<T}2\eta D_t(|W_t|^2-d)\le\frac{16}\lambda\Bigl(dL_P+17n\Bigl(\frac{\eta\lambda D_{\max}}8\Bigr)^2(dL_P)^2\Bigr).
+\]
+
+\emph{Step 4: the induction.} Off the four events, item 2 of Theorem~\ref{thm:mod} holds at every $T\le n+1$, by strong induction on $T$. Assume it at every $t<T$. Since $F_s\ge\inf\varphi$ and $\eta n(\varphi(v)-\inf\varphi)\le9.9F_{\max}$, it gives $\|\mu_t-v\|_t^2<2(1+9.9)F_{\max}$, so every round $2\le t<T$ is gated. Summing the expansion over $t<T$, with Step~1 and $\mathcal G_X^c$ for $\sum\xi_t$, Step~3 for the trace part, Step~2 and $\mathcal G_B^c$ for $\sum B_t$, the start $\Phi_1(v)=\frac d2|v|^2\le\frac{d^2}2$ and the first round $F_1-\varphi(v)\le d^{1/2}+1$,
+\begin{multline*}
+ \Phi_T(v)+\eta\sum_{s<T}\bigl(F_s-\varphi(v)\bigr)\le\frac{d^2}2+N_X+6\eta+\eta(d^{1/2}+1)\\
+ +\frac{16}\lambda\Bigl(dL_P+17n\Bigl(\frac{\eta\lambda D_{\max}}8\Bigr)^2(dL_P)^2\Bigr)+31nd\eta^2D_{\max}^2L_P.
+\end{multline*}
+With the bounds on $\eta D_{\max}$ and $\lambda$ above, each term is a constant times $F_{\max}$ (for instance $\frac{16dL_P}\lambda=\frac{16}{c_\lambda C_F^{1/2}}F_{\max}$), and \ref{AR7} bounds the sum by $\frac12F_{\max}<F_{\max}$.
+
+\subsection{Stability}
+
+The proof of Theorem~\ref{thm:mod} discards the complement of $\mathcal S$, which is bounded as follows.
+
+\begin{lemma}[{Stability; \cite[Lemma~5]{LG23}}]\label{lem:stab}
+$\Prob(\mathcal S^c)\le3/n$.
+\end{lemma}
+
+\begin{proof}
+Round $1$ is stable, since $P_1=dI$. Off three events of probability at most $1/n$ each, the rounds up to a stable round $t\le n$ being stable, round $t+1$ is stable.
+
+\emph{The level.} $|F_{t+1}-F_t|\le|\mu_{t+1}-\mu_t|+d^{1/2}\|A_{t+1}-A_t\|\le3$ on every path: $|\mu_{t+1}-\mu_t|\le2^{1/2}d^{-1/2}\eta D_{\max}W_{\max}\le1$ by \ref{AR4}, and $\|(I+X_t)^{-1/2}-I\|\le3|c_t|(1+|W_t|^2)$. Since $Y_t-F_t$ is sub-Gaussian with proxy $3$, $|F_t-Y_t|<(6L_P)^{1/2}$ except with probability $2e^{-L_P}\le n^{-2}$ given the past. So $|F_{t+1}-Y_t|\le3+(6L_P)^{1/2}\le D_{\max}/2$ by \ref{AR2}, \ref{AR3}, and the union over $t$ costs $1/n$.
+
+\emph{The trace.} $\tr P_{t+1}-\tr P_t=\bar\eta\tr H_t$ has mean at most $\bar\eta(\lambda d(\Sigma_{\max}^{-1})^{1/2}+1/n)$ on a stable round: $\ip{e,\bar H_te}\le(2/\pi)^{1/2}\|S_t\|\le(\Sigma_{\max}^{-1})^{1/2}$ for a unit $e$, and the read error of \cite[Lemma~6(b)]{LG23} is bounded by \ref{APb}. The trace stopped at the first unstable round is nonnegative, and Markov's inequality at $\Sigma_{\max}^{-1}$ bounds the probability that a stable round $t<n+1$ is followed by $\tr P_{t+1}>\Sigma_{\max}^{-1}$ by $(d^2+n\bar\eta(\lambda d(\Sigma_{\max}^{-1})^{1/2}+1/n))/\Sigma_{\max}^{-1}\le1/n$.
+
+\emph{The covariance.} For $x\ne0$, $|S_{t+1}x|^2=|S_tx|^2(1+y_t(x))$ with $y_t(x)=c_t(\ip{W_t,S_tx/|S_tx|}^2-1)$, and $|y_t(x)|\le\bar y\le\frac14$. If $n\le3dL_P$, then $n\bar y\le\frac15$ by \ref{AR6} and $c_\eta\le\frac14$, and $|S_1x|^2\le e^{1/4}|S_Tx|^2$ for every $x$ and $T\le n+1$, on every path. If $n\ge3dL_P$: on a stable round $\E_{t-1}y_t(x)\ge-\bar\eta\lambda/(dn)$, by \cite[Lemma~6(b)]{LG23} at $a=S_tx/|S_tx|$ and $\bar H_t\succeq0$, and $\E_{t-1}\exp(|y_t(x)|/(5\bar\eta\lambda D_{\max}))\le2$. Let $\mathcal C$ be a $1/c_P$-net of the unit ball, $|\mathcal C|\le(2c_P+1)^d$ \cite[Corollary~4.2.13]{Ver18}. \cite[Lemma~13]{LG23} at the level $e^{-3dL_P}$, for the sums of $-y_r(x)$ over the stable rounds $r<T$, for each $T\le n+1$, and for the sums of $|y_r(x)|$, at each $x\in\mathcal C$, is a union of $|\mathcal C|(n+2)$ events of total probability at most $1/n$. Off it,
+\[
+ \sum_{r<T}\bigl(y_r(x)-\E_{r-1}y_r(x)\bigr)\ge-\varepsilon_B,\qquad\sum_{r\le n}|y_r(x)|\le0.97\,n\bar\eta\lambda D_{\max}+\varepsilon_B,
+\]
+using $\E|g^2-1|=4(2\pi e)^{-1/2}\le0.97$ for $g\sim N(0,1)$. With $\ln(1+y)\ge y-y^2$ for $|y|\le\frac14$ and $y_r^2\le\bar y|y_r|$, this gives $|S_1x|^2\le e^{\varepsilon_2}|S_Tx|^2\le e^{1/5}|S_Tx|^2$ by (K3), for $x\in\mathcal C$. In both regimes $|S_{T}x|^2\ge\frac{16}{25}d|x|^2$ at the points of $\mathcal C$, since $|S_1x|^2=d|x|^2$. For a unit $u$ and $x\in\mathcal C$ with $|u-x|\le1/c_P$, $|x|\ge\frac{15}{16}$ and $\|S_T\|\le(\tr P_T)^{1/2}\le(\Sigma_{\max}^{-1})^{1/2}$, so $|S_Tu|\ge\frac45d^{1/2}\frac{15}{16}-(\Sigma_{\max}^{-1})^{1/2}/c_P\ge\frac34d^{1/2}-\frac1{20000}$ by (K2). Hence $d|u|^2\le2|S_Tu|^2$, that is $\Sigma_T\preceq(2/d)I$.
+This is \decl{BcoDim.Oct30.Anchor.Blk.measure_not_stabRun_le} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod}]
+Off $\mathcal S^c\cup\mathcal E_W^c\cup\mathcal G_X\cup\mathcal G_B$, of probability at most $6/n$ by Lemma~\ref{lem:stab}, the $\chi^2$ tail and Steps~1 and~2, item 1 is $\mathcal S$ and item 2 is Step~4.
+This is \decl{BcoDim.Oct30.Anchor.theoremMODN} in the formalization.
+\end{proof}

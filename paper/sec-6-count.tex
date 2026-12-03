@@ -1,0 +1,136 @@
+\section{The accelerated method with a polar peel}\label{sec:count}
+
+This section runs Nesterov's accelerated method \cite[method~(3)--(5)]{Nes83} on the free energy $\Phi$ of Section~\ref{sec:stage}, with the gradient estimated by the stages of Lemma~\ref{lem:stage}. The error of a stage is small in two senses only: on a far body $\Kout$ in the dual norm, and on a subspace fixed before the stage. The part of the estimate off the span of the earlier steps is therefore peeled on the polar of the far body, with a threshold oracle that finds points of $\Kout$ in a direction. Accelerated methods with inexact gradients are studied by Devolder, Glineur and Nesterov \cite[Definition~1 and Section~5]{DGN14}, and with a gradient error measured on the feasible set by d'Aspremont \cite[condition (2.3) and Theorem~2.2]{dAs08}. The count of the oracle calls is a Pythagorean count of the peeled parts; its form, a number of calls of order $(D/R)^2$ whatever the dimension, is that of Maurey's empirical method \cite[Lemme~2]{Pis81}.
+
+\subsection{Setting}
+
+Throughout the section the parameters are in the regime (Definition~\ref{def:regime}), $F$, $F_\star$, $\hat F$, $\Phi$ and $m$ are as in Section~\ref{sec:stage}, $\gamma_a=\gamma/2$, $\tau_0=G/40$, $\tau_1=3G/80$, $b_S=0.001$, $b_F=0.0085$, $N_{\rm tot}=K+\lceil391000(D/R)^2\rceil$, and $\delta_L\ge0$. The hypotheses are the following; \ref{F1} to \ref{F4} are the \emph{frame} of the octave.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F1} \emph{Loss.} $F$ is convex and $\frac52C_Ld^{-1/2}$-Lipschitz, and $F_\star\le\inf F$.
+\item\label{F2} \emph{Comparator.} A point $v$ with $|v|\le D$ and $\hat F(v)\le F_\star+G/40$; so $\Phi(v)\le F_\star+0.045\,G$.
+\item\label{F3} \emph{Start.} A point $x_0$ with $|x_0-v|\le(1+\sqrt2)D$ and $\hat F(x_0)\le F_\star+1.025\,G$, so $\Phi(x_0)\le F_\star+1.045\,G$, and a direction $x'_0$; put $S_1=\operatorname{span}(x_0,x'_0)$.
+\item\label{F4} \emph{Far body.} $F$, $F_\star$ and a convex set $\Kout\ni v$ form a stage frame (Section~\ref{sec:stage}).
+\item\label{F5} \emph{Threshold oracle.} A learner from a direction $g$ to either a point $p$ or a stop. On every path a returned point has $|p|\le2D$ and $\ip{g,p}>\tau_1-\tau_0/8$. Its answer is \emph{good} if a returned point lies in $\Kout$ and a stop comes with $\ip{g,v}\le\tau_1$; under every noise sequence, at every direction orthogonal to $x_0$ and $x'_0$, its answer is good with probability at least $1-\delta_L$.
+\end{enumerate}
+The run reads $F$ through its free energy, with the following properties, which Lemma~\ref{lem:smooth-phi} gives in the regime.
+\begin{enumerate}[label=(C\arabic*)]
+\item\label{C1} \emph{Free energy.} $\Phi$ is convex and differentiable with $\nabla\Phi=-m/\gamma$ and $\Phi(y+\delta)\le\Phi(y)+\ip{\nabla\Phi(y),\delta}+|\delta|^2/(2\gamma)$; $\Phi\ge F_\star$; $\hat F(y+m(y))\le\Phi(y)\le\hat F(y)+G/50$; and $|m(y)|^2\le R^2/(2C_0)+4\gamma(\Phi(y)-F_\star)$.
+\end{enumerate}
+
+Theorems~\ref{thm:count} and~\ref{thm:octf} analyse the following run, which is the octave of the run of Section~\ref{sec:proof} and the inner octave of the leaders of Section~\ref{sec:oracles}.
+
+\begin{algorithm}[Polar-peeled accelerated method]\label{alg:agd}
+Weights: $A_0=0$, $a_1=A_1=\gamma_a$, $a_{k+1}=\frac12(\gamma_a+(\gamma_a^2+4\gamma_aA_k)^{1/2})$, $A_{k+1}=A_k+a_{k+1}$; so $a_k^2=\gamma_aA_k$ and $\gamma_ak^2/4\le A_k\le\gamma_ak^2$. Start: $z_0=x_0$ and the subspace $S_1$. For $k=1,\dots,K$:
+\begin{enumerate}
+\item $y_k=\frac{A_{k-1}}{A_k}x_{k-1}+\frac{a_k}{A_k}z_{k-1}$.
+\item A stage at $y_k$ returns $\bar x_k$; $\hat g_k=-\bar x_k/\gamma$. Abort if $|\bar x_k|>12R$.
+\item \emph{The peel} of $\theta_k=-\Pi_{S_k^\perp}\hat g_k$ in $S_k^\perp$. Start from $x^{(0)}=\theta_k$ and an empty list. At step $j$: if $D|x^{(j)}|\le\tau_0/8$, stop; abort if the run has made $N_{\rm tot}$ calls; otherwise call the oracle along $x^{(j)}$; if it returns a point $p$, list it and let $x^{(j+1)}$ be the projection of $\theta_k$ on $C^{(j+1)}=\{x\in S_k^\perp:\ip{x,p'}\le\tau_0\text{ for every listed }p'\}$; if it stops, stop. With $x^{(J)}$ the last point, $r_k=-x^{(J)}$, $v_k=-(\theta_k-x^{(J)})$ and $g_k=\Pi_{S_k}\hat g_k+v_k=\hat g_k-r_k$.
+\item $x_k=y_k-\gamma_ag_k$, $z_k=z_{k-1}-a_kg_k$, $S_{k+1}=S_k\oplus\R v_k$. Abort if $|x_k-x_{k-1}|>3\sqrt2R$.
+\end{enumerate}
+An abort stops the run, which then returns its last point with no further play. If no abort fired, the final stage of Lemma~\ref{lem:final} runs from $c=x_K$ with $\lambda=G/(100R^2)$, $\rho=60D$, $T_{\rm f}=\lceil100C_0\kappa^2R^2d/G^2\rceil$ pairs and the step $R/(\kappa(dT_{\rm f})^{1/2})$, and the run returns its output $\bar z_{\rm fin}$.
+\end{algorithm}
+
+Theorem~\ref{thm:octf} rests on the following count of the steps and the oracle calls of Algorithm~\ref{alg:agd}. Write $E_0=\Phi(x_0)-F_\star$, $E_k=\Phi(x_k)-F_\star+|x_k-x_{k-1}|^2/(2\gamma_a)$, $P_k=A_k(\Phi(x_k)-\Phi(v))+\frac12|z_k-v|^2$, and $\vartheta_k=\hat g_k-\nabla\Phi(y_k)$. A stage $k$ is \emph{good} if $|\ip{\vartheta_k,p}|\le b_FG$ for every $p\in\Kout$, $D|\Pi_{S_k}\vartheta_k|\le b_SG$ and $|\bar x_k|\le12R$.
+
+\begin{theorem}[The count]\label{thm:count}
+Assume \ref{F1} to \ref{F4} and \ref{C1}, and consider a run of Algorithm~\ref{alg:agd} up to stage $K$ in which every stage is good and every oracle answer is good. Then no abort fires, and for every $k\le K$:
+\begin{enumerate}
+\item $E_k+\frac{\gamma_a}4\sum_{j\le k}|g_j|^2\le E_0+k\cdot0.0020703\,\frac RDG\le1.071\,G$, $\Phi(y_k)-F_\star\le2.142\,G$ and $|x_k-x_{k-1}|\le1.035\,R$;
+\item $P_k\le\frac12|x_0-v|^2+A_k\bigl(k\cdot0.0010354\,\frac RD+0.05196\bigr)G\le7.83\,D^2$, and $|x_k-v|\le4.75\,D$;
+\item $\sum_{j\le k}|g_j|^2\le8.568\,G^2/R^2$, and the oracle calls through stage $k$ number at most $k+389939.2\,(D/R)^2<N_{\rm tot}$;
+\item $\Phi(x_K)-F_\star\le0.2919\,G$.
+\end{enumerate}
+On every path, while no abort has fired, $|v-y_k|\le55\,D$ and $|v-x_k|\le55\,D$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1, identities.} By induction $x_0,z_0\in S_1$ and $g_j\in S_{j+1}$, so $x_{k-1},x_{k-2},z_{k-1},y_k\in S_k$ and $\dim S_k\le k+1\le K+1$. Write $\delta_k=g_k-\nabla\Phi(y_k)=\vartheta_k-r_k$ and $\beta_{k+1}=(a_k-\gamma_a)/a_{k+1}\in[0,1)$.
+\begin{enumerate}[label=(\arabic*)]
+\item $y_{k+1}-x_k=\beta_{k+1}(x_k-x_{k-1})$. Indeed $z_{k-1}-y_k=\frac{A_{k-1}}{a_k}(y_k-x_{k-1})$, $g_k=(y_k-x_k)/\gamma_a$ and $\gamma_aA_{k-1}=a_k^2-\gamma_aa_k$ give $z_k-x_k=\frac{a_k-\gamma_a}{\gamma_a}(x_k-x_{k-1})$, and $y_{k+1}-x_k=\frac{a_{k+1}}{A_{k+1}}(z_k-x_k)$ with $a_{k+1}^2=\gamma_aA_{k+1}$.
+\item By $\frac1\gamma$-smoothness at the step $\gamma_a=\gamma/2$, $\Phi(x_k)-\Phi(y_k)\le-\frac{3\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}$.
+\item With $E_0=\Phi(x_0)-F_\star$ and $E_k=\Phi(x_k)-F_\star+\frac1{2\gamma_a}|x_k-x_{k-1}|^2$, convexity, the expansion of $|x_k-x_{k-1}|^2$, (2) and (1) give
+\[
+ E_k-E_{k-1}\le-\frac{\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}-\beta_k\ip{\delta_k,x_{k-1}-x_{k-2}}-\frac{1-\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2,
+\]
+for $k=1$ without the last two terms.
+\item $\Phi(y_k)-F_\star\le2E_{k-1}$, by smoothness at $x_{k-1}$, Young's inequality, \ref{C1} and $\frac1\gamma|y_k-x_{k-1}|^2=\frac{\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2$.
+\item With $P_0=\frac12|x_0-v|^2$ and $P_k=A_k(\Phi(x_k)-\Phi(v))+\frac12|z_k-v|^2$, using $a_k(v-z_{k-1})=a_k(v-y_k)+A_{k-1}(x_{k-1}-y_k)$, convexity twice, $A_k$ times (2) and $a_k^2=\gamma_aA_k$,
+\[
+ P_k-P_{k-1}\le A_k\gamma_a\ip{\delta_k,g_k}+a_k\ip{\delta_k,v-z_{k-1}}-\frac{A_k\gamma_a}4|g_k|^2.
+\]
+\end{enumerate}
+
+\emph{Step 2, the peel}, at a good stage whose oracle answers are good.
+(a) \emph{Count.} The sets $C^{(j)}$ decrease, so $|\theta_k-x^{(j+1)}|^2\ge|\theta_k-x^{(j)}|^2+|x^{(j+1)}-x^{(j)}|^2$. A listed $p$ has $\ip{x^{(j)},p}>\tau_1-\tau_0/8$, $\ip{x^{(j+1)},p}\le\tau_0$ and $|p|\le2D$, so $|x^{(j+1)}-x^{(j)}|>3\tau_0/(16D)$. The listed points of the stage number at most $(16D/(3\tau_0))^2|v_k|^2$, and its calls at most one more; and $|v_k|\le|g_k|$.
+(b) \emph{Residual.} $r_k\in S_k^\perp$. At the stop, either $D|x^{(J)}|\le\tau_0/8$, or the oracle certified $\ip{x^{(J)},v}\le\tau_1$; in both cases $-\ip{r_k,v}=\ip{x^{(J)},v}\le\tau_1$.
+(c) \emph{Sign.} For every listed $p$, which lies in $\Kout$, $\ip{p,-\Pi_{S_k^\perp}\vartheta_k}\le0.0085\,G+2D|\Pi_{S_k}\vartheta_k|\le0.0105\,G\le\tau_0$. So $-\Pi_{S_k^\perp}\vartheta_k\in C^{(J)}$, and the variational inequality of the projection at $x^{(J)}$ reads $\ip{\Pi_{S_k^\perp}\vartheta_k-r_k,v_k}\le0$. The same holds at every intermediate $x^{(j)}$.
+
+\emph{Step 3, induction.} Claim, for $k=0,\dots,K$: no abort through stage $k$, the middle bounds of items 1 and 2, and $|x_k-v|\le4.75\,D$. At $k=0$, $E_0\le1.045\,G$, $P_0=\frac12|x_0-v|^2\le2.9143\,D^2$ and $|x_0-v|\le(1+\sqrt2)D$. Assume the claim at $k-1$. We use $KR/D\le8\sqrt2+1\le12.31376$, so that $k\cdot0.0020703\,R/D\le0.0255$, $E_{k-1}\le1.071\,G$, and $A_k\le\gamma_aK^2\le75.82\,D^2/G$. By (4), $\Phi(y_k)-F_\star\le2E_{k-1}\le2.142\,G$.
+
+\emph{The errors.} By Step 2 (c) the part of $\ip{\delta_k,g_k}$ off $S_k$ is nonpositive; with $|\nabla\Phi(y_k)|\le(\frac2\gamma(\Phi(y_k)-F_\star))^{1/2}$ and $|\Pi_{S_k}\vartheta_k|\le b_SG/D$,
+\[
+ \gamma_a\ip{\delta_k,g_k}\le\gamma_a|\Pi_{S_k}\vartheta_k|\bigl(|\nabla\Phi(y_k)|+|\Pi_{S_k}\vartheta_k|\bigr)\le0.0010354\,\frac RDG,
+\]
+and, as $x_{k-1}-x_{k-2}\in S_k$ with $|x_{k-1}-x_{k-2}|\le(2\gamma_aE_{k-1})^{1/2}$, $-\beta_k\ip{\delta_k,x_{k-1}-x_{k-2}}\le0.0010349\,\frac RDG$.
+
+\emph{The energy.} By (3), $E_k+\frac{\gamma_a}4\sum_{j\le k}|g_j|^2\le E_0+k\cdot0.0020703\,\frac RDG\le1.071\,G$. So $|x_k-x_{k-1}|\le(2\gamma_aE_k)^{1/2}\le1.035\,R<3\sqrt2R$, and $|\bar x_k|\le12R$ as the stage is good: the aborts of steps 2 and 4 do not fire.
+
+\emph{The calls.} By Step 2 (a) and the energy, $\sum_{j\le k}|v_j|^2\le\sum_{j\le k}|g_j|^2\le4\cdot1.071\,G/\gamma_a\le8.568\,G^2/R^2$, so the calls through stage $k$ number at most $k+(640D/(3G))^2\cdot8.568\,G^2/R^2\le k+389939.2\,(D/R)^2<N_{\rm tot}$, and the abort of step 3 does not fire.
+
+\emph{The potential.} $\frac12|z_{k-1}-v|^2=P_{k-1}+A_{k-1}(\Phi(v)-\Phi(x_{k-1}))\le P_{k-1}+0.045\,A_{k-1}G$, so $|z_{k-1}-v|\le(2\cdot7.83+2\cdot0.045\cdot75.82)^{1/2}D\le4.75\,D$ and $|z_{k-1}|\le5.96\,D$. Since $z_{k-1}\in S_k$, $v\in\Kout$, and by Step 2 (b),
+\begin{align*}
+ a_k\ip{\delta_k,v-z_{k-1}}&=a_k\bigl(-\ip{r_k,v}+\ip{\vartheta_k,v}-\ip{\Pi_{S_k}\vartheta_k,z_{k-1}}\bigr)\\
+ &\le a_kG(0.0375+0.0085+0.00596)\le0.05196\,a_kG.
+\end{align*}
+Summing (5) without its last term, with $\sum_{j\le k}a_j=A_k$, gives the middle bound of item 2, and $P_k\le2.9143\,D^2+(0.05196+12.31376\cdot0.0010354)\cdot75.82\,D^2\le7.83\,D^2$. In the same way $|z_k-v|\le4.75\,D$, and $x_k=(A_{k-1}x_{k-1}+a_kz_k)/A_k$ lies in the convex hull of $z_1,\dots,z_k$, which closes the induction; item 3 is the count above at $k$.
+
+\emph{Step 4, the output.} $A_K\ge\gamma_aK^2/4\ge16D^2/G$, so $\Phi(x_K)-\Phi(v)\le P_K/A_K\le(2.9143/16+0.06471)G$ and, as $\Phi(v)\le F_\star+0.045\,G$ by \ref{F2}, $\Phi(x_K)-F_\star\le0.2919\,G$.
+
+\emph{Step 5, every path.} While no abort has fired, $|x_j-x_{j-1}|\le3\sqrt2R$, so $|x_{k-1}-x_0|\le3\sqrt2(k-1)R$, and by (1) $|y_k-x_{k-1}|\le|x_{k-1}-x_{k-2}|$; hence $|y_k-x_0|\le3\sqrt2KR\le48D+4.25R$, and $|v-y_k|\le(1+\sqrt2)D+48D+4.25R\le55\,D$; the same holds for $x_k$.
+The induction of Step 3 runs inside \decl{BcoDim.Oct30.Count.runM_goodN} in the formalization.
+\end{proof}
+
+\subsection{One octave in a frame}
+
+The octave is Algorithm~\ref{alg:agd} with the stage of Algorithm~\ref{alg:stage}. In the applications $F(y)=\psi(m+Ly)$ for a loss $\psi$ read through a frame $(m,L)$ (Section~\ref{sec:extension}), so that a play at $y$ is a play of $\psi$ at $m+Ly$. Let $\cH$ be the event that the run reaches stage $K$ with no abort and with the bounds of items 1 and 2 of Theorem~\ref{thm:count} at every stage, and let $\bar z$ be the output of the octave.
+
+\begin{theorem}[One octave]\label{thm:octf}
+Assume \ref{F1} to \ref{F5} and \ref{C1}, and let the stage be that of Lemma~\ref{lem:stage}, the oracle that of \ref{F5}, with an expected bill at most $c_o$ at every direction under every noise sequence. Put $\mu=\min\bigl(1,(R/D)^2/32+N_{\rm tot}\delta_L\bigr)$ and $N_{\rm st}=16M(\lceil T\rceil+B_0)$. Under every noise sequence:
+\begin{enumerate}
+\item $\Prob(\cH^c)\le(R/D)^2/32+N_{\rm tot}\delta_L$;
+\item on $\cH$, $|x_K-v|\le4.75\,D$;
+\item $\E\bigl[\mathbf1_\cH\bigl(F(\bar z)-F_\star+\frac\lambda2|\bar z-x_K|^2\bigr)\bigr]\le0.34\,G\,\Prob(\cH)$, with $\lambda=G/(100R^2)$;
+\item the run makes at most $N_{\rm tot}$ oracle calls;
+\item the expected bill of the octave is at most
+\[
+ KN_{\rm st}G\bigl(5+(1+908(D/R)^2)\mu\bigr)+N_{\rm tot}c_o+GT_{\rm f}\bigl(0.64+(0.07+91(D/R)^2)\mu\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \ref{F4}, Lemma~\ref{lem:stage} applies with the failure probability $p_{\rm st}=(R/D)^2/(32K)$, the stage being fixed before the loss. While the bounds of Theorem~\ref{thm:count} hold, the centre of the next stage has $\Phi(y_k)-F_\star\le2.142\,G\le4G$, and it and the span $S_k$, of dimension at most $K+1$, are fixed before the stage's plays; each oracle direction lies in $S_k^\perp\subseteq S_1^\perp$ and is fixed before the call. So the stage is good except with probability $p_{\rm st}$ and the answer is good except with probability $\delta_L$, given the past; along the run, at most $K$ stages and $N_{\rm tot}$ calls give item 1, and Theorem~\ref{thm:count} gives items 2 and 4.
+
+For item 3, on $\cH$ the final stage runs from $c=x_K$. Put $w=x_K+m(x_K)$: by \ref{C1} and Theorem~\ref{thm:count}, $|m(x_K)|^2\le R^2/50+4\cdot0.2919\,R^2\le1.188\,R^2$, so $w\in B(c,60D)$, and $F_c(w)-F_\star\le\Phi(x_K)-F_\star+\frac\lambda2|m(x_K)|^2\le0.2978\,G$. The parameters of the final stage give $\frac{1.188R^2}{2\eta T_{\rm f}}+\frac{\eta V}2\le0.0183\,G$, since $V\le0.6375\,\kappa^2d$ by $432C_L^2\le d$ and $\kappa\ge1$, and $T_{\rm f}\ge100C_0\kappa^2R^2d/G^2$ with $C_0\ge25$. Lemma~\ref{lem:final} and $F\le\hat F$ (Jensen's inequality) give $\E[F(\bar z)-F_\star+\frac\lambda2|\bar z-x_K|^2\mid\text{past}]\le0.2978\,G+0.0183\,G\le0.34\,G$ on $\cH$.
+
+For item 5, Lemma~\ref{lem:stage} bounds the bill of a stage at $y$ by $N_{\rm st}$ times $\hat F(y+w)-F_\star+\frac3{10}|w|^2/\gamma+G/(3C_0)$. At $w=m(y)$, with \ref{C1}, this is at most $2.2(\Phi(y)-F_\star)+0.02\,G\le5G$ when $\Phi(y)-F_\star\le2.142\,G$; at $w=v-y$, with $|v-y|\le55\,D$ (Theorem~\ref{thm:count}), it is at most $G(1+908(D/R)^2)$ on every path. A stage whose centre is not under the bounds of Theorem~\ref{thm:count} comes after a failed stage or answer, of probability at most $\mu$. The final stage is billed by Lemma~\ref{lem:final}: at $w=x_K+m(x_K)$ on $\cH$, at most $0.64\,GT_{\rm f}$; at $w=v$, with $|x_K-v|\le55\,D$ on every path that reaches it, at most $GT_{\rm f}(0.07+91(D/R)^2)$.
+This is \decl{BcoDim.Oct30.Count.octFN} in the formalization.
+\end{proof}
+
+Case~S of Lemma~\ref{lem:fa-leader} runs octaves at the comparator $0$, where \ref{F2} may fail. The following form of Theorem~\ref{thm:octf} bills them from the start in place of the comparator.
+
+\begin{corollary}[An octave without a comparator]\label{cor:octfree}
+Assume \ref{F1}, \ref{F4} with $v=0$, and \ref{C1}; in place of \ref{F2} and \ref{F3}, let $x_0$ be a point with $\hat F(x_0)\le F_\star+1.2\,G$ and $x'_0$ a direction; and let the oracle satisfy \ref{F5} at $v=0$. Let the stage, the oracle, $c_o$, $\mu$ and $N_{\rm st}$ be as in Theorem~\ref{thm:octf}. Under every noise sequence:
+\begin{enumerate}
+\item except with probability at most $\mu$, the run aborts or reaches stage $K$ with $E_K+\frac{\gamma_a}4\sum_{j\le K}|g_j|^2\le E_0+K\cdot0.0022809\,\frac RDG$;
+\item the run makes at most $N_{\rm tot}$ oracle calls;
+\item the expected bill of the octave is at most
+\[
+ KN_{\rm st}G\bigl(6+(1.22+843(D/R)^2)\mu\bigr)+N_{\rm tot}c_o+GT_{\rm f}\bigl(2.8+(2.42+82(D/R)^2)\mu\bigr).
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \ref{C1}, $\Phi(x_0)-F_\star\le\hat F(x_0)-F_\star+G/50\le1.22\,G$. The energy inequality of Step~3 of the proof of Theorem~\ref{thm:count} uses the start, the stages and the oracle, and not the comparator: by the sign lemma the peeled part does not enter the energy. Run at the energy $1.3\,G$, with $\sqrt{1.3}\le1.1402$ in place of $\sqrt{1.071}$, one good step raises $E_k$ by at most $-\frac{\gamma_a}4|g_k|^2+0.0022809\,\frac RDG$; the $K$ steps add at most $0.0281\,G$, so along a good run $E_k\le1.3\,G$, $\Phi(y_k)-F_\star\le2.6\,G$ and $|x_k-x_{k-1}|\le1.1402\,R$. The failures are counted as in item~1 of Theorem~\ref{thm:octf}, which gives item~1, and the cap on the calls gives item~2. On every path a live run moves at most $3\sqrt2R$ per stage, and $KR\le(8\sqrt2+1)D$, so the centre $y_k$ of a live stage $k\le K$ lies within $3\sqrt2kR\le3\sqrt2KR\le(48+3\sqrt2)D\le53\,D$ of $x_0$, and the last iterate within $52.25\,D$. Lemma~\ref{lem:stage} bills a stage at $y$ by $N_{\rm st}$ times $\hat F(y+w)-F_\star+\frac3{10}|w|^2/\gamma+G/(3C_0)$, with $\gamma=R^2/G$. At $w=m(y)$ on a good run, with \ref{C1}, this is at most $2.2\cdot2.6\,G+0.02\,G\le6\,G$; at $w=x_0-y$, with $|w|\le53\,D$, it is at most $1.2\,G+0.3\cdot53^2(D/R)^2G+G/75\le G(1.22+843(D/R)^2)$ on every path, and such a stage comes after a failure, of probability at most $\mu$. Lemma~\ref{lem:final} bills the final stage at most $2.8\,GT_{\rm f}$ at the end of a good run, at $w=x_K+m(x_K)$, and at most $GT_{\rm f}(2.42+82(D/R)^2)$ at $w=x_0$ from a last iterate within $52.25\,D$ of $x_0$. This is \decl{BcoDim.Oct30.Count.octFreeN} in the formalization.
+\end{proof}

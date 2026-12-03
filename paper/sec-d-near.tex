@@ -1,0 +1,54 @@
+\section{The near learner: proof of Theorem~\ref{thm:near}}\label{app:near}
+
+The near stage ignores its centre. It runs projected stochastic gradient descent on the Gaussian smoothing $h(y)=\E\,e(y+\sigma W)$, $W\sim N(0,I_d)$, of the radial extension, with a symmetric two-point estimate after Nesterov and Spokoiny \cite[eq.~(30)]{NS17}, whose two points are each read $m$ times since the reads are noisy, and returns the mean iterate. Fix $d\ge1$, $0<G\le1$, and put
+\[
+ \sigma=\frac G{80\sqrt d},\qquad m=\Bigl\lceil\frac{512}{G^2}\Bigr\rceil,\qquad N=\Bigl\lceil\Bigl(\frac{320\,d}G\Bigr)^2\Bigr\rceil,\qquad\eta=\frac1{5d\sqrt N}.
+\]
+Theorem~\ref{thm:near} is proved for the following stage.
+
+\begin{algorithm}[Near stage]\label{alg:near}
+Start at $y_0=0$. At iteration $k=0,\dots,N-1$, draw $W_k\sim N(0,I_d)$ independent of the past, read $e$ (Section~\ref{sec:octave}) $m$ times at $y_k+\sigma W_k$ and $m$ times at $y_k-\sigma W_k$, let $\bar Z^\pm_k$ be the two means, and put
+\[
+ g_k=\frac{\bar Z^+_k-\bar Z^-_k}{2\sigma}\,W_k,\qquad y_{k+1}=P(y_k-\eta g_k).
+\]
+Return $\bar y=\frac1N\sum_{k<N}y_k$.
+\end{algorithm}
+
+Let $\epsilon=\frac52\sigma\sqrt d=G/32$.
+The proof of Lemma~\ref{lem:near-step} uses the following properties of the smoothing.
+
+\begin{lemma}[Smoothing]\label{lem:near-smooth}
+The function $h$ is convex and $\frac52$-Lipschitz, $e\le h\le e+\epsilon$, and $\nabla h(y)=\E\bigl[\frac{e(y+\sigma W)-e(y-\sigma W)}{2\sigma}W\bigr]$, so that $h(y)-h(x)\le\ip{\nabla h(y),y-x}$ for all $x,y$. Moreover $\E|W|^2=d$ and $\E|W|^4=d^2+2d$.
+\end{lemma}
+
+\begin{proof}
+Convexity and the Lipschitz bound pass to the mean of the translates of $e$, a convex $\frac52$-Lipschitz function (Lemma~\ref{lem:ext}). Jensen gives $e(y)\le h(y)$, and $h(y)-e(y)\le\frac52\sigma\E|W|\le\frac52\sigma\sqrt d$. The derivative of $h$ along a line is $\E[e(y+\sigma W)\ip{W,v}]/\sigma$ by Gaussian integration by parts (Stein's identity) and Rademacher's theorem, and the symmetry $W\mapsto-W$ gives the two-point form. The moments are those of a standard Gaussian vector.
+This is \decl{BcoDim.Oct30.smooth_sub_ge} in the formalization.
+\end{proof}
+
+The proof of Theorem~\ref{thm:near} sums the following bound on one iteration.
+
+\begin{lemma}[One iteration]\label{lem:near-step}
+Let $\Phi_k=|y_k-x^\circ|^2+\eta k\bigl(h(\bar y_k)-h(x^\circ)+\epsilon\bigr)$, with $\bar y_k$ the mean of $y_0,\dots,y_{k-1}$, and let $b_k$ be the bill of the $2m$ reads of iteration $k$. Under every noise sequence, given the past,
+\[
+ \frac\eta{2m}\E b_k+\E\Phi_{k+1}\le\Phi_k+\eta^2B^2+2\eta\epsilon,\qquad B^2=\tfrac{25}4(d^2+2d)+\frac d{2m\sigma^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+The estimate is $g_k=\frac{e(y_k+\sigma W_k)-e(y_k-\sigma W_k)+\zeta}{2\sigma}W_k$, where $\zeta$ is a weighted sum of the noise of the $2m$ reads, independent of $W_k$, of mean $0$ and second moment at most $2/m$ (Lemma~\ref{lem:noise}). So $\E[g_k\mid y_k]=\nabla h(y_k)$, and, since $e$ is $\frac52$-Lipschitz, $\E[|g_k|^2\mid y_k]\le\frac{25}4\E|W|^4+\frac2m\frac d{4\sigma^2}=B^2$. The projection onto $\Ball$ does not increase the distance to $x^\circ\in\Ball$, so with Lemma~\ref{lem:near-smooth}
+\[
+ \E|y_{k+1}-x^\circ|^2\le|y_k-x^\circ|^2-2\eta\bigl(h(y_k)-h(x^\circ)\bigr)+\eta^2B^2.
+\]
+By convexity $(k+1)h(\bar y_{k+1})\le kh(\bar y_k)+h(y_k)$. A read at $y_k\pm\sigma W_k$ is billed at most $e(y_k\pm\sigma W_k)-\fs$, of mean $h(y_k)-\fs\le h(y_k)-h(x^\circ)+\epsilon$ over $W_k$, so $\E b_k\le2m(h(y_k)-h(x^\circ)+\epsilon)$. Adding the three inequalities gives the claim.
+This is \decl{BcoDim.Oct30.nearStep_potential} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:near}]
+Since $\Phi_0=|x^\circ|^2\le1$, summing Lemma~\ref{lem:near-step} over the $N$ iterations gives, under every noise sequence and with $b$ the bill of the stage,
+\[
+ \frac\eta{2m}\E b+\eta N\,\E\bigl(h(\bar y)-h(x^\circ)+\epsilon\bigr)\le1+N(\eta^2B^2+2\eta\epsilon).
+\]
+Here $m\sigma^2\ge\frac{512}{G^2}\cdot\frac{G^2}{6400d}$, so $B^2\le\frac{75}4d^2+\frac{25}4d^2=25d^2$ and $N\eta^2B^2\le1$; and $\eta N=\sqrt N/(5d)\ge64/G$. So the right side is at most $2+\eta NG/16\le\eta N\cdot\frac{3G}{32}$. Both terms on the left are nonnegative. First, $\Delta(\bar y)\le e(\bar y)-\fs\le h(\bar y)-h(x^\circ)+\epsilon$, so $\E\Delta(\bar y)\le\frac{3G}{32}$, and by Markov's inequality $\Prob\{\Delta(\bar y)>G/2\}\le\frac3{16}$: the stage is valid at scale $G$ from every centre. Second, $\E b\le\frac{3mNG}{16}$, and with $mG^2\le513$ and $NG^2\le204800\,d^2$ the price is $G\,\E b\le\frac{3\cdot513\cdot204800}{16}\frac{d^2}{G^2}\le2\cdot10^7\frac{d^2}{G^2}$.
+This is \decl{BcoDim.Oct30.nearStage_spec} in the formalization.
+\end{proof}
