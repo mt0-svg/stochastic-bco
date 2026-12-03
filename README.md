@@ -14,8 +14,6 @@
 
 We prove that the minimax expected regret of stochastic bandit convex optimisation on the unit ball of $`\mathbb R^d`$ over $`n`$ rounds is at most $`d^{22/15}\sqrt n`$ up to logarithmic factors, for convex $`1`$-Lipschitz losses observed through independent centred $`1`$-subgaussian noise of unknown laws. This contradicts Conjecture 4.4 of Rajaraman and Han, a refinement of a conjecture of Bubeck, Eldan and Lee, which predicts the order $`d^{3/2}\sqrt n`$ for $`n\ge d^4`$. The bound also puts the dimension exponent of the stochastic problem strictly below $`\frac32`$, its value against an adaptive adversary. The proof is formalized in Lean 4 with Mathlib, with only the standard axioms.
 
-The conjecture is Conjecture 4.4 of Rajaraman and Han, The price of hidden curvature: improved lower bounds for bandit convex optimization ([arXiv:2607.18652](https://arxiv.org/abs/2607.18652)), which refines the conjecture of Bubeck, Eldan and Lee, [Kernel-based methods for bandit convex optimization](https://doi.org/10.1145/3453721), J. ACM 68 (2021) ([arXiv:1607.03084](https://arxiv.org/abs/1607.03084)). The exponent $`\frac32`$ against an adaptive adversary comes from the upper bound of Bakhtiari, Jamieson, Lattimore and Ratliff, [arXiv:2611.33531](https://arxiv.org/abs/2611.33531), and the lower bound of [adversarial-bco](https://github.com/mt0-svg/adversarial-bco).
-
 ```lean
 theorem BcoDim.Oct30.theoremOct30 : BcoDim.TheoremOct30
 ```
