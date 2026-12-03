@@ -28,6 +28,8 @@ theorem BcoDim.Oct30.theoremOct30 : BcoDim.TheoremOct30
 
 The CI builds the package, reusing an earlier build from its cache or from the latest release. It fails on any other axiom, scans the sources for `sorry`, `admit` and `native_decide`, checks that the challenge copies the statement file, and runs Comparator.
 
+Comparator also ran once with every checker that the Lean toolchain ships, on the build of v1.0.0 (`lake comparator --config config.json --paranoid`, in `code/replay/replay.sh`): leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron and the Lean kernel each accepted the export of the theorem and its witness, 83,720 declarations. The complete outputs are in `code/replay/`. The CI does not run this replay.
+
 ## Layout
 
 | Path | Content |
@@ -39,6 +41,7 @@ The CI builds the package, reusing an earlier build from its cache or from the l
 | `BcoDim/Challenge.lean`, `BcoDim/Solution.lean`, `config.json` | the Comparator challenge (the statement file copied by `code/formal-proof/challenge.sh`, the theorem and the witness with `sorry`), the module that proves them and the Comparator configuration |
 | `paper/` | the TeX source |
 | `code/formal-proof/` | the scripts of the CI: `clean_build.sh` (the build in dependency order), `challenge.sh` (writes and checks the challenge), `main_axioms.lean` (the axioms of the theorem), `facts.lean` (the badges), `to-module.pl` (the Lean module system header) |
+| `code/replay/` | `replay.sh`, Comparator with every checker of the Lean toolchain, run once by hand on a built tree, and its outputs for v1.0.0 |
 
 ## Check and reuse
 
@@ -63,6 +66,8 @@ lake comparator --config config.json
 ```
 
 `lake comparator` builds and exports in a `bwrap` sandbox, so it needs bubblewrap and unprivileged user namespaces (on Ubuntu 24.04, `sysctl kernel.apparmor_restrict_unprivileged_userns=0`).
+
+The replay with every checker, on a built tree: `code/replay/replay.sh`. On the machine above, under a 16 GB memory cap at 4 cores, it took 14 min, with 13.9 GiB for the whole run, page cache included.
 
 As a dependency (Lean and Mathlib `v4.37.0-rc1`):
 
