@@ -18,19 +18,19 @@ We prove that the minimax expected regret of stochastic bandit convex optimisati
 theorem BcoDim.theoremOct18 : BcoDim.TheoremOct18
 ```
 
-`TheoremOct18` (`BcoDim/Theorem.lean`) is Theorem 1.1 of the paper: there are constants $`C`$ and $`s`$ such that for every dimension $`d\ge1`$ and horizon $`n\ge2`$ some learner has, against every convex loss that is $`1`$-Lipschitz on the unit ball for the Euclidean norm and every sequence of noise laws that are $`1`$-subgaussian in the sense of the moment generating function, an integrable regret of expectation at most $`Cd^{13/9}\sqrt n\ln^s(2dn)`$. It is `RegretBound (13 / 9)`, the bound at a general exponent over the game of `BcoDim/Statement.lean`, which is the statement file of version 1.0 unchanged. The noises are independent and independent of the learner's seed, their laws may differ from round to round, and they are chosen after the learner. Section 10.1 of the paper explains how the statement files write the game.
+`TheoremOct18` (`BcoDim/Theorem.lean`) is Theorem 1.1 of the paper: there are constants $`C`$ and $`s`$ such that for every dimension $`d\ge1`$ and horizon $`n\ge2`$ some learner has, against every convex loss that is $`1`$-Lipschitz on the unit ball for the Euclidean norm and every sequence of noise laws that are $`1`$-subgaussian in the sense of the moment generating function, an integrable regret of expectation at most $`Cd^{13/9}\sqrt n\ln^s(2dn)`$. It is `RegretBound (13 / 9)`, the bound at a general exponent over the game of `BcoDim/Statement.lean`. The noises are independent and independent of the learner's seed, their laws may differ from round to round, and they are chosen after the learner. Section 10.1 of the paper explains how the statement files write the game.
 
 ## What is checked
 
-- **Lean 4.** Theorem 1.1 is proved in Lean 4 with Mathlib, with no hypothesis, no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound` (`BcoDim.theoremOct18`). The results of the literature that the proof uses are proved there too. Comparator, run as `lake comparator`, checks that the theorem proves the statement of `BcoDim/Challenge.lean`, which states it over copies of the two statement files (`BcoDim/Challenge/`, importing only Mathlib), uses no other axiom and is accepted by the Lean kernel (`config.json`). It checks in the same way `BcoDim.Sanity.hyps_satisfiable`: the hypotheses of the theorem can be met at every dimension and horizon (the constant loss `0` is 1-Lipschitz and convex, the point mass at `0` is 1-subgaussian), so they are not vacuous. Every other numbered statement of the paper has its counterpart in the formal proof, many in a form of their own; [`STATEMENTS.md`](STATEMENTS.md) gives the Lean declarations of each one and says where the form differs.
+- **Lean 4.** Theorem 1.1 is proved in Lean 4 with Mathlib, with no hypothesis, no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound` (`BcoDim.theoremOct18`). The results of the literature that the proof uses are proved there too. Comparator, run as `lake comparator`, checks that the theorem proves the statement of `BcoDim/Challenge.lean`, which states it over copies of the two statement files (`BcoDim/Challenge/`, importing only Mathlib), uses no other axiom and is accepted by the Lean kernel (`config.json`). It checks in the same way `BcoDim.Sanity.hyps_satisfiable`: the hypotheses of the theorem can be met at every dimension and horizon (the constant loss `0` is 1-Lipschitz and convex, the point mass at `0` is 1-subgaussian), so they are not vacuous. Every other numbered statement of the paper has its counterpart in Lean, many in a form of their own; [`STATEMENTS.md`](STATEMENTS.md) gives the Lean declarations of each one and says where the form differs.
 
-The CI builds the package, reusing an earlier build from its cache or from the latest release. It fails on any other axiom, scans the sources for `sorry`, `admit` and `native_decide`, checks that the challenge copies the statement files, and runs Comparator.
+The CI builds the package. It fails on any other axiom, scans the sources for `sorry`, `admit` and `native_decide`, checks that the challenge copies the statement files, and runs Comparator.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `BcoDim/Statement.lean`, `BcoDim/Theorem.lean` | the statement of Theorem 1.1: the game, unchanged since version 1.0, and the regret bound at a general exponent (Section 10.1) |
+| `BcoDim/Statement.lean`, `BcoDim/Theorem.lean` | the statement of Theorem 1.1: the game and the regret bound at a general exponent (Section 10.1) |
 | `BcoDim/Lib/` | general mathematics that the proof uses and that does not depend on it: probability (Gaussian and subgaussian moments, medians, martingales), convex analysis (proximal maps, clips, the lead of a smoothed gradient), stochastic approximation (the descent, the dual averaging and the solves) and the bandit model with its learners |
 | `BcoDim/Vendor/AdversarialBco/` | the lemmas of adversarial-bco that the proof uses (Gaussian concentration, Gaussian moments, the surrogate loss, nets of the sphere), listed under Built on |
 | `BcoDim/Anchor/`, `BcoDim/Width/`, `BcoDim/Link1/` | the anchor learner and its frame (Section 4, Appendices B and C) |
@@ -43,7 +43,7 @@ The CI builds the package, reusing an earlier build from its cache or from the l
 | `BcoDim/Challenge.lean`, `BcoDim/Challenge/`, `BcoDim/Solution.lean`, `config.json` | the Comparator challenge (the theorem and the witness with `sorry`, over copies of the two statement files in `BcoDim/Challenge/`, all written by `code/formal-proof/challenge.sh`), the module that proves them and the Comparator configuration |
 | `paper/` | the TeX source |
 | `code/formal-proof/` | the scripts of the CI: `clean_build.sh` (the build in dependency order), `challenge.sh` (writes and checks the challenge), `main_axioms.lean` (the axioms of the theorems), `facts.lean` (the badges), `to-module.pl` (the Lean module system header) |
-| `code/replay/` | `replay.sh`, Comparator with every checker of the Lean toolchain, run by hand on a built tree |
+| `code/replay/` | `replay.sh`, Comparator with every checker of the Lean toolchain, on a built tree |
 
 ## Check and reuse
 

@@ -46,7 +46,7 @@ classification:
   msc2020: ["68Q32", "90C25", "62L05", "03B35"]
 
 status:
-  scope: "Theorem 1.1 with its exponent 13/9, with no hypothesis beyond those of the statement; the other numbered statements as steps of its proof, many in a form of their own (alignment, the notes of each entry)"
+  scope: "Theorem 1.1 with its exponent 13/9, with no hypothesis beyond those of the statement; the other numbered statements, many in a form of their own (alignment, the notes of each entry)"
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
