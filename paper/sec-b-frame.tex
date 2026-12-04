@@ -14,7 +14,7 @@ Let $k=\lceil2\ln(2/\delta)\rceil$ and $N=\lceil400\ln(8k/\delta)/h^2\rceil$ be 
 \emph{The record.} Call the record of the run good if every recorded cloud passes the three checks, has $\|A_t\|\le\Lambda$, holds $x^\circ$ at depth $|S_t(x^\circ-\mu_t)|\le D_1$ and $v$ at depth $|S_t(v-\mu_t)|\le(1+\rho_v)^{1/2}D_1$, and satisfies the width bound (c); and if at most half of the clouds have $\E e(\mu_t+A_tW)>\fs+h$. Off the events of Theorem~\ref{thm:mod} at $x^\circ$ and at $v$ and the event of Proposition~\ref{prop:anchor-width}, of probability at most $(12+C)/n_1$ with the constant $C$ of that proposition, the record is good. Indeed, item 1 of Theorem~\ref{thm:mod} and the depth of $x^\circ$ give the checks, as $|\mu_t|\le|x^\circ|+\|A_t\|D_1\le r_\star$; Lemma~\ref{lem:anchor-m} gives the depth of $x^\circ$ and the count of the clouds; item 2 of Theorem~\ref{thm:mod} at $v$, with $F_s\ge\varphi(x^\circ)$, gives the depth of $v$.
 
 \emph{The selection on a good record.} For a candidate cloud, its estimate is its mean $\E e(\mu_t+A_tW)$ plus a cloud term, the mean of $N$ centred values of the $\frac52\Lambda$-Lipschitz function $w\mapsto e(\mu_t+A_tw)$ at independent standard Gaussian vectors, plus a noise term, the mean of $N$ independent noise variables of the class. By Gaussian concentration for Lipschitz functions \cite[Theorem~5.5]{BLM13} and the Chernoff bound for a mean of independent sub-Gaussian variables, the cloud term exceeds $\frac h4$ in absolute value with probability at most $2\exp(-Nh^2/(32(5\Lambda/2)^2))$, and by Lemma~\ref{lem:noise} the noise term does with probability at most $2\exp(-Nh^2/32)$. All $k$ drawn clouds have mean above $\fs+h$ with probability at most $2^{-k}$. Off these events every estimate is within $\frac h2$ of its mean, and the kept cloud has mean at most $\fs+2h$, which is item (a); items (b) and (c) hold at every cloud of a good record. The three probabilities add up to at most $2^{-k}+k\bigl(2e^{-Nh^2/400}+2e^{-Nh^2/32}\bigr)\le\delta$ at the chosen $k$ and $N$. This gives the statement with the constant $C+12+30000$.
-This is \decl{BcoDim.Oct30.Link1.link1N} in the formalization.
+This is \decl{BcoDim.Link1.link1N} in the formalization.
 \end{proof}
 
 \subsection{The width}
@@ -61,7 +61,7 @@ Then $\ln(\rho_T/\rho_t)\ge\sum(y_s-\E_{s-1}y_s)+\sum\E_{s-1}y_s-\bar y\sum|y_s|
 \emph{All directions.} On a stable run $\|P_s\|\le\Sigma_{\max}^{-1}$ and $|S_Tz|\ge(d/2)^{1/2}$ for unit $z$. With $x\in\mathcal C$, $|z-x|\le1/c_P$: $|S_tz|\le e^{\varepsilon_2/2}|S_Tx|+(\Sigma_{\max}^{-1})^{1/2}/c_P\le e^{\varepsilon_2/2}|S_Tz|+3\sqrt2(\Sigma_{\max}^{-1})^{1/2}c_P^{-1}|S_Tz|$. This is the first claim; $\varrho_S\le(e^{1/10}+10^{-3})^2\le1.25$ under the conditions above.
 
 \emph{The comparison with $R_T$.} For unit $x$, $|S_Tx|^2-|x|^2_{R_T}=\sum_{s<T}\rho_s(y_s-\E_{s-1}y_s)-\frac\eta8\sum_{s<T}\ip{x,E_{2,s}x}$, and the bias is at most $\frac{\eta\lambda}{8dn}\sum_s\rho_s$ by (bias-b). The weights $\rho_s$ are predictable but not bounded by $\rho_T$ in advance, so peel: for $x\in\mathcal C$ and the levels $\ell_j=d\,2^j$, $0\le j\le\lceil\log_2(\Sigma_{\max}^{-1}/d)\rceil$, let $\sigma_j$ be the first $s\ge2$ with $\rho_s>\ell_j$. Bernstein's inequality \cite[Lemma~13]{LG23} applied to $\mathbf 1\{s<\sigma_j\}\rho_sy_s$, of $\psi_1$ norm at most $5\ell_j\frac\eta8\lambda D_{\max}$, on both sides and for every $(x,j,T)$, gives $|M^{(j)}_T|\le\ell_j\varepsilon_B$ for all of them with probability $1-1/n$. For given $T$ the least $j$ with $\ell_j\ge\max_{s<T}\rho_s$ has $\sigma_j\ge T$ and $\ell_j\le2e^{\varepsilon_2}\rho_T$ by the lower half. Hence $\bigl||S_Tx|^2-|x|^2_{R_T}\bigr|\le\varepsilon_1|S_Tx|^2$ on the net. For unit $z$ the form $P_T-R_T$ has norm at most $2\Sigma_{\max}^{-1}$, and passing from $x$ to $z$ costs $4\Sigma_{\max}^{-1}/c_P$ and the factor $(1+\sqrt2(\Sigma_{\max}^{-1})^{1/2}/c_P)^2$; with $|S_Tz|^2\ge\frac12$ this gives the second claim. The three families of bounds fail with probability at most $3/n$.
-This is \decl{BcoDim.Oct30.Width.Blk.lemmaS} in the formalization.
+This is \decl{BcoDim.Width.Blk.lemmaS} in the formalization.
 \end{proof}
 
 \emph{The decomposition at a point.} Expanding $\frac12(\mu_t-y-\eta\Sigma_tg_t)^{\mathsf T}(P_t+\frac\eta8H_t)(\mu_t-y-\eta\Sigma_tg_t)$, for every $y$,
@@ -81,7 +81,7 @@ Let $Z$ and $G$ be random variables on one probability space, $G$ standard Gauss
 
 \begin{proof}
 Let $r=A+B$ and $u=|s|r$. The variable $Z$ is integrable, with $\E|Z|\le r$, and so is $e^{tZ}$ for every real $t$, being at most $e^{|t|B}e^{|t|A|G|}$. If $u\le\frac14$: put $a=\E e^{sZ}$ and $b=\E e^{-sZ}$. Jensen's inequality gives $e^{-s\E Z}\le b$, so $\E e^{s(Z-\E Z)}\le ab\le\bigl(\frac{a+b}2\bigr)^2=(\E\cosh(sZ))^2$. Since $\cosh t\le e^{t^2/2}$ and $Z^2\le2A^2G^2+2B^2$, $\E\cosh(sZ)\le e^{s^2B^2}\E e^{s^2A^2G^2}=e^{s^2B^2}(1-x)^{-1/2}$ with $x=2s^2A^2\le\frac18$, and $(1-x)^{-1}\le e^{2x}$; so the bound is $e^{2s^2B^2+4s^2A^2}\le e^{20s^2r^2}$. If $u>\frac14$: $\E e^{s(Z-\E Z)}\le e^{|s|r}e^{|s|B}\E e^{|s|A|G|}\le2e^{2u+u^2/2}$, and $\ln2+2u+\frac12u^2\le19.6u^2$ as $16u^2>1$.
-This is \decl{BcoDim.Oct30.Width.mgf_centred_le_of_dom} in the formalization.
+This is \decl{BcoDim.Width.mgf_centred_le_of_dom} in the formalization.
 \end{proof}
 
 The second concentration step is the following bound on the noise of the potential, uniform in the point.
@@ -111,15 +111,15 @@ the last step by the inequality of the arithmetic and geometric means and $\tr P
 \emph{The last frame.} On the first conclusion of Lemma~\ref{lem:sandwich}, $N_T\preceq2\varrho_S\gamma_UnP_T$, so $|\ip{S'_T,b}|\le|S'_T|_{N_T^{-1}}(2\varrho_S\gamma_Un)^{1/2}|S_Tb|$, by Cauchy and Schwarz.
 
 \emph{The pieces.} When the clouds $t<T$ are gated and $J_t=1$, the sum in the claim is $S'_T-\sum_t\E_{t-1}[X_t(1-J_t)]+\sum_t\E_{t-1}u_t$. The truncation term has $|\ip{\E_{t-1}[X_t(1-J_t)],b}|\le\bar Xn^{-3}|S_tb|$. The mean of $u_t$ has $|\ip{\E_{t-1}u_t,b}|\le\bar\eta\eta\lambda D_{\max}^2\cdot2d\,|S_tb|$, from $\E(|W|^2-1)^2=d^2+1$. With $|S_tb|\le\varrho_S^{1/2}|S_Tb|$ these give the three terms of $U$.
-This is \decl{BcoDim.Oct30.Width.Blk.lemmaU_path} in the formalization.
+This is \decl{BcoDim.Width.Blk.lemmaU_path} in the formalization.
 \end{proof}
 
 The third concentration step is the following bound on the centring sum.
 
 \begin{lemma}[Centring sum]\label{lem:centre-sum}
-Let $\bar\eta=\eta/8$, $c_1=6D_{\max}c_P^{-1/4}\cdot3.31D_1$, $c_2=(3.31D_1)^2\varrho_H$, $\bar N_A=66\,\alpha_A(n\ln(n(n+1)))^{1/2}$ and
+Let $\bar\eta=\eta/8$, $c_{\rm m}=6D_{\max}c_P^{-1/4}\cdot3.31D_1$, $c_{\rm H}=(3.31D_1)^2\varrho_H$, $\bar N_A=66\,\alpha_A(n\ln(n(n+1)))^{1/2}$ and
 \[
- \Xi=n\Bigl(\frac\eta n+\eta c_1+\frac{\bar\eta}2c_2\Bigr)+\bar N_A+n\bar B_1+2D_1U+2\varepsilon_SD_1^2+2\bar\eta n\varrho_SD_1^2\varrho_H ,
+ \Xi=n\Bigl(\frac\eta n+\eta c_{\rm m}+\frac{\bar\eta}2c_{\rm H}\Bigr)+\bar N_A+n\bar B_1+2D_1U+2\varepsilon_SD_1^2+2\bar\eta n\varrho_SD_1^2\varrho_H ,
 \]
 with $U$ of Lemma~\ref{lem:u}. Except on an event of probability at most $13/n$, the conclusions of Theorem~\ref{thm:mod} at $x_\star$ and of Lemma~\ref{lem:sandwich} hold, and for every $T\le n+1$ and every $y\in\R^d$ with $|S_T(y-\mu_T)|\le D_1$,
 \[
@@ -132,7 +132,7 @@ Let $\mathcal G$ be the intersection of the event of Theorem~\ref{thm:mod} at $x
 
 (a) For $t\le T$, by Lemma~\ref{lem:sandwich}, $|S_t(y-\mu_t)|\le\varrho_S^{1/2}(|S_T(y-\mu_T)|+|S_Ta_T|)+|S_ta_t|\le3.31\,D_1$, so the focus inequality applies at every $t<T$, and $|S_Tb|\le2D_1$.
 
-(b) The mean part. Here $\bar A_t(y)=-\eta\ip{\bar g_t,\mu_t-y}+\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}+\eta\ip{E_{1,t},\mu_t-y}-\frac\eta{16}\ip{\mu_t-y,E_{2,t}(\mu_t-y)}$. By the focus inequality, $\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}\le\frac\eta2\bigl(\ip{\bar g_t,\mu_t-y}+2\tr M_t+\varphi(y)-F_t+\frac2n\bigr)$; by (bias-a), (bias-b) and (a) the biases are at most $\eta c_1$ and $\frac{\bar\eta}2c_2$. So
+(b) The mean part. Here $\bar A_t(y)=-\eta\ip{\bar g_t,\mu_t-y}+\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}+\eta\ip{E_{1,t},\mu_t-y}-\frac\eta{16}\ip{\mu_t-y,E_{2,t}(\mu_t-y)}$. By the focus inequality, $\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}\le\frac\eta2\bigl(\ip{\bar g_t,\mu_t-y}+2\tr M_t+\varphi(y)-F_t+\frac2n\bigr)$; by (bias-a), (bias-b) and (a) the biases are at most $\eta c_{\rm m}$ and $\frac{\bar\eta}2c_{\rm H}$. So
 \[
  \sum_{t<T}\bar A_t(y)\le-\frac\eta2\sum_{t<T}\ip{\bar g_t,\mu_t-y}+\frac\eta2\sum_{t<T}\bigl(2\tr M_t+\varphi(y)-F_t\bigr)+n\Bigl(\frac\eta n+\eta c_1+\frac{\bar\eta}2c_2\Bigr).
 \]
@@ -140,7 +140,7 @@ Let $\mathcal G$ be the intersection of the event of Theorem~\ref{thm:mod} at $x
 (c) The other terms of \eqref{eq:decomp}. Let $\mathcal G_A$ be the event that $N_T<\bar N_A$ for all $T$; by ($\psi$-A) on the gated rounds and Bernstein's inequality \cite[Lemma~13]{LG23} at $\delta=1/(n(n+1))$ for each $T$, $\Prob(\mathcal G_A^c)\le1/n$. Let $\mathcal G_B$ be the event that $B_t(x_\star)<\bar B_1$ at every gated round; by (B) and the union bound, $\Prob(\mathcal G_B^c)\le1/n$. The linear term is at most $2D_1U$ by Lemma~\ref{lem:u} and (a). The quadratic term: $\frac12b^{\mathsf T}Q_Tb\le\frac{\varepsilon_S}2|S_Tb|^2+\frac{\bar\eta}2\sum_t|S_tb|^2\varrho_H\le2\varepsilon_SD_1^2+2\bar\eta n\varrho_SD_1^2\varrho_H$, by Lemma~\ref{lem:sandwich} and (bias-b).
 
 (d) As $\Psi_T(y)\ge0$ and $\Psi_1(y)=\frac d2|y|^2$, \eqref{eq:decomp} with (b) and (c) gives the claim.
-This is \decl{BcoDim.Oct30.Width.Blk.awGood} in the formalization.
+This is \decl{BcoDim.Width.Blk.awGood} in the formalization.
 \end{proof}
 
 The width of a set in the frame of the cloud $T$ is read through its support function. For a closed convex bounded nonempty $K\subseteq\R^d$ with support function $h_K(p)=\sup_{y\in K}\ip{p,y}$, put
@@ -151,12 +151,12 @@ the mean Hessian and the mean gradient of $h_K$ under the standard Gaussian. As 
 The proofs of Lemma~\ref{lem:width-c} and of Proposition~\ref{prop:anchor-width} bound widths through the frame matrix by the following lemma.
 
 \begin{lemma}[The frame matrix]\label{lem:frame-matrix}
-Let $K\subseteq\R^d$ be closed, convex, nonempty and bounded. Then $U_K$ is symmetric and positive semidefinite, $w(K)\le\tr U_K$, and $\tilde\sigma_K\in K$. If $A$ is a matrix, $c\in\R^d$ and $|A(u-c)|\le R_E$ for every $u\in K$, then $\tr(A^{\mathsf T}AU_K)\le R_E\|A\|d^{1/2}$. If $c_1|x|^2\le\ip{x,Q_0x}+c_2\sum_{r\in I}\ip{x,Q_rx}$ for every $x$, then $c_1\tr U_K\le\tr(Q_0U_K)+c_2\sum_{r\in I}\tr(Q_rU_K)$.
+Let $K\subseteq\R^d$ be closed, convex, nonempty and bounded. Then $U_K$ is symmetric and positive semidefinite, $w(K)\le\tr U_K$, and $\tilde\sigma_K\in K$. If $A$ is a matrix, $c\in\R^d$ and $|A(u-c)|\le R_E$ for every $u\in K$, then $\tr(A^{\mathsf T}AU_K)\le R_E\|A\|d^{1/2}$. If $q_1|x|^2\le\ip{x,Q_0x}+q_2\sum_{r\in I}\ip{x,Q_rx}$ for every $x$, then $q_1\tr U_K\le\tr(Q_0U_K)+q_2\sum_{r\in I}\tr(Q_rU_K)$.
 \end{lemma}
 
 \begin{proof}
 The function $h_K$ is convex and Lipschitz. Smooth it: for a convex function $H$ of class $C^2$ within $\varepsilon$ of $h_K$, Gaussian integration by parts gives $\ip{x,U_Kx}=\lim\E\,\nabla^2H(W)[x,x]\ge0$, and $\ip{\nabla H(z),v}\le h_K(v)+O(\varepsilon)$ by the secant slope, so $\ip{\tilde\sigma_K,v}=\lim\E\ip{\nabla H(W),v}\le h_K(v)$ for every $v$, and $\tilde\sigma_K\in K$ by separation. By convexity $H(W)-H(0)\le\ip{\nabla H(W),W}$, whose mean is $\E\Delta H(W)$; in the limit $w(K)=\E h_K(W)-h_K(0)\le\tr U_K$. For the start term, $\E\tr(A^{\mathsf T}A\nabla^2H(W))=\E\ip{\nabla H(W)-c,A^{\mathsf T}AW}$ with $\nabla H(W)$ in $K$ up to $\varepsilon$, so it is at most $R_E\E|AW|\le R_E\|A\|d^{1/2}$. The last claim is the first evaluated at the eigenvectors of $U_K$, weighted by its eigenvalues.
-This is \decl{BcoDim.Oct30.Width.gaussianWidth_le_trL} in the formalization.
+This is \decl{BcoDim.Width.gaussianWidth_le_trL} in the formalization.
 \end{proof}
 
 The proof of Proposition~\ref{prop:anchor-width} bounds the width through the Hessians of the earlier clouds by the following lemma.
@@ -182,7 +182,7 @@ After a Gaussian convolution of $\varphi$ and a smoothing of $h_K$ as in Lemma~\
 (v) On $[0,\frac12]$, $p$ lies between $c(0)-2^{-N-1}S$ and $b_0+2^{-N-1}S$, and Markov's inequality for the derivative of a polynomial of degree $N$ at the endpoint of an interval of length $\frac12$ gives $c'(0)\le2N^2(b_0-c(0)+2^{-N}S)$.
 
 (vi) $c(0)=\ip{C^{\mathsf T}A_t^{\mathsf T}\bar g_t,\tilde\sigma_K}=\ip{\bar g_t,A_T\tilde\sigma_K}$, which gives the claim.
-This is \decl{BcoDim.Oct30.Width.widthC_cloud} in the formalization.
+This is \decl{BcoDim.Width.widthC_cloud} in the formalization.
 \end{proof}
 
 The proof of Proposition~\ref{prop:anchor-width} sums the traces of the clouds by the following bound.
@@ -196,7 +196,7 @@ On a stable run satisfying the conclusions of Lemma~\ref{lem:sandwich}, for ever
 
 \begin{proof}
 Write $M_t=\sum_im_{t,i}u_{t,i}u_{t,i}^{\mathsf T}$ with $m_{t,i}\ge0$ by the cloud facts, and $x_{t,i}=(\varpi m_{t,i})^{1/2}S_t^{\mathsf T}u_{t,i}$, so that $\varpi\bar H_t=\sum_ix_{t,i}x_{t,i}^{\mathsf T}$ and $\varpi\tr M_t=\sum_i|A_t^{\mathsf T}x_{t,i}|^2$. Then $R_T$ is the design matrix of the vectors $x_{t,i}$ started at $P_1=dI$. Let $V$ be the design matrix up to and including $x=x_{t,i}$. For every $y$, $\ip{y,Vy}\le|y|^2_{R_{t+1}}\le(1+\varepsilon_S)|S_ty|^2+\varpi(2/\pi)^{1/2}\|A_t\|\,|S_ty|^2\le c_{\rm LD}|S_ty|^2$, by Lemma~\ref{lem:sandwich} and the cloud facts. Expanding $0\le\ip{V^{-1}x-sz,V(V^{-1}x-sz)}$ at $z=A_tA_t^{\mathsf T}x$ and $s=1/c_{\rm LD}$ gives $|A_t^{\mathsf T}x|^2\le c_{\rm LD}\ip{x,V^{-1}x}$. The elliptical potential bound sums $\ip{x,V^{-1}x}$ over the vectors to at most $\ln(\det R_T/\det(dI))\le d\ln(\tr R_T/d^2)$, by the inequality of the arithmetic and geometric means, and $\tr R_T\le(1+\varepsilon_S)\tr P_T\le(1+\varepsilon_S)\Sigma_{\max}^{-1}$.
-This is \decl{BcoDim.Oct30.Width.Blk.trace_sum_le} in the formalization.
+This is \decl{BcoDim.Width.Blk.trace_sum_le} in the formalization.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:anchor-width}]
@@ -225,5 +225,5 @@ Collecting, $(1-\varepsilon_S)w(K)$ is at most $\sqrt2(2+\frac\delta2)d$ plus $2
  C_0=2^8+3K_N^2\bigl(8(K_XK_L+3K_cK_L)+K_W+16\bigr)\ge13 .
 \]
 As $\varepsilon_S\le\frac1{10}$, $w(K)\le2C_0\ell^6(\delta/h+1)d$, and $13/n_1\le2C_0/n_1$. This is the proposition with $C=2C_0$.
-This is \decl{BcoDim.Oct30.Width.propAnchorWidthN} in the formalization.
+This is \decl{BcoDim.Width.propAnchorWidthN} in the formalization.
 \end{proof}

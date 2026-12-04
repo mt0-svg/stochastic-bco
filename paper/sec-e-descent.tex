@@ -1,0 +1,145 @@
+\section{The descent, the origin and the tilt}\label{app:descent}
+
+This appendix proves Lemma~\ref{lem:origin-event} and the tilt's bound used by Lemma~\ref{lem:clip}, and bills step~2 of Algorithm~\ref{alg:run}. Throughout, $F:\R^d\to\R$ is convex and $\ell$-Lipschitz with minimum $F_\star$, $F_s(x)=\E F(x+sW)$ for $s>0$ and $W\sim N(0,I)$, and a read of $F$ at a point returns its value plus the noise of the round, centred, of variance at most $1$, independent of the past and of the learner's draws.
+
+\subsection{Smoothness and the two-point estimate}
+
+The descent and the estimate of Lemma~\ref{lem:est} use the smoothness of the Gaussian smoothings $F_s$ of the loss.
+
+\begin{lemma}[Smoothness]\label{lem:hess}
+For every $s>0$, $F_s$ is convex and differentiable, and $\nabla F_s$ is $\beta$-Lipschitz with $\beta=\ell(2/\pi)^{1/2}/s$.
+\end{lemma}
+
+\begin{proof}
+The loss $F$ is differentiable almost everywhere and $W$ has a density, so $\nabla F_s(x)=\E\nabla F(x+sW)$. For a bounded measurable $\phi$ and a unit vector $u$, differentiating the Gaussian density gives $\partial_u\E\phi(x+sW)=s^{-1}\E[\phi(x+sW)\ip{W,u}]$. With $\phi=\ip{\nabla F,u}$, $|\phi|\le\ell$, this bounds $u^{\mathsf T}\nabla^2F_s(x)u$ by $\ell\,\E|\ip{W,u}|/s=\ell(2/\pi)^{1/2}/s$. The Hessian is positive semidefinite, so its norm is its largest quadratic form.
+This is \decl{BcoDim.Origin.norm_steinGrad_sub_le} in the formalization.
+\end{proof}
+
+\begin{lemma}[Two-point estimate]\label{lem:est}
+At a query $x$ make two plays at $x+sW_1$ and $x+sW_2$, with $W_1,W_2\sim N(0,I)$ independent, read $Y_1,Y_2$, and put $g=(Y_1-Y_2)W_1/s$. Then $\E g=\nabla F_s(x)$ and, for every unit vector $u$, $\E\ip{g-\nabla F_s(x),u}^2\le v/s^2$ with $v=2+10s^2\ell^2$. So $\E|g-\nabla F_s(x)|^2\le dv/s^2$.
+\end{lemma}
+
+\begin{proof}
+Gaussian integration by parts gives $\E[F(x+sW_1)W_1]=s\nabla F_s(x)$, and $\E[Y_2W_1]=0$. Write $Y_i=F_s(x)+\phi_i+\xi_i$ with $\phi_i=F(x+sW_i)-F_s(x)$, centred and $s\ell$-Lipschitz in $W_i$, and $\xi_i$ the read noise, centred, of second moment at most $1$ and independent of $W_1,W_2$. With $A=\phi_1+\xi_1$ and $B=\phi_2+\xi_2$, $B$ is centred and independent of $(A,W_1)$, so $\E[(A-B)^2\ip{W_1,u}^2]=\E[A^2\ip{W_1,u}^2]+\E B^2$, and $\E[A^2\ip{W_1,u}^2]\le\E[\phi_1^2\ip{W_1,u}^2]+1$. By Gaussian concentration \cite[Theorem~5.5]{BLM13} each $\phi_i$ is sub-Gaussian with variance factor $s^2\ell^2$, so $\E\phi_i^2\le s^2\ell^2$ and, by \cite[Theorem~2.1]{BLM13} at $q=2$, $\E\phi_1^4\le16s^4\ell^4$. As $\E\ip{W_1,u}^4=3$, the Cauchy and Schwarz inequality gives $\E[\phi_1^2\ip{W_1,u}^2]\le4\sqrt3\,s^2\ell^2$, and $\E B^2\le1+s^2\ell^2$. So $\E\ip{g,u}^2\le(2+(1+4\sqrt3)s^2\ell^2)/s^2\le v/s^2$, which bounds the variance.
+This is \decl{BcoDim.Origin.integral_inner_estVal_sub_sq_le} in the formalization.
+\end{proof}
+
+\subsection{Recursive regularisation}
+
+The descent is the recursive regularisation of Allen-Zhu \cite[Sec.~6, Algorithms~3 and~4]{AZ18}, in the form of Foster, Sekhari, Shamir, Srebro, Sridharan and Woodworth \cite[Algorithm~1]{FSSSSW19}; Lemma~\ref{lem:recur} is their argument \cite[Claim~6.2]{AZ18}, \cite[Lemma~8]{FSSSSW19} written on every path with explicit constants, and its items (4) and (5) bound the levels of the queries and the distance travelled. Each round is stochastic gradient descent with the steps $1/(\mu t)$ of logarithmic regret in strongly convex online optimisation \cite[Theorem~1]{HAK07}, offset by the smoothness.
+
+\begin{lemma}[One round]\label{lem:round}
+Let $\Psi$ be $\mu$-strongly convex with a $\beta_\Psi$-Lipschitz gradient, $\beta_\Psi\ge\mu>0$, with minimiser $x^\ast$, and let $x_{t+1}=x_t-\eta_tg_t$ with $\E[g_t\mid\mathcal F_t]=\nabla\Psi(x_t)$, $\E[|g_t-\nabla\Psi(x_t)|^2\mid\mathcal F_t]\le\sigma^2$, $\eta_t=1/(\mu(t+t_0))$, $t_0=\lceil2\beta_\Psi/\mu\rceil$ and $x_1$ an $\mathcal F_1$-measurable start. Then for every $T\ge1$
+\[
+ \sum_{t=1}^T\E\bigl[\Psi(x_t)-\Psi(x^\ast)\bigr]\le B:=\mu t_0\,\E|x_1-x^\ast|^2+\frac{\sigma^2}\mu\ln\Bigl(1+\frac T{t_0}\Bigr),
+\]
+and the mean of $x_1,\dots,x_T$ has expected gap at most $B/T$.
+\end{lemma}
+
+\begin{proof}
+With $D_t=\E|x_t-x^\ast|^2$, the expansion of $|x_{t+1}-x^\ast|^2$, $\ip{\nabla\Psi(x),x-x^\ast}\ge\Psi(x)-\Psi(x^\ast)+\frac\mu2|x-x^\ast|^2$ and $|\nabla\Psi(x)|^2\le2\beta_\Psi(\Psi(x)-\Psi(x^\ast))$ give $D_{t+1}\le(1-\mu\eta_t)D_t-2\eta_t(1-\beta_\Psi\eta_t)\E[\Psi(x_t)-\Psi(x^\ast)]+\eta_t^2\sigma^2$. Since $\eta_t\le1/(2\beta_\Psi)$, $2\eta_t(1-\beta_\Psi\eta_t)\ge\eta_t$, so $\E[\Psi(x_t)-\Psi(x^\ast)]\le(1/\eta_t-\mu)D_t-D_{t+1}/\eta_t+\eta_t\sigma^2$ with $1/\eta_t-\mu=1/\eta_{t-1}$. The distance terms telescope to at most $\mu t_0D_1$, and $\sum_{t\le T}\eta_t\le\mu^{-1}\ln((T+t_0)/t_0)$. Jensen's inequality gives the mean.
+\end{proof}
+
+\begin{lemma}[Recursive regularisation]\label{lem:recur}
+Let $\Psi$ be convex with a $\beta$-Lipschitz gradient, $x_0$ a point with $\Psi(x_0)-\inf\Psi\le\Delta$, $\lambda>0$, $\lambda_k=\lambda2^k$, $\bar\lambda_r=\sum_{k\le r}\lambda_k$, $\hat x_0=x_0$, and for $r\ge0$ let $\Psi^{(r)}=\Psi+\sum_{k=0}^r\frac{\lambda_k}2|\cdot-\hat x_k|^2$, $x^\ast_r$ its minimiser, $\hat x_{r+1}$ any point, $\upsilon_{r+1}=\Psi^{(r)}(\hat x_{r+1})-\Psi^{(r)}(x^\ast_r)$ and $\varrho_{r+1}=|\hat x_{r+1}-x^\ast_r|$, so $\varrho_{r+1}\le(2\upsilon_{r+1}/\bar\lambda_r)^{1/2}$. Then for $r\ge1$ and every integer $N_D\ge0$:
+\begin{enumerate}
+\item $|x^\ast_r-\hat x_r|\le\varrho_r$ and $|x^\ast_r-x^\ast_{r-1}|\le2\varrho_r$;
+\item $|\nabla\Psi(\hat x_{N_D+1})|\le(2\lambda\Delta)^{1/2}+6\sum_{t=1}^{N_D}(\lambda_t\upsilon_t)^{1/2}+2\bigl(2(\beta+\bar\lambda_{N_D})\upsilon_{N_D+1}\bigr)^{1/2}$;
+\item for every $r\ge0$ and every $x$, $\Psi(x)\le\Psi^{(r)}(x)-\min\Psi^{(r)}+\Psi(x_0)+\sum_{k\le r}\upsilon_k$;
+\item $|\hat x_{N_D+1}-x_0|\le(2\Delta/\lambda)^{1/2}+2\sum_{t=1}^{N_D}\varrho_t+(2\upsilon_{N_D+1}/\bar\lambda_{N_D})^{1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\lambda_r(\hat x_r-x^\ast_r)=\nabla\Psi^{(r-1)}(x^\ast_r)$ and $\nabla\Psi^{(r-1)}(x^\ast_{r-1})=0$; monotonicity gives $|\hat x_r-x^\ast_r|^2\le\ip{\hat x_r-x^\ast_r,\hat x_r-x^\ast_{r-1}}$, and strong monotonicity with modulus $\bar\lambda_{r-1}$ gives $|x^\ast_r-x^\ast_{r-1}|\le(\lambda_r/\bar\lambda_{r-1})|\hat x_r-x^\ast_r|$ with $\lambda_r/\bar\lambda_{r-1}\le2$. (2) $\nabla\Psi(x)=\nabla\Psi^{(N_D)}(x)-\bar\lambda_{N_D}(x-x^\ast_{N_D})-\sum_k\lambda_k(x^\ast_{N_D}-\hat x_k)$ and $\bar\lambda_{N_D}|x-x^\ast_{N_D}|\le|\nabla\Psi^{(N_D)}(x)|$. By (1), $|x^\ast_{N_D}-\hat x_k|\le\varrho_k+2\sum_{t>k}\varrho_t$ for $k\ge1$, and $\frac\lambda2|x^\ast_0-x_0|^2\le\Delta$; so $\sum_k\lambda_k|x^\ast_{N_D}-\hat x_k|\le(2\lambda\Delta)^{1/2}+3\sum_t\lambda_t\varrho_t$, with $\lambda_t\varrho_t\le2(\lambda_t\upsilon_t)^{1/2}$. Finally $|\nabla\Psi^{(N_D)}(\hat x_{N_D+1})|^2\le2(\beta+\bar\lambda_{N_D})\upsilon_{N_D+1}$. (3) $\min\Psi^{(r)}\le\Psi^{(r)}(\hat x_r)=\min\Psi^{(r-1)}+\upsilon_r$ and $\min\Psi^{(0)}\le\Psi(x_0)$. (4) Split $\hat x_{N_D+1}-x_0$ through $x^\ast_{N_D}$ and $x^\ast_0$, and use (1) and the strong convexity of $\Psi^{(N_D)}$.
+\end{proof}
+
+\subsection{The descent}
+
+Fix $s>0$, a start $x_0$ and a number $\Delta\ge F_s(x_0)-F_\star$, both fixed before the plays, and a target $\eta_o>0$. Put $\beta_D=\ell(2/\pi)^{1/2}/s$, $v_2=2+10s^2\ell^2$, $\sigma_D^2=dv_2/s^2$, $\lambda_D=\eta_o^2/(8\Delta)$, $N_D=\max(0,\lceil\log_2(\beta_D/\lambda_D)\rceil)$, $N_+=\max(N_D,1)$, and $T_\ast$ the least integer with
+\[
+ T_\ast\ge2304\,N_+^2\frac{\sigma_D^2}{\eta_o^2}\ln(1+T_\ast)+23168\,N_+^2\frac{\beta_D\Delta}{\eta_o^2}+2560.
+\]
+The \emph{descent} runs, for $t=1,\dots,N_D+1$, Lemma~\ref{lem:round} on $\Psi=F_s^{(t-1)}$ of Lemma~\ref{lem:recur} (with $\lambda=\lambda_D$) from $\hat x_{t-1}$ for $T_\ast$ steps, with $\mu=\bar\lambda_{t-1}$, $\beta_\Psi=\beta_D+\bar\lambda_{t-1}$ and the stochastic gradient $g(x)+\sum_{k<t}\lambda_k(x-\hat x_k)$, $g$ the estimate of Lemma~\ref{lem:est}; $\hat x_t$ is the mean of the round's iterates, and the output is $\hat x=\hat x_{N_D+1}$.
+
+\begin{theorem}[Descent]\label{thm:descent}
+Under every noise sequence of the class, the descent makes $2(N_D+1)T_\ast$ plays and
+\begin{enumerate}
+\item $\E|\nabla F_s(\hat x)|\le\frac78\eta_o$;
+\item the queries have summed expected level $\sum_q\E(F_s(x_q)-F_\star)\le1.03\,(N_D+1)T_\ast\Delta$;
+\item $\E(F_s(\hat x)-F_\star)\le1.03\,\Delta$ and $\E|\hat x-x_0|\le6\Delta/\eta_o$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\upsilon_t$ for the gap of $\hat x_t$ in $F_s^{(t-1)}$ and $B_t$ for the bound of Lemma~\ref{lem:round} in round $t$, so that $\E[\upsilon_t\mid\text{start of round }t]\le B_t/T_\ast$; note $\mu t_0\le2\beta_D+3\bar\lambda_{t-1}$.
+
+\emph{Claim 1: $\lambda_t\E\upsilon_t\le\eta_o^2/(576N_D^2)$ for $1\le t\le N_D$.} The noise part of $\lambda_tB_t/T_\ast$ is at most $2\sigma_D^2\ln(1+T_\ast)/T_\ast\le\eta_o^2/(1152N_D^2)$. The distance part is, at $t=1$, at most $4(2\beta_D+3\lambda_D)\Delta/T_\ast\le20\beta_D\Delta/T_\ast\le\eta_o^2/(1152N_D^2)$, since $|x_0-x^\ast_0|^2\le2\Delta/\lambda_D$ and $\lambda_D<\beta_D$ when $N_D\ge1$; at $t\ge2$, by Lemma~\ref{lem:recur}~(1), $\E\varrho_{t-1}^2\le2\E\upsilon_{t-1}/\bar\lambda_{t-2}$, Claim~1 at $t-1$ and $\bar\lambda_{t-1}\le3\bar\lambda_{t-2}$, it is at most $4(2\beta_D/\lambda_D+9)\eta_o^2/(576N_D^2T_\ast)\le\eta_o^2/(1152N_D^2)$.
+
+\emph{Claim 2: $(\beta_D+\bar\lambda_{N_D})\E\upsilon_{N_D+1}\le\eta_o^2/512$.} For $N_D\ge1$, $\beta_D+\bar\lambda_{N_D}\le2\bar\lambda_{N_D}$; the noise part is at most $2\sigma_D^2\ln(1+T_\ast)/T_\ast\le\eta_o^2/1024$ and the distance part at most $120\,\eta_o^2/(576T_\ast)\le\eta_o^2/1024$. For $N_D=0$ one round gives $(2.5\eta_o^2+2\sigma_D^2\ln(1+T_\ast))/T_\ast\le\eta_o^2/512$.
+
+Item~1 is Lemma~\ref{lem:recur}~(2) with Jensen's inequality: $\frac12\eta_o+6N_D\cdot\eta_o/(24N_D)+2(2\eta_o^2/512)^{1/2}=\frac78\eta_o$. For item~2, a query $x_q$ of round $t$ has, by Lemma~\ref{lem:recur}~(3), $F_s(x_q)-F_\star\le F_s^{(t-1)}(x_q)-\min F_s^{(t-1)}+\Delta+\sum_{k<t}\upsilon_k$; by Claim~1, $\sum_{k\le N_D}\E\upsilon_k\le\Delta/(72N_+)$; the noise parts of $\sum_t\E B_t$ are at most $12.9\,\sigma_D^2\Delta\ln(1+T_\ast)/\eta_o^2\le0.006\,T_\ast\Delta$ and the distance parts at most $0.005\,T_\ast\Delta$. Summing, the levels are at most $(N_D+1)T_\ast\Delta(1+\frac1{72})+0.011\,T_\ast\Delta\le1.03\,(N_D+1)T_\ast\Delta$. For item~3, $F_s(\hat x)-F_\star\le\Delta+\sum_{k\le N_D+1}\upsilon_k$ with $\E\upsilon_{N_D+1}\le\Delta/64$; and Lemma~\ref{lem:recur}~(4) with $(2\Delta/\lambda_D)^{1/2}=4\Delta/\eta_o$, $2\sum_t(2\E\upsilon_t/\bar\lambda_{t-1})^{1/2}\le1.34\,\Delta/\eta_o$ and $(2\E\upsilon_{N_D+1}/\bar\lambda_{N_D})^{1/2}\le\Delta/(2\eta_o)$.
+\end{proof}
+
+\subsection{The origin}
+
+Step~2 of Algorithm~\ref{alg:run} runs the descent on $F$ at the scale $s=\frac12$, from the start $0$ with $\Delta=h$: under~\eqref{eq:frame-facts}, $\bar F(0)\le F_1(0)\le F_\star+h$. With $\ell=\ell_F$ the parameters are those of Table~\ref{tab:params}, and $c_0=4v_2$ bounds the covariance of the estimate of Lemma~\ref{lem:est}. The point is accepted by three tests, each a median of means \cite[Sec.~2.1]{AMS99}, whose median step is the powering lemma of Jerrum, Valiant and Vazirani \cite[Lemma~6.1]{JVV86}.
+
+\begin{lemma}[Product test]\label{lem:grad-test}
+Let $g\in\R^d$ and let $\hat g_{j,1},\hat g_{j,2}$, $j\le J$, be $2J$ independent means of $N$ independent unbiased estimates of $g$ with covariance at most $c_0I$. Let $\hat P$ be the median of $P_j=\ip{\hat g_{j,1},\hat g_{j,2}}$. Then with probability at least $1-e^{-J/8}$,
+\[
+ \bigl|\hat P-|g|^2\bigr|\le2\Bigl(\frac{2c_0}N|g|^2+\frac{dc_0^2}{N^2}\Bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+With $\xi_i=\hat g_{j,i}-g$, $P_j-|g|^2=\ip{g,\xi_1}+\ip{g,\xi_2}+\ip{\xi_1,\xi_2}$, three uncorrelated terms of variances at most $|g|^2c_0/N$, $|g|^2c_0/N$ and $dc_0^2/N^2$. By Chebyshev's inequality each $P_j$ lies within two standard deviations with probability at least $\frac34$, and the median leaves that interval only if half of $J$ independent trials fail, of probability at most $e^{-J/8}$ by Hoeffding's inequality.
+This is \decl{BcoDim.Lib.measureReal_med_inner_mean_pi_dev_gt_le_exp} in the formalization.
+\end{proof}
+
+\begin{procedure}[\textsc{Origin}]\label{alg:origin}
+For $i=1,\dots,N_o$: run the descent with fresh plays and let $o_i$ be its output. Reject $o_i$ if $|o_i|>D_1$. Otherwise make the \emph{value test}: form $J$ means of $N_v$ differences of a play at $o_i+\frac12W$ and an independent play at $\frac12W'$, and reject if their median exceeds $17h$. Otherwise make the \emph{gradient test}: form the $2J$ means of $N_g$ estimates of Lemma~\ref{lem:est} at $o_i$ and the median $\hat P$ of Lemma~\ref{lem:grad-test}, and reject if $\hat P>400\eta_o^2$. Otherwise return $o=o_i$. If every $o_i$ is rejected, return a flag.
+\end{procedure}
+
+The run of Section~\ref{sec:run} starts from the output of this procedure, through the following bound.
+
+\begin{proposition}[The origin with high probability]\label{prop:origin-hp}
+Assume~\eqref{eq:frame-facts} and $h\le1$. With probability at least $1-\delta_o$, \textsc{Origin} returns a point $o$ with $|\nabla\bar F(o)|\le28\eta_o$, $\bar F(o)-F_\star\le18.5\,h$ and $|o|\le D_1$.
+\end{proposition}
+
+\begin{proof}
+Define the $N_o$ descents and the $2N_o$ tests on one space, the procedure reading them in order. Call $o_i$ good if $|\nabla\bar F(o_i)|\le14\eta_o$, $\bar F(o_i)-F_\star\le16.5\,h$ and $|o_i|\le D_1=96h/\eta_o$. By Theorem~\ref{thm:descent} and Markov's inequality on its three means, each $o_i$ is good with probability at least $1-\frac1{16}-\frac{1.03}{16.5}-\frac6{96}\ge\frac{13}{16}$; the descents are independent given the frame, so some $o_i$ is good off an event of probability $(3/16)^{N_o}\le\delta_o/2$. The value test's differences have mean $\bar F(o_i)-\bar F(0)$ and variance at most $2+\ell_F^2/2\le2.01$, so off an event of probability $e^{-J/8}$ its median is within $2(2.01/N_v)^{1/2}\le\frac12h$ of that mean (Chebyshev's and Hoeffding's inequalities as above). In the gradient test, $c_0/N_g\le\eta_o^2/d^{1/2}$, so the radius of Lemma~\ref{lem:grad-test} is at most $2\eta_o(2|g|^2+\eta_o^2)^{1/2}$: if $|g|\le14\eta_o$ then $\hat P<236\,\eta_o^2$, and if $|g|>28\eta_o$ then $\hat P>704\,\eta_o^2$. Let $E$ be the event that all $2N_o$ medians are within their radii; $\Prob(E^c)\le2N_oe^{-J/8}\le\delta_o/2$. On $E$ a good $o_i$ passes the three tests, and an accepted $o_i$ has $|o_i|\le D_1$, $|\nabla\bar F(o_i)|\le28\eta_o$ and $\bar F(o_i)-\bar F(0)\le17.5\,h$, so $\bar F(o_i)-F_\star\le18.5\,h$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:origin-event}]
+The event is that of Proposition~\ref{prop:origin-hp}. On every path on which a point is returned it has passed the distance test, so $|o|\le D_1$, and $\bar F$ is $\ell_F$-Lipschitz with $\bar F(0)-F_\star\le h$, so $\bar F(o)-F_\star\le h+\ell_FD_1=\ell_{\rm bad}$.
+\end{proof}
+
+\begin{lemma}[Bill of the origin]\label{lem:origin-hp-bill}
+Under~\eqref{eq:frame-facts} and every noise sequence of the class, the expected bill of step~2, every play billed whatever the outcome of every test, is at most
+\[
+ N_o\Bigl(2.06\,Gh(N_D+1)T_\ast+33.01\,JGhd^{1/2}/\eta_o^2+69.02\,JG/h+5\,JGh\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+A play at $x+\frac12W$ has mean excess $\bar F(x)-F_\star$. Each descent is billed by Theorem~\ref{thm:descent}~(2). The tests' plays are made or not according to the past, so their expected bill is at most that of making them all, at a point $o_i$ of mean level at most $1.03\,h$ (Theorem~\ref{thm:descent}~(3)): $4JN_g$ plays for the gradient test, $G\cdot4JN_g\cdot1.03\,h\le33.01\,JGhd^{1/2}/\eta_o^2+5\,JGh$, by $N_g\le c_0d^{1/2}/\eta_o^2+1$ and $4\cdot8.01\cdot1.03\le33.01$; and $JN_v$ plays at $o_i$ and $JN_v$ at $0$ for the value test, $2.03\,GJN_vh\le2.03\,JG(33/h+h)\le69.02\,JG/h$ for $h\le1$.
+\end{proof}
+
+\subsection{The tilt}
+
+\begin{procedure}[\textsc{Tilt}]\label{alg:tilt}
+Input: the origin $o$ and the span $S_k$, both fixed before the plays of stage $k$, with an orthonormal basis $v_1,\dots,v_m$, $m\le5$. Form $J_tN_t$ fresh estimates of Lemma~\ref{lem:est} at $o$ at the scale $\frac12$, split into $J_t$ groups of $N_t$; for each $i$ let $\hat c^{(i)}$ be the median over the groups of the group means of $\ip{g,v_i}$. Put $\hat c_{{\rm raw},k}=\sum_i\hat c^{(i)}v_i$ and return its projection $\hat c_{{\rm cl},k}$ on the ball of radius $28\eta_o$ about $0$.
+\end{procedure}
+
+The tilt step of the run and Lemma~\ref{lem:tilt-sizes} use the following accuracy of this procedure.
+
+\begin{lemma}[The tilt]\label{lem:tilt-hp}
+For every stage $k$, $|\hat c_{{\rm raw},k}-\Pi_{S_k}\nabla\bar F(o)|\le\delta_t$ with probability at least $1-\delta_T/K$ given the past.
+\end{lemma}
+
+\begin{proof}
+Each group mean of $\ip{g,v_i}$ has variance at most $c_0/N_t$. As in Lemma~\ref{lem:grad-test}, $|\hat c^{(i)}-\ip{\nabla\bar F(o),v_i}|\le2(c_0/N_t)^{1/2}$ off an event of probability $e^{-J_t/8}\le\delta_T/(6K)$. On the $m\le5$ events, the error has norm at most $2(5c_0/N_t)^{1/2}\le\delta_t$, since $c_0\le8.01$ and $N_t\ge193/\delta_t^2$.
+\end{proof}
+
+The tilt makes $2J_tN_t$ plays a stage at the point $o$, of excess at most $18.5\,h$ on $\cE_o$ and $\ell_{\rm bad}$ on every path (Lemma~\ref{lem:origin-event}); Table~\ref{tab:bill} bills them so.

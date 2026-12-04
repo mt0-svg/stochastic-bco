@@ -1,0 +1,102 @@
+\section{The solve}\label{app:solve}
+
+This appendix computes a proximal map from unbiased estimates of the gradient and proves Proposition~\ref{prop:solve}. The iteration is stochastic gradient descent with steps of size $1/t$ on a strongly convex objective \cite[Sec.~2.1]{NJLS09}. Its iterate is a dual averaging iterate \cite[(2.14)]{Nes09}, \cite[Algorithm~1, (8)]{Xia10}, with the strongly convex regulariser kept whole as in \cite[Sec.~2.2]{Xia10} (Lemma~\ref{lem:sgd}~(1)); for steps $1/(Ht)$ on $H$-strongly convex losses, Hazan, Agarwal and Kale observe that the iteration follows the leader on quadratic lower bounds \cite[Sec.~3.3.1]{HAK07}. The bias of the iterate is removed by a truncated randomised telescoping estimator (Lemma~\ref{lem:rt}), and its error is made small with high probability by the median trick for vectors of Nemirovski and Yudin \cite[Sec.~6.6.4]{NY83}, in its form with a known radius (Lemma~\ref{lem:vote}; Hsu and Sabato \cite[Propositions~8 and~9]{HS16} give the form that minimises the median distance). Proposition~\ref{prop:solve-gen} bounds the bias, the mean square error and the levels of the queries given the input alone.
+
+\subsection{Stochastic proximal iteration}
+
+Let $V$ be a Euclidean space, $\psi:V\to\R$ convex and differentiable, $a\in V$, $\Psi(x)=\frac12|x-a|^2+\psi(x)$, $Y=\operatorname{prox}_\psi(a)$ its minimiser and $d=a-Y=\nabla\psi(Y)$. Assume:
+\begin{enumerate}[label=(O)]
+\item\label{O} at every $x\in V$ the learner can draw, with fresh randomness, a vector $\chi(x)$ with $\E\chi(x)=\nabla\psi(x)$ and $\E|\chi(x)|^2\le\nu^2$.
+\end{enumerate}
+Fix an integer $t_s\ge0$. The \emph{iteration} starts at $X_1=0$ and moves to $X_{t+1}=X_t-\frac1{t+t_s}(X_t-a+\chi_t)$, $\chi_t=\chi(X_t)$. Put $G_2=2\max(|a|,\nu)$ and $Q=\max(G_2^2,t_s|Y|^2)$.
+Proposition~\ref{prop:solve-gen} runs this iteration and bounds each run by the following lemma.
+
+\begin{lemma}[The iteration]\label{lem:sgd}
+Under~\ref{O}: (1) $(t+t_s)X_{t+1}=ta-\sum_{s\le t}\chi_s$ for every $t\ge1$, and $\E|X_t-a+\chi_t|^2\le G_2^2$; (2) $\E|X_{t+1}-Y|^2\le Q/(t+t_s)$; (3) for every $N\ge1$,
+\[
+ \sum_{t\le N}\E\bigl(\psi(X_t)-\psi(Y)\bigr)\le\frac{t_s}2|Y|^2+\frac{G_2^2}2(1+\ln N)+|d|\bigl(|Y|+2(QN)^{1/2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+(1) $(t+t_s)X_{t+1}=(t+t_s-1)X_t+a-\chi_t$ and $t_sX_1=0$; so $\|X_t-a\|_{L^2}\le\max(|a|,\nu)$ by Minkowski's inequality, and $\|X_t-a+\chi_t\|_{L^2}\le\max(|a|,\nu)+\nu$. Put $\tau=t+t_s$ and $\hat g_t=X_t-a+\chi_t$. For every $x$, $|X_{t+1}-x|^2=|X_t-x|^2-\frac2\tau\ip{\hat g_t,X_t-x}+\frac1{\tau^2}|\hat g_t|^2$, and $\E\ip{\hat g_t,X_t-x}\ge\E(\Psi(X_t)-\Psi(x))+\frac12\E|X_t-x|^2$ since $\Psi$ is $1$-strongly convex. (2) At $x=Y$, $r_t=\E|X_t-Y|^2$ has $r_{t+1}\le(1-\frac2\tau)r_t+G_2^2/\tau^2$; if $\tau=1$, $r_2\le G_2^2\le Q$, and if $\tau\ge2$ and $r_t\le Q/(\tau-1)$ (true at $t=1$ when $t_s\ge1$, as $r_1=|Y|^2\le Q/t_s$), then $r_{t+1}\le Q/\tau$. (3) With $\rho_t=\E|X_t-Y|^2$, $\E(\Psi(X_t)-\Psi(Y))\le\frac{\tau-1}2\rho_t-\frac\tau2\rho_{t+1}+\frac{G_2^2}{2\tau}$, which telescopes to at most $\frac{t_s}2|Y|^2+\frac{G_2^2}2(1+\ln N)$. And $\psi(X)-\psi(Y)=\Psi(X)-\Psi(Y)+\ip{d,X-Y}-\frac12|X-Y|^2$, with $\E\ip{d,X_t-Y}\le|d|r_t^{1/2}$, $r_1^{1/2}=|Y|$ and $\sum_{2\le t\le N}(Q/(t-1+t_s))^{1/2}\le2(QN)^{1/2}$ by~(2).
+This is \decl{BcoDim.Lib.sgd_rate_and_regret} in the formalization.
+\end{proof}
+
+The bias of the iterate is removed by the randomised telescoping estimator of McLeish \cite[(2.1)]{McL11} and of Rhee and Glynn, their coupled sum estimator \cite[(4) and Theorem~1]{RG15}, truncated at a level $L$ as in \cite[Sec.~3.2]{McL11}. Fix $N_0\ge1$, $L\ge0$, $N_l=N_02^l$ and a number $t_0\ge Q/N_0$. Along one path let $\xi_l=X_{N_l+1}$. Let $\Lambda\in\{0,\dots,L\}$ be independent of the path with $\Prob(\Lambda\ge l)=2^{-l}$ for $l\le L$, run the path for $N_\Lambda$ steps and put $\hat x=\xi_0+\sum_{1\le l\le\Lambda}2^l(\xi_l-\xi_{l-1})$.
+
+\begin{lemma}[Telescoping]\label{lem:rt}
+Under~\ref{O}: (1) $\E[\hat x\mid\text{path}]=\xi_L$, so $|\E\hat x-Y|\le(t_02^{-L})^{1/2}$; (2) $\|\hat x-Y\|_{L^2}\le(1+(1+\sqrt2)L)t_0^{1/2}$; (3) $\E N_\Lambda=N_0(1+L/2)$ and $N_\Lambda\le N_02^L$; (4) $\E\sum_{t\le N_\Lambda}(\psi(X_t)-\psi(Y))\le\frac{t_s}2|Y|^2+\frac{G_2^2}2(1+\ln(2N_0))+|d|(|Y|+5.42\,(QN_0)^{1/2})$.
+\end{lemma}
+
+\begin{proof}
+(1) $\E[2^l\mathbf 1_{\Lambda\ge l}]=1$ and the sum telescopes; then Lemma~\ref{lem:sgd}~(2) and Jensen's inequality. (2) $\|\xi_l-\xi_{l-1}\|_{L^2}\le(1+\sqrt2)(t_02^{-l})^{1/2}$ by Lemma~\ref{lem:sgd}~(2) at the two times, $\|2^l\mathbf 1_{\Lambda\ge l}(\xi_l-\xi_{l-1})\|_{L^2}=2^{l/2}\|\xi_l-\xi_{l-1}\|_{L^2}$ by independence, and Minkowski's inequality. (3) $1+\sum_{l<L}2^l2^{-l-1}$. (4) Lemma~\ref{lem:sgd}~(3) given $\Lambda$, with $\E\ln N_\Lambda\le\ln N_0+\ln2$ and $\E2^{\Lambda/2}\le2.71$.
+\end{proof}
+
+\begin{lemma}[Vote]\label{lem:vote}
+Let $\xi^{(1)},\dots,\xi^{(m)}$ be independent with $\E|\xi^{(i)}-Y|^2\le t_0$, $r=2t_0^{1/2}$ and $\rho\ge|Y|$. Return the first $\xi^{(i)}$ with more than $m/2$ of the $\xi^{(j)}$, itself counted, within $2r$, or $0$ if there is none, and project the result on the ball of radius $\rho$. On an event of probability at least $1-e^{-m/8}$ the result $\xi'$ has $|\xi'-Y|\le6t_0^{1/2}$; always $|\xi'-Y|\le2\rho$.
+\end{lemma}
+
+\begin{proof}
+Each $\xi^{(i)}$ is within $r$ of $Y$ with probability at least $\frac34$ by Chebyshev's inequality, and more than $m/2$ of them are, off an event of probability at most $e^{-m/8}$ by Hoeffding's inequality. On that event those points are pairwise within $2r$, so the rule returns a point, which has more than $m/2$ points within $2r$, one of them within $r$ of $Y$. The projection does not increase the distance to $Y$.
+This is \decl{BcoDim.Lib.exists_majority_ball_and_norm_sub_le} in the formalization.
+\end{proof}
+
+\begin{procedure}[\textsc{Solve}]\label{alg:solve}
+Parameters: $N_0$, $L$, $m$, $c>0$, $\rho$, $t_s$. (1) Run the iteration $m$ times independently for $N_0$ steps and apply the rule of Lemma~\ref{lem:vote} to the endpoints: $\xi'$. (2) Run it once more, independently, with the level $\Lambda$, and form $b=(\xi_0-\xi')+\sum_{1\le l\le\Lambda}2^l(\xi_l-\xi_{l-1})$. (3) Return $\tilde x=\xi'+b\min(1,c/|b|)$.
+\end{procedure}
+
+The proof of Proposition~\ref{prop:solve} applies the procedure through the following bound.
+
+\begin{proposition}[Solve]\label{prop:solve-gen}
+Under~\ref{O}, let $\rho\ge|Y|$, $m\ge8\ln(4\rho^2/t_0)$, $C_{\rm sv}=7.1+(1+\sqrt2)L$ and $t_0\ge Q/N_0$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|\E\tilde x-Y|\le(t_02^{-L})^{1/2}+C_{\rm sv}^2t_0/(4c)$;
+\item $\|\tilde x-Y\|_{L^2}\le(6.1+C_{\rm sv})t_0^{1/2}$;
+\item on the event of Lemma~\ref{lem:vote}, $|\tilde x-Y|\le6t_0^{1/2}+c$;
+\item the number of steps is $mN_0+N_\Lambda$, of mean $N_0(m+1+L/2)$ and at most $N_0(m+2^L)$;
+\item the sum over all the steps of $\E(\psi(X_t)-\psi(Y))$ is at most $(m+1)\bigl[\frac{t_s}2|Y|^2+\frac{G_2^2}2(1+\ln(2N_0))+|d||Y|\bigr]+(2m+5.42)|d|(QN_0)^{1/2}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\|\xi'-Y\|_{L^2}^2\le36t_0+4\rho^2e^{-m/8}\le6.1^2t_0$. The path of step~(2) is independent of $\xi'$, so $\E[\xi'+b]=\E\xi_L$ by Lemma~\ref{lem:rt}~(1), and $\|b\|_{L^2}\le\|\hat x-Y\|_{L^2}+\|\xi'-Y\|_{L^2}\le C_{\rm sv}t_0^{1/2}$ by Lemma~\ref{lem:rt}~(2). The clip moves $b$ by $(|b|-c)_+\le|b|^2/(4c)$, which gives~(a); it does not increase $|b|$, which gives~(b), and it caps it at $c$, which gives~(c). (d) is Lemma~\ref{lem:rt}~(3), and~(e) is Lemma~\ref{lem:sgd}~(3) for the $m$ runs and Lemma~\ref{lem:rt}~(4) for the last.
+\end{proof}
+
+\subsection{The peel as a proximal map}
+
+The peel of the run minimises over $S_k^\perp\times S_k$ jointly. Section~\ref{sec:run} and the proof of Lemma~\ref{lem:lead-stage} use the following reduction to the part orthogonal to the held span.
+
+\begin{lemma}[Held span]\label{lem:span}
+Let $\tilde\psi$ be convex and differentiable on $\R^d$, $S$ a subspace, $\varepsilon>0$, $\hat c\in S$, and $\psi(x)=\min_{w\in S}[\tilde\psi(x+w)+\frac\varepsilon2|w|^2-\ip{\hat c,w}]$ for $x\in S^\perp$. (1) $\psi$ is convex and differentiable, the minimiser $w^\ast(x)$ is unique, $\nabla\psi(x)=\Pi_{S^\perp}\nabla\tilde\psi(x+w^\ast(x))$ and $\Pi_S\nabla\tilde\psi(x+w^\ast(x))=\hat c-\varepsilon w^\ast(x)$. (2) For $a\in S^\perp$, the minimiser of $\frac12|x-a|^2+\frac12|\omega|^2+\tilde\psi(x+\hat c/\varepsilon+\varepsilon^{-1/2}\omega)$ over $S^\perp\times S$ has $x$-part $\operatorname{prox}_\psi(a)$ and $w^\ast=\hat c/\varepsilon+\varepsilon^{-1/2}\omega$.
+\end{lemma}
+
+\begin{proof}
+(1) A partial minimum of a jointly convex function is convex; the minimiser in $w$ is unique by strong convexity in $w$, the derivative of the partial minimum at a unique minimiser is the partial derivative there, and the second identity is the optimality in $w$. (2) $\frac\varepsilon2|w|^2-\ip{\hat c,w}=\frac12|\varepsilon^{1/2}w-\varepsilon^{-1/2}\hat c|^2-|\hat c|^2/(2\varepsilon)$; substitute $\omega=\varepsilon^{1/2}w-\varepsilon^{-1/2}\hat c$ and minimise over $\omega$ first.
+\end{proof}
+
+\begin{lemma}[The oracle]\label{lem:oracle}
+At a query $o+\lambda'z$ the vector $\chi$ of step~4(d) of Algorithm~\ref{alg:run} has $\E\chi=\nabla\tilde\psi(z)$ and $\E|\chi|^2\le\nu_\chi^2$, and, for every subspace $S$ of dimension at most $5$, $\E|\Pi_S\chi|^2\le6\nu_\chi^2/(d+1)$. So the estimate $(\Pi_{S^\perp}\chi,\varepsilon^{-1/2}\Pi_S\chi)$ of the gradient of the joint objective satisfies~\ref{O} with $\nu^2\le2\nu_\chi^2$ when $\varepsilon\ge6/(d+1)$.
+\end{lemma}
+
+\begin{proof}
+$\nabla\tilde\psi(z)=\frac{\kappa_f}{\lambda'}\nabla\bar F(o+\lambda'z)$ and $\kappa_f/\lambda'=\tau_0/(C_Bh)$. With $y=o+\lambda'z$ and $g(W)=F(y+\frac12W)-F(y-\frac12W)$, Gaussian integration by parts gives $\E[g(W)W]=\nabla\bar F(y)$, and the noise part is centred and independent of $W$. The function $g$ is odd and $\ell_F$-Lipschitz, so Gaussian concentration gives $\E g^4\le16\ell_F^4$, and the noise difference has variance at most $2$. Then $\E[(g+\zeta)^2|\Pi W|^2]\le(\E g^4)^{1/2}(\E|\Pi W|^4)^{1/2}+2\E|\Pi W|^2\le(4\ell_F^2+2)(k+1)$ for a projection $\Pi$ of rank $k$; $k=d$ gives $\nu_\chi^2$ and $k\le5$ the second bound. A play outside the ball reads the radial extension, so the bounds hold at every query.
+\end{proof}
+
+\subsection{The solve in the run}
+
+At stage $k$, \textsc{Solve} runs on $V=S_k^\perp\times S_k$, $a=(\theta'_k,0)$ and $\hat\psi(x,\omega)=\tilde\psi(x+\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega)$, with the estimate of Lemma~\ref{lem:oracle} and the parameters $N_0$, $L_{\rm sv}$, $m_{\rm sv}$, $c_{\rm cl}$, $\rho_{\rm sv}$, $t_s$ of Table~\ref{tab:params}. Write $v^\ast=(x^\ast_k,\omega^\ast_k)$ for the minimiser and $\delta=a-v^\ast$; its $x$-part is $d^{\rm ex}_k$.
+
+The proof of Proposition~\ref{prop:solve} takes the radius of the procedure and the bound on its input from the following lemma.
+
+\begin{lemma}[Radius]\label{lem:solve-radius}
+Before an abort, $|\delta|^2\le|\theta'_k|^2+|\hat c_k|^2/\varepsilon+2\frac{\kappa_f}{\lambda'^2}(\bar F(o)-F_\star)$. So $|\delta|\le d_{\rm good}$ on $\cE_o$ and $|\delta|\le d_{\rm bad}:=(a_{\max}^2+c_{\max}^2/\varepsilon+2\ell_{\rm bad}\kappa_f/\lambda'^2)^{1/2}$ on every path; $|v^\ast|\le a_{\max}+d_{\rm bad}=\rho_{\rm sv}$ on every path; and $\hat\psi(v^\ast)\le\frac12a_{\max}^2+\frac{c_{\max}^2}{2\varepsilon}$, so the query $y^\ast_k$ has $\bar F(y^\ast_k)-\bar F(o)\le\frac{\lambda'^2}{\kappa_f}(\frac12a_{\max}^2+\frac{c_{\max}^2}{2\varepsilon})$.
+\end{lemma}
+
+\begin{proof}
+At $v'=(0,-\varepsilon^{-1/2}\hat c_k)$, $\hat\psi(v')=\tilde\psi(0)=0$, so the joint objective at $v^\ast$ is at most $\frac12|\theta'_k|^2+\frac{|\hat c_k|^2}{2\varepsilon}$; and it is at least $\frac12|\delta|^2+\min\tilde\psi\ge\frac12|\delta|^2-\frac{\kappa_f}{\lambda'^2}(\bar F(o)-F_\star)$. Before an abort $|\theta'_k|\le|\hat g_k|\le12R/\gamma=a_{\max}$, and $|\hat c_k|\le c_{\max}$ by Lemma~\ref{lem:clip}; Lemma~\ref{lem:origin-event} bounds $\bar F(o)-F_\star$ by $18.5\,h$ on $\cE_o$ and by $\ell_{\rm bad}$ on every path. Then $|v^\ast|\le|a|+|\delta|$, and $\hat\psi(v^\ast)$ is at most the joint objective at $v^\ast$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:solve}]
+Given $\mathcal F^{\rm in}_k$, the input and the objective are fixed, and the solve's plays are fresh. By Lemma~\ref{lem:oracle} and the condition $\varepsilon\ge6/(d+1)$ of Appendix~\ref{app:cond},~\ref{O} holds with $\nu\le\sqrt2\nu_\chi$, and $|a|\le a_{\max}$, so $G_2$ of Table~\ref{tab:params} bounds $2\max(|a|,\nu)$; by Lemma~\ref{lem:solve-radius}, $\rho_{\rm sv}\ge|v^\ast|$ and $t_s|v^\ast|^2\le G_2^2$, so $Q\le G_2^2$ and $Q/N_0\le t_0$. Proposition~\ref{prop:solve-gen} applies with $\rho=\rho_{\rm sv}$. By~(a), with $2^{L_{\rm sv}}\ge4t_0D^2/(b_{\rm sv}G)^2$ and $c_{\rm cl}=C_{\rm sv}^2t_0D/(2b_{\rm sv}G)$, each of its two terms is at most $b_{\rm sv}G/(2D)$, so the bias of the output, hence of its $x$-part $T_k$, is at most $b_{\rm sv}G/D$. By~(b) and $t_0(6.1+C_{\rm sv})^2=t_\varsigma$, $\E[|\varsigma_k|^2\mid\mathcal F^{\rm in}_k]\le t_\varsigma$, and the centred part has at most this second moment. By~(c), on the event of the vote, of conditional probability at least $1-e^{-m_{\rm sv}/8}\ge1-d^{-5}/K$ by the second term of $m_{\rm sv}$, $|\varsigma^{\rm c}_k|\le6t_0^{1/2}+c_{\rm cl}+b_{\rm sv}G/D$. In units of $(Kt_\varsigma)^{1/2}=\hat\sigma G/R$ the three terms are at most $6K^{-1/2}$ (as $t_0\le t_\varsigma$), $\hat\sigma r/(2b_{\rm sv}K)\le\hat\sigma/(16\sqrt2\,b_{\rm sv})$ (as $c_{\rm cl}\le t_\varsigma D/(2b_{\rm sv}G)$ and $K\ge8\sqrt2\,r$) and $b_{\rm sv}/(\hat\sigma r)\le12.4\,b_{\rm sv}/(\hat\sigma K)$ (as $K\le8\sqrt2\,r+1$ and $K\ge12$), so $|\varsigma^{\rm c}_k|\le\ell_B(Kt_\varsigma)^{1/2}$. Each step of the iteration makes two plays, and~(d) gives the counts. The bounds on $d^{\rm ex}_k$ and $v^\ast$ are Lemma~\ref{lem:solve-radius}.
+\end{proof}

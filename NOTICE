@@ -5,8 +5,8 @@ This project contains code taken from adversarial-bco (mt0-svg), Maiti2026Power 
 each under the Apache License, Version 2.0, and is built on Mathlib, Copyright (c) the respective Mathlib authors,
 Apache License 2.0, and on LMLExplore and Tau Ceti, Apache License 2.0. The code taken sits in
 BcoDim/Vendor/AdversarialBco/ (BcoDim/Vendor/AdversarialBco/Gauss/Integrability.lean from Maiti2026Power, with its
-copyright line), BcoDim/Oct30/Interfaces/Stage/GaussianWidth.lean (Maiti2026Power) and
-BcoDim/Oct30/Stage/Gauss/Shift.lean (math), whose headers name the source files; the sources, commits and changes are
+copyright line), BcoDim/Lib/Probability/Gaussian/GaussianWidth.lean (Maiti2026Power) and
+BcoDim/Stage/Gauss/Shift.lean (math), whose headers name the source files; the sources, commits and changes are
 listed in README.md, section Built on.
 
 None of these sources has a NOTICE file.

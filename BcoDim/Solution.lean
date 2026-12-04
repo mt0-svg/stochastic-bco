@@ -5,13 +5,14 @@ Authors: mt0-svg
 -/
 module
 
-public import BcoDim.Oct30.Model.Top.Main
+public import BcoDim.Main.Theorem
 public import BcoDim.Sanity
 
 /-!
 # The solution of the Comparator challenge
 
-`BcoDim.Oct30.theoremOct30 : BcoDim.TheoremOct30`, Theorem 1.1 of the paper, proved in `BcoDim/Oct30/Model/Top/Main.lean`
-over the statement `BcoDim/Statement.lean`, and `BcoDim.Sanity.hyps_satisfiable`, which shows that the hypotheses of
-`TheoremOct30` can be met (`BcoDim/Sanity.lean`). Comparator checks both against `BcoDim/Challenge.lean` (config.json).
+`BcoDim.theoremOct18 : BcoDim.TheoremOct18`, Theorem 1.1 of the paper, in `BcoDim/Main/Theorem.lean` over the
+statement files `BcoDim/Statement.lean` and `BcoDim/Theorem.lean`; and `BcoDim.Sanity.hyps_satisfiable`, which shows
+that the hypotheses can be met (`BcoDim/Sanity.lean`). Comparator checks both against `BcoDim/Challenge.lean`
+(config.json).
 -/

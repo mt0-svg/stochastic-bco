@@ -9,6 +9,7 @@ module
 public import BcoDim.Vendor.AdversarialBco.Lemmas
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

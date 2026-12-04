@@ -3,3 +3,47 @@
 A \emph{frame} is a pair $(m,L)$ with $m\in\R^d$ and $L$ an invertible $d\times d$ matrix; its coordinates are $z\leftrightarrow m+Lz$, and its cloud is the law of $m+LW$, $W\sim N(0,I)$. A loss $\psi$ is seen in the frame as $z\mapsto\psi(m+Lz)$, and its smoothing at the probe scale $1/\kappa$, for $\kappa>0$, is $\hat\psi(z)=\E\psi(m+L(z+W/\kappa))$, convex when $\psi$ is. The \emph{depth} of a point $x$ in the frame is $|L^{-1}(x-m)|$.
 
 The \emph{Gaussian width} of a bounded set $A\subseteq\R^d$ is $w(A)=\E\sup_{p\in A}\ip{W,p}$; it is monotone, positively homogeneous, and nonnegative when $0\in A$. The width of a set $X$ of points \emph{in the frame} $(m,L)$ is $w(L^{-1}(X-m))$.
+
+The accelerated method of Section~\ref{sec:count} measures errors on sublevel sets of a convex function cut at a radius, and their widths. Three facts about such sets are used, with the lead inequality of Lemma~\ref{lem:lead2}.
+
+\begin{lemma}[Dilation of a cut sublevel set]\label{lem:sublevel}
+Let $\phi:\R^d\to\R$ be convex, $o\in\R^d$, $b_0,\rho>0$, $p\in\R^d$ and $N_p=\sup\{|\ip{p,x-o}|:\ \phi(x)\le\phi(o)+b_0,\ |x-o|\le\rho\}$. For every $x\in\R^d$,
+\[
+ |\ip{p,x-o}|\le N_p\max\Bigl(1,\frac{\phi(x)-\phi(o)}{b_0},\frac{|x-o|}\rho\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t\ge1$ be the maximum and $x'=o+(x-o)/t$. By convexity $\phi(x')\le(1-\frac1t)\phi(o)+\frac1t\phi(x)\le\phi(o)+b_0$, and $|x'-o|\le\rho$, so $|\ip{p,x-o}|=t|\ip{p,x'-o}|\le tN_p$.
+This is \decl{BcoDim.Lib.abs_inner_le_mul_max_of_convexOn} in the formalization.
+\end{proof}
+
+\begin{lemma}[Width at a wider cut]\label{lem:dilate}
+Let $\phi$ be convex, $m\in\R^d$ with $\phi(m)\le\phi_\star+\eta_m$ for a number $\phi_\star\le\inf\phi$ and $\eta_m\ge0$, and let $\bar w(\ell)$ bound the Gaussian width of $\{\phi\le\ell\}\cap B(m,D_1)$ for every $\ell\ge\phi_\star$. For $R'\ge D_1$ and a convex $K\subseteq\{\phi\le\ell_0\}\cap B(m,R')$, $w(K)\le\frac{R'}{D_1}\bar w\bigl(\phi_\star+\eta_m+\frac{D_1}{R'}(\ell_0-\phi_\star)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Put $t=D_1/R'\le1$ and $\varphi(x)=m+t(x-m)$. Then $\varphi(K)\subseteq B(m,D_1)$ and, for $x\in K$, $\phi(\varphi(x))\le(1-t)\phi(m)+t\phi(x)\le\phi_\star+\eta_m+t(\ell_0-\phi_\star)$, using $\ell_0\ge\phi_\star$ (else $K$ is empty). The Gaussian width is invariant under translation and positively homogeneous, so $w(K)=w(\varphi(K))/t$.
+\end{proof}
+
+\begin{lemma}[Width of a hull]\label{lem:hull}
+For $K$ convex with $o\in K$ and $p\in\R^d$, $w(\operatorname{conv}(K\cup\{p\}))\le w(K)+|p-o|/(2\pi)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Measured from $o$, $\sup_{\operatorname{conv}(K\cup\{p\})}\ip{W,x-o}=\max(\sup_K\ip{W,x-o},\ip{W,p-o})\le\sup_K\ip{W,x-o}+\ip{W,p-o}_+$, since the first supremum is nonnegative, and $\E\ip{W,v}_+=|v|/(2\pi)^{1/2}$.
+This is \decl{BcoDim.Lib.gaussianWidth_convexHull_insert_le} in the formalization.
+\end{proof}
+
+\begin{lemma}[Lead of a smoothed gradient]\label{lem:lead2}
+Let $\phi:\R^d\to\R$ be convex and Lipschitz with $\inf\phi=\phi_\star$, $V$ a random vector with $\E|V|<\infty$, $r>0$, $\phi_r(y)=\E\phi(y+rV)$, and $g(y)=\E\xi(y+rV)$ for a measurable selection $\xi$ of subgradients of $\phi$. For all $y,o,u\in\R^d$,
+\[
+ \ip{g(y),u-o}\le2\ip{g(y),y-o}+\bigl(\phi(u)-\phi_\star\bigr)+\bigl(\phi_{2r}(o)-\phi_\star\bigr)-2\bigl(\phi_r(y)-\phi_\star\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $V$, put $x=y+rV$ and $\xi=\xi(x)$. Convexity at $x$ towards $u$ and towards $o+2rV$ gives $\phi(u)\ge\phi(x)+\ip{\xi,u-x}$ and $\phi(o+2rV)\ge\phi(x)+\ip{\xi,o+2rV-x}$. The sum is $\phi(u)+\phi(o+2rV)\ge2\phi(x)+\ip{\xi,(u-o)-2(y-o)}$, since $2x=2y+2rV$. Take the expectation.
+\end{proof}
+
+The second convexity inequality, towards a point of the cloud at twice the scale about $o$, is the mechanism of the optimistic surrogate \cite[Chapter~12]{Lat24}, a convex combination of a sample and a fixed point, introduced in this form by Lattimore and Gy\"orgy \cite{LG21a} (see \cite[Sec.~12.10]{Lat24}) and used in \cite[Lemma~3(a)]{LG23}; here the two clouds are coupled through one vector $V$. When $\phi$ is differentiable, $g=\nabla\phi_r$.

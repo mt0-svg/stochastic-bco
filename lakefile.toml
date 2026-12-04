@@ -1,13 +1,13 @@
 name = "stochastic-bco"
-version = "1.0.0"
-description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(22/15) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws"
+version = "1.1.0"
+description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(13/9) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws"
 keywords = ["math", "formal verification", "bandit convex optimisation", "online learning", "minimax regret"]
 license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
 preferReleaseBuild = true
 releaseRepo = "https://github.com/mt0-svg/stochastic-bco"
-# The challenge, whose theorem ends in `sorry`, is built by name only (lake build Challenge), never by default.
-defaultTargets = ["Statement", "Main", "Solution"]
+# The challenge, whose theorems end in `sorry`, is built by name only (lake build Challenge), never by default.
+defaultTargets = ["Statement", "Lib", "Vendor", "Main", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -26,21 +26,32 @@ name = "LMLExplore"
 git = "https://github.com/LeanMachineLearning/LMLExplore"
 rev = "e2b4c53fb446645d0e125099f66b092c58d09abf"
 
-# The statement of Theorem 1.1.
+# The statement of Theorem 1.1: the game (Statement) and the regret bound at a general exponent (Theorem).
 [[lean_lib]]
 name = "Statement"
-roots = ["BcoDim.Statement"]
+roots = ["BcoDim.Statement", "BcoDim.Theorem"]
 
-# The proof: Oct30/ and the lemmas of adversarial-bco that it uses, in Vendor/.
+# General mathematics: probability, convex analysis, stochastic approximation and the bandit model. It imports
+# Mathlib, LMLExplore and Vendor only.
+[[lean_lib]]
+name = "Lib"
+globs = ["BcoDim.Lib.+"]
+
+# The lemmas of adversarial-bco that the proof uses.
+[[lean_lib]]
+name = "Vendor"
+globs = ["BcoDim.Vendor.+"]
+
+# The proof of Theorem 1.1, one folder per part of the paper (README, Layout).
 [[lean_lib]]
 name = "Main"
-globs = ["BcoDim.Oct30.+", "BcoDim.Vendor.+"]
+globs = ["BcoDim.Anchor.+", "BcoDim.Asymp.+", "BcoDim.Const.+", "BcoDim.Count.+", "BcoDim.Exit.+", "BcoDim.FarBody.+", "BcoDim.Learner.+", "BcoDim.Link1.+", "BcoDim.Main.+", "BcoDim.Origin.+", "BcoDim.Solve.+", "BcoDim.Stage.+", "BcoDim.Width.+"]
 
-# The statement with `sorry`, which nothing imports, and the module that proves it: the pair
-# Comparator checks (config.json).
+# The statement with `sorry`, which nothing imports, and the modules that prove it: the pair Comparator checks
+# (config.json).
 [[lean_lib]]
 name = "Challenge"
-roots = ["BcoDim.Challenge"]
+globs = ["BcoDim.Challenge", "BcoDim.Challenge.+"]
 
 [[lean_lib]]
 name = "Solution"

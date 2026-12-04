@@ -36,6 +36,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{procedure}[theorem]{Procedure}
 \numberwithin{equation}{section}
 
 % The one declaration named at the end of a formalized proof; breaks at the dots.
@@ -77,7 +78,7 @@
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
-\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (\texttt{BcoDim.Oct30.theoremOct30}).\\
+\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms.\\
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/stochastic-bco}}}\\
 \end{tabular}
@@ -90,17 +91,21 @@
 \input{sec-3-extension}
 \input{sec-4-anchor}
 \input{sec-5-stage}
-\input{sec-6-count}
-\input{sec-7-oracles}
+\input{sec-6-run}
+\input{sec-7-count}
 \input{sec-8-proof}
 \input{sec-9-open}
 \input{sec-10-formal}
 
 \appendix
+\input{sec-a0-octave}
 \input{sec-a-mod}
 \input{sec-b-frame}
 \input{sec-c-stage}
 \input{sec-d-near}
+\input{sec-e-descent}
+\input{sec-f-solve}
+\input{sec-g-conditions}
 
 \section*{Contact}
 Questions, corrections and comments are welcome as issues on the repository: \url{\repo/issues/new/choose}.

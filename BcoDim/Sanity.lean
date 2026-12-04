@@ -14,11 +14,12 @@ public import Mathlib.Probability.Moments.Basic
 @[expose] public section
 
 /-!
-# The hypotheses of Theorem 1.1 can be met
+# The hypotheses of the regret bound can be met
 
-`TheoremOct30` quantifies over the losses of `Flip D` and the noise laws of `SubG1`. Both classes are nonempty at every
-dimension and horizon: the constant loss `0` is in `Flip D`, and the point mass at `0` is in `SubG1`
-(`hyps_satisfiable`), so the theorem is not vacuous. Comparator checks `hyps_satisfiable` against the challenge.
+`RegretBound b` (BcoDim/Theorem.lean), and with it `TheoremOct18 = RegretBound (13 / 9)`, quantifies over the losses
+of `Flip D` and the noise laws of `SubG1`. Both classes are nonempty at every dimension and horizon: the constant
+loss `0` is in `Flip D`, and the point mass at `0` is in `SubG1` (`hyps_satisfiable`), so the theorem is not vacuous.
+Comparator checks `hyps_satisfiable` against the challenge.
 -/
 
 open MeasureTheory ProbabilityTheory Real
@@ -58,7 +59,7 @@ theorem subG1_dirac0 : SubG1 dirac0 := by
     simp only [mgf, id_eq, integral_dirac, mul_zero, exp_zero, NNReal.coe_one, one_mul]
     exact one_le_exp (by positivity)
 
-/-- The hypotheses of `TheoremOct30` can be met together at every `D ≥ 1` and `n ≥ 2`. -/
+/-- The hypotheses of `RegretBound`, so of `TheoremOct18`, can be met together at every `D ≥ 1` and `n ≥ 2`. -/
 theorem hyps_satisfiable : ∀ D : ℕ, 1 ≤ D → ∀ n : ℕ, 2 ≤ n →
     (Flip D).Nonempty ∧ ∃ ν : ℕ → MeasureTheory.ProbabilityMeasure ℝ, ∀ t, SubG1 (ν t) :=
   fun D _ _ _ => ⟨⟨_, const_mem_Flip D⟩, ⟨fun _ => dirac0, fun _ => subG1_dirac0⟩⟩

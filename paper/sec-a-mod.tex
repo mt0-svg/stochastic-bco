@@ -31,8 +31,8 @@ The constants $(3,15,\frac15,\frac1{10},10^8,400)$ satisfy \ref{AR1} to \ref{AR8
 \end{lemma}
 
 \begin{proof}
-\ref{AR1} to \ref{AR8} are numerical inequalities between the six constants. Each size condition is an inequality between explicit functions of $n$ and $d$ in which $c_P=M^{400}$, $M=\max(2,n,d)$, and $L_P=400\ln M$ enter; it reduces to a comparison of powers of $M$ and of $L_P$, and $m=400$ leaves a wide margin. For the horizon let $x=2d/h\ge2$. Since $d\le x$, $1/h\le x$ and $\ln x\le x$, at $n=n_1$ one has $M\le x^{214}$, so $L_P\le2^{17}\ln x$, and $n_1\ge d^3L_P$. In that range the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, so $5F_{\max}/\eta\le hn$ follows from $2^{73}d^3L_P^7\le h^2n$. At $n_1$ the left side is at most $2^{192}d^3\ln^7x\le2^{193}d^3\ln^8x$, below $h^2n_1$.
-This is \decl{BcoDim.Oct30.Anchor.existsValid} in the formalization.
+Conditions~\ref{AR1} to~\ref{AR8} are numerical inequalities between the six constants. Each size condition is an inequality between explicit functions of $n$ and $d$ in which $c_P=M_P^{400}$, $M_P=\max(2,n,d)$, and $L_P=400\ln M_P$ enter; it reduces to a comparison of powers of $M_P$ and of $L_P$, and $m=400$ leaves a wide margin. For the horizon let $x=2d/h\ge2$. Since $d\le x$, $1/h\le x$ and $\ln x\le x$, at $n=n_1$ one has $M_P\le x^{214}$, so $L_P\le2^{17}\ln x$, and $n_1\ge d^3L_P$. In that range the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, so $5F_{\max}/\eta\le hn$ follows from $2^{73}d^3L_P^7\le h^2n$. At $n_1$ the left side is at most $2^{192}d^3\ln^7x\le2^{193}d^3\ln^8x$, below $h^2n_1$.
+This is \decl{BcoDim.Anchor.existsValid} in the formalization.
 \end{proof}
 
 From the definitions: $\eta D_{\max}\le c_\eta(d/n)^{1/2}$ and $\eta D_{\max}\le c_\eta/(dL_P^{1/2})$; $\lambda=c_\lambda/(C_F^{1/2}dL_P^2)$; and $|c_t|(1+|W_t|^2)\le\bar y\le\frac1{4d}$ on every path, by \ref{AR4} and \ref{AR6}, so the step of Algorithm~\ref{alg:learner} is defined and $S_tA_t=I$ along the run.
@@ -96,7 +96,7 @@ With the bounds on $\eta D_{\max}$ and $\lambda$ above, each term is a constant 
 The proof of Theorem~\ref{thm:mod} discards the complement of $\mathcal S$, which is bounded as follows.
 
 \begin{lemma}[{Stability; \cite[Lemma~5]{LG23}}]\label{lem:stab}
-$\Prob(\mathcal S^c)\le3/n$.
+The event $\mathcal S$ fails with probability $\Prob(\mathcal S^c)\le3/n$.
 \end{lemma}
 
 \begin{proof}
@@ -111,10 +111,10 @@ Round $1$ is stable, since $P_1=dI$. Off three events of probability at most $1/
  \sum_{r<T}\bigl(y_r(x)-\E_{r-1}y_r(x)\bigr)\ge-\varepsilon_B,\qquad\sum_{r\le n}|y_r(x)|\le0.97\,n\bar\eta\lambda D_{\max}+\varepsilon_B,
 \]
 using $\E|g^2-1|=4(2\pi e)^{-1/2}\le0.97$ for $g\sim N(0,1)$. With $\ln(1+y)\ge y-y^2$ for $|y|\le\frac14$ and $y_r^2\le\bar y|y_r|$, this gives $|S_1x|^2\le e^{\varepsilon_2}|S_Tx|^2\le e^{1/5}|S_Tx|^2$ by (K3), for $x\in\mathcal C$. In both regimes $|S_{T}x|^2\ge\frac{16}{25}d|x|^2$ at the points of $\mathcal C$, since $|S_1x|^2=d|x|^2$. For a unit $u$ and $x\in\mathcal C$ with $|u-x|\le1/c_P$, $|x|\ge\frac{15}{16}$ and $\|S_T\|\le(\tr P_T)^{1/2}\le(\Sigma_{\max}^{-1})^{1/2}$, so $|S_Tu|\ge\frac45d^{1/2}\frac{15}{16}-(\Sigma_{\max}^{-1})^{1/2}/c_P\ge\frac34d^{1/2}-\frac1{20000}$ by (K2). Hence $d|u|^2\le2|S_Tu|^2$, that is $\Sigma_T\preceq(2/d)I$.
-This is \decl{BcoDim.Oct30.Anchor.Blk.measure_not_stabRun_le} in the formalization.
+This is \decl{BcoDim.Anchor.Blk.measure_not_stabRun_le} in the formalization.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:mod}]
 Off $\mathcal S^c\cup\mathcal E_W^c\cup\mathcal G_X\cup\mathcal G_B$, of probability at most $6/n$ by Lemma~\ref{lem:stab}, the $\chi^2$ tail and Steps~1 and~2, item 1 is $\mathcal S$ and item 2 is Step~4.
-This is \decl{BcoDim.Oct30.Anchor.theoremMODN} in the formalization.
+This is \decl{BcoDim.Anchor.theoremMODN} in the formalization.
 \end{proof}

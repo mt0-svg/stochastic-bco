@@ -10,7 +10,7 @@ name: CI
 # Comparator, in its bwrap sandbox), which compares the theorem of config.json with the challenge, checks its axioms
 # and replays it and every declaration it depends on in the Lean kernel, whatever was restored; then its negative
 # controls (.github/comparator-controls.tsv, when present).
-# The build runs as a chain of up to five jobs. Each one continues the build of the previous one (handed over
+# The build runs as a chain of up to two jobs. Each one continues the build of the previous one (handed over
 # as the artifact lake-build) for at most 300 minutes, under the 6 hour limit of a job, and the chain stops at
 # the first job that ends it. The last job fails if the build is still not complete.
 #
@@ -199,14 +199,14 @@ jobs:
         shell: bash
         run: |
           set -u
-          # Each part writes its own clean_build.out and clean_build_modules.txt; parts 2 to 5 continue (RESUME=1)
+          # Each part writes its own clean_build.out and clean_build_modules.txt; part 2 continues (RESUME=1)
           # on the build handed over by the previous part.
           rm -f code/formal-proof/clean_build.out code/formal-proof/clean_build_modules.txt
           # Part 1 starts from scratch unless an earlier build was restored; the traces decide what is rebuilt.
           if [ "$PART" = 1 ] && [ ! -d .lake/build/lib ]; then resume=0; else resume=1; fi
           rc=0
           # A restored build that is already up to date needs no pass of clean_build.sh (one lake call per few modules).
-          if [ "$resume" = 1 ] && lake build --no-build Statement Main Challenge Solution > /dev/null 2>&1; then
+          if [ "$resume" = 1 ] && lake build --no-build Statement Lib Vendor Main Challenge Solution > /dev/null 2>&1; then
             echo "# result: ok, the restored build is up to date (lake build --no-build)" | tee code/formal-proof/clean_build.out
             : > code/formal-proof/clean_build_modules.txt
           else
@@ -267,45 +267,6 @@ jobs:
     timeout-minutes: 360
     env:
       PART: "2"
-      LAST: "false"
-    outputs:
-      done: ${{ steps.build.outputs.done }}
-    steps: *build-steps
-
-  build-3:
-    name: Lean build, part 3
-    needs: build-2
-    if: needs.build-2.outputs.done != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    env:
-      PART: "3"
-      LAST: "false"
-    outputs:
-      done: ${{ steps.build.outputs.done }}
-    steps: *build-steps
-
-  build-4:
-    name: Lean build, part 4
-    needs: build-3
-    if: needs.build-3.outputs.done != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    env:
-      PART: "4"
-      LAST: "false"
-    outputs:
-      done: ${{ steps.build.outputs.done }}
-    steps: *build-steps
-
-  build-5:
-    name: Lean build, part 5
-    needs: build-4
-    if: needs.build-4.outputs.done != 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
-    env:
-      PART: "5"
       LAST: "true"
     outputs:
       done: ${{ steps.build.outputs.done }}
@@ -313,7 +274,7 @@ jobs:
 
   lean:
     name: Lean checks
-    needs: [changes, build-1, build-2, build-3, build-4, build-5]
+    needs: [changes, build-1, build-2]
     if: ${{ !cancelled() && !failure() && needs.changes.outputs.lean == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -353,12 +314,12 @@ jobs:
           set -u
           mkdir -p verify/lean verify/results verify/versions
           rc=0
-          lake build --no-build Statement Main Challenge Solution > up-to-date.txt 2>&1 || rc=$?
+          lake build --no-build Statement Lib Vendor Main Challenge Solution > up-to-date.txt 2>&1 || rc=$?
           cat up-to-date.txt
           cp up-to-date.txt verify/lean/up-to-date.txt
           n=$(grep -E "declaration uses [\`']sorry[\`']" up-to-date.txt | grep -vc "$ROOT/Challenge.lean" || true)
           if [ "$rc" -eq 0 ] && [ "$n" -eq 0 ]; then r=PASS; else r=FAIL; fi
-          printf 'up-to-date\tlake build --no-build Statement Main Challenge Solution\t%s sorry warnings outside Challenge.lean\t%s\tlean/up-to-date.txt\n' "$n" "$r" > verify/results/up-to-date.tsv
+          printf 'up-to-date\tlake build --no-build Statement Lib Vendor Main Challenge Solution\t%s sorry warnings outside Challenge.lean\t%s\tlean/up-to-date.txt\n' "$n" "$r" > verify/results/up-to-date.tsv
           [ "$rc" -ne 0 ] || echo "built=true" >> "$GITHUB_OUTPUT"
           [ "$r" = PASS ]
       - name: '#print axioms'
@@ -518,7 +479,7 @@ jobs:
   # branch badges, and run.html, which sends the links of the README to this run (GitHub Pages serves the branch).
   badges:
     name: Badges
-    needs: [changes, scan, build-1, build-2, build-3, build-4, build-5, lean, comparator]
+    needs: [changes, scan, build-1, build-2, lean, comparator]
     if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     permissions:

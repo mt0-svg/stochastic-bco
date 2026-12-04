@@ -1,0 +1,80 @@
+\section{The run}\label{sec:run}
+
+This section states the procedure that the stage of the middle range runs twenty times (Section~\ref{sec:proof}), and every parameter it uses. The parameters are functions of $d$ and $G$ only, fixed before the loss, and Table~\ref{tab:params} holds all of them; the lemmas below cite the table and do not restate the values.
+
+\subsection{Coordinates and the smoothed losses}
+
+Let $f\in\mathscr F_d$, $e$ its radial extension and $P$ the radial projection (Lemma~\ref{lem:ext}): $e$ is convex and $\frac52$-Lipschitz on $\R^d$ with minimum $\fs$, a read of $e$ at $x$ is one play at $Px$, and that play is billed at most $e(x)-\fs$. The anchor (step~1 below) returns a frame $(m_1,L_1)$ with $\|L_1\|\le(2/d)^{1/2}$ on every path (Theorem~\ref{thm:frame}). In the frame coordinates $z\leftrightarrow m_1+L_1z$ write
+\[
+ F(z)=e(m_1+L_1z),\qquad F_s(z)=\E F(z+sW)\quad(s>0),\qquad\hat F=F_{1/\kappa},\qquad\bar F=F_{1/2},
+\]
+and $F_\star=\fs$. So $F$ is convex with infimum $F_\star$ and $\ell_F$-Lipschitz with $\ell_F=\frac52C_Ld^{-1/2}$, $C_L=\sqrt2$; each $F_s$ is convex, $\ell_F$-Lipschitz and differentiable, and $s\mapsto F_s(z)$ is nondecreasing, so $F\le F_s\le F_{s'}$ for $s\le s'$ by Jensen's inequality. The \emph{kernel} of the peel is $\bar F$. A play at the frame point $z$ is a play of $e$ at $m_1+L_1z$.
+
+\subsection{The algorithm}
+
+The free energy $\Phi$ of $\hat F$ at the padding $R$, its Gibbs mean $m$ and the stage are those of Section~\ref{sec:stage}; the two-point estimate of Lemma~\ref{lem:est}, the procedures \textsc{Origin} and \textsc{Tilt} are those of Appendix~\ref{app:descent}, and the procedure \textsc{Solve} that of Appendix~\ref{app:solve}. Step~4 is the accelerated method of Nesterov \cite[method (3) to (5)]{Nes83}, run with inexact gradients as in \cite[Section~5]{DGN14} and \cite[Theorem~2.2]{dAs08}.
+
+\begin{algorithm}[One run of the stage]\label{alg:run}
+Input: a point $c$ at a scale $G$ with $\exp(-d^{c_1})\le G<d^{-4/9}$. The parameters are those of Table~\ref{tab:params}. Every phase uses fresh plays.
+\begin{enumerate}
+\item \emph{Anchor.} Run the anchor of Algorithm~\ref{alg:anchor} at the level $h_1=h/2$ and the confidence $\delta_1$. Let $(m_1,L_1)$ be its frame, and $x_0=(1-\frac1\kappa)L_1^{-1}(Pc-m_1)$.
+\item \emph{Origin.} Run \textsc{Origin} (Procedure~\ref{alg:origin}) on $\bar F$ from $0$ with the target $\eta_o$ and the confidence $\delta_o$. If it returns a flag, return $m_1+L_1x_0$ and stop; otherwise let $o$ be its point.
+\item \emph{Span.} $S_0=\operatorname{span}(x_0,o)$.
+\item \emph{Accelerated method.} Weights: $A_0=0$, $a_1=A_1=\gamma_a$, $a_{k+1}=\frac12(\gamma_a+(\gamma_a^2+4\gamma_aA_k)^{1/2})$, $A_{k+1}=A_k+a_{k+1}$; so $a_k^2=\gamma_aA_k$ and $\gamma_ak^2/4\le A_k\le\gamma_ak^2$. Start $z_0=x_0$. For $k=1,\dots,K$:
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_k=\frac{A_{k-1}}{A_k}x_{k-1}+\frac{a_k}{A_k}z_{k-1}$; $S_1=S_0$ and $S_k=\operatorname{span}(x_{k-1},x_{k-2},z_{k-1})+S_0$ for $k\ge2$, so $\dim S_k\le5$.
+ \item \emph{Tilt.} Run \textsc{Tilt} (Procedure~\ref{alg:tilt}) at $o$ on $S_k$: it returns $\hat c_{{\rm cl},k}\in S_k$ with $|\hat c_{{\rm cl},k}|\le28\eta_o$. Put $\hat c_k=\frac{\tau_0}{C_Bh}\hat c_{{\rm cl},k}$.
+ \item \emph{Stage.} Run the stage of Algorithm~\ref{alg:stage} at the centre $y_k$; it returns $\bar x_k$. Put $\hat g_k=-\bar x_k/\gamma$. Abort if $|\bar x_k|>12R$.
+ \item \emph{Peel.} Put $\theta'_k=-\Pi_{S_k^\perp}\hat g_k$ and, for $z\in\R^d$, $\tilde\psi(z)=\frac{\kappa_f}{\lambda'^2}\bigl(\bar F(o+\lambda'z)-\bar F(o)\bigr)$. Run \textsc{Solve} (Procedure~\ref{alg:solve}) on the objective
+ \[
+ \Psi_k(x,\omega)=\tfrac12|x-\theta'_k|^2+\tfrac12|\omega|^2+\tilde\psi\bigl(x+\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega\bigr),\qquad(x,\omega)\in S_k^\perp\times S_k,
+ \]
+ with the estimate $(\Pi_{S_k^\perp}\chi,\varepsilon^{-1/2}\Pi_{S_k}\chi)$ of its gradient, where at the query $o+\lambda'z$ the vector $\chi=\frac{\tau_0}{C_Bh}(Y^+-Y^-)W$ is formed from two reads $Y^\pm$ at $o+\lambda'z\pm\frac12W$. Let $T_k$ be the $x$-part of its output.
+ \item \emph{Step.} $g_k=\Pi_{S_k}\hat g_k-T_k$, $x_k=y_k-\gamma_ag_k$, $z_k=z_{k-1}-a_kg_k$. Abort if $|x_k-x_{k-1}|>RE_{\max}^{1/2}$.
+ \end{enumerate}
+ An abort stops step~4 and counts as a failure of the run: step~5 then starts from $x_0$ in place of $x_K$.
+\item \emph{Final stage.} Run the final stage of Lemma~\ref{lem:final} on $F$ from $c=x_K$ with $\lambda=G/(100R^2)$, $\rho=60D$, $T_{\rm f}$ pairs and the step $R/(\kappa(dT_{\rm f})^{1/2})$. Return $m_1+L_1\bar z_{\rm fin}$ for its output $\bar z_{\rm fin}$.
+\end{enumerate}
+\end{algorithm}
+
+The run is one stochastic procedure: no step of it waits on a test whose number of plays is not bounded in advance. The number of plays of each phase is bounded on every path (Section~\ref{sec:proof}), and every query of a phase is a function of the past and of fresh randomness of the learner.
+
+\subsection{What the peel computes}
+
+For $k\le K$ write $S=S_k$ and, for $x\in S^\perp$,
+\[
+ \psi_k(x)=\min_{w\in S}\Bigl[\tilde\psi(x+w)+\frac\varepsilon2|w|^2-\ip{\hat c_k,w}\Bigr].
+\]
+Since $\frac\varepsilon2|w|^2-\ip{\hat c_k,w}=\frac12|\varepsilon^{1/2}w-\varepsilon^{-1/2}\hat c_k|^2-\frac{|\hat c_k|^2}{2\varepsilon}$, the substitution $w=\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega$ shows that the minimiser $(x^\ast_k,\omega^\ast_k)$ of $\Psi_k$ has $x^\ast_k=\operatorname{prox}_{\psi_k}(\theta'_k)$: the exact \emph{kept part}. Write $w^\ast_k=\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega^\ast_k\in S$, $z^\ast_k=x^\ast_k+w^\ast_k$, the \emph{query} $y^\ast_k=o+\lambda'z^\ast_k$, the \emph{discarded part} $d^{\rm ex}_k=\theta'_k-x^\ast_k$ and the \emph{far gradient} $g^\ast_k=\nabla\tilde\psi(z^\ast_k)=\frac{\tau_0}{C_Bh}\nabla\bar F(y^\ast_k)$. By Lemma~\ref{lem:span}, $\Pi_{S^\perp}g^\ast_k=d^{\rm ex}_k$ and $\Pi_Sg^\ast_k=\hat c_k-\varepsilon w^\ast_k$: the discarded part is the far gradient at the query, projected, and the tilt $\hat c_k$ cancels the part of $\frac{\tau_0}{C_Bh}\nabla\bar F(o)$ on $S$ up to the accuracy of \textsc{Tilt}. The output of \textsc{Solve} is $T_k=x^\ast_k+\varsigma_k$, with an error $\varsigma_k$ whose bias and second moment Proposition~\ref{prop:solve} bounds.
+
+The count uses the following quantities of stage $k$: the stage's error $e_k=\hat g_k-\nabla\Phi(y_k)$, the exact input $\theta^\ast_k=-\Pi_{S_k^\perp}\nabla\Phi(y_k)$, its noise $q_k=-\Pi_{S_k^\perp}e_k$, so that $\theta'_k=\theta^\ast_k+q_k$; the \emph{sign terms} $Z^{\rm ex}_k=\ip{\theta^\ast_k-x^\ast_k,x^\ast_k}$ and $Z_k=\ip{\theta^\ast_k-T_k,T_k}$; and the filtration $\mathcal F_{k-1}\subseteq\mathcal G_k\subseteq\mathcal F^{\rm in}_k\subseteq\mathcal F_k$, where $\mathcal F_{k-1}$ holds the run through stage $k-1$, $\mathcal G_k$ adds the tilt of stage $k$ and the noise of the stage's reads, $\mathcal F^{\rm in}_k$ adds the stage's Gaussian probes, and $\mathcal F_k$ adds the plays of \textsc{Solve}. The peel's function $\psi_k$ is $\mathcal G_k$-measurable and its input $\theta'_k$ is $\mathcal F^{\rm in}_k$-measurable.
+
+\subsection{The parameters}
+
+Table~\ref{tab:params} lists the parameters as functions of $d$ and $G$. Write $\mathcal L=\ln(2d/G)$. The constants $C$ and $a$ are those of Theorem~\ref{thm:frame}, $D_1$ is the depth of that theorem at the level $h_1$, so $d\le D_1\le Cd\mathcal L^{3/2}$, and $w_d=2C\ln^a(2d/h_1)$, so that by Theorem~\ref{thm:frame}~(c) the level set at height $\ell_0$ cut at $D_1$ has Gaussian width at most $w_dd((\ell_0-\fs)/h+1)$. The shares $b_F$, $b_S$, $b_{\rm ng}$, $b_4$ of a stage are the functions of the stage's parameters of Lemma~\ref{lem:shares} (Appendix~\ref{app:cond}); $b_F$ is computed with the width $w^\sharp$ of Lemma~\ref{lem:kout} at the cap $C_b^{\max}$, so the table has no circular definition. Up to powers of $\mathcal L$,
+\[
+ R\asymp d^{2/3},\quad r\asymp K\asymp d^{1/3},\quad A'\asymp d^{1/2},\quad b_F,b_S,b_{\rm ng}\asymp d^{-1/6},\quad\eta_o\asymp h/d,\quad\delta_t\asymp hd^{-13/12}.
+\]
+
+\begin{table}[ht]
+\centering\small
+\caption{The parameters of Algorithm~\ref{alg:run}, as functions of $d$, $G$ and the constants of Theorem~\ref{thm:frame}; $\mathcal L=\ln(2d/G)$, $\lceil\cdot\rceil$ the ceiling, $N_+=\max(N_D,1)$.}\label{tab:params}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}
+\toprule
+Part & Values\\
+\midrule
+scale & $\kappa=d^{1/9}$, $h=\kappa G/40$, $\tau_0=G/40$\\
+frame & $h_1=h/2$, $\delta_1=(G/d)^2$, $D_1$ of Theorem~\ref{thm:frame} at $h_1$, $D=2D_1$, $w_d=2C\ln^a(2d/h_1)$, $\ell_F=\frac52C_Ld^{-1/2}$, $C_L=\sqrt2$\\
+origin & $c'=96$, $\eta_o=c'h/D_1$, $\delta_o=G/d^2$, $N_o=\lceil\ln(2/\delta_o)/\ln(16/3)\rceil$, $J=\lceil8\ln(4N_o/\delta_o)\rceil$, $v_2=2+\frac52\ell_F^2$, $c_0=4v_2$, $N_g=\lceil c_0d^{1/2}/\eta_o^2\rceil$, $N_v=\lceil33/h^2\rceil$; descent: $\beta_D=2(2/\pi)^{1/2}\ell_F$, $\sigma_D^2=4dv_2$, $\lambda_D=\eta_o^2/(8h)$, $N_D=\lceil\log_2(\beta_D/\lambda_D)\rceil$, $T_\ast$ the least integer with $T_\ast\ge2304N_+^2\frac{\sigma_D^2}{\eta_o^2}\ln(1+T_\ast)+23168N_+^2\frac{\beta_Dh}{\eta_o^2}+2560$\\
+stage & $C_0=25\mathcal L$, $\delta'=d^{-2}$, $B_0=d$, $c_R=2.4\cdot10^4\cdot\frac\pi2\max(1,w_d)$, $R=d^{1/6}c_RD/(C_0d)^{1/2}$, $r=D/R$, $K=\lceil8\sqrt2\,r\rceil$, $\gamma=R^2/G$, $\gamma_a=\gamma/2$, $T_{\rm st}=C_0\kappa^2R^2d/G^2$, $M=\max\bigl(6,\lceil\ln(4\cdot10^4r)\rceil,\lceil\ln(2/\delta')/(2\ln128)\rceil,\lceil\ln(4.07r/(30b_4))\rceil\bigr)$, the moment $p=24$\\
+count & $E_{\max}=1.1$, $\delta_c=1/(64d)$, $\lambda_\delta=\ln(2/\delta_c)$\\
+peel & $c_t=\frac1{100}$, $C_B=8064/c_t$, $c_s=\frac1{10}$, $c_W=\frac1{200}$, $A'C_B=R^2Kb_F/(40c_Wd)$, $\kappa_f=A'd/h$, $\lambda'=A'dC_B/\tau_0$, $\varepsilon=c_sC_BA'd/D^2$; cut: $C_b^{\max}=10^4$, $C_b=\max\bigl(160\,b_FC_B,\ 80\,b_FC_B\cdot28\eta_o/\delta_t\bigr)$, $b_0=C_bh$, radius $2D$\\
+tilt & $\delta_T=d^{-5}$, $c_\delta=5\cdot10^{-4}$, $\delta_t=80\,h\,\bigl(c_sc_\delta C_B^3A'd/(D^2R^2K)\bigr)^{1/2}$, $J_t=\lceil8\ln(6K/\delta_T)\rceil$, $N_t=\lceil193/\delta_t^2\rceil$, clip radius $28\eta_o$, $c_{\max}=\frac{\tau_0}{C_Bh}28\eta_o$\\
+solve & $\hat\sigma=c_\sigma\lambda_\delta^{-1/2}$, $c_\sigma=1.72\cdot10^{-3}$, $b_{\rm sv}=\frac1{4000}$, $t_\varsigma=\hat\sigma^2G^2/(R^2K)$; $L_{\rm sv}$ the least integer $L\ge0$ with $2^L(13.2+(1+\sqrt2)L)^2\ge4t_\varsigma D^2/(b_{\rm sv}G)^2$, $C_{\rm sv}=7.1+(1+\sqrt2)L_{\rm sv}$ and $t_0=t_\varsigma/(6.1+C_{\rm sv})^2$, so that $L_{\rm sv}$ is the least integer with $2^{L_{\rm sv}}\ge4t_0D^2/(b_{\rm sv}G)^2$; $\nu_\chi^2=(\frac{\tau_0}{C_Bh})^2(4\ell_F^2+2)(d+1)$, $a_{\max}=12G/R$, $G_2=2\max(a_{\max},\sqrt2\,\nu_\chi)$, $N_0=\lceil G_2^2(6.1+C_{\rm sv})^2/t_\varsigma\rceil$, $c_{\rm cl}=C_{\rm sv}^2t_0D/(2b_{\rm sv}G)$, $\ell_{\rm bad}=h+\ell_FD_1$, $\rho_{\rm sv}=a_{\max}+(a_{\max}^2+c_{\max}^2/\varepsilon+2\ell_{\rm bad}\kappa_f/\lambda'^2)^{1/2}$, $t_s=\lfloor G_2^2/\rho_{\rm sv}^2\rfloor$, $m_{\rm sv}=\lceil8\ln(4\rho_{\rm sv}^2/t_0)\rceil+\lceil8\ln(Kd^5)\rceil$\\
+final stage & $\lambda=G/(100R^2)$, $\rho=60D$, $T_{\rm f}=\lceil100C_0\kappa^2R^2d/G^2\rceil$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The choice of the peel's scale is the lower end of the window of the sign step (Lemma~\ref{lem:sign-sums}): it makes the noise of the sign terms over a run cost $c_WG$. The tilt's accuracy $\delta_t$ makes its share of the sign terms $8c_\delta G$, and $C_B$ makes the tilt's cost on the lead at most $c_t\tau_0$ a stage (Lemma~\ref{lem:tilt-sizes}). The solve's tolerance $t_\varsigma$ makes its error over a run a fixed fraction of $G$ in the energy, and its bias $b_{\rm sv}G/D$ a fixed fraction in the potential.

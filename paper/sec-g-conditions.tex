@@ -1,0 +1,93 @@
+\section{The conditions at the parameters of the run}\label{app:cond}
+
+The parameters of Table~\ref{tab:params} are explicit functions of $d$ and $G$. This appendix lists the inequalities between them that the proofs of Sections~\ref{sec:stage} to~\ref{sec:proof} use, and shows that each holds for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-4/9}$, for a threshold $d_0$ that the proof does not compute. Each condition compares two products of powers of $d$, of $\mathcal L=\ln(2d/G)$, of $\ln d$ and of the constants of Theorem~\ref{thm:frame}; on the range $\mathcal L\le2d^{c_1}$ the powers of $\mathcal L$ are at most powers of $d^{c_1}$, so a condition whose two sides differ by a positive power of $d$ holds for $d$ large once $c_1$ is small enough that the powers of $\mathcal L$ do not reach it. Every condition below has such a margin or is an identity between the constants of the table. Some margins are small powers: condition~\ref{C-rho} has $d^{1/9-4c_1}=d^{1/45}$ against $(3d^{c_1})^4$ and a constant that holds $C_{\rm hor}^{1/2}=2^{100}$, so $d_0$ is very large and the construction is a statement about large $d$.
+The proof takes $c_1=\frac1{45}$. The conditions on $c_1$ it uses are $c_1(a+1)<\frac56$ (the value of $C_0$, Lemma~\ref{lem:stage-cond}), $c_1(a-\frac12)<\frac13$ ($r\to\infty$ and $R\le D$), $c_1(a+1)<\frac16$ ($Kb_F\to\infty$, Lemma~\ref{lem:bud-limit}), $4c_1<\frac19$ (condition~\ref{C-rho}) and $c_1\bigl(\frac12(a+\frac52-\min(a,2))-\frac32\bigr)<\frac14$ (Lemma~\ref{lem:kept}); with the power $a=6$ of Theorem~\ref{thm:frame} all five hold (the third reads $\frac7{45}<\frac16$ and the fifth $c_1<\frac17$), and every row of Table~\ref{tab:bill} below $d^{26/9}$ is then at most $d^{26/9}\mathcal L^{13}$, and below $\exp(-d^{c_1})$ the frame alone costs $d^{26/9}\mathcal L^{8+1/(9c_1)}=d^{26/9}\mathcal L^{13}$.
+
+\subsection{The shares of a stage}
+
+Write $s=1/\kappa$, $\eta$, $\nu$, $h'$ for the stage's quantities of Section~\ref{sec:stage}, $h_{\rm st}=2h'$, $L_U=\frac52C_L(2/\pi)^{1/2}\kappa d^{-1/2}+1/\gamma$, $\Lambda_{\rm st}=\frac52C_L\kappa+d/\gamma$, $\iota=75^{1/2}C_Lr/(\kappa(C_0d)^{1/2})$, and $\Lambda_q$ the moment factor of Lemma~\ref{lem:item3} at $q=p/2$.
+
+\begin{lemma}[Shares]\label{lem:shares}
+The constants of Lemma~\ref{lem:stage} are $L_0=\sqrt5\,G/(2(MC_0d)^{1/2}R)$, $\ell_f=\frac\pi2+(2\ln(1/\delta')/d)^{1/2}$, $p_{\rm st}=(\Lambda_q\iota/b_3)^p+3\delta'+p_\zeta$ with $p_\zeta=\frac{180}{B_0b}+\frac{20B_0}b$ of Lemma~\ref{lem:item4} and
+\begin{gather*}
+ b_4=\frac{\sqrt2\,r}{(C_0B_0)^{1/2}},\quad b_3=30\,b_4,\quad b_5=\frac D{\gamma G}W_2,\quad b_{\rm bu}=\frac D{\gamma G}e^{-M}\Bigl(\bigl(\tfrac{R^2}{2C_0}+16R^2\bigr)^{1/2}+W_2\Bigr),\\
+ W_2^2=\frac43h_{\rm st}^2\nu L_U\Lambda_{\rm st}\gamma+h_{\rm st}^2\gamma^2\bigl(L_U^2\nu\Lambda_{\rm st}+9C_L^2\kappa^4\nu^2\bigr),\quad b_{\rm ng}=b_3+b_4+b_5+b_{\rm bu},\\
+ b_S=\frac{DL_0}G\Bigl(\frac\pi2\,5^{1/2}+(2\ln\tfrac1{\delta'})^{1/2}\Bigr)+b_{\rm ng},\quad b_{\rm Lip}=\frac{L_0}G\Bigl(\pi w^\sharp+3D(2\ln\tfrac1{\delta'})^{1/2}\Bigr),\quad b_F=b_{\rm Lip}+3b_{\rm ng},
+\end{gather*}
+with $w^\sharp$ of Lemma~\ref{lem:kout}. Up to powers of $\mathcal L$: $b_4\asymp b_3\asymp d^{-1/6}$, $b_5\asymp d^{-1/18}G^{1/2}\le d^{-5/18}$, $b_{\rm bu}\le(30b_4+e^{-M}b_5)$, $b_{\rm Lip}\asymp d^{-1/6}$, so $b_F$, $b_S$, $b_{\rm ng}$ are $O(d^{-1/6}\mathcal L^{1/2})$ uniformly on the range; and $\iota/b_3=75^{1/2}/(30\kappa)$, so $p_{\rm st}\le(0.29\Lambda_q/\kappa)^p+3d^{-2}+p_\zeta$.
+\end{lemma}
+
+\begin{proof}
+The shares $b_4$ and $b_5$ are $D/\gamma$ times the bounds of items~4 and~5 of the comparison chain, relative to $G$; item~3 exceeds $b_3G$ with probability at most $(\Lambda_q\iota/b_3)^p$ by Markov's inequality at the moment $p$; the burn-in is $\frac D\gamma(\frac1{2C_0}+16)^{1/2}Re^{-M}/G\le4.07\,re^{-M}\le30b_4$ by the last term of $M$. The orders follow from $R=d^{1/6}c_RD/(C_0d)^{1/2}$, $r=D/R$ and $\gamma=R^2/G$: $b_4=\sqrt2/(c_Rd^{1/6})$; the leading term of $W_2$ is $h_{\rm st}\gamma L_U(\nu\Lambda_{\rm st})^{1/2}$, which gives $b_5$ of order $D\kappa^{-1/2}G^{1/2}/(C_0^{3/2}d)$; $b_{\rm Lip}=\sqrt5(\pi w^\sharp/D+3(2\ln\frac1{\delta'})^{1/2})/(2M^{1/2}c_Rd^{1/6})$, and $w^\sharp/D$ is at most a constant times $w_d$, which $c_R\ge2.4\cdot10^4w_d$ absorbs.
+\end{proof}
+
+\subsection{The stage, the cut and the kept part}
+
+Lemma~\ref{lem:stage} and its proof in Appendix~\ref{app:stage} use the following conditions.
+
+\begin{lemma}[Conditions of the stage]\label{lem:stage-cond}
+For $d\ge d_0$: $\kappa\le d^{1/4}$; $r\ge1$, that is $c_Rd^{1/6}\le(C_0d)^{1/2}$; $T_B=C_0\kappa^2R^2/G^2\ge\max(10^6,d)$; $h_{\rm st}(\frac52C_L\kappa d^{-1/2}+1/\gamma)\le\frac12$; $C_0\ge25\ln(250C_LR/(Gd^{1/2}))$, that is $250C_LR\le d^{3/2}$ up to the power of $\mathcal L$ in $C_0$; $64K(3\delta'+p_\zeta)\le1$ and $Kr^2(3\delta'+p_\zeta)\le1$; $16h_{\rm st}L_U\le1$; $R\le D$ and $KR/D\le8\sqrt2+R/D\le12.314$; $d\ge525C_L^2\kappa^{-2}$; and $d\ge432C_L^2$.
+\end{lemma}
+
+\begin{proof}
+Here $\kappa=d^{1/9}$; $r=(C_0d)^{1/2}/(c_Rd^{1/6})$ is of order $d^{1/3}$ up to powers of $\mathcal L$; $R^2/G^2\ge d^{4/3}$ on the range; $h_{\rm st}=G/(C_0\kappa^2)$, so $16h_{\rm st}L_U\le45.2\,G/(C_0\kappa d^{1/2})+16G^2/(C_0\kappa^2R^2)\le1.81\,d^{-19/18}+0.64\,d^{-4/3}\le1$ for $d\ge3$, by $C_0\ge25$, $G<d^{-4/9}$ and $R^2\ge d^{4/3}G^2$; $p_\zeta\le11d^2/(MT_{\rm st})=11dG^2/(MC_0\kappa^2R^2)$, of order $d^{-5/9}G^2\le d^{-13/9}$, so $Kp_\zeta=O(d^{-10/9})$ and $Kr^2p_\zeta=O(d^{-4/9})$, while $Kr^2\delta'=O(d^{-1}\mathcal L^{3/2})$; $R$ is of order $d^{2/3}$ up to powers of $\mathcal L$; the remaining ones are $Kr^2=O(d\mathcal L^{3/2})$ and $K\le8\sqrt2r+1$, and $432C_L^2=864$ at $C_L=\sqrt2$.
+\end{proof}
+
+\begin{lemma}[Cut constant]\label{lem:cut}
+For $d\ge d_0$, $C_b\le C_b^{\max}$. Then on $\cH_k$ and $\cE_o$, $\rho_k\le80\,b_FC_B/C_b\le\frac12$ and $\rho_k\cdot28\eta_o\le\delta_t$.
+\end{lemma}
+
+\begin{proof}
+The product $b_F\cdot28\eta_o/\delta_t$ is of order $d^{-1/6+1/12}$ up to powers of $\mathcal L$, so $C_b\le C_b^{\max}$ for $d$ large. By Lemma~\ref{lem:kout}, $o$ and the cut low set lie in $\Kout$, so $N_{e,k}\le2b_FG=80\,b_F\tau_0$ by~\ref{S3}, and $\rho_k=N_{e,k}C_Bh/(\tau_0b_0)\le80\,b_FC_B/C_b$. The two terms of the maximum defining $C_b$ give the two bounds. The width in $b_F$ is taken at $C_b^{\max}\ge C_b$, so the definition is not circular.
+\end{proof}
+
+\begin{lemma}[Kept size]\label{lem:kept}
+Before an abort and on $\cE_o$, $|x^\ast_k|\le a_{\max}+t_0^\ast$ with $t_0^\ast=(2\frac{\kappa_f}{\lambda'^2}18.5\,h+c_{\max}^2/\varepsilon)^{1/2}$; and for $d\ge d_0$, $\lambda'(a_{\max}+t_0^\ast)\le2D$.
+\end{lemma}
+
+\begin{proof}
+The proximal map is $1$-Lipschitz and $|\theta'_k|\le|\hat g_k|\le a_{\max}$ before the abort test fires. The point $\mathfrak p_k=\operatorname{prox}_{\psi_k}(0)$ has $\frac12|\mathfrak p_k|^2+\psi_k(\mathfrak p_k)\le\psi_k(0)\le0$, and $\psi_k\ge\min\tilde\psi-|\hat c_k|^2/(2\varepsilon)\ge-\frac{\kappa_f}{\lambda'^2}(\bar F(o)-F_\star)-|\hat c_k|^2/(2\varepsilon)$; Lemmas~\ref{lem:origin-event} and~\ref{lem:clip} bound the two terms. Then $\lambda'a_{\max}=12KRb_F/c_W\le147.8\,b_FD/c_W$ at the value of $A'C_B$ in Table~\ref{tab:params}, of order $d^{-1/6}D$, and $\lambda't_0^\ast\le(A'd(37+C_Bc_{tt}))^{1/2}$, of order $d^{3/4}$. With the logarithms, $A'd\asymp d^{3/2}\mathcal L^{a+5/2-\min(a,2)}$ and $D\asymp d\mathcal L^{3/2}$, so $\lambda't_0^\ast\le D$ for $d\ge d_0$ uniformly on the range by the fifth condition on $c_1$ above.
+\end{proof}
+
+\subsection{The budget for large $d$}
+
+The rows of (BUD-B), $c_{\rm fin}$ and $p_{\rm succ}$ in Table~\ref{tab:cond} hold for $d\ge d_0$ by the following limits.
+
+\begin{lemma}[Limits of the budget]\label{lem:bud-limit}
+As $d\to\infty$, uniformly over $\exp(-d^{c_1})\le G<d^{-4/9}$ with $c_1\le\frac1{45}$ and the power $a\le6$ of $w_d$:
+\begin{enumerate}
+\item $b_F$, $b_S$, $b_{\rm ng}$, $R/D$, $r_\sigma$, $\lambda_\delta/K$, $s_g$, $c_{\rm sp}$, $t_0^\ast R/G$ and $\beta_B\hat\sigma^2$ tend to $0$, $Kb_F\to\infty$, $KR/D\to8\sqrt2$ and $\ell_B\lambda_\delta^{1/2}\to c_\sigma/(16\sqrt2\,b_{\rm sv})=0.30406$; the shifts of the truncation, $\Gamma_B\hat\sigma d^{-5/2}(\frac12+\frac{\lambda_\delta}{3K})$ in $m_{E2}$ and $\hat\sigma d^{-5/2}(6.157+4.105\lambda_\delta/K)D_1/D$ in $m_u$, tend to $0$; and so do the probabilities of Lemma~\ref{lem:events} and Theorem~\ref{thm:run-output}: $Kp_{\rm st}$, through $K(\Lambda_q\iota/b_3)^p$ (Lemma~\ref{lem:shares}), $Kp_\zeta=O(d^{-10/9})$ (Lemma~\ref{lem:stage-cond}) and $3K\delta'=3Kd^{-2}$, then $2\delta_c=1/(32d)$, $d^{-5}$, $\delta_T=d^{-5}$, $\delta_o=G/d^2$ and the frame's $C/n_1+\delta_1$;
+\item hence $\Gamma_B\to2E_{\max}^{1/2}$, $\mathrm{pert}\to0.0029665$, $m_{E2}\to0.0029168$, and the left side of (BUD-B) tends to $1.045+c_W+8c_\delta+\mathrm{pert}+m_{E2}=1.0598833<1.1$;
+\item $m_u\to0.0088895$, $c\to0.076742$, $P_{\max}\to2.01544$, $c_{\rm out}\to0.112977$, $c_{\rm fin}\to0.155337$ and $p_{\rm succ}\to0.662311$.
+\end{enumerate}
+So for $d\ge d_0$, (BUD-B) holds with the margin $0.04$, $c_{\rm fin}\le0.16$ and $p_{\rm succ}\ge0.6$.
+\end{lemma}
+
+\begin{proof}
+(1) Here $\lambda_\delta=\ln(128d)$. The shares are $O(d^{-1/6}\mathcal L^{1/2})$ (Lemma~\ref{lem:shares}) and $\mathcal L\le2d^{c_1}$. Next $R/D=d^{1/6}c_R/(C_0d)^{1/2}\le Cd^{c_1(a-1/2)-1/3}\to0$, as $c_1(a-\frac12)<\frac13$; $r_\sigma=(5/(4MC_0))^{1/2}=O((\ln d)^{-1/2})$; $K\ge8\sqrt2\,D/R$, so $\lambda_\delta/K\to0$ and $KR/D\in[8\sqrt2,8\sqrt2+R/D]$. With $\varepsilon=c_sR^2Kb_F/(40c_WD^2)$, $c_{\rm sp}=(b_F+b_S)^2/b_F$, and $b_S\le b_F$, since the Gaussian part of $b_S$ is at most the radius term of $b_{\rm Lip}$ ($\frac\pi2\,5^{1/2}+t\le3t$ for $t=(2\ln(1/\delta'))^{1/2}\ge1.76$, that is $d\ge3$); so $c_{\rm sp}\le4b_F\to0$. Also $s_g=O(K^{-1/2})$, and, with $\kappa_f/\lambda'^2=\tau_0^2/(hA'dC_B^2)$, $c_{\max}=28c'\tau_0/(C_BD_1)$ and the value of $A'C_B$, $t_0^{\ast2}R^2/G^2=6.13\cdot10^{-8}/(Kb_F)$. Finally $Kb_F$ is at least a constant times $d^{1/6}\mathcal L^{-a-1}M^{-1/2}$, which tends to infinity as $c_1(a+1)<\frac16$; and the explicit form of $\ell_B$ with $\hat\sigma=c_\sigma\lambda_\delta^{-1/2}$ gives the limit of $\ell_B\lambda_\delta^{1/2}$ and $\beta_B\hat\sigma^2=O(\lambda_\delta^{-1})$. The shifts of the truncation carry $d^{-5/2}$ against $\lambda_\delta/K\to0$. Among the probabilities, $K$ is of order $d^{1/3}$ up to powers of $\mathcal L$, so $K(\Lambda_q\iota/b_3)^{24}$ is at most a constant times $d^{1/3+c_1/2-24/9}$, $3Kd^{-2}\to0$, and $Kp_\zeta$ is bounded in the proof of Lemma~\ref{lem:stage-cond}; the others are explicit, and $C/n_1+\delta_1\to0$ as $n_1\ge d^3$ and $\delta_1=(G/d)^2$.
+(2) and (3) are the formulas of Lemmas~\ref{lem:energy}, \ref{lem:lead-sum}, \ref{lem:potential}, \ref{lem:output} and Theorem~\ref{thm:run-output} at these limits, with $\Gamma=2E_{\max}^{1/2}$: $\mathrm{pert}\to4\sqrt2\,\Gamma b_{\rm sv}$, $m_{E2}\to\Gamma c_\sigma(2^{-1/2}+0.30406/3)$, $m_u\to(82.6^{1/2}+4.105\cdot0.30406)c_\sigma/2$, the shifts of the truncation vanishing.
+\end{proof}
+
+\subsection{The remaining conditions}
+
+Table~\ref{tab:cond} lists the other conditions, where each is used and why it holds for $d$ large.
+
+\begin{table}[ht]
+\centering\small
+\caption{The remaining conditions on the parameters of Table~\ref{tab:params}.}\label{tab:cond}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Condition & Used in & Why it holds\\
+\midrule
+\refstepcounter{equation}\label{C-rho}(C\theequation) $\frac{c_\eta}{C_DC_F}\bigl(C_{\rm hor}^{1/2}\ln^4(2d/h_1)/h_1+1\bigr)\frac25G\le1$, so $\rho_{Pc}\le1$ & frame facts, Section~\ref{sec:count} & $G/h_1=80/\kappa$, and $\ln^4(2d/h_1)\le(3d^{c_1})^4$ with $4c_1<\frac19$\\
+$\varepsilon\ge6/(d+1)$ & Lemma~\ref{lem:oracle} & $\varepsilon$ is of order $d^{-1/2}$ up to powers of $\mathcal L$\\
+$a_{\max}\le\sqrt2\nu_\chi$ & Proposition~\ref{prop:solve} & $a_{\max}=12G/R$ and $\nu_\chi\asymp Gd^{1/2}/(C_Bh)$\\
+$84c'\le c_tC_B$, the factor $84=28\cdot3$ from $|p_k|\le3D_1/\lambda'$ & Lemma~\ref{lem:tilt-sizes} & equality, $8064=8064$\\
+$c_0=4v_2\le8.01$, $2+\ell_F^2/2\le2.01$ & Proposition~\ref{prop:origin-hp}, Lemma~\ref{lem:tilt-hp} & $\ell_F^2=12.5\,d^{-1}$, so $c_0=8+125/d$, and $d\ge12500$\\
+$h\le1$ & Proposition~\ref{prop:origin-hp} & $h=d^{1/9}G/40\le d^{-1/3}/40$\\
+(BUD-B) of Lemma~\ref{lem:energy}, $P_{\max}<\infty$, $c_{\rm fin}<0.46$ & Proposition~\ref{prop:induction}, Theorem~\ref{thm:run-output} & Lemma~\ref{lem:bud-limit}\\
+$p_{\rm succ}\ge\frac15+C/n_1+\delta_1$ & proof of Lemma~\ref{lem:bill} & $p_{\rm succ}\ge0.6$ by Lemma~\ref{lem:bud-limit}, and $C/n_1+\delta_1\to0$\\
+\bottomrule
+\end{tabular}
+\end{table}

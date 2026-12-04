@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Algebra.Order.Interval.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Combinatorics.Enumerative.DyckWord
@@ -512,4 +511,3 @@ theorem BcoDim.Vendor.AdversarialBco.stdGaussian_prod_rotation (d : ℕ) (θ : �
   have h_mean_zero : ∀ L : StrongDual ℝ E, (stdGaussian E)[L] = 0 := by
     intro L; simp [ProbabilityTheory.integral_strongDual_stdGaussian]
   exact ProbabilityTheory.IsGaussian.map_rotation_eq_self_of_forall_strongDual_eq_zero h_mean_zero (-θ)
-
