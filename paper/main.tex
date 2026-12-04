@@ -36,13 +36,17 @@
 \renewenvironment{proof}[1][\proofname]{\par\noindent{\bfseries\upshape #1.\ }}{\jmlrQED}
 % the title block: the title, then the address centred in the text font
 \makeatletter\def\@jmlrmaketitle{{\jmlrpretitle{\def\titletag##1{##1}\@title}\jmlrposttitle\begin{center}\authorlink\end{center}\vskip\aftermaketitskip}}\makeatother
-\let\algorithm\relax\let\endalgorithm\relax\let\procedure\relax\let\endprocedure\relax
-\usepackage{aliascnt}
+% Definitions, remarks, algorithms and procedures: upright, numbered with the theorems through a counter of their own
+% name, which the class needs to find their font. The LaTeX kernel makes that counter itself from 2026 on
+% (\newcounteralias); before, package aliascnt does.
+\makeatletter
+\ifdefined\newcounteralias\else\RequirePackage{aliascnt}\fi
+\def\uprightthm#1#2{\expandafter\let\csname#1\endcsname\relax\expandafter\let\csname end#1\endcsname\relax
+  \expandafter\let\csname c@#1\endcsname\@undefined
+  \ifdefined\newcounteralias\newtheorem{#1}[theorem]{#2}\else\newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}\fi}
+\makeatother
 \theorembodyfont{\upshape}
-\let\definition\relax\let\enddefinition\relax\newaliascnt{definition}{theorem}\newtheorem{definition}[definition]{Definition}\aliascntresetthe{definition}
-\let\remark\relax\let\endremark\relax\newaliascnt{remark}{theorem}\newtheorem{remark}[remark]{Remark}\aliascntresetthe{remark}
-\newaliascnt{algorithm}{theorem}\newtheorem{algorithm}[algorithm]{Algorithm}\aliascntresetthe{algorithm}
-\newaliascnt{procedure}{theorem}\newtheorem{procedure}[procedure]{Procedure}\aliascntresetthe{procedure}
+\uprightthm{definition}{Definition}\uprightthm{remark}{Remark}\uprightthm{algorithm}{Algorithm}\uprightthm{procedure}{Procedure}
 \theorembodyfont{\itshape}
 \numberwithin{equation}{section}
 
