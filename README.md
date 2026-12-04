@@ -26,8 +26,6 @@ theorem BcoDim.theoremOct18 : BcoDim.TheoremOct18
 
 The CI builds the package, reusing an earlier build from its cache or from the latest release. It fails on any other axiom, scans the sources for `sorry`, `admit` and `native_decide`, checks that the challenge copies the statement files, and runs Comparator.
 
-The replay with every checker that the Lean toolchain ships (`lake comparator --config config.json --paranoid`, in `code/replay/replay.sh`) was not run on v1.1.0 before its release.
-
 ## Layout
 
 | Path | Content |
