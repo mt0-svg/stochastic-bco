@@ -14,14 +14,14 @@ public import BcoDim.Lib.Bandit.PickBest
 
 One scale of the online policy of Lemma A.1 and Proposition 2.6 of the paper. At a scale
 `0 < G ≤ 1` with `octavePrice D G ≤ X`, a stage `S` that meets the octave task and costs at most `(X + 1) / G` from
-every admissible centre is chosen (`exists_stage_of_octavePrice_le`); it fails with probability at most `1/4`
-(`olaw_bad_le_quarter`). `boostStage S G m M` is Lemma 2.5 of the paper (`pickBest`, PickBest.lean)
+every admissible centre is chosen (`exists_stage_of_octavePrice_le`); it fails with probability at most `4/5`
+(`olaw_bad_le_four_fifths`). `boostStage S G m M` is `pickBest` (PickBest.lean)
 with `M` rounds and the screen `boostPar G m`: levels `k ≤ L` with `m 4^k` pairs of reads, half-widths `2^{-k}` and
 threshold `G`, the last level `L = scrL G` the least with `2^{-L} ≤ G/8` up to a factor `2` (`8/G ≤ 2^L ≤ 18/G`).
 From every centre of excess at most `G` (`boostStage_spec`):
 
 * the expected bill is at most `M ((X + 1) + 3168 m) / G` (`boostPar_scr_le` bounds a screen by `3168 m / G`);
-* the output has excess above `3G/4` with probability at most `M (36/G) e^{-m/4} + 4^{-M}` (the bad event of a screen
+* the output has excess above `3G/4` with probability at most `M (36/G) e^{-m/4} + (4/5)^M` (the bad event of a screen
   has probability at most `2 (L + 1) e^{-m/4} ≤ (36/G) e^{-m/4}`, `boostPar_noise_le`).
 -/
 
@@ -211,24 +211,24 @@ theorem exists_stage_of_octavePrice_le {G X : ℝ} (hG : 0 < G) (hX : 0 ≤ X)
     (Or.inl ENNReal.ofReal_ne_top), mul_comm]
   exact hle
 
-/-- A stage that meets the octave task in the class N3 fails with probability at most `1/4` under every noise
+/-- A stage that meets the octave task in the class N3 fails with probability at most `4/5` under every noise
 sequence of the class. -/
-lemma olaw_bad_le_quarter {S : Stage D} {G : ℝ} (hS : OctaveSucceedsN D G S) {f : Euc D → ℝ} (hf : f ∈ LossB D)
+lemma olaw_bad_le_four_fifths {S : Stage D} {G : ℝ} (hS : OctaveSucceedsN D G S) {f : Euc D → ℝ} (hf : f ∈ LossB D)
     {N : NoiseSeq} (hN : N ∈ noiseN3) {c : Euc D} (hc : excess f c ≤ G) :
-    S.olawN N (physOracle f) c {y | excess f y ≤ G / 2}ᶜ ≤ 1 / 4 := by
+    S.olawN N (physOracle f) c {y | excess f y ≤ G / 2}ᶜ ≤ 4 / 5 := by
   have hA : MeasurableSet {y : Euc D | excess f y ≤ G / 2} :=
     measurableSet_le (measurable_excess hf) measurable_const
   rw [prob_compl_eq_one_sub hA]
-  calc 1 - S.olawN N (physOracle f) c {y | excess f y ≤ G / 2} ≤ 1 - 3 / 4 :=
+  calc 1 - S.olawN N (physOracle f) c {y | excess f y ≤ G / 2} ≤ 1 - 1 / 5 :=
         tsub_le_tsub_left (hS f hf N hN c hc) 1
-    _ ≤ 1 / 4 := by
-      rw [tsub_le_iff_right, ENNReal.div_add_div_same, show (1 : ENNReal) + 3 = 4 by norm_num,
+    _ ≤ 4 / 5 := by
+      rw [tsub_le_iff_right, ENNReal.div_add_div_same, show (4 : ENNReal) + 1 = 5 by norm_num,
         ENNReal.div_self (by norm_num) (by norm_num)]
 
-/-- The boosted stage at scale `G`: Lemma 2.5 of the paper with `M` rounds and the screen `boostPar G m`. -/
+/-- The boosted stage at scale `G`: `pickBest` with `M` rounds and the screen `boostPar G m`. -/
 noncomputable def boostStage (S : Stage D) (G : ℝ) (m M : ℕ) : Stage D := pickBest S (boostPar G m) M
 
-/-- The boosted stage at scale `G`, its bill and its exit confidence, under every noise sequence of the class N3. -/
+/-- The boosted stage at scale `G`, its bill and the confidence of its output, under every noise sequence of the class N3. -/
 theorem boostStage_spec {S : Stage D} {G X : ℝ} (hG : 0 < G) (hG1 : G ≤ 1) (hsucc : OctaveSucceedsN D G S)
     (hcost : ∀ f ∈ LossB D, ∀ N ∈ noiseN3, ∀ c : Euc D, excess f c ≤ G →
       S.ecostN N (physOracle f) (physBill f) c ≤ ENNReal.ofReal ((X + 1) / G))
@@ -237,7 +237,7 @@ theorem boostStage_spec {S : Stage D} {G X : ℝ} (hG : 0 < G) (hG1 : G ≤ 1) (
     (boostStage S G m M).ecostN N (physOracle f) (physBill f) c ≤
         ENNReal.ofReal (M * ((X + 1 + 3168 * m) / G)) ∧
       (boostStage S G m M).olawN N (physOracle f) c {y | excess f y ≤ 3 / 4 * G}ᶜ ≤
-        ENNReal.ofReal (M * (36 / G * exp (-(m : ℝ) / 4)) + (1 / 4) ^ M) := by
+        ENNReal.ofReal (M * (36 / G * exp (-(m : ℝ) / 4)) + (4 / 5) ^ M) := by
   have hθ : (boostPar G m).θ = G := rfl
   have hn := boostPar_n_ne (G := G) hm
   have hw := boostPar_w_nonneg G m
@@ -262,10 +262,10 @@ theorem boostStage_spec {S : Stage D} {G X : ℝ} (hG : 0 < G) (hG1 : G ≤ 1) (
       simp only [Set.mem_ofPred_eq, boostPar] at hy' ⊢
       linarith
     refine (measure_mono hsub).trans ((pickBest_olaw_bad hf (boostPar G m) hθ hG.le hn hwL S M c hnoise
-      (fun N' hN' => olaw_bad_le_quarter hsucc hf hN' hc) hN).trans ?_)
+      (fun N' hN' => olaw_bad_le_four_fifths hsucc hf hN' hc) hN).trans ?_)
     refine le_of_eq ?_
     rw [ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_mul (p := (M : ℝ)) (Nat.cast_nonneg M),
       ENNReal.ofReal_natCast, ENNReal.ofReal_pow (by norm_num),
-      show ENNReal.ofReal (1 / 4) = 1 / 4 by rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp]
+      show ENNReal.ofReal (4 / 5) = 4 / 5 by rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp]
 
 end BcoDim.Lib.Bandit

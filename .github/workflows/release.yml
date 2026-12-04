@@ -203,3 +203,15 @@ jobs:
           else
             gh release create "$TAG" $files --title "$TAG" --verify-tag --notes-file notes.md
           fi
+
+  # A release made with this token starts no workflow, so the paranoid replay is started here.
+  paranoid:
+    name: Start the paranoid replay
+    needs: [ci-run, release]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run paranoid.yml -R "$GITHUB_REPOSITORY" --ref "$TAG" -f tag="$TAG" -f run="${{ needs.ci-run.outputs.run }}"

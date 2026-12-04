@@ -19,14 +19,13 @@ public import BcoDim.Main.Bill.Fail
 /-!
 # The bill of the octave against `n^{26/9} log^s(2n/G)`
 
-The price `G · 20 (topBill + 200000 m/G)` is at most `20` times the sum of the rows of the bill in the price currency
-plus the exit's `4·10⁶ m` (`price_le`; the sign term's coefficient is taken at `c_Z^B + c_sign ≤ E_max ≤ 2`, the
-budget of the count). Each row is at most `C n^{26/9} ℓ^{14 a_w + 31}` at every large `n`, uniformly in `G` in the
-range: the first link (`n^{26/9}`), the plays after the first link and after the origin weighted by their failures
-(`n^{2/3}`, `n^{10/9}`), the origin (`n^{26/9}`), the tilts (`n^{43/18}`), the stages at a good centre (`n^{26/9}`),
-the solves at a good stage (`n^{26/9}`) and their sign term (`n^{49/18}`), the stages and solves within reach weighted
-by the run's failure (`n^{26/9}`), the final stage within reach weighted by it (`n^{23/9}`), the final stage
-(`n^{23/9}`) and the exit (`ℓ`). With `ℓ = log(n/G) ≤ log(2n/G)` and `log(2n/G) ≥ log 2` this is `billAsymp`.
+The price `G topBill` is at most the sum of the rows of the bill in the price currency (`price_le_rows`; the sign
+term's coefficient is taken at `c_Z^B + c_sign ≤ E_max ≤ 2`, the budget of the count). Each row is at most
+`C n^{26/9} ℓ^{14 a_w + 31}` at every large `n`, uniformly in `G` in the range: the first link (`n^{26/9}`), the
+plays after the first link and after the origin weighted by their failures (`n^{2/3}`, `n^{10/9}`), the origin
+(`n^{26/9}`), the tilts (`n^{43/18}`), the stages at a good centre (`n^{26/9}`), the solves at a good stage
+(`n^{26/9}`) and their sign term (`n^{49/18}`), the stages and solves within reach weighted by the run's failure
+(`n^{26/9}`), the final stage within reach weighted by it (`n^{23/9}`) and the final stage (`n^{23/9}`). With `ℓ = log(n/G) ≤ log(2n/G)` and `log(2n/G) ≥ log 2` this is `billAsymp`.
 -/
 
 open Real
@@ -86,24 +85,19 @@ theorem ub_row5e : UB I (fun P => P.G * (P.K * (runCB P + Solve.cVbOf P.count P.
 theorem ub_row6 : UB I (fun P => P.G * (topBFfar P * runFail P)) (23 / 9) 0 (4 * I.aw + 5) :=
   (UB.G.mul ((ub_topBFfar h).mul (ub_runFail h))).congr (by norm_num) (by norm_num) (by ring)
 
-omit h in
-/-- The exit's comparisons, `4·10⁶ m`. -/
-theorem ub_row8 : UB I (fun P => 4000000 * (Exit.exitM P.G : ℝ)) 0 0 1 :=
-  (ub_exitM (I := I)).const_mul 4000000 (by norm_num)
-
 /-- The rows of the bill in the price currency. -/
 noncomputable def rows (P : Point) : ℝ :=
-  20 * (P.G * topBL P + P.G * (((topNO P + (topNR P + topNF P) : ℕ) : ℝ) * 2 * topP1 P) + P.G * topBO P +
+  P.G * topBL P + P.G * (((topNO P + (topNR P + topNF P) : ℕ) : ℝ) * 2 * topP1 P) + P.G * topBO P +
     P.G * (((topNR P + topNF P : ℕ) : ℝ) * 2 * P.δo) + P.G * (P.K * runCT P) + P.G * (P.K * runCG P) +
     P.G * (P.K * Solve.cVgOf P.count P.solve 1) +
     P.G * (Solve.cVzOf P.count P.solve 1 * (2 * P.count.G / P.count.γa)) +
     P.G * (P.K * (runCB P + Solve.cVbOf P.count P.solve 1) * runFail P) + P.G * (topBFfar P * runFail P) +
-    P.G * topBF P) + 4000000 * (Exit.exitM P.G : ℝ)
+    P.G * topBF P
 
 omit h in
 /-- The price is at most the rows: the sign term's coefficient at `c_Z^B + c_sign ≤ E_max ≤ 2`. -/
 theorem price_le_rows {P : Point} (hB : Base P) (hV : P.Valid) :
-    P.G * (20 * (topBill P + 200000 * Exit.exitM P.G / P.G)) ≤ rows P := by
+    P.G * topBill P ≤ rows P := by
   have hG := hB.G_pos
   have hcz : P.count.cZB + P.count.csign ≤ 2 := by
     have hb := hV.count.budget
@@ -129,11 +123,6 @@ theorem price_le_rows {P : Point} (hB : Base P) (hV : P.Valid) :
     apply mul_le_mul_of_nonneg_left _ hz
     rw [mul_div_assoc, mul_div_assoc]
     exact mul_le_mul_of_nonneg_right hcz hγ
-  have e : P.G * (20 * (topBill P + 200000 * Exit.exitM P.G / P.G)) =
-      20 * (P.G * topBill P) + 4000000 * (Exit.exitM P.G : ℝ) := by
-    field_simp
-    ring
-  rw [e]
   unfold rows topBill runBill
   have hK : (P.count.K : ℝ) = P.K := rfl
   rw [hK]
@@ -155,14 +144,13 @@ theorem ub_rows : UB I rows (26 / 9) 0 (14 * I.aw + 31) := by
     |>.add (w (ub_row5e h) (by norm_num) (by linarith))
     |>.add (w (ub_row6 h) (by norm_num) (by linarith))
     |>.add (w (ub_topBF_row h) (by norm_num) (by linarith))
-  exact ((s.const_mul 20 (by norm_num)).add (w (ub_row8 (I := I)) (by norm_num) (by linarith))).of_eq
-    ⟨0, fun _ _ _ _ _ => rfl⟩
+  exact s.of_eq ⟨0, fun _ _ _ _ _ => rfl⟩
 
 end Bill
 
 open Bill in
 /-- **The bill of the octave against `n^{26/9} log^s(2n/G)`**: at the inputs of the theorem, the price
-`G · 20 (topBill + 200000 m/G)` is at most `C_S n^{26/9} log^s(2n/G)` at every large `n`, uniformly in `G` in the
+`G topBill` is at most `C_S n^{26/9} log^s(2n/G)` at every large `n`, uniformly in `G` in the
 range, with `s = 14 a_w + 31`. -/
 theorem billAsymp : BillAsympSpec := by
   intro k C a hk hChor hC
@@ -182,7 +170,7 @@ theorem billAsymp : BillAsympSpec := by
     rfl
   rw [hm] at h2
   have hn := hB.n_pos
-  have hX : P.G * (20 * (topBill P + 200000 * Exit.exitM P.G / P.G)) ≤
+  have hX : P.G * topBill P ≤
       max Cb 0 * (P.n : ℝ) ^ (26 / 9 : ℝ) * log (P.n / P.G) ^ s := by
     refine hle.trans (h2.trans ?_)
     have hl : 0 ≤ log (P.n / P.G) := by

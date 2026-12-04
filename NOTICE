@@ -10,3 +10,7 @@ BcoDim/Stage/Gauss/Shift.lean (math), whose headers name the source files; the s
 listed in README.md, section Built on.
 
 None of these sources has a NOTICE file.
+
+The class files of the paper are distributed unchanged under the LaTeX Project Public License, version 1.3 or later:
+paper/jmlr.cls and paper/jmlrutils.sty (the jmlr bundle v1.30, Copyright 2022 Nicola Talbot) and paper/algorithm2e.sty
+(algorithm2e v5.2, Copyright 1996-2017 Christophe Fiorio).

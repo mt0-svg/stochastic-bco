@@ -63,9 +63,9 @@ Under~\ref{O}, let $\rho\ge|Y|$, $m\ge8\ln(4\rho^2/t_0)$, $C_{\rm sv}=7.1+(1+\sq
 $\|\xi'-Y\|_{L^2}^2\le36t_0+4\rho^2e^{-m/8}\le6.1^2t_0$. The path of step~(2) is independent of $\xi'$, so $\E[\xi'+b]=\E\xi_L$ by Lemma~\ref{lem:rt}~(1), and $\|b\|_{L^2}\le\|\hat x-Y\|_{L^2}+\|\xi'-Y\|_{L^2}\le C_{\rm sv}t_0^{1/2}$ by Lemma~\ref{lem:rt}~(2). The clip moves $b$ by $(|b|-c)_+\le|b|^2/(4c)$, which gives~(a); it does not increase $|b|$, which gives~(b), and it caps it at $c$, which gives~(c). (d) is Lemma~\ref{lem:rt}~(3), and~(e) is Lemma~\ref{lem:sgd}~(3) for the $m$ runs and Lemma~\ref{lem:rt}~(4) for the last.
 \end{proof}
 
-\subsection{The peel as a proximal map}
+\subsection{The peel and its solve}
 
-The peel of the run minimises over $S_k^\perp\times S_k$ jointly. Section~\ref{sec:run} and the proof of Lemma~\ref{lem:lead-stage} use the following reduction to the part orthogonal to the held span.
+The peel of the accelerated learner minimises over $S_k^\perp\times S_k$ jointly. Section~\ref{sec:accel} and the proof of Lemma~\ref{lem:lead-step} use the following reduction to the part orthogonal to the held span.
 
 \begin{lemma}[Held span]\label{lem:span}
 Let $\tilde\psi$ be convex and differentiable on $\R^d$, $S$ a subspace, $\varepsilon>0$, $\hat c\in S$, and $\psi(x)=\min_{w\in S}[\tilde\psi(x+w)+\frac\varepsilon2|w|^2-\ip{\hat c,w}]$ for $x\in S^\perp$. (1) $\psi$ is convex and differentiable, the minimiser $w^\ast(x)$ is unique, $\nabla\psi(x)=\Pi_{S^\perp}\nabla\tilde\psi(x+w^\ast(x))$ and $\Pi_S\nabla\tilde\psi(x+w^\ast(x))=\hat c-\varepsilon w^\ast(x)$. (2) For $a\in S^\perp$, the minimiser of $\frac12|x-a|^2+\frac12|\omega|^2+\tilde\psi(x+\hat c/\varepsilon+\varepsilon^{-1/2}\omega)$ over $S^\perp\times S$ has $x$-part $\operatorname{prox}_\psi(a)$ and $w^\ast=\hat c/\varepsilon+\varepsilon^{-1/2}\omega$.
@@ -76,16 +76,14 @@ Let $\tilde\psi$ be convex and differentiable on $\R^d$, $S$ a subspace, $\varep
 \end{proof}
 
 \begin{lemma}[The oracle]\label{lem:oracle}
-At a query $o+\lambda'z$ the vector $\chi$ of step~4(d) of Algorithm~\ref{alg:run} has $\E\chi=\nabla\tilde\psi(z)$ and $\E|\chi|^2\le\nu_\chi^2$, and, for every subspace $S$ of dimension at most $5$, $\E|\Pi_S\chi|^2\le6\nu_\chi^2/(d+1)$. So the estimate $(\Pi_{S^\perp}\chi,\varepsilon^{-1/2}\Pi_S\chi)$ of the gradient of the joint objective satisfies~\ref{O} with $\nu^2\le2\nu_\chi^2$ when $\varepsilon\ge6/(d+1)$.
+At a query $o+\lambda'z$ the vector $\chi$ of step~4(d) of Algorithm~\ref{alg:accel} has $\E\chi=\nabla\tilde\psi(z)$ and $\E|\chi|^2\le\nu_\chi^2$, and, for every subspace $S$ of dimension at most $5$, $\E|\Pi_S\chi|^2\le6\nu_\chi^2/(d+1)$. So the estimate $(\Pi_{S^\perp}\chi,\varepsilon^{-1/2}\Pi_S\chi)$ of the gradient of the joint objective satisfies~\ref{O} with $\nu^2\le2\nu_\chi^2$ when $\varepsilon\ge6/(d+1)$.
 \end{lemma}
 
 \begin{proof}
 $\nabla\tilde\psi(z)=\frac{\kappa_f}{\lambda'}\nabla\bar F(o+\lambda'z)$ and $\kappa_f/\lambda'=\tau_0/(C_Bh)$. With $y=o+\lambda'z$ and $g(W)=F(y+\frac12W)-F(y-\frac12W)$, Gaussian integration by parts gives $\E[g(W)W]=\nabla\bar F(y)$, and the noise part is centred and independent of $W$. The function $g$ is odd and $\ell_F$-Lipschitz, so Gaussian concentration gives $\E g^4\le16\ell_F^4$, and the noise difference has variance at most $2$. Then $\E[(g+\zeta)^2|\Pi W|^2]\le(\E g^4)^{1/2}(\E|\Pi W|^4)^{1/2}+2\E|\Pi W|^2\le(4\ell_F^2+2)(k+1)$ for a projection $\Pi$ of rank $k$; $k=d$ gives $\nu_\chi^2$ and $k\le5$ the second bound. A play outside the ball reads the radial extension, so the bounds hold at every query.
 \end{proof}
 
-\subsection{The solve in the run}
-
-At stage $k$, \textsc{Solve} runs on $V=S_k^\perp\times S_k$, $a=(\theta'_k,0)$ and $\hat\psi(x,\omega)=\tilde\psi(x+\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega)$, with the estimate of Lemma~\ref{lem:oracle} and the parameters $N_0$, $L_{\rm sv}$, $m_{\rm sv}$, $c_{\rm cl}$, $\rho_{\rm sv}$, $t_s$ of Table~\ref{tab:params}. Write $v^\ast=(x^\ast_k,\omega^\ast_k)$ for the minimiser and $\delta=a-v^\ast$; its $x$-part is $d^{\rm ex}_k$.
+In the accelerated learner, at step $k$, \textsc{Solve} runs on $V=S_k^\perp\times S_k$, $a=(\theta'_k,0)$ and $\hat\psi(x,\omega)=\tilde\psi(x+\hat c_k/\varepsilon+\varepsilon^{-1/2}\omega)$, with the estimate of Lemma~\ref{lem:oracle} and the parameters $N_0$, $L_{\rm sv}$, $m_{\rm sv}$, $c_{\rm cl}$, $\rho_{\rm sv}$, $t_s$ of Table~\ref{tab:params}. Write $v^\ast=(x^\ast_k,\omega^\ast_k)$ for the minimiser and $\delta=a-v^\ast$; its $x$-part is $d^{\rm ex}_k$.
 
 The proof of Proposition~\ref{prop:solve} takes the radius of the procedure and the bound on its input from the following lemma.
 

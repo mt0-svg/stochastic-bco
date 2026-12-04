@@ -289,7 +289,7 @@ theorem nearStage_spec {G : ℝ} (hD : 1 ≤ D) (hG : 0 < G) (hG1 : G ≤ 1) :
   obtain ⟨hm1, hσ, hη, hN1, hR, hmG, hNG⟩ := nearPar_facts hD hG hG1
   have hN0 : (0 : ℝ) < nearN D G := by exact_mod_cast hN1
   have hηN0 : 0 < (nearPar D G).η * nearN D G := mul_pos hη hN0
-  refine ⟨fun f hf Q hQ c _ => ?_, fun f hf Q hQ c => ?_⟩
+  refine ⟨OctaveSucceedsN.of_three_quarters fun f hf Q hQ c _ => ?_, fun f hf Q hQ c => ?_⟩
   · obtain ⟨-, hE⟩ := nearStage_bounds (nearPar D G) (nearN D G) hf hm1 hσ hη hQ c
     have hexc : Measurable (excess f) := (LossB.measurable_physOracle hf).sub_const _
     have hexcE : Measurable fun y : Euc D => ENNReal.ofReal (excess f y) := ENNReal.measurable_ofReal.comp hexc

@@ -1,11 +1,11 @@
-\section{Proof of Lemma~\ref{lem:stage}}\label{app:stage}
+\section{Proof of Lemma~\ref{lem:sampler}}\label{app:sampler}
 
-Fix $d\ge d_0$, the parameters of Table~\ref{tab:params}, $F$, $F_\star$ and $\Kout$ as in Lemma~\ref{lem:stage}, and the centre $y$; the conditions of Lemma~\ref{lem:stage-cond} hold. Write $\ell=\frac52C_Ld^{-1/2}$, $g(x)=\nabla\hat F(y+x)$, $U(x)=\hat F(y+x)+|x|^2/(2\gamma)$, $V_0=\frac{17}2d\ell^2=53.125\,C_L^2$, so that $\E|\delta^{\rm fd}|^2\le V_0$ by Lemma~\ref{lem:anticonc}, and write $h_{\rm st}=2h'=B_0\eta$, $a'=1/(2T_B)=h'/\gamma\le\frac1{20}$, $b=M\lceil2T_{\rm st}/B_0\rceil$. Then $h'b\ge M\gamma$ and $(1-a')^b\le e^{-M}$. The last terms of $M$ give $M\ge\ln(4\cdot10^4)>10$, so $M\ge11$, and $B_0=d\ge16q$ for $q=p/2$.
+Fix $d\ge d_0$, the parameters of Table~\ref{tab:params}, $F$, $F_\star$ and $\Kout$ as in Lemma~\ref{lem:sampler}, and the centre $y$; the conditions of Lemma~\ref{lem:sampler-cond} hold. Write $\ell=\frac52C_Ld^{-1/2}$, $g(x)=\nabla\hat F(y+x)$, $U(x)=\hat F(y+x)+|x|^2/(2\gamma)$, $V_0=\frac{17}2d\ell^2=53.125\,C_L^2$, so that $\E|\delta^{\rm fd}|^2\le V_0$ by Lemma~\ref{lem:anticonc}, and write $h_{\rm smp}=2h'=B_0\eta$, $a'=1/(2T_B)=h'/\gamma\le\frac1{20}$, $b=M\lceil2T_{\rm smp}/B_0\rceil$. Then $h'b\ge M\gamma$ and $(1-a')^b\le e^{-M}$. The last terms of $M$ give $M\ge\ln(4\cdot10^4)>10$, so $M\ge11$, and $B_0=d\ge16q$ for $q=p/2$.
 
-\subsection{The calibration statistic}
+\subsection{The calibration statistic and the bill}
 
 Let $D_4=3(e^2-1)<19.2$.
-The padding of Algorithm~\ref{alg:stage}, the proof of the bill of Lemma~\ref{lem:stage} and Lemma~\ref{lem:item4} use the following bounds on its statistic $X_m$.
+The padding of Algorithm~\ref{alg:sampler}, the proof of the bill of Lemma~\ref{lem:sampler} and Lemma~\ref{lem:item4} use the following bounds on its statistic $X_m$.
 
 \begin{lemma}[Calibration]\label{lem:calib}
 Under every noise sequence, the variable $X_m$ of a step satisfies $\E X_m\le1+D_4/(32B_0)$ and $\E(X_m-1)^2\le3D_4/(16B_0)$.
@@ -14,7 +14,7 @@ Under every noise sequence, the variable $X_m$ of a step satisfies $\E X_m\le1+D
 \begin{proof}
 For $\xi$ of a law in $\mathcal N$, $\cosh(2\xi)\ge1+2\xi^2+\frac23\xi^4$ and $\E\cosh(2\xi)\le e^2$ give $\E\xi^4\le\frac32(e^2-1)-3\E\xi^2$. For two rounds $t\ne u$, independence and Lemma~\ref{lem:noise} give $\E(\xi_t-\xi_u)^4=\E\xi_t^4+6\E\xi_t^2\E\xi_u^2+\E\xi_u^4\le D_4$, since $6st\le3s+3t$ for $s,t\in[0,1]$.
 
-Let $S$ and $C$ be the sums of the squared noise differences of the stage pairs and of the calibration pairs of the step, and $\chi_i$ the difference of the squared noise differences of the two pairs of block $i$. Then $S-C=\sum_i\epsilon_i\chi_i$ with independent signs $\epsilon_i=\pm1$ given by the coins, and, distinguishing $C\le4B_0$ from $C>4B_0$,
+Let $S$ and $C$ be the sums of the squared noise differences of the probe pairs and of the calibration pairs of the step, and $\chi_i$ the difference of the squared noise differences of the two pairs of block $i$. Then $S-C=\sum_i\epsilon_i\chi_i$ with independent signs $\epsilon_i=\pm1$ given by the coins, and, distinguishing $C\le4B_0$ from $C>4B_0$,
 \[
  X_m-1=\frac{S-C}{4B_0}+\Bigl(\frac C{4B_0}-1\Bigr)_+,\qquad(X_m-1)^2\le\Bigl(\frac{S-C}{4B_0}\Bigr)^2+\Bigl(\frac S{4B_0}-1\Bigr)_+^2.
 \]
@@ -22,14 +22,12 @@ Over the coins, $\frac{S-C}{4B_0}$ has mean $0$ and second moment $\frac1{16B_0^
 This is \decl{BcoDim.Stage.N3.integral_statX_le} in the formalization.
 \end{proof}
 
-\subsection{The plays and the bill}
+The bill of the sampler comes from its number of plays. A step makes $4B_0$ plays and the sampler $2b$ steps, so it makes $8B_0b=8MB_0\lceil2T_{\rm smp}/B_0\rceil\le8M(2\lceil T_{\rm smp}\rceil+B_0)\le16M(\lceil T_{\rm smp}\rceil+B_0)$ plays.
 
-A step makes $4B_0$ plays and the stage $2b$ steps, so it makes $8B_0b=8MB_0\lceil2T_{\rm st}/B_0\rceil\le8M(2\lceil T_{\rm st}\rceil+B_0)\le16M(\lceil T_{\rm st}\rceil+B_0)$ plays.
+\begin{proof}[Proof of the bill of Lemma~\ref{lem:sampler}]
+Fix $w$. Given the past at step $m$, a play of a probe pair at $y+x_m\pm W_i/\kappa$ is billed $\hat F(y+x_m)-F_\star$ in mean over $W_i$, and a play of a calibration pair, at $y+x_m$, is billed $F(y+x_m)-F_\star\le\hat F(y+x_m)-F_\star$ (Jensen's inequality). So the step is billed at most $4B_0(\hat F(y+x_m)-F_\star)$ in mean.
 
-\begin{proof}[Proof of the bill of Lemma~\ref{lem:stage}]
-Fix $w$. Given the past at step $m$, a play of a stage pair at $y+x_m\pm W_i/\kappa$ is billed $\hat F(y+x_m)-F_\star$ in mean over $W_i$, and a play of a calibration pair, at $y+x_m$, is billed $F(y+x_m)-F_\star\le\hat F(y+x_m)-F_\star$ (Jensen's inequality). So the step is billed at most $4B_0(\hat F(y+x_m)-F_\star)$ in mean.
-
-Write $x_{m+1}-w=\bigl((1-a')x_m-w-h'g(x_m)\bigr)-\frac{h'}{B_0}\sum_i\bigl(\frac\kappa2\Delta_iW_i-g(x_m)\bigr)-\frac{\eta\kappa}4\sum_i\zeta_iW_i+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\Xi$, with $\Delta_i$ the noise-free difference and $\zeta_i$ the noise difference of the stage pair of block $i$. Given the past, the last three terms are centred and uncorrelated: $\Xi$ is independent of the rest; the $\zeta_i$ are centred, independent of the directions and of each other given the coins; the finite-difference errors are independent and centred, of second moment at most $V_0$. Since $(\frac{\eta\kappa}4)^2\,4B_0=\frac{h'^2}{B_0}\kappa^2$, the noise terms have second moment $\frac{h'^2}{B_0}\kappa^2d\,\E X_m$, and Lemma~\ref{lem:calib} gives
+Write $x_{m+1}-w=\bigl((1-a')x_m-w-h'g(x_m)\bigr)-\frac{h'}{B_0}\sum_i\bigl(\frac\kappa2\Delta_iW_i-g(x_m)\bigr)-\frac{\eta\kappa}4\sum_i\zeta_iW_i+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\Xi$, with $\Delta_i$ the noise-free difference and $\zeta_i$ the noise difference of the probe pair of block $i$. Given the past, the last three terms are centred and uncorrelated: $\Xi$ is independent of the rest; the $\zeta_i$ are centred, independent of the directions and of each other given the coins; the finite-difference errors are independent and centred, of second moment at most $V_0$. Since $(\frac{\eta\kappa}4)^2\,4B_0=\frac{h'^2}{B_0}\kappa^2$, the noise terms have second moment $\frac{h'^2}{B_0}\kappa^2d\,\E X_m$, and Lemma~\ref{lem:calib} gives
 \[
  \E\bigl[|x_{m+1}-w|^2\bigm|x_m\bigr]\le|(1-a')x_m-w-h'g(x_m)|^2+\frac{h'^2}{B_0}\Bigl(V_0+\kappa^2d\Bigl(1+\frac{D_4}{32B_0}\Bigr)\Bigr).
 \]
@@ -38,23 +36,22 @@ By convexity $\hat F(y+x_m)-\hat F(y+w)\le\ip{g(x_m),x_m-w}$ and $|g|\le\ell$. Y
  \hat F(y+x_m)+\frac{\E[|x_{m+1}-w|^2\mid x_m]}{2h'}\le\frac{|x_m-w|^2}{2h'}+\hat F(y+w)+\frac{|w|^2}{\gamma(4-3a')}\\
  +\frac32h'\ell^2+\frac{h'}{2B_0}\Bigl(V_0+\kappa^2d\Bigl(1+\frac{D_4}{32B_0}\Bigr)\Bigr).
 \end{multline*}
-Sum over the $2b$ steps from $x_0=0$ and divide by $2b$. The start leaves $|w|^2/(4h'b)\le|w|^2/(4M\gamma)$, and $\frac1{4M}+\frac1{4-3a'}\le\frac1{44}+\frac{10}{37}\le\frac3{10}$. As $B_0\ge4$, $D_4/(32B_0)\le\frac16$, so the term in $\kappa^2d$ is at most $\frac{h_{\rm st}\kappa^2d}{4B_0}\cdot\frac76=\frac7{24}\frac G{C_0}$; the others are half of $\frac32h_{\rm st}\ell^2+\frac{h_{\rm st}}{2B_0}V_0\le\frac{575}{16}\frac{C_L^2G}{C_0d}\le\frac G{12C_0}$ (with $B_0\le d$, $\kappa\ge1$ and $432C_L^2\le d$); the sum is at most $\frac G{3C_0}$. So the mean of $\hat F(y+x_m)-F_\star$ over the steps is at most $\hat F(y+w)-F_\star+\frac3{10}|w|^2/\gamma+G/(3C_0)$, and the bill at most $8B_0b\le16M(\lceil T_{\rm st}\rceil+B_0)$ times this.
+Sum over the $2b$ steps from $x_0=0$ and divide by $2b$. The start leaves $|w|^2/(4h'b)\le|w|^2/(4M\gamma)$, and $\frac1{4M}+\frac1{4-3a'}\le\frac1{44}+\frac{10}{37}\le\frac3{10}$. As $B_0\ge4$, $D_4/(32B_0)\le\frac16$, so the term in $\kappa^2d$ is at most $\frac{h_{\rm smp}\kappa^2d}{4B_0}\cdot\frac76=\frac7{24}\frac G{C_0}$; the others are half of $\frac32h_{\rm smp}\ell^2+\frac{h_{\rm smp}}{2B_0}V_0\le\frac{575}{16}\frac{C_L^2G}{C_0d}\le\frac G{12C_0}$ (with $B_0\le d$, $\kappa\ge1$ and $432C_L^2\le d$); the sum is at most $\frac G{3C_0}$. So the mean of $\hat F(y+x_m)-F_\star$ over the steps is at most $\hat F(y+w)-F_\star+\frac3{10}|w|^2/\gamma+G/(3C_0)$, and the bill at most $8B_0b\le16M(\lceil T_{\rm smp}\rceil+B_0)$ times this.
 \end{proof}
 
-\subsection{Three chains at fixed coins and noise}
+\subsection{Three chains, the finite-difference part and the calibrated noise}
 
-Let $\zeta$ be the coins and the noises of all the plays of the stage. They are $\mathcal G_k$-measurable, and the noise is independent of the learner's draws, so given $\mathcal G_k$ the directions $W_{m,i}$, $\Xi_m$ are independent standard Gaussian vectors; $\E[\,\cdot\mid\mathcal G_k]$ below is the mean over the directions at the fixed $\zeta$. Given $\mathcal G_k$, the injected noise of step $m$ is linear in the directions, of covariance $2h'\nu X_mI$, so it equals $(2h'\nu X_m)^{1/2}Z_m$ with $Z_m$ a unit combination of the directions of step $m$; the $Z_m$ are independent standard Gaussian vectors given $\mathcal G_k$. Define from $\tilde x_0=\hat x_0=0$
-\[
- \tilde x_{m+1}=(1-a')\tilde x_m-h'g(\tilde x_m)+(2h'\nu X_m)^{1/2}Z_m,\qquad\hat x_{m+1}=(1-a')\hat x_m-h'g(\hat x_m)+(2h'\nu)^{1/2}Z_m,
-\]
-the chain with the exact gradient and the noise of the stage, and the unadjusted Langevin chain of $U$ at temperature $\nu$ and step $h'$; let $\bar{\tilde x}$, $\bar{\hat x}$ be the means of their points $b+1,\dots,2b$. The chain $\bar{\tilde x}$ is the comparison chain of Lemma~\ref{lem:stage}. Given $\mathcal G_k$, $\hat x$ is that Langevin chain driven by independent standard Gaussians, whatever $\zeta$, so $\E[\bar{\hat x}\mid\mathcal G_k]=\E\bar{\hat x}$.
+Let $\zeta$ be the coins and the noises of all the plays of the sampler. They are $\mathcal G_k$-measurable, and the noise is independent of the learner's draws, so given $\mathcal G_k$ the directions $W_{m,i}$, $\Xi_m$ are independent standard Gaussian vectors; $\E[\,\cdot\mid\mathcal G_k]$ below is the mean over the directions at the fixed $\zeta$. Given $\mathcal G_k$, the injected noise of step $m$ is linear in the directions, of covariance $2h'\nu X_mI$, so it equals $(2h'\nu X_m)^{1/2}Z_m$ with $Z_m$ a unit combination of the directions of step $m$; the $Z_m$ are independent standard Gaussian vectors given $\mathcal G_k$. Define from $\tilde x_0=\hat x_0=0$
+\begin{gather*}
+ \tilde x_{m+1}=(1-a')\tilde x_m-h'g(\tilde x_m)+(2h'\nu X_m)^{1/2}Z_m,\\
+ \hat x_{m+1}=(1-a')\hat x_m-h'g(\hat x_m)+(2h'\nu)^{1/2}Z_m,
+\end{gather*}
+the chain with the exact gradient and the noise of the sampler, and the unadjusted Langevin chain of $U$ at temperature $\nu$ and step $h'$; let $\bar{\tilde x}$, $\bar{\hat x}$ be the means of their points $b+1,\dots,2b$. The chain $\bar{\tilde x}$ is the comparison chain of Lemma~\ref{lem:sampler}. Given $\mathcal G_k$, $\hat x$ is that Langevin chain driven by independent standard Gaussians, whatever $\zeta$, so $\E[\bar{\hat x}\mid\mathcal G_k]=\E\bar{\hat x}$.
 
-The function $\hat F$ is convex with a $\sqrt{2/\pi}\,\kappa\ell$-Lipschitz gradient, and $16h_{\rm st}L_U\le1$, so by the co-coercivity of such gradients (Baillon and Haddad \cite[Corollaire~10]{BH77}) the map $x\mapsto(1-a')x-h'g(x)$ is a $(1-a')$-contraction. Two chains driven by the same inputs, whose steps bring the mean squared distance of their points from $\delta$ to at most $(1-a')^2\delta+c_m$, have second-half means within $\sum_{m<2b}c_m/((1-(1-a')^2)b)$ in mean square: the distances obey $\delta_{m+1}\le(1-a')^2\delta_m+c_m$ from $\delta_0=0$, and Jensen's inequality bounds the distance of the means by the mean of the distances.
-The error of the stage splits into the difference of the stage and $\tilde x$ (item~3 below), of $\tilde x$ and $\hat x$ (item~4), of $\hat x$ and the Gibbs mean (item~5), and the fluctuation of $\bar{\tilde x}$ (item~6).
+The function $\hat F$ is convex with a $\sqrt{2/\pi}\,\kappa\ell$-Lipschitz gradient, and $16h_{\rm smp}L_U\le1$, so by the co-coercivity of such gradients (Baillon and Haddad \cite[Corollaire~10]{BH77}) the map $x\mapsto(1-a')x-h'g(x)$ is a $(1-a')$-contraction. Two chains driven by the same inputs, whose steps bring the mean squared distance of their points from $\delta$ to at most $(1-a')^2\delta+c_m$, have second-half means within $\sum_{m<2b}c_m/((1-(1-a')^2)b)$ in mean square: the distances obey $\delta_{m+1}\le(1-a')^2\delta_m+c_m$ from $\delta_0=0$, and Jensen's inequality bounds the distance of the means by the mean of the distances.
+The error of the sampler splits into the difference of the sampler and $\tilde x$ (item~3 below), of $\tilde x$ and $\hat x$ (item~4), of $\hat x$ and the Gibbs mean (item~5), and the fluctuation of $\bar{\tilde x}$ (item~6).
 
-\subsection{The finite-difference part at the moment $p$}
-
-The stage and $\tilde x$ have the same injected noise, so $d_m=x_m-\tilde x_m$ satisfies $d_{m+1}=v_m-h'\varpi_m$ with $v_m=\bigl((1-a')x_m-h'g(x_m)\bigr)-\bigl((1-a')\tilde x_m-h'g(\tilde x_m)\bigr)$, so $|v_m|\le(1-a')|d_m|$, and $\varpi_m=\frac1{B_0}\sum_{i\le B_0}\delta_{m,i}$, $\delta_{m,i}=\frac\kappa2\Delta_{m,i}W_{m,i}-g(x_m)$, with $\Delta_{m,i}$ the noise-free difference of the stage pair of block $i$. Write $\mathcal F_m$ for $\mathcal G_k$ with the directions of the steps before $m$. For an integer $q\ge1$ put
+Item~3 is taken at the moment $p$. The sampler and $\tilde x$ have the same injected noise, so $d_m=x_m-\tilde x_m$ satisfies $d_{m+1}=v_m-h'\varpi_m$ with $v_m=\bigl((1-a')x_m-h'g(x_m)\bigr)-\bigl((1-a')\tilde x_m-h'g(\tilde x_m)\bigr)$, so $|v_m|\le(1-a')|d_m|$, and $\varpi_m=\frac1{B_0}\sum_{i\le B_0}\delta_{m,i}$, $\delta_{m,i}=\frac\kappa2\Delta_{m,i}W_{m,i}-g(x_m)$, with $\Delta_{m,i}$ the noise-free difference of the probe pair of block $i$. Write $\mathcal F_m$ for $\mathcal G_k$ with the directions of the steps before $m$. For an integer $q\ge1$ put
 \[
  c^\ast_{q,k}=q\,\mathbf 1_{k=2}+\sum_{j=2}^q\sum_{i=0}^j\binom qj\binom ji2^i\,\mathbf 1_{2j-i=k}\qquad(2\le k\le2q),
 \]
@@ -86,17 +83,16 @@ The proof of the split (Section~\ref{sec:split-proof}) bounds the finite-differe
 (2) Put $S_j=\sum_{i\le j}\delta_i$ and $m_j=\E[|S_j|^{2q}\mid\mathcal G_0]$. Item~1 with $\mathcal F=\mathcal G_j$, $v=S_j$, $h=1$, $\varpi=-\delta_{j+1}$, then the mean given $\mathcal G_0$ and Lyapunov's inequality give $m_{j+1}\le m_j+\sum_kc^\ast_{q,k}m_j^{1-k/(2q)}\mu^k$. We show $m_j\le\Gamma(j\mu^2)^q$, $\Gamma=\Gamma^{\rm B}_q\ge1$, by induction: $m_1\le\mu^{2q}$, and the right side is nondecreasing in $m_j$, so $m_{j+1}\le\Gamma\mu^{2q}(j^q+\sum_kc^\ast_{q,k}\Gamma^{-k/(2q)}j^{q-k/2})\le\Gamma\mu^{2q}(j^q+qj^{q-1})\le\Gamma\mu^{2q}(j+1)^q$.
 
 (3) Put $\beta_m=\E|d_m|^{2q}$, $\beta'_m=\E|v_m|^{2q}\le(1-a)^{2q}\beta_m$ and $u=hc_\varpi$. Item~1, the mean and Lyapunov's inequality give $\beta_{m+1}\le\psi_q(\beta'_m)$ with $\psi_q(t)=t+\sum_kc^\ast_{q,k}t^{1-k/(2q)}u^k$, nondecreasing. Let $X=\Gamma(u^2/a)^q$ with $\Gamma=\Gamma^{\rm LP}_q(a_\ast)$. If $\beta_m\le X$, then
-\[
- \beta_{m+1}\le\psi_q\bigl((1-a)^{2q}X\bigr)\le X\Bigl((1-a)^{2q}+a\sum_kc^\ast_{q,k}\Gamma^{-k/(2q)}a^{k/2-1}\Bigr)\le X\bigl((1-a)^{2q}+2qa-q(2q-1)a^2\bigr)\le X,
-\]
+\begin{align*}
+ \beta_{m+1}&\le\psi_q\bigl((1-a)^{2q}X\bigr)\le X\Bigl((1-a)^{2q}+a\sum_kc^\ast_{q,k}\Gamma^{-k/(2q)}a^{k/2-1}\Bigr)\\
+ &\le X\bigl((1-a)^{2q}+2qa-q(2q-1)a^2\bigr)\le X,
+\end{align*}
 since $a^{k/2-1}\le a_\ast^{k/2-1}$ for $k\ge2$ and $a\le a_\ast$, and $(1-a)^{2q}\le1-2qa+q(2q-1)a^2$ on $[0,1]$ (the difference vanishes with its derivative at $0$ and has a nonnegative second derivative). From $\beta_0=0$, $\beta_m\le X$ for every $m$; Minkowski's inequality carries the bound to the means over a window.
 
-(4) The difference $\Delta(z,\cdot)$ is odd and $5C_L/(\kappa d^{1/2})$-Lipschitz, as $F$ is $\ell$-Lipschitz, so Gaussian concentration gives $\|\Delta\|_{4q}\le2.4\,q^{1/2}\cdot5C_L/(\kappa d^{1/2})$; also $\|\,|W|\,\|_{4q}\le(d+4q)^{1/2}$ and $|g|\le\ell$. By H\"older's and Minkowski's inequalities $\|\,|\delta_{m,i}|\,\|_{2q}\le6C_Lq^{1/2}(1+4q/d)^{1/2}+\frac52C_Ld^{-1/2}\le8C_Lq^{1/2}$ for $d\ge16q$, uniformly in $x_m$; and $\delta_{m,i}$ is centred given $\mathcal F_m$, by Stein's identity and the symmetry $W\mapsto-W$. Given $\mathcal F_m$ the $\delta_{m,i}$, $i\le B_0$, are fixed functions of $x_m$ and of fresh directions, so item~2 with $\mu=8C_Lq^{1/2}$ gives $\E[|\varpi_m|^{2q}\mid\mathcal F_m]\le c_\varpi^{2q}=\Gamma^{\rm B}_qB_0^{-q}(8C_Lq^{1/2})^{2q}$. As $a'=1/(2T_B)\le10^{-6}$ by Lemma~\ref{lem:stage-cond}, item~3 with $h=h'$, $a=a'$ and $h'^2c_\varpi^2/a'=h'\gamma c_\varpi^2=(\Gamma^{\rm B}_q)^{1/q}32qC_L^2\eta\gamma$, given $\mathcal G_k$, bounds the $2q$-th moment of $|\bar x-\bar{\tilde x}|$ by $\Gamma^{\rm LP}_q\Gamma^{\rm B}_q(32qC_L^2\eta\gamma)^q$. With $\eta\gamma=R^2/(\kappa^2C_0d)$ and $\gamma=R^2/G$, $\frac D{\gamma G}(64qC_L^2\eta\gamma)^{1/2}=8q^{1/2}C_Lr/(\kappa(C_0d)^{1/2})$, which gives the first bound, and Markov's inequality at the moment $2q$ the second.
+(4) The difference $\Delta(z,\cdot)$ is odd and $5C_L/(\kappa d^{1/2})$-Lipschitz, as $F$ is $\ell$-Lipschitz, so Gaussian concentration gives $\|\Delta\|_{4q}\le2.4\,q^{1/2}\cdot5C_L/(\kappa d^{1/2})$; also $\|\,|W|\,\|_{4q}\le(d+4q)^{1/2}$ and $|g|\le\ell$. By H\"older's and Minkowski's inequalities $\|\,|\delta_{m,i}|\,\|_{2q}\le6C_Lq^{1/2}(1+4q/d)^{1/2}+\frac52C_Ld^{-1/2}\le8C_Lq^{1/2}$ for $d\ge16q$, uniformly in $x_m$; and $\delta_{m,i}$ is centred given $\mathcal F_m$, by Stein's identity and the symmetry $W\mapsto-W$. Given $\mathcal F_m$ the $\delta_{m,i}$, $i\le B_0$, are fixed functions of $x_m$ and of fresh directions, so item~2 with $\mu=8C_Lq^{1/2}$ gives $\E[|\varpi_m|^{2q}\mid\mathcal F_m]\le c_\varpi^{2q}=\Gamma^{\rm B}_qB_0^{-q}(8C_Lq^{1/2})^{2q}$. As $a'=1/(2T_B)\le10^{-6}$ by Lemma~\ref{lem:sampler-cond}, item~3 with $h=h'$, $a=a'$ and $h'^2c_\varpi^2/a'=h'\gamma c_\varpi^2=(\Gamma^{\rm B}_q)^{1/q}32qC_L^2\eta\gamma$, given $\mathcal G_k$, bounds the $2q$-th moment of $|\bar x-\bar{\tilde x}|$ by $\Gamma^{\rm LP}_q\Gamma^{\rm B}_q(32qC_L^2\eta\gamma)^q$. With $\eta\gamma=R^2/(\kappa^2C_0d)$ and $\gamma=R^2/G$, $\frac D{\gamma G}(64qC_L^2\eta\gamma)^{1/2}=8q^{1/2}C_Lr/(\kappa(C_0d)^{1/2})$, which gives the first bound, and Markov's inequality at the moment $2q$ the second.
 \end{proof}
 
-\subsection{The calibrated noise}
-
-The padding brings the temperature of a step to $\nu X_m$, not $\nu$. The proof of the split bounds the effect of the difference on the mean by the following lemma.
+Item~4 concerns the calibrated noise. The padding brings the temperature of a step to $\nu X_m$, not $\nu$. The proof of the split bounds the effect of the difference on the mean by the following lemma.
 
 \begin{lemma}[Item 4]\label{lem:item4}
 Let $\cE_\zeta$ be the event $\sum_{m<2b}X_m\le\frac52b$ and $\sum_{m<2b}(X_m^{1/2}-1)^2\le7.8\,b/B_0$, and $p_\zeta=\frac{180}{B_0b}+\frac{20B_0}b$. Then $\cE_\zeta$ is $\mathcal G_k$-measurable, $\Prob(\cE_\zeta^c\mid\mathcal F_{k-1})\le p_\zeta$, and on $\cE_\zeta$
@@ -113,9 +109,9 @@ The variables $X_m$ are functions of $\zeta$, independent across steps (disjoint
 As $\E[\bar{\hat x}\mid\mathcal G_k]=\E\bar{\hat x}$, Jensen's inequality gives $|\E[\bar{\tilde x}\mid\mathcal G_k]-\E\bar{\hat x}|\le\sqrt2R/(C_0B_0)^{1/2}$, and $\frac D{\gamma G}\sqrt2R/(C_0B_0)^{1/2}=\sqrt2r/(C_0B_0)^{1/2}=b_4$.
 \end{proof}
 
-\subsection{The Langevin chain}
+\subsection{The Langevin chain and the fluctuation}
 
-Let $L=L_U$, $\Lambda_U=\Lambda_{\rm st}$ and $W_2$ be as in Lemma~\ref{lem:shares}; $U$ is $\frac1\gamma$-strongly convex with an $L$-Lipschitz gradient. For a step $\tau\le h'$ let $Q_\tau$ be the kernel $x\mapsto x-\tau\nabla U(x)+(2\tau\nu)^{1/2}\xi$, $\xi\sim N(0,I)$, so that $\hat x$ runs $Q_{h'}$ from $0$.
+Item~5 is the bias of the Langevin chain. Let $L=L_U$, $\Lambda_U=\Lambda_{\rm smp}$ and $W_2$ be as in Lemma~\ref{lem:shares}; $U$ is $\frac1\gamma$-strongly convex with an $L$-Lipschitz gradient. For a step $\tau\le h'$ let $Q_\tau$ be the kernel $x\mapsto x-\tau\nabla U(x)+(2\tau\nu)^{1/2}\xi$, $\xi\sim N(0,I)$, so that $\hat x$ runs $Q_{h'}$ from $0$.
 The proof of the split bounds the bias of this chain by the following lemma.
 
 \begin{lemma}[Item 5]\label{lem:ula}
@@ -128,9 +124,10 @@ If $\Phi(y)-F_\star\le4G$, then $|\E\bar{\hat x}-m(y)|\le W_2+e^{-M}\bigl((R^2/(
 \emph{Invariant laws.} For $\tau\le h'$, $x\mapsto x-\tau\nabla U(x)$ is a $(1-\tau/\gamma)$-contraction, so the backward iteration of independent copies of $Q_\tau$ converges almost surely (Letac's principle \cite[p.~264]{Let86}, \cite[Proposition~1.1]{DF99}); its limit has a law $\pi_\tau$ with $\pi_\tau Q_\tau=\pi_\tau$ and a second moment, and $\pi_\tau$ is the only invariant law of $Q_\tau$ with a first moment, since $Q_\tau^k$ maps a bounded $C$-Lipschitz function to a $(1-\tau/\gamma)^kC$-Lipschitz one. The $L$-smoothness of $U$ gives $U(x-\tau\nabla U(x))\le U(x)-\tau(1-\frac{\tau L}2)|\nabla U(x)|^2$, and with the heat bound, under $\pi_\tau$, $(1-\frac{\tau L}2)\E_{\pi_\tau}|\nabla U|^2\le\nu\Lambda_U$.
 
 \emph{Halving the step.} Couple one step of $Q_\tau$ from $x$ with two steps of $Q_{\tau/2}$ from $y$ by the same Gaussians: the fine steps read $\xi_1$ and $\xi_2$, the coarse step $(\xi_1+\xi_2)/\sqrt2$, as in the multilevel method of Giles \cite[Section~2]{Gil08}, applied to invariant laws of Langevin chains by Giles, Majka, Szpruch, Vollmer and Zygalakis \cite[Algorithm~1 and Theorem~3.4]{GMSVZ20}. The noises cancel: with $\sigma=(\tau\nu)^{1/2}$ and $z=y-\frac\tau2\nabla U(y)$, the first fine point is $y_1=z+\sigma\xi_1$, and the second fine point $y_2$ and the coarse point $x'$ satisfy
-\[
- x'-y_2=A_1+\tfrac\tau2\bigl(\nabla U(y_1)-\nabla U(y)\bigr),\qquad A_1=\bigl(x-\tau\nabla U(x)\bigr)-\bigl(y-\tau\nabla U(y)\bigr),\quad|A_1|\le\Bigl(1-\frac\tau\gamma\Bigr)|x-y|.
-\]
+\begin{gather*}
+ x'-y_2=A_1+\tfrac\tau2\bigl(\nabla U(y_1)-\nabla U(y)\bigr),\\
+ A_1=\bigl(x-\tau\nabla U(x)\bigr)-\bigl(y-\tau\nabla U(y)\bigr),\qquad|A_1|\le\Bigl(1-\frac\tau\gamma\Bigr)|x-y|.
+\end{gather*}
 Split the second term into its mean given $(x,y)$, $A_2=\frac\tau2(\E_{\xi_1}\nabla U(z+\sigma\xi_1)-\nabla U(y))$, and the centred rest $A_3=\frac\tau2(\nabla U(y_1)-\E_{\xi_1}\nabla U(y_1))$. As $A_1$ and $A_2$ are fixed given $(x,y)$ and $A_3$ is centred, $\E_{\xi_1}|x'-y_2|^2=|A_1+A_2|^2+\E_{\xi_1}|A_3|^2$, with no cross term: this orthogonality is the device of Dalalyan and Karagulyan \cite[proof of Proposition~2]{DK19}. The bias bound and the Lipschitz gradient give $|A_2|\le\frac\tau2(\frac{\sigma^2}2K_2+\frac\tau2L|\nabla U(y)|)$, so $|A_2|^2\le\frac{\tau^4}8(L^2|\nabla U(y)|^2+\nu^2K_2^2)$; co-coercivity and the Stein bound give $\E|A_3|^2\le\frac{\tau^2}4\E|\nabla U(y_1)-\nabla U(z)|^2\le\frac{\tau^2}4L\sigma\E\ip{\nabla U(z+\sigma\xi_1),\xi_1}\le\frac{\tau^3}4\nu L\Lambda_{U,\theta}$. With Young's inequality $|A_1+A_2|^2\le(1+\frac\tau\gamma)|A_1|^2+(1+\frac\gamma\tau)|A_2|^2$ and $(1-\frac\tau\gamma)^2(1+\frac\tau\gamma)\le1-\frac\tau\gamma$,
 \[
  \E_{\xi_1}|x'-y_2|^2\le\Bigl(1-\frac\tau\gamma\Bigr)|x-y|^2+\frac{\tau^3}4\nu L\Lambda_{U,\theta}+\Bigl(1+\frac\gamma\tau\Bigr)\frac{\tau^4}8\bigl(L^2|\nabla U(y)|^2+\nu^2K_2^2\bigr).
@@ -139,7 +136,7 @@ The pair map is a random $(1-\frac\tau{2\gamma})$-contraction, so it has an inva
 \[
  S=\frac{\gamma\nu L\Lambda_{U,\theta}}4+\Bigl(1+\frac\tau\gamma\Bigr)\frac{\gamma^2}8\Bigl(\frac{L^2\nu\Lambda_U}{1-\tau L/4}+\nu^2K_2^2\Bigr),
 \]
-increasing in $\tau$. With $h'=h_{\rm st}/2$, $\Lambda_{U,\theta}\le2\Lambda_U$, $K_2^2\le18C_L^2\kappa^4$, $\tau/\gamma\le a'\le10^{-6}$ and $\tau L\le h_{\rm st}L/2\le\frac1{32}$, each of the three terms of $4h'^2S$ is at most the matching term of $W_2^2$, so $2h'S^{1/2}\le W_2$.
+increasing in $\tau$. With $h'=h_{\rm smp}/2$, $\Lambda_{U,\theta}\le2\Lambda_U$, $K_2^2\le18C_L^2\kappa^4$, $\tau/\gamma\le a'\le10^{-6}$ and $\tau L\le h_{\rm smp}L/2\le\frac1{32}$, each of the three terms of $4h'^2S$ is at most the matching term of $W_2^2$, so $2h'S^{1/2}\le W_2$.
 
 \emph{The limit.} In the coordinates $x=\sigma_0u$, $\sigma_0^2=\nu\gamma$, the law $\pi^y$ has a density $e^{-\Psi(u)}$ with respect to $N(0,I)$, $\Psi(u)=\hat F(y+\sigma_0u)/\nu$ up to a constant, and $Q_\tau$ is the step $u\mapsto(1-\theta)u-\theta\nabla\Psi(u)+(2\theta)^{1/2}\xi$, $\theta=\tau/\gamma$. The Metropolis-Hastings kernel with the proposal $v=(1-\theta)u+\beta(\xi-\frac\theta\beta\nabla\Psi(u))$, $\beta=(\theta(2-\theta))^{1/2}$, the gradient form of the preconditioned Crank-Nicolson proposal (P-MALA in Beskos, Roberts, Stuart and Voss \cite[p.~332]{BRSV08}, pCNL in Cotter, Roberts, Stuart and White \cite[(4.13)]{CRSW13}), leaves $\pi^y$ invariant: by the Cameron-Martin formula the pair $(u,v)$, $u\sim\pi^y$, has a density $e^{r(u,v)}$ with respect to the law of $(u,(1-\theta)u+\beta\xi)$ under $N(0,I)\otimes N(0,I)$, which is symmetric, and the acceptance probability $\min(1,e^{r(v,u)-r(u,v)})$ gives detailed balance.
 By the symmetry, the part $\min(e^{r(u,v)},e^{r(v,u)})$ of the density contributes nothing to $\E[H(v)-H(u)]$, and the rest of the density, $(e^{r(u,v)}-e^{r(v,u)})_+$, is at most $e^{r(u,v)}|\varrho|$, where $\varrho=r(v,u)-r(u,v)$ is the log acceptance ratio. So for a $C$-Lipschitz $H$ the unadjusted proposal move $u\mapsto v$, $u\sim\pi^y$, changes $\pi^y(H)$ by at most $C\,\E[|\varrho|\,|v-u|]$. Written out, with $\kappa_\theta=\theta/\beta^2=1/(2-\theta)$,
@@ -151,10 +148,7 @@ and the trapezoid rule for the convex $\Psi$ with an $L_\Psi$-Lipschitz gradient
 \emph{Assembly.} Summing over $\tau=h'2^{-j}$, $j<J$, and letting $J\to\infty$, $|\E_{\pi_{h'}}x-m(y)|\le\sum_jh'2^{-j}S^{1/2}\le2h'S^{1/2}\le W_2$. The chain $\hat x$ from $0$ and a stationary chain driven by the same Gaussians contract at the rate $1-a'$, so $|\E\hat x_k-\E_{\pi_{h'}}x|\le(1-a')^k\E_{\pi_{h'}}|x|\le e^{-M}\E_{\pi_{h'}}|x|$ for $k\ge b$. Finally $\E_{\pi_{h'}}|x-\E_{\pi_{h'}}x|^2\le2\nu\gamma d=R^2/(2C_0)$ by the contraction, and $|m(y)|^2\le2\gamma(\Phi(y)-F_\star)\le8R^2$ (Lemma~\ref{lem:smooth-phi}), so $\E_{\pi_{h'}}|x|\le(R^2/(2C_0))^{1/2}+3R+W_2\le(R^2/(2C_0)+16R^2)^{1/2}+W_2$. Multiplied by $\frac D{\gamma G}$, the two terms are $b_5$ and $b_{\rm bu}$ of Lemma~\ref{lem:shares}.
 \end{proof}
 
-\subsection{The fluctuation}
-
-
-For a nonempty bounded $A\subseteq\R^d$ write $q_A(x)=\sup_{z\in A}\ip{z,x}$. The proof of the split bounds the fluctuation of $\bar{\tilde x}$ by the following lemma.
+Item~6 is the fluctuation. For a nonempty bounded $A\subseteq\R^d$ write $q_A(x)=\sup_{z\in A}\ip{z,x}$. The proof of the split bounds the fluctuation of $\bar{\tilde x}$ by the following lemma.
 
 \begin{lemma}[Item 6]\label{lem:pisier}
 Let $\Psi$ be an $L$-Lipschitz map from a Euclidean space to $\R^d$, $\omega$ a standard Gaussian vector of that space, and $Z\sim N(0,I_d)$.
@@ -163,7 +157,7 @@ Let $\Psi$ be an $L$-Lipschitz map from a Euclidean space to $\R^d$, $\omega$ a 
 \[
  \Prob\Bigl(q_A\bigl(\Psi(\omega)-\E\Psi(\omega)\bigr)\ge\frac\pi2L\,\E q_A(Z)+t\Bigr)\le e^{-t^2/(2\rho^2L^2)}.
 \]
-\item Given $\mathcal G_k$, on $\cE_\zeta$, the map from the directions of the stage to $\bar{\tilde x}/\gamma$ is $L_0$-Lipschitz.
+\item Given $\mathcal G_k$, on $\cE_\zeta$, the map from the directions of the sampler to $\bar{\tilde x}/\gamma$ is $L_0$-Lipschitz.
 \end{enumerate}
 \end{lemma}
 
@@ -186,4 +180,4 @@ the parts of items 5, 4 and 3. Let $\cH_k$ be the intersection of $\cE_\zeta$, o
 \item $A$ the unit ball of $S_k$, $\rho=1$: $\E q_A(Z)=\E|\Pi_{S_k}Z|\le5^{1/2}$ as $\dim S_k\le5$, so $D|\Pi_{S_k}\upsilon|\le DL_0\bigl(\frac\pi2\,5^{1/2}+(2\ln\frac1{\delta'})^{1/2}\bigr)$;
 \item $A=\Ball$, $\rho=1$: $\E|Z|\le d^{1/2}$, so $|\upsilon|\le L_0\bigl(\frac\pi2d^{1/2}+(2\ln\frac1{\delta'})^{1/2}\bigr)=L_0\ell_fd^{1/2}$, which is~\ref{S4}.
 \end{itemize}
-On $\cH_k$, Lemmas~\ref{lem:ula}, \ref{lem:item4} and~\ref{lem:item3} bound the three parts of $\frac D{\gamma G}\gamma|e^{\rm ng}_k|$ by $b_5+b_{\rm bu}$, $b_4$ and $b_3$, which is~\ref{S2}. Then $\sup_{z\in\Kout}|\ip{e_k,z}|\le b_{\rm Lip}G+3D|e^{\rm ng}_k|\le b_FG$ on $\Kout\subseteq3D\Ball$, and $D|\Pi_{S_k}e_k|\le DL_0(\frac\pi2\,5^{1/2}+(2\ln\frac1{\delta'})^{1/2})+b_{\rm ng}G=b_SG$. Finally $\bar x=m(y)-\gamma e_k$ with $|m(y)|\le2\sqrt2R$ (Lemma~\ref{lem:smooth-phi}), $\gamma|\upsilon|\le\gamma L_0\ell_fd^{1/2}=\frac{\sqrt5\,\ell_f}{2(MC_0)^{1/2}}R\le R$ and $\gamma|e^{\rm ng}_k|\le\frac{R^2}Db_{\rm ng}\le R$ (as $r\ge1$ and $b_{\rm ng}\le1$), so $|\bar x|\le12R$: this is~\ref{S3}. The failure probability given $\mathcal F_{k-1}$ is at most $p_\zeta+(\Lambda_q\iota/b_3)^p+3\delta'=p_{\rm st}$, by Lemmas~\ref{lem:item4} and~\ref{lem:item3} at $p=2q$. \qed
+On $\cH_k$, Lemmas~\ref{lem:ula}, \ref{lem:item4} and~\ref{lem:item3} bound the three parts of $\frac D{\gamma G}\gamma|e^{\rm ng}_k|$ by $b_5+b_{\rm bu}$, $b_4$ and $b_3$, which is~\ref{S2}. Then $\sup_{z\in\Kout}|\ip{e_k,z}|\le b_{\rm Lip}G+3D|e^{\rm ng}_k|\le b_FG$ on $\Kout\subseteq3D\Ball$, and $D|\Pi_{S_k}e_k|\le DL_0(\frac\pi2\,5^{1/2}+(2\ln\frac1{\delta'})^{1/2})+b_{\rm ng}G=b_SG$. Finally $\bar x=m(y)-\gamma e_k$ with $|m(y)|\le2\sqrt2R$ (Lemma~\ref{lem:smooth-phi}), $\gamma|\upsilon|\le\gamma L_0\ell_fd^{1/2}=\frac{\sqrt5\,\ell_f}{2(MC_0)^{1/2}}R\le R$ and $\gamma|e^{\rm ng}_k|\le\frac{R^2}Db_{\rm ng}\le R$ (as $r\ge1$ and $b_{\rm ng}\le1$), so $|\bar x|\le12R$: this is~\ref{S3}. The failure probability given $\mathcal F_{k-1}$ is at most $p_\zeta+(\Lambda_q\iota/b_3)^p+3\delta'=p_{\rm smp}$, by Lemmas~\ref{lem:item4} and~\ref{lem:item3} at $p=2q$. \qed

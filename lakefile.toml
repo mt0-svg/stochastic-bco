@@ -1,5 +1,5 @@
 name = "stochastic-bco"
-version = "1.1.0"
+version = "1.2.0"
 description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(13/9) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws"
 keywords = ["math", "formal verification", "bandit convex optimisation", "online learning", "minimax regret"]
 license = "Apache-2.0"
@@ -45,7 +45,7 @@ globs = ["BcoDim.Vendor.+"]
 # The proof of Theorem 1.1, one folder per part of the paper (README, Layout).
 [[lean_lib]]
 name = "Main"
-globs = ["BcoDim.Anchor.+", "BcoDim.Asymp.+", "BcoDim.Const.+", "BcoDim.Count.+", "BcoDim.Exit.+", "BcoDim.FarBody.+", "BcoDim.Learner.+", "BcoDim.Link1.+", "BcoDim.Main.+", "BcoDim.Origin.+", "BcoDim.Solve.+", "BcoDim.Stage.+", "BcoDim.Width.+"]
+globs = ["BcoDim.Anchor.+", "BcoDim.Asymp.+", "BcoDim.Const.+", "BcoDim.Count.+", "BcoDim.FarBody.+", "BcoDim.Learner.+", "BcoDim.Link1.+", "BcoDim.Main.+", "BcoDim.Origin.+", "BcoDim.Solve.+", "BcoDim.Stage.+", "BcoDim.Width.+"]
 
 # The statement with `sorry`, which nothing imports, and the modules that prove it: the pair Comparator checks
 # (config.json).

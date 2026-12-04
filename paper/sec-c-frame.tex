@@ -65,9 +65,10 @@ This is \decl{BcoDim.Width.Blk.lemmaS} in the formalization.
 \end{proof}
 
 \emph{The decomposition at a point.} Expanding $\frac12(\mu_t-y-\eta\Sigma_tg_t)^{\mathsf T}(P_t+\frac\eta8H_t)(\mu_t-y-\eta\Sigma_tg_t)$, for every $y$,
-\[
- \Psi_{t+1}(y)-\Psi_t(y)=\underbrace{-\eta\ip{g_t,\mu_t-y}+\tfrac\eta{16}|\mu_t-y|^2_{H_t}}_{A_t(y)}+\underbrace{\tfrac{\eta^2}2|g_t|^2_{\Sigma_t}-\tfrac{\eta^2}8\ip{\mu_t-y,H_t\Sigma_tg_t}+\tfrac{\eta^3}{16}|\Sigma_tg_t|^2_{H_t}}_{B_t(y)} .
-\]
+\begin{multline*}
+ \Psi_{t+1}(y)-\Psi_t(y)=\underbrace{-\eta\ip{g_t,\mu_t-y}+\tfrac\eta{16}|\mu_t-y|^2_{H_t}}_{A_t(y)}\\
+ +\underbrace{\tfrac{\eta^2}2|g_t|^2_{\Sigma_t}-\tfrac{\eta^2}8\ip{\mu_t-y,H_t\Sigma_tg_t}+\tfrac{\eta^3}{16}|\Sigma_tg_t|^2_{H_t}}_{B_t(y)}.
+\end{multline*}
 With $a_t=\mu_t-x_\star$, $b=x_\star-y$, $u_t=-\frac{\eta^2}8H_t\Sigma_tg_t$, $X_t=-\eta g_t+\frac\eta8H_ta_t+u_t$ and $\bar A_t(y)=-\eta\ip{\hat g_t,\mu_t-y}+\frac\eta{16}|\mu_t-y|^2_{\hat H_t}$, summing over $t<T$ gives, for every $y$,
 \begin{equation}\label{eq:decomp}
  \Psi_T(y)-\Psi_1(y)=\sum_{t<T}\bar A_t(y)+N_T+\sum_{t<T}B_t(x_\star)+\Bigl\langle\sum_{t<T}(X_t-\E_{t-1}X_t)+\sum_{t<T}\E_{t-1}u_t,b\Bigr\rangle+\tfrac12b^{\mathsf T}Q_Tb,

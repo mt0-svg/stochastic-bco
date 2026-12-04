@@ -1,53 +1,51 @@
 \section{The accelerated method}\label{sec:count}
 
-This section proves that on one event of large probability the accelerated method of Algorithm~\ref{alg:run} keeps its energy and its potential bounded at every step and ends at a point of excess $c_{\rm out}G$ in the free energy (Proposition~\ref{prop:induction}, Theorem~\ref{thm:run-output}). The parameters are those of Table~\ref{tab:params}, the notation that of Section~\ref{sec:run}, and $d\ge d_0$, where $d_0$ is the threshold above which the conditions of Appendix~\ref{app:cond} hold. Write
+This section proves that on one event of large probability the accelerated method of Algorithm~\ref{alg:accel} keeps its energy and its potential bounded at every step and ends at a point of excess $c_{\rm out}G$ in the free energy (Proposition~\ref{prop:induction}, Theorem~\ref{thm:accel-output}). The parameters are those of Table~\ref{tab:params}, the notation that of Section~\ref{sec:accel}, and $d\ge d_0$, where $d_0$ is the threshold above which the conditions of Appendix~\ref{app:cond} hold. Write
 \[
  E_0=\Phi(x_0)-F_\star,\quad E_k=\Phi(x_k)-F_\star+\frac{|x_k-x_{k-1}|^2}{2\gamma_a},\quad P_k=A_k\bigl(\Phi(x_k)-\Phi(u)\bigr)+\tfrac12|z_k-u|^2,
 \]
 for the comparator $u=(1-\frac1\kappa)L_1^{-1}(x^\circ-m_1)$, $x^\circ$ a minimiser of $f$ on $\Ball$, and $P_0=\frac12|x_0-u|^2$.
 
-\subsection{The frame and the comparator}
+\subsection{The frame, the identities and the far body}
 
 As $\Delta(c)\le G$, $\varphi(Pc)-\varphi(x^\circ)\le\frac25G$, so $\rho_{Pc}\le1$ by condition~\ref{C-rho} of Appendix~\ref{app:cond}, and $|Pc|\le1$. On the event of Theorem~\ref{thm:frame} at the level $h_1$ with $v=Pc$, which fails with probability at most $C/n_1+\delta_1$, the following hold in the frame. Item (a) of that theorem gives $F_1(0)\le F_\star+2h_1=F_\star+h$. Item (b) gives $|z^\circ|\le D_1$ for $z^\circ=L_1^{-1}(x^\circ-m_1)$ and $|z_c|\le(1+\rho_{Pc})^{1/2}D_1\le\sqrt2D_1$ for $z_c=L_1^{-1}(Pc-m_1)$; so $|u|\le D_1$, $|x_0|\le\sqrt2D_1$ and $|x_0-u|\le(1+\sqrt2)D_1$. The convexity of $F$ along $u+W/\kappa=(1-\frac1\kappa)z^\circ+\frac1\kappa W$ gives $\hat F(u)\le(1-\frac1\kappa)F(z^\circ)+\frac1\kappa F_1(0)\le F_\star+h/\kappa=F_\star+\frac G{40}$, since $F(z^\circ)=e(x^\circ)=F_\star$; along $x_0+W/\kappa$ it gives $\hat F(x_0)\le F_\star+G+\frac G{40}$, since $F(z_c)=e(Pc)=F_\star+\Delta(c)$. In short:
 \begin{equation}\label{eq:frame-facts}
- F_1(0)\le F_\star+h,\quad|u|\le D_1,\quad\hat F(u)\le F_\star+\tfrac G{40},\quad|x_0-u|\le(1+\sqrt2)D_1,\quad\hat F(x_0)\le F_\star+1.025\,G.
+ F_1(0)\le F_\star+h,\enspace|u|\le D_1,\enspace\hat F(u)\le F_\star+\tfrac G{40},\enspace|x_0-u|\le(1+\sqrt2)D_1,\enspace\hat F(x_0)\le F_\star+1.025\,G.
 \end{equation}
 By Lemma~\ref{lem:smooth-phi}, $\Phi(u)\le F_\star+0.045\,G$, $E_0\le1.045\,G$ and $P_0\le\frac12(1+\sqrt2)^2D_1^2\le0.7286\,D^2$. The rest of this section assumes~\eqref{eq:frame-facts}.
 
-\subsection{The identities of the accelerated method}
-
-The energy and the potential of the count are sums of the following identities, which hold for any gradient estimates.
+In the frame, the energy and the potential of the count are sums of the following identities, which hold for any gradient estimates.
 
 \begin{lemma}[Identities]\label{lem:identities}
-Let $\Phi$ be convex and differentiable with a $\frac1\gamma$-Lipschitz gradient, $\delta_k=g_k-\nabla\Phi(y_k)$ and $\beta_{k+1}=(a_k-\gamma_a)/a_{k+1}\in[0,1)$. For every choice of the vectors $g_k$, step~4 of Algorithm~\ref{alg:run} gives: (1) $y_{k+1}-x_k=\beta_{k+1}(x_k-x_{k-1})$; (2) $E_k-E_{k-1}\le-\frac{\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}-\beta_k\ip{\delta_k,x_{k-1}-x_{k-2}}$; (3) $\Phi(y_k)-F_\star\le2E_{k-1}$; (4) for every $u$, $P_k-P_{k-1}\le A_k\gamma_a\ip{\delta_k,g_k}+a_k\ip{\delta_k,u-z_{k-1}}-\frac{A_k\gamma_a}4|g_k|^2$. For the step of Algorithm~\ref{alg:run}, $\delta_k=e_k+d_k$ with $d_k=\theta'_k-T_k$, $\Pi_{S_k^\perp}\delta_k=\theta^\ast_k-T_k$, and
-\[
- \gamma_a\ip{\delta_k,g_k}=\gamma_a\ip{\Pi_{S_k}e_k,\Pi_{S_k}\hat g_k}-\gamma_aZ_k,\quad\ip{\delta_k,x_{k-1}-x_{k-2}}=\ip{\Pi_{S_k}e_k,x_{k-1}-x_{k-2}},\quad\ip{\delta_k,u-z_{k-1}}=\ip{d_k,u}+\ip{e_k,u}-\ip{\Pi_{S_k}e_k,z_{k-1}}.
-\]
+Let $\Phi$ be convex and differentiable with a $\frac1\gamma$-Lipschitz gradient, $\delta_k=g_k-\nabla\Phi(y_k)$ and $\beta_{k+1}=(a_k-\gamma_a)/a_{k+1}\in[0,1)$. For every choice of the vectors $g_k$, step~4 of Algorithm~\ref{alg:accel} gives: (1) $y_{k+1}-x_k=\beta_{k+1}(x_k-x_{k-1})$; (2) $E_k-E_{k-1}\le-\frac{\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}-\beta_k\ip{\delta_k,x_{k-1}-x_{k-2}}$; (3) $\Phi(y_k)-F_\star\le2E_{k-1}$; (4) for every $u$, $P_k-P_{k-1}\le A_k\gamma_a\ip{\delta_k,g_k}+a_k\ip{\delta_k,u-z_{k-1}}-\frac{A_k\gamma_a}4|g_k|^2$. For the step of Algorithm~\ref{alg:accel}, $\delta_k=e_k+d_k$ with $d_k=\theta'_k-T_k$, $\Pi_{S_k^\perp}\delta_k=\theta^\ast_k-T_k$, and
+\begin{gather*}
+ \gamma_a\ip{\delta_k,g_k}=\gamma_a\ip{\Pi_{S_k}e_k,\Pi_{S_k}\hat g_k}-\gamma_aZ_k,\\
+ \ip{\delta_k,x_{k-1}-x_{k-2}}=\ip{\Pi_{S_k}e_k,x_{k-1}-x_{k-2}},\\
+ \ip{\delta_k,u-z_{k-1}}=\ip{d_k,u}+\ip{e_k,u}-\ip{\Pi_{S_k}e_k,z_{k-1}}.
+\end{gather*}
 \end{lemma}
 
 \begin{proof}
-(1) to (4) are the computation of Nesterov's method with the weights $a_k^2=\gamma_aA_k$: $z_{k-1}-y_k=\frac{A_{k-1}}{a_k}(y_k-x_{k-1})$ and $g_k=(y_k-x_k)/\gamma_a$ give $z_k-x_k=\frac{a_k-\gamma_a}{\gamma_a}(x_k-x_{k-1})$, which is (1); $\frac1\gamma$-smoothness at the step $\gamma_a=\gamma/2$ gives $\Phi(x_k)-\Phi(y_k)\le-\frac{3\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}$, and with convexity and the expansion of $|x_k-x_{k-1}|^2$ this gives (2), the term $-\frac{1-\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2$ dropped; (3) is smoothness at $x_{k-1}$ with Young's inequality and $\frac1\gamma|y_k-x_{k-1}|^2=\frac{\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2$; (4) uses $a_k(u-z_{k-1})=a_k(u-y_k)+A_{k-1}(x_{k-1}-y_k)$, convexity twice and $A_k$ times the descent inequality. For the step of the run, $g_k=\Pi_{S_k}\hat g_k-T_k=\hat g_k+d_k$, so $\delta_k=e_k+d_k$ and $\Pi_{S_k^\perp}\delta_k=-q_k+\theta'_k-T_k=\theta^\ast_k-T_k$. Since $x_{k-1},x_{k-2},z_{k-1}\in S_k$ and $T_k\in S_k^\perp$, the three products split along $S_k$ and $S_k^\perp$: on $S_k$, $\Pi_{S_k}\delta_k=\Pi_{S_k}e_k$ and $\Pi_{S_k}g_k=\Pi_{S_k}\hat g_k$, since $d_k,T_k\in S_k^\perp$; on $S_k^\perp$, $\ip{\theta^\ast_k-T_k,-T_k}=-Z_k$.
+(1) to (4) are the computation of Nesterov's method with the weights $a_k^2=\gamma_aA_k$: $z_{k-1}-y_k=\frac{A_{k-1}}{a_k}(y_k-x_{k-1})$ and $g_k=(y_k-x_k)/\gamma_a$ give $z_k-x_k=\frac{a_k-\gamma_a}{\gamma_a}(x_k-x_{k-1})$, which is (1); $\frac1\gamma$-smoothness at the step $\gamma_a=\gamma/2$ gives $\Phi(x_k)-\Phi(y_k)\le-\frac{3\gamma_a}4|g_k|^2+\gamma_a\ip{\delta_k,g_k}$, and with convexity and the expansion of $|x_k-x_{k-1}|^2$ this gives (2), the term $-\frac{1-\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2$ dropped; (3) is smoothness at $x_{k-1}$ with Young's inequality and $\frac1\gamma|y_k-x_{k-1}|^2=\frac{\beta_k^2}{2\gamma_a}|x_{k-1}-x_{k-2}|^2$; (4) uses $a_k(u-z_{k-1})=a_k(u-y_k)+A_{k-1}(x_{k-1}-y_k)$, convexity twice and $A_k$ times the descent inequality. For the step of the accelerated learner, $g_k=\Pi_{S_k}\hat g_k-T_k=\hat g_k+d_k$, so $\delta_k=e_k+d_k$ and $\Pi_{S_k^\perp}\delta_k=-q_k+\theta'_k-T_k=\theta^\ast_k-T_k$. Since $x_{k-1},x_{k-2},z_{k-1}\in S_k$ and $T_k\in S_k^\perp$, the three products split along $S_k$ and $S_k^\perp$: on $S_k$, $\Pi_{S_k}\delta_k=\Pi_{S_k}e_k$ and $\Pi_{S_k}g_k=\Pi_{S_k}\hat g_k$, since $d_k,T_k\in S_k^\perp$; on $S_k^\perp$, $\ip{\theta^\ast_k-T_k,-T_k}=-Z_k$.
 \end{proof}
 
-\subsection{The far body}
-
-The stage lemma and the cut of the sign step are applied on the following body, fixed before the stages.
+The errors $e_k$ of the samplers in these identities are measured on the following body.
 
 \begin{definition}[Far body]\label{def:kout}
 On the event of Lemma~\ref{lem:origin-event}, put $L_{\rm cut}=\{x:\ \bar F(x)\le\bar F(o)+b_0,\ |x-o|\le2D\}$ and $\Kout=\operatorname{conv}(L_{\rm cut}\cup\{0,u\})$. The far body is an object of the proof; the learner does not compute it.
 \end{definition}
 
-Lemma~\ref{lem:stage} applies to this body by the following properties, and Lemma~\ref{lem:shares} takes its width.
+The far body has the following properties.
 
 \begin{lemma}[The far body]\label{lem:kout}
-On the event of Lemma~\ref{lem:origin-event} and under~\eqref{eq:frame-facts}: (a) $\Kout$ is convex and compact and holds $0$, $u$, $o$ and $L_{\rm cut}$; (b) $\Kout\subseteq3D\Ball$; (c) $\Kout$ is a function of the loss, the frame and $o$, so it is fixed before the stages of the accelerated method; (d) $w(\Kout)\le w_dd(28.5+C_b)+3D_1/(2\pi)^{1/2}$, which is at most $w^\sharp=w_dd(28.5+C_b^{\max})+3D_1/(2\pi)^{1/2}$ when $C_b\le C_b^{\max}$.
+On the event of Lemma~\ref{lem:origin-event} and under~\eqref{eq:frame-facts}: (a) $\Kout$ is convex and compact and holds $0$, $u$, $o$ and $L_{\rm cut}$; (b) $\Kout\subseteq3D\Ball$; (c) $\Kout$ is a function of the loss, the frame and $o$, so it is fixed before the samplers of the accelerated method; (d) $w(\Kout)\le w_dd(28.5+C_b)+3D_1/(2\pi)^{1/2}$, which is at most $w^\sharp=w_dd(28.5+C_b^{\max})+3D_1/(2\pi)^{1/2}$ when $C_b\le C_b^{\max}$.
 \end{lemma}
 
 \begin{proof}
 (a) $L_{\rm cut}$ is a sublevel set of a convex continuous function cut by a ball, so convex and compact, and $o\in L_{\rm cut}$. (b) On $L_{\rm cut}$, $|x|\le|o|+2D\le D_1+4D_1=\frac52D$, and $|u|\le D_1$. (c) $\bar F$, $o$, $b_0$, $D$ and $u$ are fixed when the method starts. (d) $F\le\bar F$, so $L_{\rm cut}\subseteq\{F\le\bar F(o)+b_0\}\cap B(0,5D_1)$, and $\bar F(o)+b_0-F_\star\le(18.5+C_b)h$. Lemma~\ref{lem:dilate} with $R'=5D_1$, $F(0)\le F_1(0)\le F_\star+h$ and the width bound of Theorem~\ref{thm:frame}~(c) give $w(L_{\rm cut})\le w_dd(10+18.5+C_b)$. Lemma~\ref{lem:hull} twice, with $|0-o|\le D_1$ and $|u-o|\le2D_1$, adds $3D_1/(2\pi)^{1/2}$.
 \end{proof}
 
-The stage lemma (Lemma~\ref{lem:stage}) applies with this far body: it is fixed before the stages and lies in $3D\Ball$, and its width enters only the share $b_{\rm Lip}$ (Lemma~\ref{lem:shares}), computed at the cap.
+Lemma~\ref{lem:sampler} applies with this far body, as does the cut of the sign step: the body is fixed before the samplers and lies in $3D\Ball$, and its width enters only the share $b_{\rm Lip}$ (Lemma~\ref{lem:shares}), computed at the cap.
 
 \subsection{The origin and the tilts}
 
@@ -68,7 +66,7 @@ On every path $|\hat c_{{\rm cl},k}|\le28\eta_o$, so $|\hat c_k|\le c_{\max}$. T
 \end{lemma}
 
 \begin{proof}
-The first claim is the projection on a ball. The second is Lemma~\ref{lem:tilt-hp} at each stage, with a union bound over $k\le K$. On $\cE_o$, $|\Pi_{S_k}\nabla\bar F(o)|\le28\eta_o$, so this point lies in the ball, and the projection on a closed convex set is $1$-Lipschitz and fixes its points.
+The first claim is the projection on a ball. The second is Lemma~\ref{lem:tilt-hp} at each step, with a union bound over $k\le K$. On $\cE_o$, $|\Pi_{S_k}\nabla\bar F(o)|\le28\eta_o$, so this point lies in the ball, and the projection on a closed convex set is $1$-Lipschitz and fixes its points.
 \end{proof}
 
 \begin{lemma}[Sizes of the tilt]\label{lem:tilt-sizes}
@@ -80,16 +78,16 @@ We have $|p_k|\le(2|o|+|u|)/\lambda'\le3D_1/\lambda'$. Then $\lambda'c_{\max}\cd
 This is \decl{BcoDim.Origin.tilt_sizes_le} in the formalization.
 \end{proof}
 
-\subsection{The sign step}
+\subsection{The sign step, the solve and the energy}
 
-The accelerated method needs the sign terms $Z_k$ bounded below, summed over the stages. The stage's error $e_k$ is not small in Euclidean norm; it is small against every point of the far body. The sign step measures it there. For a stage $k$ put, with the cut radius $2D$,
+The accelerated method needs the sign terms $Z_k$ bounded below, summed over the steps. The error $e_k$ of sampler $k$ is not small in Euclidean norm; it is small against every point of the far body. The sign step measures it there. At step $k$ put, with the cut radius $2D$,
 \[
  N_{e,k}=\sup\bigl\{|\ip{e_k,x-o}|:\ \bar F(x)\le\bar F(o)+b_0,\ |x-o|\le2D\bigr\},\qquad\rho_k=\frac{N_{e,k}C_Bh}{\tau_0b_0},
 \]
-and $g_0^\perp=|\Pi_{S_k^\perp}\nabla\bar F(o)|$, $g_0^S=|\Pi_{S_k}\nabla\bar F(o)|$, $\tilde m_k=\bar F(y^\ast_k)-\bar F(o)$ and $L_k=N_{e,k}/(2D)+|\Pi_{S_k}e_k|$. On the event $\cH_k$ of Lemma~\ref{lem:stage} and on $\cE_o$, Lemma~\ref{lem:kout} and~\ref{S3} give $N_{e,k}\le2b_FG=80\,b_F\tau_0$, so $\rho_k\le80\,b_FC_B/C_b\le\frac12$ and $\rho_k28\eta_o\le\delta_t$, by the two branches of the maximum that defines $C_b$; and $L_k\le(b_F+b_S)G/D$.
+and $g_0^\perp=|\Pi_{S_k^\perp}\nabla\bar F(o)|$, $g_0^S=|\Pi_{S_k}\nabla\bar F(o)|$, $\tilde m_k=\bar F(y^\ast_k)-\bar F(o)$ and $L_k=N_{e,k}/(2D)+|\Pi_{S_k}e_k|$. On the event $\cH_k$ of Lemma~\ref{lem:sampler} and on $\cE_o$, Lemma~\ref{lem:kout} and~\ref{S3} give $N_{e,k}\le2b_FG=80\,b_F\tau_0$, so $\rho_k\le80\,b_FC_B/C_b\le\frac12$ and $\rho_k28\eta_o\le\delta_t$, by the two branches of the maximum that defines $C_b$; and $L_k\le(b_F+b_S)G/D$.
 
 \begin{lemma}[Sign step with a tilt]\label{lem:sign-t}
-At a stage $k$ with $\rho_k\le1$ and $\lambda'|x^\ast_k|\le2D$, on every path, writing $x^\ast,w^\ast,Z^{\rm ex},\rho,\tilde m,L,\hat c$ for the quantities of stage $k$,
+At a step $k$ with $\rho_k\le1$ and $\lambda'|x^\ast_k|\le2D$, on every path, writing $x^\ast,w^\ast,Z^{\rm ex},\rho,\tilde m,L,\hat c$ for the quantities of step $k$,
 \begin{gather*}
  Z^{\rm ex}\ge\frac{\kappa_f}{\lambda'^2}\bigl(\tilde m-\rho\tilde m_+\bigr)-\frac{N_e}{\lambda'}+\frac\varepsilon2|w^\ast|^2-\ip{\hat c,w^\ast}-L|w^\ast|,\\
  Z^{\rm ex}\ge-\frac{N_e}{\lambda'}-(1+\rho)\frac{\tau_0}{C_Bh}g_0^\perp|x^\ast|-\frac{a^2}{2\varepsilon},\qquad a=\frac{\tau_0}{C_Bh}\bigl(\delta^{\rm t}_k+\rho g_0^S\bigr)+L.
@@ -108,25 +106,24 @@ The hypothesis $\lambda'|x^\ast_k|\le2D$ holds before an abort and on $\cE_o$: t
 \]
 since $\mathfrak p_k=\operatorname{prox}_{\psi_k}(0)$ has $\frac12|\mathfrak p_k|^2+\psi_k(\mathfrak p_k)\le0$ and $\psi_k\ge-\frac{\kappa_f}{\lambda'^2}(\bar F(o)-F_\star)-\frac{|\hat c_k|^2}{2\varepsilon}$; and $\lambda'(a_{\max}+t_0^\ast)\le2D$ (Lemma~\ref{lem:kept}).
 
-Write $\vartheta$ for the stopping time of Proposition~\ref{prop:induction}: the first $k\le K$ at which the event $\cH_k$ of the stage or the event $\mathcal V_k$ of the solve (Proposition~\ref{prop:solve}) fails, or the energy or the potential leaves its bound, and $K+1$ if there is none. It is defined from these four alone, so $\{j\le\vartheta\}$ is decided by the end of step $j-1$; the martingale bounds of the good event $\cA$ (Section~\ref{sec:proof}) are taken on sums stopped at $\vartheta$. All sums below run over $j\le k\le\vartheta$, on $\cA\supseteq\cE_o\cap\cE_T\cap\bigcap_j\cH_j$.
+Write $\vartheta$ for the stopping time of Proposition~\ref{prop:induction}: the first $k\le K$ at which the event $\cH_k$ of sampler $k$ or the event $\mathcal V_k$ of the solve (Proposition~\ref{prop:solve}) fails, or the energy or the potential leaves its bound, and $K+1$ if there is none. It is defined from these four alone, so $\{j\le\vartheta\}$ is decided by the end of step $j-1$; the martingale bounds of the good event $\cA$ (Section~\ref{sec:proof}) are taken on sums stopped at $\vartheta$. All sums below run over $j\le k\le\vartheta$, on $\cA\supseteq\cE_o\cap\cE_T\cap\bigcap_j\cH_j$.
 
 \begin{lemma}[Sign sums]\label{lem:sign-sums}
 Assume the energy bound at $k-1$, which gives $\sum_{j<k}|x^\ast_j|^2\le X_{\max}:=(16E_{\max}+4\beta_B\hat\sigma^2+4Kb_{\rm sv}^2R^2/D^2)G^2/R^2$ with $\beta_B$ of Proposition~\ref{prop:solve}. Then $\gamma_a\sum_{j\le k}(Z^{\rm ex}_j)_-\le c_{\rm sign}G$ with $c_{\rm sign}=c_W+s_g+8c_\delta+c_{\rm sp}$, where
-\[
- s_gG=\gamma_a(1+\rho_{\max})c_{\max}\bigl((KX_{\max})^{1/2}+a_{\max}+t_0^\ast\bigr),\qquad c_{\rm sp}G=\gamma_aK\frac{((b_F+b_S)G/D)^2}\varepsilon,\qquad\rho_{\max}=\tfrac12.
-\]
+\begin{gather*}
+ s_gG=\gamma_a(1+\rho_{\max})c_{\max}\bigl((KX_{\max})^{1/2}+a_{\max}+t_0^\ast\bigr),\\
+ c_{\rm sp}G=\gamma_aK\frac{((b_F+b_S)G/D)^2}\varepsilon,\qquad\rho_{\max}=\tfrac12.
+\end{gather*}
 \end{lemma}
 
 \begin{proof}
 By Lemma~\ref{lem:sign-t}, $(Z^{\rm ex}_j)_-\le\frac{N_{e,j}}{\lambda'}+(1+\rho_j)\frac{\tau_0}{C_Bh}g_0^\perp|x^\ast_j|+\frac{a_j^2}{2\varepsilon}$. \emph{Noise:} $N_{e,j}\le2b_FG$, and at the value of $A'C_B$ in Table~\ref{tab:params}, $\gamma_aK\cdot2b_FG/\lambda'=R^2Kb_F\tau_0/(A'C_Bd)=c_WG$. \emph{Centre:} $\frac{\tau_0}{C_Bh}g_0^\perp\le c_{\max}$ on $\cE_o$; $\sum_{j<k}|x^\ast_j|\le(KX_{\max})^{1/2}$ by Cauchy and Schwarz and the energy at $k-1$, and $|x^\ast_k|\le a_{\max}+t_0^\ast$ on every path, so the sum at the stopping time uses the energy at $\vartheta-1$ only; $X_{\max}$ comes from $|x^\ast_j|^2\le2|T_j|^2+2|\varsigma_j|^2$, $\sum|T_j|^2\le8E_{\max}G^2/R^2$ by the energy, and the bound on $\sum|\varsigma_j|^2$ of Proposition~\ref{prop:solve} on $\cA$. \emph{Square:} $a_j\le2\frac{\tau_0}{C_Bh}\delta_t+L_j$, by Lemma~\ref{lem:clip} and $\rho_jg_0^S\le\rho_j28\eta_o\le\delta_t$; $\frac{(x+y)^2}{2\varepsilon}\le\frac{x^2+y^2}\varepsilon$, and $\gamma_aK\cdot4(\frac{\tau_0}{C_Bh})^2\delta_t^2/\varepsilon=8c_\delta G$ at the value of $\delta_t$ in Table~\ref{tab:params}.
 \end{proof}
 
-\subsection{The solve, and the energy}
+The proximal map itself is computed from plays by \textsc{Solve}. What the count uses of it is the following, proved in Appendix~\ref{app:solve}.
 
-The proximal map is computed from plays by \textsc{Solve}. What the count uses of it is the following, proved in Appendix~\ref{app:solve}.
-
-\begin{proposition}[The solve in the run]\label{prop:solve}
-At every stage $k$ before an abort, given $\mathcal F^{\rm in}_k$, the output's $x$-part is $T_k=x^\ast_k+\varsigma_k$ with $|\bar\varsigma_k|\le b_{\rm sv}G/D$ for $\bar\varsigma_k=\E[\varsigma_k\mid\mathcal F^{\rm in}_k]$, the centred part $\varsigma^{\rm c}_k=\varsigma_k-\bar\varsigma_k$ has $\E[|\varsigma^{\rm c}_k|^2\mid\mathcal F^{\rm in}_k]\le t_\varsigma$, and on an event $\mathcal V_k$ of conditional probability at least $1-d^{-5}/K$, $|\varsigma^{\rm c}_k|\le\ell_B(Kt_\varsigma)^{1/2}=\ell_B\hat\sigma G/R$ with $\ell_B=\frac{\hat\sigma}{16\sqrt2\,b_{\rm sv}}+\frac6{K^{1/2}}+\frac{12.4\,b_{\rm sv}}{\hat\sigma K}$. Put $\beta_B=1+\ell_B(2\lambda_\delta)^{1/2}+\frac23\ell_B^2\lambda_\delta$, the level of Freedman's inequality for the sum of the $|\varsigma^{\rm c}_j|^2$ (the bound (B-$\varsigma$) of Lemma~\ref{lem:events}). The expected number of plays of the stage's \textsc{Solve} is $2N_0(m_{\rm sv}+1+L_{\rm sv}/2)$ and at most $2N_0(m_{\rm sv}+2^{L_{\rm sv}})$ on every path. The discarded part of the joint objective satisfies $|d^{\rm ex}_k|\le d_{\rm good}:=(a_{\max}^2+c_{\max}^2/\varepsilon+37h\kappa_f/\lambda'^2)^{1/2}$ on $\cE_o$ and $|(x^\ast_k,\omega^\ast_k)|\le\rho_{\rm sv}$ on every path.
+\begin{proposition}[The solve in the accelerated learner]\label{prop:solve}
+At every step $k$ before an abort, given $\mathcal F^{\rm in}_k$, the output's $x$-part is $T_k=x^\ast_k+\varsigma_k$ with $|\bar\varsigma_k|\le b_{\rm sv}G/D$ for $\bar\varsigma_k=\E[\varsigma_k\mid\mathcal F^{\rm in}_k]$, the centred part $\varsigma^{\rm c}_k=\varsigma_k-\bar\varsigma_k$ has $\E[|\varsigma^{\rm c}_k|^2\mid\mathcal F^{\rm in}_k]\le t_\varsigma$, and on an event $\mathcal V_k$ of conditional probability at least $1-d^{-5}/K$, $|\varsigma^{\rm c}_k|\le\ell_B(Kt_\varsigma)^{1/2}=\ell_B\hat\sigma G/R$ with $\ell_B=\frac{\hat\sigma}{16\sqrt2\,b_{\rm sv}}+\frac6{K^{1/2}}+\frac{12.4\,b_{\rm sv}}{\hat\sigma K}$. Put $\beta_B=1+\ell_B(2\lambda_\delta)^{1/2}+\frac23\ell_B^2\lambda_\delta$, the level of Freedman's inequality for the sum of the $|\varsigma^{\rm c}_j|^2$ (the bound (B-$\varsigma$) of Lemma~\ref{lem:events}). The expected number of plays of the \textsc{Solve} of step $k$ is $2N_0(m_{\rm sv}+1+L_{\rm sv}/2)$ and at most $2N_0(m_{\rm sv}+2^{L_{\rm sv}})$ on every path. The discarded part of the joint objective satisfies $|d^{\rm ex}_k|\le d_{\rm good}:=(a_{\max}^2+c_{\max}^2/\varepsilon+37h\kappa_f/\lambda'^2)^{1/2}$ on $\cE_o$ and $|(x^\ast_k,\omega^\ast_k)|\le\rho_{\rm sv}$ on every path.
 \end{proposition}
 
 The energy step pairs the sign terms of the computed and of the exact proximal maps. With $\ell_f$ of Lemma~\ref{lem:shares}, put $r_\sigma=(5/(4MC_0))^{1/2}$ and
@@ -134,7 +131,7 @@ The energy step pairs the sign terms of the computed and of the exact proximal m
  \Gamma_B=2E_{\max}^{1/2}+2r_\sigma\ell_f+2(b_{\rm ng}+b_{\rm sv})\frac RD+2t_0^\ast\frac RG.
 \]
 
-\begin{lemma}[Sign of a computed peel]\label{lem:sign-stage}
+\begin{lemma}[Sign of a computed peel]\label{lem:sign-step}
 On $\cE_o\cap\cH_k\cap\{k\le\vartheta\}$, with $\xi^\varsigma_k=\ip{\theta^\ast_k-2x^\ast_k-2\bar\varsigma_k,\varsigma^{\rm c}_k}$,
 \[
  Z_k\ge Z^{\rm ex}_k+\xi^\varsigma_k-|\varsigma^{\rm c}_k|^2-\Gamma_B\frac GR|\bar\varsigma_k|-|\bar\varsigma_k|^2,\qquad|\theta^\ast_k-2x^\ast_k-2\bar\varsigma_k|\le\Gamma_B\frac GR.
@@ -142,7 +139,7 @@ On $\cE_o\cap\cH_k\cap\{k\le\vartheta\}$, with $\xi^\varsigma_k=\ip{\theta^\ast_
 \end{lemma}
 
 \begin{proof}
-With $T_k-x^\ast_k=\bar\varsigma_k+\varsigma^{\rm c}_k$, $Z_k-Z^{\rm ex}_k=\ip{\theta^\ast_k-2x^\ast_k,T_k-x^\ast_k}-|T_k-x^\ast_k|^2$, which expands to the stated form. For the norm, the reflected resolvent $v\mapsto v-2\operatorname{prox}_{\psi_k}(v)$ is nonexpansive, so $|\theta^\ast_k-2x^\ast_k|\le|\theta^\ast_k|+2|\operatorname{prox}_{\psi_k}(q_k)|\le|\theta^\ast_k|+2|\mathfrak p_k|+2|q_k|$. On $\{k\le\vartheta\}$, $|\theta^\ast_k|\le|\nabla\Phi(y_k)|\le2E_{\max}^{1/2}G/R$ by Lemma~\ref{lem:smooth-phi} and $\Phi(y_k)-F_\star\le2E_{\max}G$; $|\mathfrak p_k|\le t_0^\ast$ on $\cE_o$ (Lemma~\ref{lem:kept}); on $\cH_k$, \ref{S2} and~\ref{S4} of Lemma~\ref{lem:stage} give $|q_k|\le L_0\ell_fd^{1/2}+b_{\rm ng}G/D=r_\sigma\ell_fG/R+b_{\rm ng}G/D$; and $|\bar\varsigma_k|\le b_{\rm sv}G/D$.
+With $T_k-x^\ast_k=\bar\varsigma_k+\varsigma^{\rm c}_k$, $Z_k-Z^{\rm ex}_k=\ip{\theta^\ast_k-2x^\ast_k,T_k-x^\ast_k}-|T_k-x^\ast_k|^2$, which expands to the stated form. For the norm, the reflected resolvent $v\mapsto v-2\operatorname{prox}_{\psi_k}(v)$ is nonexpansive, so $|\theta^\ast_k-2x^\ast_k|\le|\theta^\ast_k|+2|\operatorname{prox}_{\psi_k}(q_k)|\le|\theta^\ast_k|+2|\mathfrak p_k|+2|q_k|$. On $\{k\le\vartheta\}$, $|\theta^\ast_k|\le|\nabla\Phi(y_k)|\le2E_{\max}^{1/2}G/R$ by Lemma~\ref{lem:smooth-phi} and $\Phi(y_k)-F_\star\le2E_{\max}G$; $|\mathfrak p_k|\le t_0^\ast$ on $\cE_o$ (Lemma~\ref{lem:kept}); on $\cH_k$, \ref{S2} and~\ref{S4} of Lemma~\ref{lem:sampler} give $|q_k|\le L_0\ell_fd^{1/2}+b_{\rm ng}G/D=r_\sigma\ell_fG/R+b_{\rm ng}G/D$; and $|\bar\varsigma_k|\le b_{\rm sv}G/D$.
 \end{proof}
 
 \begin{lemma}[Energy]\label{lem:energy}
@@ -154,18 +151,18 @@ On $\cA$, for every $k\le\vartheta$, $E_k+\frac{\gamma_a}4\sum_{j\le k}|g_j|^2\l
 \end{lemma}
 
 \begin{proof}
-Sum (2) of Lemma~\ref{lem:identities} over $j\le k$ with its three products. The parts on $S_j$ are at most $(2b_SE_{\max}^{1/2}+\frac{b_S^2}2)\frac RDG$ a stage, by $D|\Pi_{S_j}e_j|\le b_SG$, $|\Pi_{S_j}\hat g_j|\le|\nabla\Phi(y_j)|+|\Pi_{S_j}e_j|$ and $|x_{j-1}-x_{j-2}|\le RE_{\max}^{1/2}$; with $KR/D\le8\sqrt2+1$ they sum to at most $\mathrm{span}_EG$. The sign part is $-\gamma_a\sum_jZ_j$. By Lemma~\ref{lem:sign-stage},
+Sum (2) of Lemma~\ref{lem:identities} over $j\le k$ with its three products. The parts on $S_j$ are at most $(2b_SE_{\max}^{1/2}+\frac{b_S^2}2)\frac RDG$ a step, by $D|\Pi_{S_j}e_j|\le b_SG$, $|\Pi_{S_j}\hat g_j|\le|\nabla\Phi(y_j)|+|\Pi_{S_j}e_j|$ and $|x_{j-1}-x_{j-2}|\le RE_{\max}^{1/2}$; with $KR/D\le8\sqrt2+1$ they sum to at most $\mathrm{span}_EG$. The sign part is $-\gamma_a\sum_jZ_j$. By Lemma~\ref{lem:sign-step},
 \[
  -\gamma_aZ_j\le\gamma_a(Z^{\rm ex}_j)_-+\gamma_a\Gamma_B\frac GR\frac{b_{\rm sv}G}D+\gamma_a\frac{b_{\rm sv}^2G^2}{D^2}+\gamma_a|\varsigma^{\rm c}_j|^2-\gamma_a\xi^\varsigma_j.
 \]
-Summed: Lemma~\ref{lem:sign-sums} gives $c_{\rm sign}G$; the perturbation terms give $\mathrm{pert}\,G$; on $\cA$ the squared errors are at most $\frac12\beta_B\hat\sigma^2G$ (the bound (B-$\varsigma$) of Section~\ref{sec:proof}: the increments $\gamma_a|\varsigma^{\rm c}_j|^2$ have conditional mean at most $\gamma_at_\varsigma=\frac12\hat\sigma^2G/K$, range $\frac12\ell_B^2\hat\sigma^2G$ on $\mathcal V_j$ and summed conditional variance at most $\frac14\ell_B^2\hat\sigma^4G^2$); and $\gamma_a\sum_j\xi^\varsigma_j$ is at least $-m_{E2}G$ on $\cA$ (the bound (M-$\varsigma$)). For the last, $\xi^\varsigma_j$ is centred given $\mathcal F^{\rm in}_j$, its weight $\theta^\ast_j-2x^\ast_j-2\bar\varsigma_j$ is $\mathcal F^{\rm in}_j$-measurable and at most $\Gamma_BG/R$ on $\cE_o\cap\cH_j\cap\{j\le\vartheta\}$, so $\gamma_a\xi^\varsigma_j$ has conditional variance at most $\gamma_a^2\Gamma_B^2(G/R)^2t_\varsigma=\Gamma_B^2\hat\sigma^2G^2/(4K)$ there and is at most $\frac12\Gamma_B\ell_B\hat\sigma G$ on $\mathcal V_j$; the truncation on $\mathcal V_j$ moves its conditional mean by at most $\frac12\Gamma_B\hat\sigma G\,d^{-5/2}/K$, by Cauchy and Schwarz with $\Prob(\mathcal V_j^c\mid\mathcal F^{\rm in}_j)\le d^{-5}/K$. With this shift added to the range and, summed over $K$ stages, to the level, Freedman's inequality gives $m_{E2}$. With $E_0\le1.045\,G$ and the budget, this is the energy bound. The bound on $\sum Z^{\rm ex}_j$ is the same sum read the other way: $\gamma_a\sum_jZ_j\le(1.045+\mathrm{span}_E)G$ by the energy, and $Z^{\rm ex}_j\le Z_j-\xi^\varsigma_j+|\varsigma^{\rm c}_j|^2+\Gamma_B\frac GR|\bar\varsigma_j|+|\bar\varsigma_j|^2$.
+Summed: Lemma~\ref{lem:sign-sums} gives $c_{\rm sign}G$; the perturbation terms give $\mathrm{pert}\,G$; on $\cA$ the squared errors are at most $\frac12\beta_B\hat\sigma^2G$ (the bound (B-$\varsigma$) of Section~\ref{sec:proof}: the increments $\gamma_a|\varsigma^{\rm c}_j|^2$ have conditional mean at most $\gamma_at_\varsigma=\frac12\hat\sigma^2G/K$, range $\frac12\ell_B^2\hat\sigma^2G$ on $\mathcal V_j$ and summed conditional variance at most $\frac14\ell_B^2\hat\sigma^4G^2$); and $\gamma_a\sum_j\xi^\varsigma_j$ is at least $-m_{E2}G$ on $\cA$ (the bound (M-$\varsigma$)). For the last, $\xi^\varsigma_j$ is centred given $\mathcal F^{\rm in}_j$, its weight $\theta^\ast_j-2x^\ast_j-2\bar\varsigma_j$ is $\mathcal F^{\rm in}_j$-measurable and at most $\Gamma_BG/R$ on $\cE_o\cap\cH_j\cap\{j\le\vartheta\}$, so $\gamma_a\xi^\varsigma_j$ has conditional variance at most $\gamma_a^2\Gamma_B^2(G/R)^2t_\varsigma=\Gamma_B^2\hat\sigma^2G^2/(4K)$ there and is at most $\frac12\Gamma_B\ell_B\hat\sigma G$ on $\mathcal V_j$; the truncation on $\mathcal V_j$ moves its conditional mean by at most $\frac12\Gamma_B\hat\sigma G\,d^{-5/2}/K$, by Cauchy and Schwarz with $\Prob(\mathcal V_j^c\mid\mathcal F^{\rm in}_j)\le d^{-5}/K$. With this shift added to the range and, summed over $K$ steps, to the level, Freedman's inequality gives $m_{E2}$. With $E_0\le1.045\,G$ and the budget, this is the energy bound. The bound on $\sum Z^{\rm ex}_j$ is the same sum read the other way: $\gamma_a\sum_jZ_j\le(1.045+\mathrm{span}_E)G$ by the energy, and $Z^{\rm ex}_j\le Z_j-\xi^\varsigma_j+|\varsigma^{\rm c}_j|^2+\Gamma_B\frac GR|\bar\varsigma_j|+|\bar\varsigma_j|^2$.
 \end{proof}
 
-\subsection{The lead, and the potential}
+\subsection{The lead, the potential and the induction}
 
 The potential needs the discarded part not to lead on the comparator: by Lemma~\ref{lem:identities}, its increment carries $a_k\ip{d_k,u}$. Write $c_o=o/\lambda'$, $x_u^m=u/\lambda'$ and $p_j=2c_o-\Pi_{S_j}x_u^m$ (so $\lambda'p_j$ is the vector of Lemma~\ref{lem:tilt-sizes}); $o\in S_0\subseteq S_j$, so $c_o\in S_j$. The exact discarded part has $\ip{d^{\rm ex}_j,u}=\lambda'\ip{d^{\rm ex}_j,x_u^m}$.
 
-\begin{lemma}[Lead at a stage]\label{lem:lead-stage}
+\begin{lemma}[Lead at a step]\label{lem:lead-step}
 Put $\Lambda_j=\ip{g^\ast_j,z^\ast_j}-\tilde\psi(z^\ast_j)$ and
 \[
  \ell_j=2\Lambda_j+\frac{\kappa_f}{\lambda'^2}\Bigl(\frac G{40}+h\Bigr)+\bigl(|\hat c_j|+\varepsilon|w^\ast_j|\bigr)|p_j|.
@@ -185,7 +182,7 @@ Multiply by $\kappa_f/\lambda'^2$: with $g^\ast=\frac{\kappa_f}{\lambda'}\nabla\
 Split $g^\ast=d^{\rm ex}+(\hat c-\varepsilon w^\ast)$ by Lemma~\ref{lem:span}: $\ip{g^\ast,x_u^m}=\ip{d^{\rm ex},x_u^m}+\ip{\hat c-\varepsilon w^\ast,\Pi_Sx_u^m}$ and $\ip{g^\ast,c_o}=\ip{\hat c-\varepsilon w^\ast,c_o}$, so $\ip{d^{\rm ex},x_u^m}$ is at most the stated bound with $\ip{\hat c-\varepsilon w^\ast,p_j}\le(|\hat c|+\varepsilon|w^\ast|)|p_j|$ in place of the last term.
 \end{proof}
 
-The quantity $\Lambda_j$ is the gap of the convexity inequality of $\tilde\psi$ between $z^\ast_j$ and $0$. It is bounded by the sign terms, so its sum over a run is controlled by the energy.
+The quantity $\Lambda_j$ is the gap of the convexity inequality of $\tilde\psi$ between $z^\ast_j$ and $0$. It is bounded by the sign terms, so its sum over the $K$ steps is controlled by the energy.
 
 \begin{lemma}[Bound on the gap]\label{lem:lambda-bound}
 Under the hypotheses of Lemma~\ref{lem:sign-t},
@@ -228,7 +225,7 @@ Sum (4) of Lemma~\ref{lem:identities} over $j\le k$, its last term dropped, with
 \[
  a_j\ip{\delta_j,u-z_{j-1}}=a_j\bigl(\ip{d^{\rm ex}_j,u}-\ip{\bar\varsigma_j,u}-\ip{\varsigma^{\rm c}_j,u}+\ip{e_j,u}-\ip{\Pi_{S_j}e_j,z_{j-1}}\bigr).
 \]
-The lead: $\sum_{j\le k}a_j\ip{d^{\rm ex}_j,u}\le\sum_ja_j\lambda'\ell_j\le a_k\lambda'\sum_{j\le k}\ell_j\le a_kc\tau_0K$, since $a_j$ is nondecreasing, $\ell_j\ge0$ and the bound of Lemma~\ref{lem:lead-sum} is $c\tau_0K$ at every $k$ (Lemmas~\ref{lem:lead-stage} and~\ref{lem:lead-sum}); and $a_kc\tau_0K\le\gamma_aK\cdot c\tau_0K=c_\ell D^2$. The bias: $-\ip{\bar\varsigma_j,u}\le b_{\rm sv}G$. The martingale $\sum_ja_j\ip{\varsigma^{\rm c}_j,u}$ has increments centred given $\mathcal F^{\rm in}_j$, with deterministic weights. Its summed conditional variance is at most $\sum_{j\le K}a_j^2|u|^2t_\varsigma\le K(\gamma_aK)^2|u|^2t_\varsigma=\frac14(KR)^2\hat\sigma^2|u|^2\le37.91\,\hat\sigma^2D^2|u|^2\le41.3\,\hat\sigma^2D^2D_1^2$ by Proposition~\ref{prop:solve}, $KR\le12.314\,D$ and $|u|\le D_1$; on $\mathcal V_j$, $|\varsigma^{\rm c}_j|\le\ell_B\hat\sigma G/R$, so its range is at most $\gamma_aK|u|\ell_B\hat\sigma G/R=\frac{KR}2\ell_B\hat\sigma|u|\le6.157\,\ell_B\hat\sigma DD_1$; the truncation on $\mathcal V_j$ moves the conditional mean of an increment by at most $a_j|u|t_\varsigma^{1/2}(d^{-5}/K)^{1/2}\le\frac{6.157}K\hat\sigma d^{-5/2}DD_1$, by Cauchy and Schwarz. With this shift added to the range and, summed over $K$ stages, to the level, Freedman's inequality on one side at $\delta_c/2$ gives the level $((82.6\lambda_\delta)^{1/2}\hat\sigma+\frac23\cdot6.157\,(\ell_B+d^{-5/2}/K)\hat\sigma\lambda_\delta+6.157\,\hat\sigma d^{-5/2})DD_1\le m_uD^2$, so on $\cA$ it is at most $m_uD^2$ (the bound (M-$u$) of Section~\ref{sec:proof}). The error on the far body: $\ip{e_j,u}\le b_FG$ by~\ref{S3}, as $u\in\Kout$. The span: $|\ip{\Pi_{S_j}e_j,z_{j-1}}|\le b_SG|z_{j-1}|/D$ and $|z_{j-1}|\le(1+(2P_{\max}+6.825)^{1/2})D$, from $\frac12|z_{j-1}-u|^2\le P_{j-1}+0.045\,A_{j-1}G$, $A_{j-1}\le\gamma_aK^2\le75.83\,D^2/G$ and $0.09\cdot75.83=6.825$. The first sum of (4) is $\sum_jA_j\gamma_a\ip{\delta_j,g_j}$: its span part sums to at most $\frac{KR}D(b_SE_{\max}^{1/2}+\frac{b_S^2}2\frac RD)G$ times $A_k$, and its sign part is at most $A_k$ times the bounds of Lemma~\ref{lem:energy}, with the martingale handled by summation by parts, $|\sum_{j\le k}A_jX_j|\le2A_k\max_{i\le k}|\sum_{j\le i}X_j|$ for increasing $A_j$. Collect, with $P_0\le0.7286\,D^2$ and $A_k\le\gamma_aK^2=\frac12(KR/D)^2D^2/G$.
+The lead: $\sum_{j\le k}a_j\ip{d^{\rm ex}_j,u}\le\sum_ja_j\lambda'\ell_j\le a_k\lambda'\sum_{j\le k}\ell_j\le a_kc\tau_0K$, since $a_j$ is nondecreasing, $\ell_j\ge0$ and the bound of Lemma~\ref{lem:lead-sum} is $c\tau_0K$ at every $k$ (Lemmas~\ref{lem:lead-step} and~\ref{lem:lead-sum}); and $a_kc\tau_0K\le\gamma_aK\cdot c\tau_0K=c_\ell D^2$. The bias: $-\ip{\bar\varsigma_j,u}\le b_{\rm sv}G$. The martingale $\sum_ja_j\ip{\varsigma^{\rm c}_j,u}$ has increments centred given $\mathcal F^{\rm in}_j$, with deterministic weights. Its summed conditional variance is at most $\sum_{j\le K}a_j^2|u|^2t_\varsigma\le K(\gamma_aK)^2|u|^2t_\varsigma=\frac14(KR)^2\hat\sigma^2|u|^2\le37.91\,\hat\sigma^2D^2|u|^2\le41.3\,\hat\sigma^2D^2D_1^2$ by Proposition~\ref{prop:solve}, $KR\le12.314\,D$ and $|u|\le D_1$; on $\mathcal V_j$, $|\varsigma^{\rm c}_j|\le\ell_B\hat\sigma G/R$, so its range is at most $\gamma_aK|u|\ell_B\hat\sigma G/R=\frac{KR}2\ell_B\hat\sigma|u|\le6.157\,\ell_B\hat\sigma DD_1$; the truncation on $\mathcal V_j$ moves the conditional mean of an increment by at most $a_j|u|t_\varsigma^{1/2}(d^{-5}/K)^{1/2}\le\frac{6.157}K\hat\sigma d^{-5/2}DD_1$, by Cauchy and Schwarz. With this shift added to the range and, summed over $K$ steps, to the level, Freedman's inequality on one side at $\delta_c/2$ gives the level $((82.6\lambda_\delta)^{1/2}\hat\sigma+\frac23\cdot6.157\,(\ell_B+d^{-5/2}/K)\hat\sigma\lambda_\delta+6.157\,\hat\sigma d^{-5/2})DD_1\le m_uD^2$, so on $\cA$ it is at most $m_uD^2$ (the bound (M-$u$) of Section~\ref{sec:proof}). The error on the far body: $\ip{e_j,u}\le b_FG$ by~\ref{S3}, as $u\in\Kout$. The span: $|\ip{\Pi_{S_j}e_j,z_{j-1}}|\le b_SG|z_{j-1}|/D$ and $|z_{j-1}|\le(1+(2P_{\max}+6.825)^{1/2})D$, from $\frac12|z_{j-1}-u|^2\le P_{j-1}+0.045\,A_{j-1}G$, $A_{j-1}\le\gamma_aK^2\le75.83\,D^2/G$ and $0.09\cdot75.83=6.825$. The first sum of (4) is $\sum_jA_j\gamma_a\ip{\delta_j,g_j}$: its span part sums to at most $\frac{KR}D(b_SE_{\max}^{1/2}+\frac{b_S^2}2\frac RD)G$ times $A_k$, and its sign part is at most $A_k$ times the bounds of Lemma~\ref{lem:energy}, with the martingale handled by summation by parts, $|\sum_{j\le k}A_jX_j|\le2A_k\max_{i\le k}|\sum_{j\le i}X_j|$ for increasing $A_j$. Collect, with $P_0\le0.7286\,D^2$ and $A_k\le\gamma_aK^2=\frac12(KR/D)^2D^2/G$.
 \end{proof}
 
 \begin{lemma}[Output]\label{lem:output}
@@ -242,25 +239,23 @@ If the bounds of Lemma~\ref{lem:potential} hold at $k=K$, then $\Phi(x_K)-F_\sta
 We have $\Phi(x_K)-\Phi(u)\le P_K/A_K$ and $A_K\ge\gamma_aK^2/4=A_{\rm lo}D^2/G$. The lead's share: $a_Kc\tau_0K/A_K=(\gamma_a/A_K)^{1/2}c\tau_0K\le\frac2Kc\tau_0K=\frac c{20}G$, by $a_K^2=\gamma_aA_K$. And $\Phi(u)\le F_\star+0.045\,G$.
 \end{proof}
 
-\subsection{The induction}
-
-The proof of Theorem~\ref{thm:run-output} closes on the following induction.
+With the energy and the potential bounded step by step, the proof of Theorem~\ref{thm:accel-output} closes on the following induction.
 
 \begin{proposition}[Induction]\label{prop:induction}
 Assume the budget of Lemma~\ref{lem:energy} and $P_{\max}<\infty$. On $\cA$, $\vartheta=K+1$: for every $k\le K$ no abort fires, $E_k+\frac{\gamma_a}4\sum_{j\le k}|g_j|^2\le E_{\max}G$ and $P_k\le P_{\max}D^2$.
 \end{proposition}
 
 \begin{proof}
-At $k=0$, $E_0\le1.045\,G$ and $P_0\le0.7286\,D^2$. Let $k\le K$ with both bounds at $k-1$. In this order: (i) on $\cA$ the events $\cH_k$, $\cE_T$ and $\mathcal V_k$ hold, so $|\bar x_k|\le12R$ and the stage's abort does not fire; (ii) $\lambda'|x^\ast_k|\le2D$, so Lemma~\ref{lem:sign-t} applies at $k$; (iii) Lemma~\ref{lem:sign-sums} at $k$, which uses the energy at $k-1$ and the bound on $|x^\ast_k|$ on every path only; (iv) Lemma~\ref{lem:energy}: the energy at $k$; only then does the step's abort enter, and it does not fire, since $|x_k-x_{k-1}|\le RE_{\max}^{1/2}$ by the energy at $k$, and no step before uses it; (v) Lemma~\ref{lem:lead-sum}, which uses $\sum_{j\le k}Z^{\rm ex}_j$ from (iv), then Lemma~\ref{lem:potential}: the potential at $k$. So neither bound fails at any $k\le K$.
+At $k=0$, $E_0\le1.045\,G$ and $P_0\le0.7286\,D^2$. Let $k\le K$ with both bounds at $k-1$. In this order: (i) on $\cA$ the events $\cH_k$, $\cE_T$ and $\mathcal V_k$ hold, so $|\bar x_k|\le12R$ and the sampler's abort does not fire; (ii) $\lambda'|x^\ast_k|\le2D$, so Lemma~\ref{lem:sign-t} applies at $k$; (iii) Lemma~\ref{lem:sign-sums} at $k$, which uses the energy at $k-1$ and the bound on $|x^\ast_k|$ on every path only; (iv) Lemma~\ref{lem:energy}: the energy at $k$; only then does the step's abort enter, and it does not fire, since $|x_k-x_{k-1}|\le RE_{\max}^{1/2}$ by the energy at $k$, and no step before uses it; (v) Lemma~\ref{lem:lead-sum}, which uses $\sum_{j\le k}Z^{\rm ex}_j$ from (iv), then Lemma~\ref{lem:potential}: the potential at $k$. So neither bound fails at any $k\le K$.
 \end{proof}
 
-\begin{theorem}[Output of a run]\label{thm:run-output}
-Under~\eqref{eq:frame-facts}, $\Phi(x_K)-F_\star\le c_{\rm out}G$ on $\cA$. From every start $c$ with $\Phi(c)-F_\star\le c_{\rm out}G$ the final stage returns $\bar z_{\rm fin}$ with $\E[F(\bar z_{\rm fin})-F_\star]\le c_{\rm fin}G$, $c_{\rm fin}=c_{\rm out}+(0.02+4c_{\rm out})/200+0.04$. So
+\begin{theorem}[Output of the accelerated learner]\label{thm:accel-output}
+Under~\eqref{eq:frame-facts}, $\Phi(x_K)-F_\star\le c_{\rm out}G$ on $\cA$. From every start $c$ with $\Phi(c)-F_\star\le c_{\rm out}G$ the final phase returns $\bar z_{\rm fin}$ with $\E[F(\bar z_{\rm fin})-F_\star]\le c_{\rm fin}G$, $c_{\rm fin}=c_{\rm out}+(0.02+4c_{\rm out})/200+0.04$. So
 \[
  \Prob\bigl\{F(\bar z_{\rm fin})-F_\star\le0.46\,G\bigr\}\ge p_{\rm succ}:=1-\Prob(\cA^c)-\frac{c_{\rm fin}}{0.46}.
 \]
 \end{theorem}
 
 \begin{proof}
-Lemma~\ref{lem:output} on $\cA$, by Proposition~\ref{prop:induction}. For the final stage from $c$ take $w=c+m(c)$: by Lemma~\ref{lem:smooth-phi}, $|m(c)|^2\le2\gamma(\Phi(c)-F_\star)\le(\frac1{50}+4c_{\rm out})R^2$, so $w\in B(c,60D)$ and $\hat F(w)+\frac\lambda2|m(c)|^2-F_\star\le c_{\rm out}G+(0.02+4c_{\rm out})G/200$; with the step $\eta=R/(\kappa(dT_{\rm f})^{1/2})$ and $T_{\rm f}^{1/2}\ge10\,C_0^{1/2}\kappa Rd^{1/2}/G$, the remaining terms of Lemma~\ref{lem:final} are $\frac{|c-w|^2}{2\eta T_{\rm f}}\le\frac{(0.02+4c_{\rm out})G}{20\,C_0^{1/2}}$ and $\frac{\eta V}2\le\frac{G}{40\,C_0^{1/2}}+O\bigl(\frac{G}{\kappa^2d}\bigr)$, at most $0.04\,G$ for $c_{\rm out}\le0.16$ ($c_{\rm out}\to0.113$, Lemma~\ref{lem:bud-limit}) and $C_0\ge25$; and $F\le\hat F$. The final stage's plays are fresh, so given the run, Markov's inequality at a start with $\Phi(x_K)-F_\star\le c_{\rm out}G$ bounds the probability of an excess above $0.46\,G$ by $c_{\rm fin}/0.46$, and the start fails that bound with probability at most $\Prob(\cA^c)$.
+Lemma~\ref{lem:output} on $\cA$, by Proposition~\ref{prop:induction}. For the final phase from $c$ take $w=c+m(c)$: by Lemma~\ref{lem:smooth-phi}, $|m(c)|^2\le2\gamma(\Phi(c)-F_\star)\le(\frac1{50}+4c_{\rm out})R^2$, so $w\in B(c,60D)$ and $\hat F(w)+\frac\lambda2|m(c)|^2-F_\star\le c_{\rm out}G+(0.02+4c_{\rm out})G/200$; with the step $\eta=R/(\kappa(dT_{\rm f})^{1/2})$ and $T_{\rm f}^{1/2}\ge10\,C_0^{1/2}\kappa Rd^{1/2}/G$, the remaining terms of Lemma~\ref{lem:final} are $\frac{|c-w|^2}{2\eta T_{\rm f}}\le\frac{(0.02+4c_{\rm out})G}{20\,C_0^{1/2}}$ and $\frac{\eta V}2\le\frac{G}{40\,C_0^{1/2}}+O\bigl(\frac{G}{\kappa^2d}\bigr)$, at most $0.04\,G$ for $c_{\rm out}\le0.16$ ($c_{\rm out}\to0.113$, Lemma~\ref{lem:bud-limit}) and $C_0\ge25$; and $F\le\hat F$. The final phase's plays are fresh, so given steps~1 to~4, Markov's inequality at a start with $\Phi(x_K)-F_\star\le c_{\rm out}G$ bounds the probability of an excess above $0.46\,G$ by $c_{\rm fin}/0.46$, and the start fails that bound with probability at most $\Prob(\cA^c)$.
 \end{proof}

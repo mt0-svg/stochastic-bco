@@ -1,10 +1,12 @@
-\documentclass[11pt]{amsart}
+% The layout of the field: the jmlr class of COLT and PMLR (CTAN package jmlr, which loads algorithm2e), without its venue
+% header and copyright line.
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[pmlr,11pt,oneside]{jmlr}
+\usepackage{times}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\usepackage{amsmath,amssymb,mathrsfs}
-\usepackage[table]{xcolor}
+\usepackage{mathrsfs}
 \usepackage{array}
 \usepackage{booktabs}
 \newcommand{\rowsep}{\arrayrulecolor{black!30}\specialrule{0.4pt}{2pt}{2pt}\arrayrulecolor{black}}
@@ -19,31 +21,38 @@
 \definecolor{paperorange}{RGB}{190,90,0}
 \newcommand{\badge}[2]{\colorbox{#1}{\strut\textcolor{white}{\sffamily\bfseries\small #2}}}
 \usepackage{enumitem}
-\usepackage[margin=1in]{geometry}
-\usepackage{url}
-\usepackage[pdfauthor={311859884+mt0-svg@users.noreply.github.com},
+\usepackage{xurl}
+\hypersetup{pdfauthor={311859884+mt0-svg@users.noreply.github.com},
             pdftitle={Breaking the d\textasciicircum(3/2) sqrt(n) barrier in stochastic bandit convex optimisation},
             pdfkeywords={bandit convex optimisation, stochastic bandits, zeroth-order optimisation, minimax regret, dimension dependence, Langevin sampling, accelerated gradient method},
-            bookmarksnumbered=true]{hyperref}
+            bookmarksnumbered=true}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 \emergencystretch=3em
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{algorithm}[theorem]{Algorithm}
-\newtheorem{procedure}[theorem]{Procedure}
+\numberwithin{theorem}{section}
+\providecommand{\qed}{\hfill\BlackBox}
+\setcitestyle{numbers,square}
+\makeatletter\let\ps@jmlrtps\ps@plain\makeatother
+\renewenvironment{proof}[1][\proofname]{\par\noindent{\bfseries\upshape #1.\ }}{\jmlrQED}
+% the title block: the title, then the address centred in the text font
+\makeatletter\def\@jmlrmaketitle{{\jmlrpretitle{\def\titletag##1{##1}\@title}\jmlrposttitle\begin{center}\authorlink\end{center}\vskip\aftermaketitskip}}\makeatother
+\let\algorithm\relax\let\endalgorithm\relax\let\procedure\relax\let\endprocedure\relax
+\usepackage{aliascnt}
+\theorembodyfont{\upshape}
+\let\definition\relax\let\enddefinition\relax\newaliascnt{definition}{theorem}\newtheorem{definition}[definition]{Definition}\aliascntresetthe{definition}
+\let\remark\relax\let\endremark\relax\newaliascnt{remark}{theorem}\newtheorem{remark}[remark]{Remark}\aliascntresetthe{remark}
+\newaliascnt{algorithm}{theorem}\newtheorem{algorithm}[algorithm]{Algorithm}\aliascntresetthe{algorithm}
+\newaliascnt{procedure}{theorem}\newtheorem{procedure}[procedure]{Procedure}\aliascntresetthe{procedure}
+\theorembodyfont{\itshape}
 \numberwithin{equation}{section}
 
 % The one declaration named at the end of a formalized proof; breaks at the dots.
 \newcommand{\decl}[1]{\nolinkurl{#1}}
+% A paragraph opened by an italic label in a run of parallel ones (the open questions): never indented, a small space above.
+\newcommand{\leadin}[1]{\par\smallskip\noindent\emph{#1}\ }
 % Repository of the release.
 \newcommand{\repo}{https://github.com/mt0-svg/stochastic-bco}
-% robust, so that amsart does not uppercase the address in the author line
+% robust, so that the address passes through the title machinery as it is; \Name takes an explicit initial (the address has no forename)
 \DeclareRobustCommand{\authorlink}{\href{\repo/issues/new/choose}{\nolinkurl{311859884+mt0-svg@users.noreply.github.com}}}
 
 \newcommand{\R}{\mathbb{R}}
@@ -64,13 +73,11 @@
 \begin{document}
 
 \title[Breaking the $d^{3/2}\sqrt n$ barrier]{Breaking the $d^{3/2}\sqrt n$ barrier in stochastic bandit convex optimisation}
-\author{\authorlink}
-\thanks{2020 {\em Mathematics Subject Classification.} Primary: 68Q32; Secondary: 90C25, 62L05, 90C56.\\\indent
-{\em Key words and phrases.} Bandit convex optimisation; stochastic bandits; zeroth-order optimisation; minimax regret; dimension dependence; Langevin sampling; accelerated gradient method.}
-
-\input{sec-0-abstract}
+\author{\Name[M]{{\authorlink}}}
 
 \maketitle
+
+\input{sec-0-abstract}
 
 \begin{center}
 \small
@@ -78,11 +85,17 @@
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
-\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms.\\
+\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (\texttt{BcoDim.theoremOct18}).\\
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/stochastic-bco}}}\\
 \end{tabular}
 \end{center}
+
+{\leftskip 20pt\rightskip 20pt \small\noindent{\bfseries MSC 2020:} Primary 68Q32; Secondary 90C25, 90C56, 62L05\par}\vskip 0.25ex
+
+\begin{keywords}
+Bandit convex optimisation; stochastic bandits; zeroth-order optimisation; minimax regret; dimension dependence; Langevin sampling; accelerated gradient method.
+\end{keywords}
 
 \clearpage
 
@@ -90,28 +103,28 @@
 \input{sec-2-octave}
 \input{sec-3-extension}
 \input{sec-4-anchor}
-\input{sec-5-stage}
-\input{sec-6-run}
+\input{sec-5-sampler}
+\input{sec-6-learner}
 \input{sec-7-count}
 \input{sec-8-proof}
 \input{sec-9-open}
 \input{sec-10-formal}
 
-\appendix
-\input{sec-a0-octave}
-\input{sec-a-mod}
-\input{sec-b-frame}
-\input{sec-c-stage}
-\input{sec-d-near}
-\input{sec-e-descent}
-\input{sec-f-solve}
-\input{sec-g-conditions}
-
+\FloatBarrier
 \section*{Contact}
 Questions, corrections and comments are welcome as issues on the repository: \url{\repo/issues/new/choose}.
 
-\bibliographystyle{amsplain-names}
 \bibliography{refs}
 
+\appendix
+\input{sec-a-octave}
+\input{sec-b-mod}
+\input{sec-c-frame}
+\input{sec-d-sampler}
+\input{sec-e-near}
+\input{sec-f-descent}
+\input{sec-g-solve}
+\input{sec-h-conditions}
+\FloatBarrier
 
 \end{document}

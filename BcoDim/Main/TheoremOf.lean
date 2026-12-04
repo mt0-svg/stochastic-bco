@@ -7,7 +7,7 @@ module
 
 public import BcoDim.Main.Top.At
 public import BcoDim.Main.Top.FailSmall
-public import BcoDim.Main.Runs
+public import BcoDim.Main.Run
 public import BcoDim.Main.Spec.Bill
 
 @[expose] public section
@@ -19,7 +19,7 @@ At the inputs `inputs18 k C a` of a valid learner constant `k` with `0 < k.Chor`
 exponent `a` for which link 1 holds, the run of the octave at every large `n` fails at `0.46 G` with probability at
 most `topFail P` and bills at most `topBill P` (`eventually_topAt`, from `topM_at` at the valid, positive points
 where `ρ_v ≤ 1`), and `topBill P ≥ 0` there (`eventually_topBill_nonneg`). With `topFail P ≤ 4/5` at every large `n`
-and the bill's asymptotics (`BillAsympSpec`), the runs' facts hold at every large `n`, and the theorem follows at
+and the bill's asymptotics (`BillAsympSpec`), the run's facts hold at every large `n`, and the theorem follows at
 the learner constant `kStar` (`theoremOct18_of`). The count's run and its bill enter as `RunSpec` and `RunBillSpec`.
 -/
 
@@ -56,8 +56,8 @@ theorem theoremOct18_of (hRun : RunSpec) (hRunBill : RunBillSpec) (hBA : BillAsy
   have hg : ((inputs18 kStar C a).E.g : ℝ) = 4 / 9 := by
     rw [show (inputs18 kStar C a).E = exps18 from rfl]
     norm_num [exps18]
-  exact theoremOct18_of_runs hI.c1_pos hg
-    (eventually_runsAt (eventually_topAt hk hChor hC hL hRun hRunBill) (eventually_topFail_le hk hChor hC)
+  exact theoremOct18_of_run hI.c1_pos hg
+    (eventually_runAt (eventually_topAt hk hChor hC hL hRun hRunBill) (eventually_topFail_le hk hChor hC)
       (eventually_topBill_nonneg hk hChor hC) hB)
 
 end BcoDim.Main

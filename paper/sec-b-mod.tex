@@ -37,7 +37,7 @@ This is \decl{BcoDim.Anchor.existsValid} in the formalization.
 
 From the definitions: $\eta D_{\max}\le c_\eta(d/n)^{1/2}$ and $\eta D_{\max}\le c_\eta/(dL_P^{1/2})$; $\lambda=c_\lambda/(C_F^{1/2}dL_P^2)$; and $|c_t|(1+|W_t|^2)\le\bar y\le\frac1{4d}$ on every path, by \ref{AR4} and \ref{AR6}, so the step of Algorithm~\ref{alg:learner} is defined and $S_tA_t=I$ along the run.
 
-\subsection{The events}
+\subsection{The events and the potential}
 
 Write $\Phi_t(v)=\frac12\|\mu_t-v\|_t^2=\frac12|S_t(\mu_t-v)|^2$. Call round $t$ \emph{stable} if $\Sigma_t\preceq(2/d)I$ and $\tr P_t\le\Sigma_{\max}^{-1}$, and, for $t\ge2$, $|F_t-Y_{t-1}|\le D_{\max}/2$; call it \emph{gated} if it is stable and $\|\mu_t-v\|_t^2\le2(1+9.9)F_{\max}$. Both read the state before the round only. Four events carry the proof:
 \begin{itemize}
@@ -47,9 +47,7 @@ Write $\Phi_t(v)=\frac12\|\mu_t-v\|_t^2=\frac12|S_t(\mu_t-v)|^2$. Call round $t$
 \end{itemize}
 Off their union, of probability at most $\frac3n+\frac1{2n}+\frac1n+\frac1n\le\frac6n$, item 1 of Theorem~\ref{thm:mod} is $\mathcal S$, and item 2 is proved in Step~4.
 
-\subsection{The potential}
-
-Fix a gated round $t\ge2$, write $x=S_t(\mu_t-v)$ and $y=\ip{W_t,x}$. Expanding $|S_{t+1}(\mu_{t+1}-v)|^2=|(I+X_t)^{1/2}(x-\eta D_tW_t)|^2$, $X_t=c_t(W_tW_t^{\mathsf T}-I)$, gives $\Phi_{t+1}(v)-\Phi_t(v)=A_t(v)+B_t(v)$ with the linear part $A_t(v)=D_t\bigl(-\eta y+\frac{\bar\eta\lambda}2(y^2-|x|^2)\bigr)$ and a part $B_t(v)$ quadratic in $\eta D_t$. Let $\bar H_t=\E_{t-1}[\varphi(X_t)S_t^{\mathsf T}(W_tW_t^{\mathsf T}-I)S_t]$ and $M_t=A_t^{\mathsf T}\bar H_tA_t$, so that $\lambda\bar H_t$ is the mean Hessian of the surrogate of \cite[Lemma~3(d)]{LG23} and $\tr M_t=\E_{t-1}[\varphi(X_t)(|W_t|^2-d)]$.
+On a gated round the potential $\Phi_t(v)$ moves as follows. Fix a gated round $t\ge2$, write $x=S_t(\mu_t-v)$ and $y=\ip{W_t,x}$. Expanding $|S_{t+1}(\mu_{t+1}-v)|^2=|(I+X_t)^{1/2}(x-\eta D_tW_t)|^2$, $X_t=c_t(W_tW_t^{\mathsf T}-I)$, gives $\Phi_{t+1}(v)-\Phi_t(v)=A_t(v)+B_t(v)$ with the linear part $A_t(v)=D_t\bigl(-\eta y+\frac{\bar\eta\lambda}2(y^2-|x|^2)\bigr)$ and a part $B_t(v)$ quadratic in $\eta D_t$. Let $\bar H_t=\E_{t-1}[\varphi(X_t)S_t^{\mathsf T}(W_tW_t^{\mathsf T}-I)S_t]$ and $M_t=A_t^{\mathsf T}\bar H_tA_t$, so that $\lambda\bar H_t$ is the mean Hessian of the surrogate of \cite[Lemma~3(d)]{LG23} and $\tr M_t=\E_{t-1}[\varphi(X_t)(|W_t|^2-d)]$.
 
 \emph{The reads (\cite[Lemma~6]{LG23}).} For $u=\ip{W_t,a}$ and for $u=\ip{W_t,a}^2-|a|^2$, $a$ fixed given the past, $\E_{t-1}[(Y_t-Y_{t-1})u]=\E_{t-1}[\varphi(X_t)u]$, since the noise is centred and independent of $W_t$ and $\E u=0$. The truncation $T_t$ fails with probability at most $1/c_P$ by \ref{AR1} to \ref{AR3}, as $w\mapsto\varphi(\mu_t+A_tw)$ is $(2/d)^{1/2}$-Lipschitz on a stable round; and $\E_{t-1}(Y_t-Y_{t-1})^4\le(6D_{\max})^4$, since the round is stable and $Y_t-F_t$ is sub-Gaussian with variance proxy $2/d+\sigma^2\le3$ (Gaussian concentration for $\varphi(X_t)$ \cite[Theorem~5.5]{BLM13}, and the noise class). Cauchy and Schwarz twice give $|\E_{t-1}[D_tu]-\E_{t-1}[\varphi(X_t)u]|\le6D_{\max}c_P^{-1/4}(\E u^2)^{1/2}$, and \ref{APa}, \ref{APb} turn this into the errors used below.
 
@@ -66,9 +64,10 @@ It is Taylor's formula for the surrogate $s_t$ of \cite[Lemma~3]{LG23} at $Z=\mu
  \nabla^2s_t(z)[u,u]\le2\nabla^2s_t(w)[u,u]+\kappa_f|u|\,|S_tu|\,\Prob\bigl(\ip{c,g}>\ln2-\tfrac12|c|^2\bigr).
 \]
 At the focus level $q=(\ln2)^2/L_P$, \ref{AR5} and \ref{AR6} give $\kappa_f^2\|\mu_t-v\|_t^2\le q$ at depth $3.31D_1$; splitting $W'$ at $|W'|^2=T:=q/(\kappa_f^2\beta^2)$ gives the remainder
-\[
- r_{\rm foc}=\kappa_f\Bigl(\frac2d\Bigr)^{1/2}\Bigl(\tau_q\bigl(\rho^2+\beta^2d\bigr)+8\cdot2^{d/2}e^{-T/8}\Bigl(\frac{\rho^2}T+\beta^2\Bigr)\Bigr),\qquad\tau_q=\tfrac12e^{-(\ln2-q/2)^2/(2q)},\ \rho=3.31D_1,
-\]
+\begin{gather*}
+ r_{\rm foc}=\kappa_f\Bigl(\frac2d\Bigr)^{1/2}\Bigl(\tau_q\bigl(\rho^2+\beta^2d\bigr)+8\cdot2^{d/2}e^{-T/8}\Bigl(\frac{\rho^2}T+\beta^2\Bigr)\Bigr),\\
+ \tau_q=\tfrac12e^{-(\ln2-q/2)^2/(2q)},\qquad\rho=3.31D_1,
+\end{gather*}
 with $\tau_q\le(2c_P)^{-1/2}$. Since $\varphi$ is convex, $\tr M_t\ge0$ (\cite[Lemma~3(g)]{LG23}, and the monotonicity of $\nabla s_t$, which the convexity of part (a) gives), so $(2-\lambda)\tr M_t\le2\tr M_t$. In $\E_{t-1}A_t(v)$ the term $-\eta\E[D_ty]$ brings $-\frac{\eta\lambda}8|\mu_t-v|^2_{\bar H_t}$ and the curvature term brings $+\frac{\eta\lambda}{16}|\mu_t-v|^2_{\bar H_t}$; their sum is nonpositive since $\bar H_t\succeq0$ and is dropped. The trace term $2\eta\tr M_t$ is that of $2\eta\E_{t-1}[D_t(|W_t|^2-d)]$, which $\xi_t$ removes. The errors are $r_{\rm foc}\le2/n$ by \ref{APc} and the read errors: of both forms of $u$ at $a=x$, and of the second form at the columns of $A_t$, whose sum is the trace term.
 
 The increment has $\E_{t-1}\exp(|\xi_t(v)|/\alpha_\xi)\le2$ with $\alpha_\xi=6(1+9.9)\eta D_{\max}F_{\max}^{1/2}+16\eta D_{\max}d$, by \cite[Fact~11]{LG23}, the depth of a gated round, and $\E e^{s|W|^2}=(1-2s)^{-d/2}$. Let $\mathcal G_X$ be the event that for some $T\le n+1$ the sum of $\xi_t(v)-\E_{t-1}\xi_t(v)$ over the gated rounds $2\le t<T$ reaches $N_X=66\,\alpha_\xi(n\ln(n(n+1)))^{1/2}$. By \cite[Lemma~13]{LG23} at $\delta=1/(n(n+1))$ for each $T$, $\Prob(\mathcal G_X)\le1/n$.

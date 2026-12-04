@@ -2,7 +2,7 @@
 
 Throughout, $\Ball=\{x\in\R^d:|x|\le1\}$, $f\in\mathscr F_d$, $\fs=\min_\Ball f$, $x^\circ$ is a minimiser fixed once and for all, and $Px=x/\max(1,|x|)$ is the radial projection onto $\Ball$. We write $\ln$ for the natural logarithm and $|\cdot|$ for the Euclidean norm. The proofs of the lemmas and of the proposition of this section stated without one are in Appendix~\ref{app:octave}.
 
-\subsection{Noise, learners and plays}
+\subsection{Learners and the radial extension}
 
 As in Section~\ref{sec:intro-game}, $\mathcal N$ is the set of the probability laws $\nu$ on $\R$ with $\int e^{\lambda x}\,d\nu(x)\le e^{\lambda^2/2}$ for every real $\lambda$, the exponential being integrable, and a \emph{noise sequence} is a sequence $N=(\nu_1,\nu_2,\dots)$ of laws of $\mathcal N$; under it the noise $\xi_1,\xi_2,\dots$ of the successive plays is independent, $\xi_t$ has the law $\nu_t$, and the whole sequence is independent of the learner's randomness. Every statement on learners below holds for every noise sequence, and the learner does not know it. Several learners below start a sub-run at a round $\tau$ that depends on their past; given the past at $\tau$, the sub-run faces the noise sequence $(\nu_{\tau+t})_{t\ge1}$, which is again a sequence of laws of $\mathcal N$ independent of that past, so every bound on a learner applies to the sub-run conditionally on the past at $\tau$.
 Every bound of the paper on a sum of noises rests on the following lemma.
@@ -13,9 +13,7 @@ Every law of $\mathcal N$ is centred and has variance at most $1$; $N(0,1)$ and 
 
 A \emph{learner} is a state machine: a seed drawn from a probability law, a state at the start that is a measurable function of the input and the seed, a measurable rule giving the point to play in each state, a measurable update of the state by each observation, a measurable set of halted states, and a measurable output. It halts within a deterministic number of plays. A learner may play any $x\in\R^d$: the game plays $Px$, returns $f(Px)+\xi_t$, and bills $f(Px)-\fs$. On the game of Theorem~\ref{thm:main}, a learner of this kind that never halts before round $n$ is a learner in the sense of Section~\ref{sec:intro-game}, and its regret over the first $n$ rounds is its bill.
 
-\subsection{The radial extension}
-
-Every learner of this paper reads the following convex extension of $f$ to $\R^d$.
+A play outside $\Ball$ is informative through the following convex extension of $f$ to $\R^d$, which every learner of this paper reads.
 
 \begin{lemma}[Radial extension]\label{lem:ext}
 Let $\beta(t)=2(t-1)+(t-1)^2/(2t)$ for $t>0$ and $e(x)=f(Px)+\beta(\max(1,|x|))$ for $x\in\R^d$. Then $e=f$ on $\Ball$; $e$ is convex and $\frac52$-Lipschitz on $\R^d$; and $e(x)\ge f(Px)+2(|x|-1)$ for $|x|\ge1$, so that $\min e=\fs$ and the minimisers of $e$ are those of $f$.
@@ -23,45 +21,41 @@ Let $\beta(t)=2(t-1)+(t-1)^2/(2t)$ for $t>0$ and $e(x)=f(Px)+\beta(\max(1,|x|))$
 
 A \emph{read of $e$ at $x\in\R^d$} plays $x$ (so the game plays $Px$) and adds the known number $\beta(\max(1,|x|))$ to the observation. It returns $e(x)+\xi_t$ and is billed $f(Px)-\fs\le e(x)-\fs$. So a learner may read $e$ anywhere in $\R^d$ at one play per read, its bill is at most the sum of $e(x)-\fs$ over its reads, and a point $x$ it returns has excess $f(Px)-\fs\le e(x)-\fs$. We write $\Delta(x)=f(Px)-\fs$ for $x\in\R^d$.
 
-\subsection{The octave price}
+\subsection{The octave price and the reduction}
 
-Theorem~\ref{thm:main} is proved through the following price of halving the excess.
+In terms of these reads, Theorem~\ref{thm:main} is proved through the following price of halving the excess.
 
 \begin{definition}[Octave price]\label{def:price}
-Let $0<G\le1$. A \emph{stage} is a learner whose input is a point $c\in\R^d$, the \emph{centre}, and whose output is a point $Y\in\R^d$. It is \emph{valid at scale $G$} if, for every $f\in\mathscr F_d$, every noise sequence and every centre with $\Delta(c)\le G$, $\Prob\{\Delta(Y)\le G/2\}\ge\frac34$. Its \emph{price} at scale $G$ is the supremum of $G\,\E\sum_t\Delta(X_t)$, the sum over its plays $X_t$, over $f\in\mathscr F_d$, the noise sequences and the centres with $\Delta(c)\le G$. The octave price $Q_d(G)$ is the infimum of the prices of the stages valid at scale $G$.
+Let $0<G\le1$. A \emph{stage} is a learner whose input is a point $c\in\R^d$, the \emph{centre}, and whose output is a point $Y\in\R^d$. It is \emph{valid at scale $G$} if, for every $f\in\mathscr F_d$, every noise sequence and every centre with $\Delta(c)\le G$, $\Prob\{\Delta(Y)\le G/2\}\ge\frac15$. Its \emph{price} at scale $G$ is the supremum of $G\,\E\sum_t\Delta(X_t)$, the sum over its plays $X_t$, over $f\in\mathscr F_d$, the noise sequences and the centres with $\Delta(c)\le G$. The octave price $Q_d(G)$ is the infimum of the prices of the stages valid at scale $G$.
 \end{definition}
 
-The price is $G$ times the expected bill of the stage, and the stage is chosen before the loss and the noise. A stage that plays at excess about $G$ for $m$ rounds has price about $G^2m$, and resolving a difference $G$ of means under unit noise takes about $G^{-2}$ rounds, so that the price of a stage that halves the excess with few reads at each scale is of order $1$.
+The price is $G$ times the expected bill of the stage, and the stage is chosen before the loss and the noise. A stage that plays at excess about $G$ for $m$ rounds has price about $G^2m$, and resolving a difference $G$ of means under unit noise takes about $G^{-2}$ rounds, so that the price of a stage that halves the excess with few reads at each scale is of order $1$. Any fixed success probability would do, at the price of a constant factor in the repetitions; $\frac15$ is the one Lemma~\ref{lem:bill} proves for the accelerated learner.
 
-\subsection{Screens and selection}
-
-The reduction to the regret and the stages of Section~\ref{sec:proof} compare a candidate point with the centre by the following screen. Fix an integer $L\ge0$, integers $n_0,\dots,n_L\ge1$, numbers $w_0,\dots,w_L\ge0$ and a threshold $\theta$. A \emph{screen} of a candidate $y$ against a centre $c$ runs the levels $k=0,\dots,L$ in turn; level $k$ reads $n_k$ pairs, the candidate then the centre, and \emph{passes} if the mean of its $n_k$ differences of observations is at most $\theta+w_k$. Once a level has failed, the candidate's plays are made at the centre. The output is the mean of level $L$ if every level passed, and $2\theta$ otherwise. Write $\Delta_{y,c}=f(Py)-f(Pc)$ and let $\mathcal G$ be the event that at every level $k$ the mean of the noise differences $\xi_{2u}-\xi_{2u+1}$ over the pairs of the level is at most $w_k$ in absolute value; the plays are fixed in advance round by round, so $\mathcal G$ is an event of the noise alone.
+A valid stage can fail with probability up to $\frac45$, while the reduction to the regret needs a failure probability of order $n^{-2}$ at each scale. It repeats the stage from the same centre and compares each candidate point with the centre by the following screen. Fix an integer $L\ge0$, integers $n_0,\dots,n_L\ge1$, numbers $w_0,\dots,w_L\ge0$ and a threshold $\theta$. A \emph{screen} of a candidate $y$ against a centre $c$ runs the levels $k=0,\dots,L$ in turn; level $k$ reads $n_k$ pairs, the candidate then the centre, and \emph{passes} if the mean of its $n_k$ differences of observations is at most $\theta+w_k$. Once a level has failed, the candidate's plays are made at the centre. The output is the mean of level $L$ if every level passed, and $2\theta$ otherwise. Write $\Delta_{y,c}=f(Py)-f(Pc)$ and let $\mathcal G$ be the event that at every level $k$ the mean of the noise differences $\xi_{2u}-\xi_{2u+1}$ over the pairs of the level is at most $w_k$ in absolute value; the plays are fixed in advance round by round, so $\mathcal G$ is an event of the noise alone.
 
 \begin{lemma}[Screen]\label{lem:screen}
 Under every noise sequence, $\Prob(\mathcal G^c)\le\sum_{k\le L}2e^{-n_kw_k^2/4}$. On $\mathcal G$, the output is $2\theta$ or within $w_L$ of $\Delta_{y,c}$, and within $w_L$ of $\Delta_{y,c}$ if $\Delta_{y,c}\le\theta$; and the candidate is read at level $k+1$ only if $\Delta_{y,c}\le\theta+2w_k$.
 \end{lemma}
 
-The reduction below and the stage of the proof of Theorem~\ref{thm:octave} keep the best of several runs by the following selection.
+Screening the outputs of several runs of a stage one after the other gives the following selection, which keeps the best of them.
 
 \begin{lemma}[Selection]\label{lem:pickbest}
-Let $S$ be a stage, $c$ a centre, $M\ge1$, and fix a screen with a threshold $\theta\ge0$. The selection runs $M$ rounds; a round runs $S$ from $c$ with fresh randomness, screens its output $y$ against $c$, and keeps $y$ if its estimate is below the best estimate so far, the centre counting as a candidate of estimate $0$; it returns the point kept last. Suppose that under every noise sequence $\Prob(\mathcal G^c)\le\delta$ for a screen and $\Prob\{\Delta(Y)>\theta/2\}\le q$ for the output $Y$ of $S$ from $c$. Then under every noise sequence the selection returns a point of excess above $\theta/2+2w_L$ with probability at most $M\delta+q^M$. If moreover $\theta\le G$, $\Delta(c)\le G$ and the expected bill of $S$ from $c$ is at most $B_S$, the expected bill of the selection is at most $M(B_S+B_{\rm scr})$, with $B_{\rm scr}=n_0(2+G)+\sum_{1\le k\le L}n_k(3G+2w_{k-1})+4\delta\sum_{k\le L}n_k$.
+Let $S$ be a stage, $c$ a centre, $\Upsilon\ge1$, and fix a screen with a threshold $\theta\ge0$. The selection runs $\Upsilon$ rounds; a round runs $S$ from $c$ with fresh randomness, screens its output $y$ against $c$, and keeps $y$ if its estimate is below the best estimate so far, the centre counting as a candidate of estimate $0$; it returns the point kept last. Suppose that under every noise sequence $\Prob(\mathcal G^c)\le\delta$ for a screen and $\Prob\{\Delta(Y)>\theta/2\}\le q$ for the output $Y$ of $S$ from $c$. Then under every noise sequence the selection returns a point of excess above $\theta/2+2w_L$ with probability at most $\Upsilon\delta+q^\Upsilon$. If moreover $\theta\le G$, $\Delta(c)\le G$ and the expected bill of $S$ from $c$ is at most $B_S$, the expected bill of the selection is at most $\Upsilon(B_S+B_{\rm scr})$, with $B_{\rm scr}=n_0(2+G)+\sum_{1\le k\le L}n_k(3G+2w_{k-1})+4\delta\sum_{k\le L}n_k$.
 \end{lemma}
 
-\subsection{From the octave price to the regret}
-
-Theorem~\ref{thm:main} follows from a bound on the octave price by the following reduction, which chains stages boosted by the selection (Lemma~\ref{lem:boost}) over the scales $(\frac34)^j$.
+With the selection, Theorem~\ref{thm:main} follows from a bound on the octave price by the following reduction, which chains stages boosted by the selection (Lemma~\ref{lem:boost}) over the scales $(\frac34)^j$.
 
 \begin{proposition}[Reduction]\label{prop:reduction}
 Let $b\ge0$, $C$ and $s\in\mathbb N$ be such that $Q_d(G)\le Cd^{2b}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$. Then for every $d\ge1$ and $n\ge2$ some learner has
 \[
- \E\Reg_n\le57\,\bigl(\max(C,0)+1308385\bigr)^{1/2}d^b\sqrt n\,\ln^{s+2}(2dn)
+ \E\Reg_n\le152\,\bigl(\max(C,0)+142561\bigr)^{1/2}d^b\sqrt n\,\ln^{s+2}(2dn)
 \]
 against every $f\in\mathscr F_d$ and every noise sequence.
 \end{proposition}
 
-\subsection{The three ranges of the scale}
+\subsection{The three ranges, and the proof of Theorem~\ref{thm:main}}
 
-The octave price is bounded by three learners, one for each range of $G$.
+By the reduction, the paper has to bound the octave price. It does so by three learners, one for each range of $G$.
 
 \begin{theorem}[Near learner]\label{thm:near}
 For every $d\ge1$ and $0<G\le1$, $Q_d(G)\le2\cdot10^7d^2/G^2$.
@@ -92,9 +86,7 @@ The second hypothesis is the main theorem of the paper on the octave price.
 There are absolute constants $c_1>0$, $d_0$, $C$ and $s\in\mathbb N$ such that $Q_d(G)\le Cd^{26/9}\ln^s(2d/G)$ for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-4/9}$.
 \end{theorem}
 
-Its proof occupies Sections~\ref{sec:extension} to~\ref{sec:proof}.
-
-\subsection{Proof of Theorem~\ref{thm:main}}
+Its proof occupies Sections~\ref{sec:extension} to~\ref{sec:proof}. With it, the three ranges and the reduction give Theorem~\ref{thm:main}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Lemma~\ref{lem:ranges}, with Proposition~\ref{prop:alone} and Theorem~\ref{thm:octave}, gives $Q_d(G)\le Cd^{26/9}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, and Proposition~\ref{prop:reduction} with $b=\frac{13}9$ gives the theorem.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# The heavy replay of the release, run once by hand on the built tree of the released commit (the CI runs Lean's kernel only):
+# The heavy replay of the release on the built tree of the released commit (paranoid.yml after each release, this script by hand):
 # `lake comparator --config config.json --paranoid`, the statements of the theorem and of its witness against the
 # challenge, their axioms, then the export of the solution (the closure of the two theorems) checked by
 # leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron and Lean's kernel.

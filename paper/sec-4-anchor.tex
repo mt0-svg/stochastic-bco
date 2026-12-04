@@ -1,6 +1,6 @@
 \section{The anchor and the frame}\label{sec:anchor}
 
-The frame of the run is a cloud of a second-order bandit learner, the algorithm of Lattimore and Gy\"orgy \cite[Algorithm~1]{LG23}, run with a damped precision step and a wide start. This section states what the stage uses of it. The proofs are in Appendices~\ref{app:mod} and~\ref{app:frame}.
+The frame of the accelerated learner is a cloud of a second-order bandit learner, the algorithm of Lattimore and Gy\"orgy \cite[Algorithm~1]{LG23}, run with a damped precision step and a wide start. This section states what the accelerated learner uses of it. The proofs are in Appendices~\ref{app:mod} and~\ref{app:frame}.
 
 \subsection{The learner}
 
@@ -68,7 +68,7 @@ At $v=x^\circ$ the sum in item 2 of Theorem~\ref{thm:mod} is nonnegative, which 
 This is \decl{BcoDim.Anchor.lemmaAnchorMN} in the formalization.
 \end{proof}
 
-The frame of the run of Section~\ref{sec:run} is bought by the following procedure.
+The frame of the accelerated learner of Section~\ref{sec:accel} is bought by the following procedure.
 
 \begin{algorithm}[The anchor]\label{alg:anchor}
 Input: a level $0<h\le1$ and a confidence $\delta\in(0,1)$. Run the learner of Algorithm~\ref{alg:learner} at the horizon $n_1(h)$ on $\varphi=\frac25e$ and record its clouds. Draw $k=\lceil2\ln(2/\delta)\rceil$ rounds uniformly among them, independently of the run; for each, take the mean of $N=\lceil400\ln(8k/\delta)/h^2\rceil$ reads of $e$ at fresh points of the cloud; keep the cloud $(\mu_t,A_t)$ of least mean. Return the frame $(m_1,L_1)=(\mu_t,A_t)$, with $\Sigma=A_tA_t^{\mathsf T}$, if
@@ -78,7 +78,7 @@ Input: a level $0<h\le1$ and a confidence $\delta\in(0,1)$. Run the learner of A
 and the first cloud $(0,d^{-1/2}I)$ otherwise.
 \end{algorithm}
 
-The run uses the frame through the following theorem. For a point $v$ write $\rho_v=\eta n_1(\varphi(v)-\varphi(x^\circ))/F_{\max}$, at the horizon $n_1$.
+The accelerated learner uses the frame through the following theorem. For a point $v$ write $\rho_v=\eta n_1(\varphi(v)-\varphi(x^\circ))/F_{\max}$, at the horizon $n_1$.
 
 \begin{theorem}[Frame]\label{thm:frame}
 There are absolute constants $C$ and $a\in\mathbb N$ (the proof gives $a=6$, by Proposition~\ref{prop:anchor-width}) such that for every $d\ge1$, $0<h\le1$ and $0<\delta<1$ the anchor at level $h$ and confidence $\delta$ has the following properties. On every path the returned frame passes the three checks of Algorithm~\ref{alg:anchor}, and the anchor plays at most $n_1+C\ln^2(2/\delta)/h^2$ times. Let $f\in\mathscr F_d$, $x^\circ$ a minimiser of $f$ on $\Ball$ and $v$ a point fixed before the run. Under every noise sequence, the expected bill of the anchor is at most $(1+C\ln^2(2/\delta)/(h^2n_1))(\frac12hn_1+12)$; and if $|v|\le d^{1/2}$ and $\rho_v\le9.9$, then except with probability at most $C/n_1+\delta$:
@@ -89,4 +89,4 @@ There are absolute constants $C$ and $a\in\mathbb N$ (the proof gives $a=6$, by 
 \end{enumerate}
 \end{theorem}
 
-Here $D_1=(2C_F)^{1/2}dL_P^{3/2}\le Cd\ln^{3/2}(2d/h)$ at the horizon $n_1$. The proof is in Appendix~\ref{app:frame}. The returned frame has $\|L_1\|\le(2/d)^{1/2}$ and $|m_1|\le r_\star$ on every path, so the stage of Section~\ref{sec:proof} never handles a degenerate frame.
+Here $D_1=(2C_F)^{1/2}dL_P^{3/2}\le Cd\ln^{3/2}(2d/h)$ at the horizon $n_1$. The proof is in Appendix~\ref{app:frame}. The returned frame has $\|L_1\|\le(2/d)^{1/2}$ and $|m_1|\le r_\star$ on every path, so the accelerated learner never handles a degenerate frame.

@@ -248,7 +248,7 @@ theorem pb_iter_bad (hθ : P.θ = G) (hG : 0 ≤ G) (hn : ∀ k ≤ P.L, P.n k �
       _ = ((m + 1 : ℕ) : ENNReal) * δ + (if PBFound f P G c w then 0 else q ^ (m + 1)) := by
           push_cast; ring
 
-/-- Lemma 2.5 of the paper, the exit confidence, under every noise sequence of the class N3: the output
+/-- Lemma 2.5 of the paper, the confidence of the output, under every noise sequence of the class N3: the output
 has excess above `G / 2 + 2 w L` with probability at most `M δ + q ^ M`. -/
 theorem pickBest_olaw_bad (hθ : P.θ = G) (hG : 0 ≤ G) (hn : ∀ k ≤ P.L, P.n k ≠ 0) (hwL : 0 ≤ P.w P.L)
     (S : Stage D) (M : ℕ) (c : Euc D) {q δ : ENNReal} (hδ : ∀ N ∈ noiseN3, noiseOf N {z | ¬ P.Good z} ≤ δ)

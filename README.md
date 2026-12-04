@@ -18,7 +18,7 @@ We prove that the minimax expected regret of stochastic bandit convex optimisati
 theorem BcoDim.theoremOct18 : BcoDim.TheoremOct18
 ```
 
-`TheoremOct18` (`BcoDim/Theorem.lean`) is Theorem 1.1 of the paper: there are constants $`C`$ and $`s`$ such that for every dimension $`d\ge1`$ and horizon $`n\ge2`$ some learner has, against every convex loss that is $`1`$-Lipschitz on the unit ball for the Euclidean norm and every sequence of noise laws that are $`1`$-subgaussian in the sense of the moment generating function, an integrable regret of expectation at most $`Cd^{13/9}\sqrt n\ln^s(2dn)`$. It is `RegretBound (13 / 9)`, the bound at a general exponent over the game of `BcoDim/Statement.lean`. The noises are independent and independent of the learner's seed, their laws may differ from round to round, and they are chosen after the learner. Section 10.1 of the paper explains how the statement files write the game.
+`TheoremOct18` (`BcoDim/Theorem.lean`) is Theorem 1.1 of the paper: there are constants $`C`$ and $`s`$ such that for every dimension $`d\ge1`$ and horizon $`n\ge2`$ some learner has, against every convex loss that is $`1`$-Lipschitz on the unit ball for the Euclidean norm and every sequence of noise laws that are $`1`$-subgaussian in the sense of the moment generating function, an integrable regret of expectation at most $`Cd^{13/9}\sqrt n\ln^s(2dn)`$. It is `RegretBound (13 / 9)`, the bound at a general exponent over the game of `BcoDim/Statement.lean`. The noises are independent and independent of the learner's seed, their laws may differ from round to round, and they are chosen after the learner. Section 10 of the paper explains how the statement files write the game.
 
 ## What is checked
 
@@ -30,15 +30,15 @@ The CI builds the package. It fails on any other axiom, scans the sources for `s
 
 | Path | Content |
 | --- | --- |
-| `BcoDim/Statement.lean`, `BcoDim/Theorem.lean` | the statement of Theorem 1.1: the game and the regret bound at a general exponent (Section 10.1) |
+| `BcoDim/Statement.lean`, `BcoDim/Theorem.lean` | the statement of Theorem 1.1: the game and the regret bound at a general exponent (Section 10) |
 | `BcoDim/Lib/` | general mathematics that the proof uses and that does not depend on it: probability (Gaussian and subgaussian moments, medians, martingales), convex analysis (proximal maps, clips, the lead of a smoothed gradient), stochastic approximation (the descent, the dual averaging and the solves) and the bandit model with its learners |
 | `BcoDim/Vendor/AdversarialBco/` | the lemmas of adversarial-bco that the proof uses (Gaussian concentration, Gaussian moments, the surrogate loss, nets of the sphere), listed under Built on |
 | `BcoDim/Anchor/`, `BcoDim/Width/`, `BcoDim/Link1/` | the anchor learner and its frame (Section 4, Appendices B and C) |
-| `BcoDim/Stage/` | one stage at a frozen centre (Section 5, Appendix D) |
+| `BcoDim/Stage/` | the sampler at a frozen centre (Section 5, Appendix D) |
 | `BcoDim/Origin/`, `BcoDim/Solve/` | the descent, the origin and the tilt (Appendix F); the solves (Appendix G) |
-| `BcoDim/Count/`, `BcoDim/FarBody/` | the accelerated method with a polar peel: the run, the far body and the count (Sections 6 and 7) |
-| `BcoDim/Learner/`, `BcoDim/Exit/`, `BcoDim/Asymp/` | the game, the octave price and the reduction to it, the near learner and the ranges of the scale (Section 2, Appendices A and E) |
-| `BcoDim/Const/`, `BcoDim/Main/` | the parameters and the conditions on them (Section 6, Appendix H); the bill of a run and the assembly of Theorem 1.1 (Section 8) |
+| `BcoDim/Count/`, `BcoDim/FarBody/` | the accelerated learner (Section 6): Nesterov's method in the frame, the far body and the count (Section 7) |
+| `BcoDim/Learner/`, `BcoDim/Asymp/` | the game, the octave price and the reduction to it, the near learner and the ranges of the scale (Section 2, Appendices A and E) |
+| `BcoDim/Const/`, `BcoDim/Main/` | the parameters and the conditions on them (Section 6, Appendix H); the bill of the accelerated learner and the assembly of Theorem 1.1 (Section 8) |
 | `BcoDim/Sanity.lean` | the witness that the hypotheses of Theorem 1.1 can be met |
 | `BcoDim/Challenge.lean`, `BcoDim/Challenge/`, `BcoDim/Solution.lean`, `config.json` | the Comparator challenge (the theorem and the witness with `sorry`, over copies of the two statement files in `BcoDim/Challenge/`, all written by `code/formal-proof/challenge.sh`), the module that proves them and the Comparator configuration |
 | `paper/` | the TeX source |
@@ -56,7 +56,7 @@ lake build                  # the modules of LMLExplore, Tau Ceti and Statlib th
 rm -rf .lake/build/lib/lean/BcoDim/Challenge* .lake/build/ir/BcoDim/Challenge*
 lake comparator --config config.json
 ```
-On one machine (4 cores of a Ryzen 9 5900X), `lake comparator` takes 4 min 28 s, with 1.6 GiB for its largest process and 5.6 GiB for the whole run, page cache included. The build of this package from an empty build directory, Mathlib and the other dependencies already built, takes 7 min 35 s at 4 threads, with at most 1.9 GiB for one Lean process.
+On one machine (4 cores of a Ryzen 9 5900X), `lake comparator` takes 4 min 28 s, with 1.6 GiB for its largest process and 3.6 GiB for the whole run, page cache included. The build of this package from an empty build directory, Mathlib and the other dependencies already built, takes 8 min 23 s at 4 threads, with at most 1.9 GiB for one Lean process.
 
 Full check, from source:
 
@@ -76,7 +76,7 @@ As a dependency (Lean and Mathlib `v4.37.0-rc1`):
 [[require]]
 name = "stochastic-bco"
 git = "https://github.com/mt0-svg/stochastic-bco"
-rev = "v1.1.0"
+rev = "v1.2.0"
 ```
 
 then `lake update stochastic-bco`, `lake exe cache get` and `lake build`, which downloads the build archive of the release and compiles the modules of LMLExplore and the packages it brings that the proof imports.
@@ -112,4 +112,4 @@ Questions and corrections: [open an issue](https://github.com/mt0-svg/stochastic
 
 ## License
 
-Apache 2.0 (`LICENSE`, `NOTICE`).
+Apache 2.0 (`LICENSE`, `NOTICE`); the class files in `paper/` keep their LaTeX Project Public License, as `NOTICE` says.

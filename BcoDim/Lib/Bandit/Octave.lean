@@ -15,9 +15,10 @@ public import BcoDim.Lib.Bandit.N3.Run
 A stage in dimension `D` is a machine whose input is the supplied centre and whose output is a point; it plays
 radially (Game.lean), so every play is physical. At a scale `0 < G ≤ 1`, the octave task asks, for every loss of
 `LossB D` and every supplied centre `c` of excess at most `G`, an output of excess at most `G / 2` with probability
-at least `3/4`. The price of a stage is the worst case of `G 𝔼 Σ_t Δ(X_t)` over these entries, and the octave price
-`octavePrice D G` the infimum of the prices of the stages that meet the task (`⊤` if none does). The stage knows
-`D` and `G` (it may depend on them) and is measurable in the centre (it is a machine).
+at least `1/5` (`OctaveSucceedsN`; a stage that reaches `3/4` meets it, `OctaveSucceedsN.of_three_quarters`). The
+price of a stage is the worst case of `G 𝔼 Σ_t Δ(X_t)` over these entries, and the octave price `octavePrice D G` the
+infimum of the prices of the stages that meet the task (`⊤` if none does). The stage knows `D` and `G` (it may depend
+on them) and is measurable in the centre (it is a machine).
 
 `OctaveBound b C s`: `Q_D(G) ≤ C D^{2b} log^s(2D/G)` for every `D ≥ 1` and `0 < G ≤ 1`,
 the form of Theorem 1.1 of the paper (`b = 13/9`); `RegretBoundWith b C s` (Equivalence.lean) is the conclusion of
@@ -38,7 +39,16 @@ abbrev Stage (D : ℕ) := Machine (Euc D) (Euc D) (Euc D)
 /-- The success requirement of the octave task at scale `G`, under every noise sequence of the class N3. -/
 def OctaveSucceedsN (D : ℕ) (G : ℝ) (S : Stage D) : Prop :=
   ∀ f ∈ LossB D, ∀ N ∈ noiseN3, ∀ c : Euc D, excess f c ≤ G →
-    (3 / 4 : ENNReal) ≤ S.olawN N (physOracle f) c {y | excess f y ≤ G / 2}
+    (1 / 5 : ENNReal) ≤ S.olawN N (physOracle f) c {y | excess f y ≤ G / 2}
+
+/-- A stage that brings every admissible centre to excess at most `G / 2` with probability at least `3/4` meets the
+octave task. -/
+lemma OctaveSucceedsN.of_three_quarters {D : ℕ} {G : ℝ} {S : Stage D}
+    (h : ∀ f ∈ LossB D, ∀ N ∈ noiseN3, ∀ c : Euc D, excess f c ≤ G →
+      (3 / 4 : ENNReal) ≤ S.olawN N (physOracle f) c {y | excess f y ≤ G / 2}) :
+    OctaveSucceedsN D G S := fun f hf N hN c hc =>
+  ((ENNReal.div_le_div_left (by norm_num : (4 : ENNReal) ≤ 5) 1).trans
+    (ENNReal.div_le_div_right (by norm_num : (1 : ENNReal) ≤ 3) 4)).trans (h f hf N hN c hc)
 
 /-- The price of a stage at scale `G`: the worst case of `G 𝔼 Σ_t Δ(X_t)` over the admissible entries and the
 noise sequences of the class N3. -/

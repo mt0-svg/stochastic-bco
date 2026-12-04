@@ -22,14 +22,15 @@ the noise sequences of the class N3:
 
 * scales `G_j = (3/4)^j = 1 / H_j`, `H_j = (4/3)^j`, from the centre `0`, of excess at most `1`
   (`LossB.excess_zero_le_one`);
-* at scale `j`, the boosted stage of Boost.lean with `M = ⌊log₂ T⌋ + 1` rounds (`nRounds_spec`) and screens of
-  `m = ⌈4 log(100 T⁴)⌉` pairs per unit (`nReads_spec`): bill at most `A H_j` with `A = M (X̄ + 1 + 3168 m)`,
-  `X̄ = max C 0 · D^{2b} Λ^s`, `Λ = log(2DT)`, failure at most `2/T²`;
+* at scale `j`, the boosted stage of Boost.lean with `M = 7 (⌊log₂ T⌋ + 1)` rounds (`nRounds`, `nRounds_spec`:
+  `(4/5)^M ≤ 4^{-(⌊log₂ T⌋ + 1)} ≤ T^{-2}` since `(4/5)^7 < 1/4`) and screens of `m = ⌈4 log(700 T⁴)⌉` pairs per
+  unit (`nReads_spec`): bill at most `A H_j` with `A = M (X̄ + 1 + 3168 m)`, `X̄ = max C 0 · D^{2b} Λ^s`,
+  `Λ = log(2DT)`, failure at most `M (36/G_j) e^{-m/4} + (4/5)^M ≤ 2/T²` (`M ≤ 7T`, `G_j ≥ 1/T`);
 * `J` scales, the least with `T ≤ 3A H_J²`; then the last centre is played to the horizon.
 
-The bill of the first `T` plays is at most `A Σ_{j<J} H_j + 16 + T G_J ≤ 19 √(3AT) ≤ 57 √K D^b √T Λ^{s+2}` with
-`K = max C 0 + 1308385` (`exists_machine_of_octaveBound`; the scale count in `scale_explore_le`,
-`scale_exploit_le`, `scale_le_T`, `scale_count_le`). `learner_of_machine` (Compile.lean) turns the machine into a
+The bill of the first `T` plays is at most `A Σ_{j<J} H_j + 16 + T G_J ≤ 19 √(3AT) ≤ 152 √K D^b √T Λ^{s+2}` with
+`K = max C 0 + 142561`, from `M ≤ 21 Λ` and `m ≤ 45 Λ` (`exists_machine_of_octaveBound`; the scale count in
+`scale_explore_le`, `scale_exploit_le`, `scale_le_T`, `scale_count_le`). `learner_of_machine` (Compile.lean) turns the machine into a
 learner of the frozen game: `regretBound_of_octaveBound`. `RegretBoundWith b C s` is the body of the frozen
 `RegretBound b` (`regretBound_iff`).
 -/
@@ -135,20 +136,27 @@ lemma scale_exploit_le {T : ℕ} {A : ℝ} {J : ℕ}
   rw [mul_pow, inv_pow, ← div_eq_mul_inv, div_le_iff₀ (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left hJ hT0]
 
-/-- The rounds of Lemma 2.5 of the paper at horizon `T`: `M = ⌊log₂ T⌋ + 1` has `4^{-M} ≤ T^{-2}`,
-`M ≤ T`, `M ≤ 2 log T + 1`. -/
+/-- The number of rounds of `pickBest` at horizon `T`: `7 (⌊log₂ T⌋ + 1)`. -/
+def nRounds (T : ℕ) : ℕ := 7 * (Nat.log 2 T + 1)
+
+/-- `M = nRounds T` has `(4/5)^M ≤ 4^{-(⌊log₂ T⌋ + 1)} ≤ T^{-2}` (from `(4/5)^7 < 1/4`), `M ≤ 7T`,
+`M ≤ 14 log T + 7`. -/
 lemma nRounds_spec {T : ℕ} (hT : 2 ≤ T) :
-    (1 / 4 : ℝ) ^ (Nat.log 2 T + 1) ≤ 1 / (T : ℝ) ^ 2 ∧ Nat.log 2 T + 1 ≤ T ∧
-      ((Nat.log 2 T + 1 : ℕ) : ℝ) ≤ 2 * log T + 1 := by
+    (4 / 5 : ℝ) ^ nRounds T ≤ 1 / (T : ℝ) ^ 2 ∧ nRounds T ≤ 7 * T ∧
+      (nRounds T : ℝ) ≤ 14 * log T + 7 := by
   have hT0 : T ≠ 0 := by omega
   have hTr : (0 : ℝ) < T := by exact_mod_cast Nat.pos_of_ne_zero hT0
+  unfold nRounds
   refine ⟨?_, ?_, ?_⟩
   · have h : T < 2 ^ (Nat.log 2 T + 1) := Nat.lt_pow_succ_log_self (by norm_num) T
     have hr : (T : ℝ) ≤ 2 ^ (Nat.log 2 T + 1) := by exact_mod_cast h.le
     have h4 : (4 : ℝ) ^ (Nat.log 2 T + 1) = ((2 : ℝ) ^ (Nat.log 2 T + 1)) ^ 2 := by
       rw [← pow_mul, mul_comm (Nat.log 2 T + 1) 2, pow_mul]; norm_num
-    rw [one_div_pow, h4]
-    exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ hTr.le hr 2)
+    have hq : (1 / 4 : ℝ) ^ (Nat.log 2 T + 1) ≤ 1 / (T : ℝ) ^ 2 := by
+      rw [one_div_pow, h4]
+      exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ hTr.le hr 2)
+    rw [pow_mul]
+    exact (pow_le_pow_left₀ (by norm_num) (by norm_num : (4 / 5 : ℝ) ^ 7 ≤ 1 / 4) _).trans hq
   · have h1 := Nat.pow_log_le_self 2 hT0
     have h2 : Nat.log 2 T < 2 ^ Nat.log 2 T := Nat.lt_two_pow_self
     omega
@@ -161,28 +169,31 @@ lemma nRounds_spec {T : ℕ} (hT : 2 ≤ T) :
     push_cast
     linarith
 
-/-- The reads of a screen at horizon `T`: `m = ⌈4 log(100 T⁴)⌉` has `e^{-m/4} ≤ 1/(100 T⁴)`, `1 ≤ m`,
-`m ≤ 397 + 16 log T`. -/
+/-- The reads of a screen at horizon `T`: `m = ⌈4 log(700 T⁴)⌉` has `e^{-m/4} ≤ 1/(700 T⁴)`, `1 ≤ m`,
+`m ≤ 29 + 16 log T` (from `log 700 < 7`). -/
 lemma nReads_spec {T : ℕ} (hT : 2 ≤ T) :
-    exp (-(⌈4 * log (100 * (T : ℝ) ^ 4)⌉₊ : ℝ) / 4) ≤ 1 / (100 * (T : ℝ) ^ 4) ∧
-      1 ≤ ⌈4 * log (100 * (T : ℝ) ^ 4)⌉₊ ∧
-      (⌈4 * log (100 * (T : ℝ) ^ 4)⌉₊ : ℝ) ≤ 397 + 16 * log T := by
+    exp (-(⌈4 * log (700 * (T : ℝ) ^ 4)⌉₊ : ℝ) / 4) ≤ 1 / (700 * (T : ℝ) ^ 4) ∧
+      1 ≤ ⌈4 * log (700 * (T : ℝ) ^ 4)⌉₊ ∧
+      (⌈4 * log (700 * (T : ℝ) ^ 4)⌉₊ : ℝ) ≤ 29 + 16 * log T := by
   have hT1 : (1 : ℝ) ≤ T := by exact_mod_cast (by omega : 1 ≤ T)
   have hTr : (0 : ℝ) < T := by linarith
-  have hpos : (0 : ℝ) < 100 * (T : ℝ) ^ 4 := by positivity
-  have hlog : log (100 * (T : ℝ) ^ 4) = log 100 + 4 * log T := by
+  have hpos : (0 : ℝ) < 700 * (T : ℝ) ^ 4 := by positivity
+  have hlog : log (700 * (T : ℝ) ^ 4) = log 700 + 4 * log T := by
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]; push_cast; ring
   have hlogT : 0 ≤ log (T : ℝ) := Real.log_nonneg hT1
-  have hl100 : 0 < log (100 : ℝ) := Real.log_pos (by norm_num)
-  have hl100' : log (100 : ℝ) ≤ 99 := by
-    have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 100 by norm_num); linarith
+  have hl700 : 0 < log (700 : ℝ) := Real.log_pos (by norm_num)
+  have hl700' : log (700 : ℝ) < 7 := by
+    rw [Real.log_lt_iff_lt_exp (by norm_num), show (7 : ℝ) = ((7 : ℕ) : ℝ) * 1 by norm_num, Real.exp_natCast_mul]
+    have he := Real.exp_one_gt_d9
+    calc (700 : ℝ) < 2.7182818283 ^ 7 := by norm_num
+      _ < exp 1 ^ 7 := pow_lt_pow_left₀ he (by norm_num) (by norm_num)
   refine ⟨?_, ?_, ?_⟩
-  · have hc := Nat.le_ceil (4 * log (100 * (T : ℝ) ^ 4))
-    calc exp (-(⌈4 * log (100 * (T : ℝ) ^ 4)⌉₊ : ℝ) / 4) ≤ exp (-log (100 * (T : ℝ) ^ 4)) :=
+  · have hc := Nat.le_ceil (4 * log (700 * (T : ℝ) ^ 4))
+    calc exp (-(⌈4 * log (700 * (T : ℝ) ^ 4)⌉₊ : ℝ) / 4) ≤ exp (-log (700 * (T : ℝ) ^ 4)) :=
           Real.exp_le_exp.2 (by linarith)
-      _ = 1 / (100 * (T : ℝ) ^ 4) := by rw [Real.exp_neg, Real.exp_log hpos, one_div]
+      _ = 1 / (700 * (T : ℝ) ^ 4) := by rw [Real.exp_neg, Real.exp_log hpos, one_div]
   · exact Nat.ceil_pos.2 (by rw [hlog]; positivity)
-  · have hc := Nat.ceil_lt_add_one (show 0 ≤ 4 * log (100 * (T : ℝ) ^ 4) by rw [hlog]; positivity)
+  · have hc := Nat.ceil_lt_add_one (show 0 ≤ 4 * log (700 * (T : ℝ) ^ 4) by rw [hlog]; positivity)
     linarith [hlog, hc]
 
 
@@ -208,11 +219,11 @@ lemma bill_total_le {T : ℕ} (hT : 2 ≤ T) {A : ℝ} (hA1 : 1 ≤ A) {J : ℕ}
 
 /-- The root of the bill in the final form. -/
 lemma bill_root_le {T : ℕ} {Cp Λ Db : ℝ} {M m : ℕ} (s : ℕ) (hCp0 : 0 ≤ Cp) (hΛ1 : 1 ≤ Λ)
-    (hDb : 1 ≤ Db) (hM3 : (M : ℝ) ≤ 3 * Λ) (hm413 : (m : ℝ) ≤ 413 * Λ) :
+    (hDb : 1 ≤ Db) (hM21 : (M : ℝ) ≤ 21 * Λ) (hm45 : (m : ℝ) ≤ 45 * Λ) :
     √(3 * ((M : ℝ) * (Cp * Db ^ 2 * Λ ^ s + 1 + 3168 * m)) * T) ≤
-      3 * √(Cp + 1308385) * Db * Λ ^ (s + 2) * √(T : ℝ) := by
+      8 * √(Cp + 142561) * Db * Λ ^ (s + 2) * √(T : ℝ) := by
   have hT0 : (0 : ℝ) ≤ T := Nat.cast_nonneg T
-  have hK0 : 0 ≤ Cp + 1308385 := by linarith
+  have hK0 : 0 ≤ Cp + 142561 := by linarith
   have hΛ0 : 0 ≤ Λ := by linarith
   have hQ : Λ ^ s ≤ Λ ^ (s + 1) := pow_le_pow_right₀ hΛ1 (Nat.le_succ s)
   have hQ1 : Λ ≤ Λ ^ (s + 1) := by
@@ -220,17 +231,17 @@ lemma bill_root_le {T : ℕ} {Cp Λ Db : ℝ} {M m : ℕ} (s : ℕ) (hCp0 : 0 �
       _ ≤ Λ ^ (s + 1) := pow_le_pow_right₀ hΛ1 (by omega)
   have hQ0 : 1 ≤ Λ ^ (s + 1) := one_le_pow₀ hΛ1
   have hP1 : 1 ≤ Db ^ 2 := one_le_pow₀ hDb
-  have hin : Cp * Db ^ 2 * Λ ^ s + 1 + 3168 * m ≤ (Cp + 1308385) * Db ^ 2 * Λ ^ (s + 1) := by
+  have hin : Cp * Db ^ 2 * Λ ^ s + 1 + 3168 * m ≤ (Cp + 142561) * Db ^ 2 * Λ ^ (s + 1) := by
     have k1 := mul_le_mul_of_nonneg_left hQ (mul_nonneg hCp0 (sq_nonneg Db))
     have k2 := mul_le_mul_of_nonneg_right hP1 (by linarith : (0 : ℝ) ≤ Λ ^ (s + 1))
     linarith
   have hAle : (M : ℝ) * (Cp * Db ^ 2 * Λ ^ s + 1 + 3168 * m) ≤
-      3 * (Cp + 1308385) * Db ^ 2 * Λ ^ (s + 2) := by
+      21 * (Cp + 142561) * Db ^ 2 * Λ ^ (s + 2) := by
     have h0 : 0 ≤ Cp * Db ^ 2 * Λ ^ s + 1 + 3168 * m := by
       have := mul_nonneg (mul_nonneg hCp0 (sq_nonneg Db)) (pow_nonneg hΛ0 s)
       have := Nat.cast_nonneg (α := ℝ) m
       linarith
-    have := mul_le_mul hM3 hin h0 (by linarith)
+    have := mul_le_mul hM21 hin h0 (by linarith)
     rw [pow_succ Λ (s + 1)]
     linarith
   have hΛ2 : Λ ^ (s + 2) ≤ (Λ ^ (s + 2)) ^ 2 := by
@@ -238,20 +249,22 @@ lemma bill_root_le {T : ℕ} {Cp Λ Db : ℝ} {M m : ℕ} (s : ℕ) (hCp0 : 0 �
     calc Λ ^ (s + 2) = Λ ^ (s + 2) * 1 := (mul_one _).symm
       _ ≤ Λ ^ (s + 2) * Λ ^ (s + 2) := mul_le_mul_of_nonneg_left h (pow_nonneg hΛ0 _)
       _ = (Λ ^ (s + 2)) ^ 2 := (sq _).symm
-  have hR0 : 0 ≤ 3 * √(Cp + 1308385) * Db * Λ ^ (s + 2) * √(T : ℝ) :=
+  have hR0 : 0 ≤ 8 * √(Cp + 142561) * Db * Λ ^ (s + 2) * √(T : ℝ) :=
     mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) (by linarith))
       (pow_nonneg hΛ0 _)) (Real.sqrt_nonneg _)
   rw [← Real.sqrt_sq hR0]
   apply Real.sqrt_le_sqrt
   rw [mul_pow, mul_pow, mul_pow, mul_pow, Real.sq_sqrt hK0, Real.sq_sqrt hT0]
-  have hc0 : (0 : ℝ) ≤ 9 * (Cp + 1308385) * Db ^ 2 := mul_nonneg (mul_nonneg (by norm_num) hK0) (sq_nonneg Db)
+  have hc0 : (0 : ℝ) ≤ 64 * (Cp + 142561) * Db ^ 2 := mul_nonneg (mul_nonneg (by norm_num) hK0) (sq_nonneg Db)
   have k := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hΛ2 hc0) hT0
   have k' := mul_le_mul_of_nonneg_right hAle (by linarith : (0 : ℝ) ≤ 3 * T)
+  have hnn : 0 ≤ (Cp + 142561) * Db ^ 2 * Λ ^ (s + 2) * T :=
+    mul_nonneg (mul_nonneg (mul_nonneg hK0 (sq_nonneg Db)) (pow_nonneg hΛ0 _)) hT0
   linarith
 
 /-- The confidence of a screen at a scale `G = 1 / y` with `y ≤ T`. -/
 lemma stage_delta_le {T : ℕ} (hT : 2 ≤ T) {y e : ℝ} (hy0 : 0 < y) (hy : y ≤ T) (he0 : 0 ≤ e)
-    (he : e * (100 * (T : ℝ) ^ 4) ≤ 1) : 36 / y⁻¹ * e ≤ y⁻¹ := by
+    (he : e * (700 * (T : ℝ) ^ 4) ≤ 1) : 36 / y⁻¹ * e ≤ y⁻¹ := by
   have hT2 : (2 : ℝ) ≤ T := by exact_mod_cast hT
   have hT0 : (0 : ℝ) < T := by linarith
   rw [div_inv_eq_mul, ← one_div, le_div_iff₀ hy0]
@@ -263,13 +276,14 @@ lemma stage_delta_le {T : ℕ} (hT : 2 ≤ T) {y e : ℝ} (hy0 : 0 < y) (hy : y 
 
 /-- The failure of a boosted stage at a scale `G = 1 / y` with `y ≤ T`. -/
 lemma stage_fail_le {T M : ℕ} (hT : 2 ≤ T) {y e : ℝ} (hy0 : 0 < y) (hy : y ≤ T) (he0 : 0 ≤ e)
-    (he : e * (100 * (T : ℝ) ^ 4) ≤ 1) (hMT : (M : ℝ) ≤ T) (hM4 : (1 / 4 : ℝ) ^ M ≤ 1 / (T : ℝ) ^ 2) :
-    M * (36 / y⁻¹ * e) + (1 / 4) ^ M ≤ 2 / (T : ℝ) ^ 2 := by
+    (he : e * (700 * (T : ℝ) ^ 4) ≤ 1) (hMT : (M : ℝ) ≤ 7 * T) (hM4 : (4 / 5 : ℝ) ^ M ≤ 1 / (T : ℝ) ^ 2) :
+    M * (36 / y⁻¹ * e) + (4 / 5) ^ M ≤ 2 / (T : ℝ) ^ 2 := by
   have hT2 : (2 : ℝ) ≤ T := by exact_mod_cast hT
   have hT0 : (0 : ℝ) < T := by linarith
-  have hMy : (M : ℝ) * y ≤ T * T := mul_le_mul hMT hy hy0.le hT0.le
+  have hMy : (M : ℝ) * y ≤ 7 * T * T := mul_le_mul hMT hy hy0.le (by positivity)
   have k := mul_le_mul_of_nonneg_right hMy (by positivity : (0 : ℝ) ≤ 36 * e)
-  have he2 : 36 * (T * T) * e ≤ 1 / (T : ℝ) ^ 2 := by
+  have he2 : 36 * (7 * T * T) * e ≤ 1 / (T : ℝ) ^ 2 := by
+    have hT4 : 0 ≤ e * (T : ℝ) ^ 4 := by positivity
     rw [le_div_iff₀ (by positivity)]; nlinarith
   rw [div_inv_eq_mul, show (2 : ℝ) / (T : ℝ) ^ 2 = 1 / (T : ℝ) ^ 2 + 1 / (T : ℝ) ^ 2 by ring]
   nlinarith
@@ -277,12 +291,12 @@ lemma stage_fail_le {T M : ℕ} (hT : 2 ≤ T) {y e : ℝ} (hy0 : 0 < y) (hy : y
 end Scales
 
 /-- The online policy at horizon `T` in dimension `D`, from an octave bound: a machine whose first `T` plays cost at
-most `57 √(max C 0 + 1308385) D^b √T log^{s+2}(2DT)` against every loss of `LossB D` under every noise of the
+most `152 √(max C 0 + 142561) D^b √T log^{s+2}(2DT)` against every loss of `LossB D` under every noise of the
 class N3. -/
 theorem exists_machine_of_octaveBound {b C : ℝ} {s : ℕ} (hb : 0 ≤ b) (hO : OctaveBoundN b C s) {D : ℕ}
     (hD : 1 ≤ D) {T : ℕ} (hT : 2 ≤ T) :
     ∃ Mc : Machine (Euc D) Unit (Euc D), ∀ f ∈ LossB D, ∀ N ∈ noiseN3, Mc.elvalN N (physOracle f) (physBill f) T () ≤
-      ENNReal.ofReal (57 * √(max C 0 + 1308385) * (D : ℝ) ^ b * √(T : ℝ) * log (2 * D * T) ^ (s + 2)) := by
+      ENNReal.ofReal (152 * √(max C 0 + 142561) * (D : ℝ) ^ b * √(T : ℝ) * log (2 * D * T) ^ (s + 2)) := by
   classical
   have hTr : (2 : ℝ) ≤ T := by exact_mod_cast hT
   have hT0 : (0 : ℝ) < T := by linarith
@@ -298,19 +312,19 @@ theorem exists_machine_of_octaveBound {b C : ℝ} {s : ℕ} (hb : 0 ≤ b) (hO :
   have hCp0 : 0 ≤ Cp := hCp ▸ le_max_right _ _
   have hCCp : C ≤ Cp := hCp ▸ le_max_left _ _
   obtain ⟨hM4, hMT, hMlog⟩ := nRounds_spec hT
-  obtain ⟨M, hM⟩ : ∃ M, M = Nat.log 2 T + 1 := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = nRounds T := ⟨_, rfl⟩
   rw [← hM] at hM4 hMT hMlog
-  have hM1 : 1 ≤ M := by omega
-  have hMTr : (M : ℝ) ≤ T := by exact_mod_cast hMT
-  have hM3 : (M : ℝ) ≤ 3 * Λ := by linarith
+  have hM1 : 1 ≤ M := by rw [hM]; unfold nRounds; omega
+  have hMTr : (M : ℝ) ≤ 7 * T := by exact_mod_cast hMT
+  have hM21 : (M : ℝ) ≤ 21 * Λ := by linarith
   obtain ⟨hme, hm1, hmlog⟩ := nReads_spec hT
-  obtain ⟨m, hm⟩ : ∃ m, m = ⌈4 * log (100 * (T : ℝ) ^ 4)⌉₊ := ⟨_, rfl⟩
+  obtain ⟨m, hm⟩ : ∃ m, m = ⌈4 * log (700 * (T : ℝ) ^ 4)⌉₊ := ⟨_, rfl⟩
   rw [← hm] at hme hm1 hmlog
-  have hm413 : (m : ℝ) ≤ 413 * Λ := by linarith
+  have hm45 : (m : ℝ) ≤ 45 * Λ := by linarith
   obtain ⟨e, he⟩ : ∃ e, e = exp (-(m : ℝ) / 4) := ⟨_, rfl⟩
   rw [← he] at hme
   have he0 : 0 ≤ e := he ▸ (exp_pos _).le
-  have he' : e * (100 * (T : ℝ) ^ 4) ≤ 1 := by rwa [le_div_iff₀ (by positivity)] at hme
+  have he' : e * (700 * (T : ℝ) ^ 4) ≤ 1 := by rwa [le_div_iff₀ (by positivity)] at hme
   have hDb : 1 ≤ (D : ℝ) ^ b := Real.one_le_rpow hDr hb
   have h2b : (D : ℝ) ^ (2 * b) = ((D : ℝ) ^ b) ^ 2 := by
     rw [mul_comm, Real.rpow_mul (by linarith), Real.rpow_two]
@@ -392,11 +406,11 @@ theorem exists_machine_of_octaveBound {b C : ℝ} {s : ℕ} (hb : 0 ≤ b) (hO :
     rw [hsum, hfail, ← ENNReal.ofReal_add hs0 hf0, ← ENNReal.ofReal_add (add_nonneg hs0 hf0) hGJ0]
     refine ENNReal.ofReal_le_ofReal ?_
     have htot := bill_total_le hT hA1 hJ hJmin hJ4
-    have hroot := bill_root_le (T := T) s hCp0 hΛ1 hDb hM3 hm413
+    have hroot := bill_root_le (T := T) s hCp0 hΛ1 hDb hM21 hm45
     rw [← hA] at hroot
     rw [hGj, ← hCp, ← hΛ]
     calc _ ≤ 19 * √(3 * A * T) := htot
-      _ ≤ 19 * (3 * √(Cp + 1308385) * (D : ℝ) ^ b * Λ ^ (s + 2) * √(T : ℝ)) := by linarith
+      _ ≤ 19 * (8 * √(Cp + 142561) * (D : ℝ) ^ b * Λ ^ (s + 2) * √(T : ℝ)) := by linarith
       _ = _ := by ring
   · -- each stage
     intro j hj Q' hQ' c hc
@@ -431,7 +445,7 @@ theorem exists_machine_of_octaveBound {b C : ℝ} {s : ℕ} (hb : 0 ≤ b) (hO :
 /-- The equivalence, direction octave to regret: an octave bound with exponent `b ≥ 0` gives the regret bound of the
 frozen theorem with exponent `b`. -/
 theorem regretBound_of_octaveBound {b C : ℝ} {s : ℕ} (hb : 0 ≤ b) (hO : OctaveBoundN b C s) :
-    RegretBoundWith b (57 * √(max C 0 + 1308385)) (s + 2) := by
+    RegretBoundWith b (152 * √(max C 0 + 142561)) (s + 2) := by
   intro D hD n hn
   obtain ⟨Mc, hMc⟩ := exists_machine_of_octaveBound hb hO hD hn
   have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD

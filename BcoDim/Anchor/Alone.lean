@@ -36,7 +36,8 @@ played points `retr X_t`.
   (`cost_machine`), and Lemma 4.3 of the paper bounds its expected bill by `(5/2) F_max/η + 12`.
 * By convexity the output's excess is at most the mean regret (`excess_avg_le`); by Markov's inequality the output
   has excess at most `G/2` with probability at least `3/4` once `(5/2) F_max/η + 12 ≤ T G/8`
-  which `HorizonOK` (`5 F_max/η ≤ h T`) and `C_hor log⁸ 2 > 1` give.
+  which `HorizonOK` (`5 F_max/η ≤ h T`) and `C_hor log⁸ 2 > 1` give; so it meets the octave task
+  (`OctaveSucceedsN.of_three_quarters`).
 * The price `G ((5/2) F_max/η + 12) ≤ G² T/16 + 12 G` is at most `(4⁹ C_hor + 13/log⁸ 2) D³ log⁸(2D/G)`.
 
 Hypotheses taken: `ExistsValid` and `LemmaREGTN`, the two statements of the interface above.
@@ -632,8 +633,9 @@ theorem octaveBound_anchorAloneN (hA : AnchorAloneInputsN) : ∃ C : ℝ, Octave
   refine ⟨4 ^ 9 * k.Chor + 13 / log 2 ^ 8, fun D hD G hG hG1 => ?_⟩
   obtain ⟨hT2, hB, hprice⟩ := anchorAlone_arith hH hD hG hG1
   set T := anchorHorizon k D (G / 8) with hTdef
-  have hsucc : OctaveSucceedsN D G (machine (anchorPar k D T) T) := fun f hf nz hnz c _ =>
-    olawN_machine hT2 hG hB hf c (ecostN_machine_le hR hk hD hT2 (hS D T hD hT2) hf hnz c)
+  have hsucc : OctaveSucceedsN D G (machine (anchorPar k D T) T) :=
+    OctaveSucceedsN.of_three_quarters fun f hf nz hnz c _ =>
+      olawN_machine hT2 hG hB hf c (ecostN_machine_le hR hk hD hT2 (hS D T hD hT2) hf hnz c)
   unfold octavePriceN
   refine (iInf₂_le (machine (anchorPar k D T) T) hsucc).trans ?_
   unfold stagePriceN
