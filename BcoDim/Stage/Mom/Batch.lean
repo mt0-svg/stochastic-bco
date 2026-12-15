@@ -5,9 +5,9 @@ Authors: mt0-svg
 -/
 module
 
+public import BcoDim.Stage.Mom.Pair
 public import BcoDim.Stage.Mom.Young
 public import BcoDim.Lib.Probability.Moments.OneStep
-public import BcoDim.Stage.Mom.Spec
 
 @[expose] public section
 

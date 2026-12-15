@@ -12,8 +12,8 @@ public import BcoDim.Anchor.Statements
 /-!
 # Interface: the inputs of the first frame
 
-What the assembly reads of the anchor to prove the first frame (Theorem 4.6 of the paper): Theorem 4.2 of the paper
-(the modified learner), Lemma 4.4 of the paper (the anchor's run), the stopping rule of the anchor (`RuleStopA`) and
+What the assembly reads of the anchor to prove the first frame (Theorem 3.7 of the paper): Theorem 3.3 of the paper
+(the modified learner), Lemma 3.5 of the paper (the anchor's run), the stopping rule of the anchor (`RuleStopA`) and
 Proposition C.1 of the paper (the width in the frame of a cloud, `PropAnchorWidthN`), all four exactly as stated in
 `Anchor/Statements.lean` and frozen as interfaces, and the factor identity along the run (`RunFactorInv`, stated here):
 the inverse factor `S_t` is the inverse of the factor `A_t` at every round of every path, under the valid constants and
@@ -22,7 +22,7 @@ of the repository and imported as theorems. The hypothesis of the first frame is
 
 How the assembly uses them: the first-frame machine runs the anchor at level `h` and selects one of its rounds;
 `RunFactorInv` gives the identity `S A = A S = I` of `LinkFrameOK` at the selected state, `RuleStopA` its checks of the
-stopping rule, Theorem 4.2 of the paper and Lemma 4.4 of the paper the good event (1a), (1b), and `PropAnchorWidthN` the
+stopping rule, Theorem 3.3 of the paper and Lemma 3.5 of the paper the good event (1a), (1b), and `PropAnchorWidthN` the
 width (1c).
 -/
 

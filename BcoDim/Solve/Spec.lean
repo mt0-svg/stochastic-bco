@@ -6,7 +6,10 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Const.Solve
+public import BcoDim.Lib.Bandit.N3.Run
 public import BcoDim.Lib.Bandit.FixedRead
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Interface: the solve proposition as a machine

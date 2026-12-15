@@ -12,15 +12,15 @@ public import Mathlib.Tactic.Linter.HaveILetI
 @[expose] public section
 
 /-!
-# Items 2, 3 and 4 of Lemma 5.2 of the paper under `GibbsHyp`, for convex `f̂`
+# Lemma 4.2 of the paper under `GibbsHyp`, for convex `f̂`
 
-* `firstOrder_freeEnergy`: items 1 and 2, `FirstOrder Φ (-(1/γ) m) (1/γ)` (Convex.lean and Descent.lean);
-* `fh_add_gibbsMean_le`: item 3, left, `f̂(c + m(c)) ≤ Φ(c)`: Jensen's inequality for the convex `f̂(c + ·)` under the
+* `firstOrder_freeEnergy`: convexity and smoothness, `FirstOrder Φ (-(1/γ) m) (1/γ)` (Convex.lean and Descent.lean);
+* `fh_add_gibbsMean_le`: `f̂(c + m(c)) ≤ Φ(c)`: Jensen's inequality for the convex `f̂(c + ·)` under the
   Gibbs law, then Gibbs' inequality `E_π f̂(c + x) ≤ Φ(c)` (Basic.lean), with no KL divergence;
-* `freeEnergy_le`: item 3, right, in the form `Φ(c) ≤ f̂(c) + ν n log(1/λ) + L λ σ √n` for every `0 < λ ≤ 1`
+* `freeEnergy_le`: the bound `Φ(c) ≤ f̂(c) + G/50` in the form `Φ(c) ≤ f̂(c) + ν n log(1/λ) + L λ σ √n` for every `0 < λ ≤ 1`
   (`σ = √(νγ)`): the Gaussian test law `N(0, λ²σ² I)` through the scale comparison `λⁿ E g(λW) ≤ E g(W)`
   (Shift.lean), the Lipschitz bound and Jensen's inequality for `exp`;
-* `sq_norm_gibbsMean_le`: `‖m(c)‖² ≤ 2γ(Φ(c) - f⋆)`, from `FirstOrder.sq_norm_le`, which gives item 4.
+* `sq_norm_gibbsMean_le`: `‖m(c)‖² ≤ 2γ(Φ(c) - f⋆)`, from `FirstOrder.sq_norm_le`, which gives the mean bound.
 -/
 
 open MeasureTheory ProbabilityTheory Real
@@ -40,12 +40,12 @@ namespace GibbsHyp
 variable {fh : E → ℝ} {L ψs ν γ : ℝ} (H : GibbsHyp fh L ψs ν γ)
 include H
 
-/-- Items 1 and 2 of Lemma 5.2 of the paper: `Φ` is convex and `1/γ`-smooth with gradient `-m/γ`. -/
+/-- Convexity and smoothness in Lemma 4.2 of the paper: `Φ` is convex and `1/γ`-smooth with gradient `-m/γ`. -/
 theorem firstOrder_freeEnergy (hfc : ConvexOn ℝ Set.univ fh) :
     FirstOrder (freeEnergy fh ν γ) (fun c => -(1 / γ) • gibbsMean fh ν γ c) (1 / γ) :=
   firstOrder_of_convexOn_of_descent (H.convexOn_freeEnergy hfc) H.freeEnergy_descent
 
-/-- Item 3 of Lemma 5.2 of the paper, left: `f̂(c + m(c)) ≤ Φ(c)`. -/
+/-- The bound `f̂(c + m(c)) ≤ Φ(c)` of Lemma 4.2 of the paper. -/
 theorem fh_add_gibbsMean_le (hfc : ConvexOn ℝ Set.univ fh) (c : E) :
     fh (c + gibbsMean fh ν γ c) ≤ freeEnergy fh ν γ c := by
   haveI := H.isProbabilityMeasure_gibbsLaw c
@@ -62,7 +62,7 @@ theorem fh_add_gibbsMean_le (hfc : ConvexOn ℝ Set.univ fh) (c : E) :
   rw [H.integral_id_gibbsLaw c] at hj
   exact hj.trans (H.integral_fh_gibbsLaw_le c)
 
-/-- Item 3 of Lemma 5.2 of the paper, right, before the choice of `λ`: for `0 < λ ≤ 1`,
+/-- The bound `Φ(c) ≤ f̂(c) + G/50` of Lemma 4.2 of the paper before the choice of `λ`: for `0 < λ ≤ 1`,
 `Φ(c) ≤ f̂(c) + ν n log(1/λ) + L λ √(νγ) √n`. -/
 theorem freeEnergy_le (c : E) {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1) :
     freeEnergy fh ν γ c ≤ fh c + ν * Module.finrank ℝ E * Real.log (1 / lam) +
@@ -149,7 +149,7 @@ theorem freeEnergy_le (c : E) {lam : ℝ} (h0 : 0 < lam) (h1 : lam ≤ 1) :
   rw [e1] at h3
   nlinarith [h3]
 
-/-- `‖m(c)‖² ≤ 2γ(Φ(c) - f⋆)`, from item 2 (`FirstOrder.sq_norm_le`). -/
+/-- `‖m(c)‖² ≤ 2γ(Φ(c) - f⋆)`, from the smoothness (`FirstOrder.sq_norm_le`). -/
 theorem sq_norm_gibbsMean_le (hfc : ConvexOn ℝ Set.univ fh) (c : E) :
     ‖gibbsMean fh ν γ c‖ ^ 2 ≤ 2 * γ * (freeEnergy fh ν γ c - ψs) := by
   have hγ := H.hγ

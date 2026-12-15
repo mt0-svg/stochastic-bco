@@ -26,7 +26,7 @@ core of the regime, `Count.RegimeCore`), with the loss `(5/2) C_L n^{-1/2}`-Lips
   `Y² = R² κ² n/T ≤ G²/(100 C₀) ≤ (G/50)²`, `R²/η = Y T`, `η V ≤ 0.6375 Y`);
 * `final_finHyp`: the hypotheses `FinHyp` of the stage's analysis for a convex `(5/2) C_L n^{-1/2}`-Lipschitz loss at
   least `f⋆`, in a space of dimension `n`;
-* `final_smoothPhiAt`: Lemma 5.2 of the paper at the smoothed loss `f̂ = smoothed φ s`;
+* `final_smoothPhiAt`: Lemma 4.2 of the paper at the smoothed loss `f̂ = smoothed φ s`;
 * at a point: `finalL` is the Lipschitz constant `Λ = (5/2)(2/n)^{1/2}` of the frame (`finalL_stage`),
   `1 ≤ T < 100 C₀ κ² R₀² n/G² + 1` (`finalPar_T`) and `finHyp_finalPar`.
 
@@ -171,7 +171,7 @@ theorem final_finHyp (hR : RegimeCore Q) (hdim : Module.finrank ℝ E = Q.n) {φ
     show 0 < 60 * Q.D
     linarith
 
-/-- Lemma 5.2 of the paper at the smoothed loss `f̂ = smoothed φ s`, in the core of the regime. -/
+/-- Lemma 4.2 of the paper at the smoothed loss `f̂ = smoothed φ s`, in the core of the regime. -/
 theorem final_smoothPhiAt (hR : RegimeCore Q) (hdim : Module.finrank ℝ E = Q.n) {φ : E → ℝ} {fs : ℝ}
     (hconv : ConvexOn ℝ Set.univ φ) (hlip : ∀ x y, |φ x - φ y| ≤ finalL Q * ‖x - y‖) (hlow : ∀ y, fs ≤ φ y) :
     SmoothPhiAt Q (smoothed φ Q.s) fs :=

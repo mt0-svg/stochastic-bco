@@ -6,9 +6,10 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.SpecCoord
-public import BcoDim.Lib.Probability.Median.MedianTrick
-public import Aesop.Main
-public import Mathlib.Tactic.Lemma
+import BcoDim.Lib.Probability.Median.MedianTrick
+import Mathlib.Analysis.InnerProductSpace.Orthonormal
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.MeasureTheory.Measure.Real
 
 /-!
 # Medians coordinate by coordinate: proofs

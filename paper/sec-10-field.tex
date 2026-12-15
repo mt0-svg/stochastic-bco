@@ -1,0 +1,175 @@
+\section{Losses drawn at random}\label{sec:field}
+
+When the losses of the rounds are drawn independently from one law, the observation $l_t(x)$ depends on the point played through its noise as well as through its mean: the noise of a play at $x$ is the value at $x$ of a centred random function. This section proves the bound of Theorem~\ref{thm:main} in that model. The learner is that of Theorem~\ref{thm:main} with one change in the sampler, whose calibration pairs read at a fresh point of the cloud of the probes instead of at the point of the step; the proof changes where it used the independence of the noise from the point read, and nowhere else.
+
+\begin{theorem}[Losses drawn at random]\label{thm:field}
+There are absolute constants $C$ and $s\in\mathbb N$ such that for every $d\ge1$ and $n\ge2$ some learner, told only $d$ and $n$, has the following property. For every Borel law $\mathcal D$ on the convex $1$-Lipschitz functions from $\Ball$ to $[0,1]$, if $l_1,\dots,l_n$ are independent of law $\mathcal D$ and independent of the learner's seed, and the learner observes $l_t(x_t)$ in round $t$, then
+\[
+ \E\Bigl[\sum_{t=1}^nl_t(x_t)-\min_{x\in\Ball}\sum_{t=1}^nl_t(x)\Bigr]\le C\,d^{17/12}\sqrt n\,\ln^s(2dn).
+\]
+\end{theorem}
+
+The convex $1$-Lipschitz functions from $\Ball$ to $[0,1]$ form a compact set for the uniform norm, on which $\mathcal D$ is a law. The regret of Theorem~\ref{thm:field} is taken against the best point for the realised losses.
+
+\subsection{The model and its noise}
+
+Fix $\mathcal D$, let $l_1,l_2,\dots$ be independent of law $\mathcal D$ and independent of the learner's seed, and put
+\[
+ f=\E l_1,\qquad\xi_t=l_t-f,\qquad\mathsf v(x)=\operatorname{Var}l_1(x)\quad(x\in\Ball).
+\]
+So $f$ is convex, $1$-Lipschitz, with values in $[0,1]$, and $f\in\mathscr F_d$. A play at $x\in\R^d$ observes $l_t(Px)=f(Px)+\xi_t(Px)$, and a read of $e$ at $x$ returns $e(x)+\xi_t(Px)$ and is billed $f(Px)-\fs$, as in Section~\ref{sec:octave}. Let $\mathcal F_t$ be the $\sigma$-field of the learner's draws up to the choice of its play of round $t+1$ and of the random functions $l_1,\dots,l_t$ as functions on $\Ball$. Every play $x_t$ of a learner is $\mathcal F_{t-1}$-measurable.
+
+The regret of Theorem~\ref{thm:field} and the bill of the plays differ by at most $4(dn\ln(2dn))^{1/2}$, for every learner.
+
+\begin{lemma}[Regret and bill]\label{lem:gap}
+For every learner with plays $x_1,\dots,x_n\in\Ball$ and every law $\mathcal D$, with $n\ge1$,
+\[
+ 0\le\E\Bigl[\sum_{t=1}^nl_t(x_t)-\min_{x\in\Ball}\sum_{t=1}^nl_t(x)\Bigr]-\E\sum_{t=1}^n\bigl(f(x_t)-\fs\bigr)\le 4\bigl(dn\ln(2dn)\bigr)^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $x_t$ is $\mathcal F_{t-1}$-measurable and $l_t$ is independent of $\mathcal F_{t-1}$, $\E l_t(x_t)=\E f(x_t)$, so the difference is $n\fs-\E\min_x\sum_tl_t(x)$. It is nonnegative, as $\min_x\sum_tl_t(x)\le\sum_tl_t(x^\circ)$, of mean $n\fs$. For the upper bound, round each coordinate of a point of $\Ball$ to the nearest multiple of $2(dn)^{-1/2}$ and project the result on $\Ball$, which moves no point of $\Ball$ farther from it: this gives a set $N\subseteq\Ball$ of at most $(2(dn)^{1/2}+2)^d$ points with every point of $\Ball$ within $n^{-1/2}$ of $N$. The losses are $1$-Lipschitz on $\Ball$, so $\min_{x\in\Ball}\sum_tl_t(x)\ge\min_{y\in N}\sum_tl_t(y)-\sqrt n$, and, as $\fs\le f(y)$,
+\[
+ n\fs-\min_{x\in\Ball}\sum_{t=1}^nl_t(x)\le\sqrt n+\max_{y\in N}S_y,\qquad S_y=\sum_{t=1}^n\bigl(f(y)-l_t(y)\bigr).
+\]
+For each $y$, $S_y$ is a sum of $n$ independent centred variables with values in intervals of length $1$, so $\E e^{\lambda S_y}\le e^{n\lambda^2/8}$ for $\lambda>0$ by Hoeffding's lemma, and $\E\max_{y\in N}S_y\le\lambda^{-1}\ln\sum_{y\in N}\E e^{\lambda S_y}\le\lambda^{-1}\ln|N|+n\lambda/8$, which is $(n\ln|N|/2)^{1/2}$ at the best $\lambda$. With $u=dn\ge1$, $2u^{1/2}+2\le4u\le(2u)^2$, so $\ln|N|\le2d\ln(2dn)$ and $\E\max_yS_y\le(dn\ln(2dn))^{1/2}$; and $\sqrt n\le3(dn\ln(2dn))^{1/2}$, as $\ln(2dn)\ge\ln2\ge\frac19$. This gives the bound.
+This is \decl{BcoDim.Field.gapSpec} in the formalization.
+\end{proof}
+
+So Theorem~\ref{thm:field} follows from a bound on the expected bill, through the octave price of the model. Write $Q^{\rm F}_d(G)$ for the octave price of Definition~\ref{def:price} with ``every $f\in\mathscr F_d$ and every noise sequence'' replaced by ``every law $\mathcal D$'', $f$ being the mean of $\mathcal D$; a stage is \emph{valid for random losses} at scale $G$ if it is valid in this sense. Every proof of this section uses the noise of a play through the following properties.
+
+\begin{lemma}[The noise of random losses]\label{lem:fn}
+Let $x_t$ be $\mathcal F_{t-1}$-measurable.
+\begin{enumerate}[label=(\alph*)]
+\item $\E[\xi_t(Px_t)\mid\mathcal F_{t-1}]=0$, $|\xi_t(Px_t)|\le1$, $\E[e^{\lambda\xi_t(Px_t)}\mid\mathcal F_{t-1}]\le e^{\lambda^2/8}$ for every real $\lambda$, and $\E[\xi_t(Px_t)^2\mid\mathcal F_{t-1}]=\mathsf v(Px_t)\le\frac14$.
+\item For a finite set $S$ of rounds, $\mathcal F$-predictable reals $a_t$ with $\sum_{t\in S}a_t^2\le A$ on every path, and $u\ge0$: $\Prob\{\sum_{t\in S}a_t\xi_t(Px_t)\ge u\}\le e^{-2u^2/A}$.
+\item Every realisation of $\xi_t$ is $2$-Lipschitz on $\Ball$.
+\item For a stopping time $\tau$ of $(\mathcal F_t)$, the sequence $(l_{\tau+1},l_{\tau+2},\dots)$ is independent of law $\mathcal D$ and independent of $\mathcal F_\tau$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Given $\mathcal F_{t-1}$, $\xi_t(Px_t)$ has the law of $l_1(z)-f(z)$ at the fixed point $z=Px_t$: a centred variable with values in $[-f(z),1-f(z)]$, an interval of length $1$. Hoeffding's lemma gives the moment generating function, and the variance of such a variable is at most $\frac14$. (b) The partial sums form a martingale whose increments have conditional ranges of length $|a_t|$, so (a) applied step by step gives $\E e^{\lambda\sum_ta_t\xi_t(Px_t)}\le e^{\lambda^2A/8}$, and Markov's inequality at $\lambda=4u/A$ gives the tail. (c) The functions $l_t$ and $f$ are $1$-Lipschitz. (d) On each event $\{\tau=k\}\in\mathcal F_k$ the sequence $(l_{k+1},\dots)$ is independent of $\mathcal F_k$; sum over $k$.
+This is \decl{BcoDim.Lib.Bandit.RandLoss.oracle_centred} in the formalization.
+\end{proof}
+
+Lemma~\ref{lem:fn}~(a) is stronger than what the class $\mathcal N$ gives of a noise, a variance at most $1$ and the moment generating function $e^{\lambda^2/2}$, except in one respect: the noise depends on the point read. A learner plays once a round, so two reads never share a round, and two reads of different rounds are independent given their points.
+
+\subsection{The reads}
+
+The parts of the proof of Theorem~\ref{thm:main} outside the sampler use the noise of a read through its conditional mean and moments given the past and the point read, and through tails of sums of noises; Lemma~\ref{lem:fn} gives both.
+
+\begin{lemma}[Reads of random losses]\label{lem:field-reads}
+For every law $\mathcal D$, with $\mathcal F_{t-1}$ in place of the past:
+\begin{enumerate}[label=(\alph*)]
+\item Lemma~\ref{lem:screen} holds with $\mathcal G$ the event that at every level $k$ the mean of the noise differences $\xi_{2u}(Px_{2u})-\xi_{2u+1}(Px_{2u+1})$ of the actual plays over the pairs of the level is at most $w_k$ in absolute value.
+\item Theorem~\ref{thm:near} holds with $Q^{\rm F}_d$ in place of $Q_d$.
+\item Lemma~\ref{lem:ref} holds.
+\item Lemma~\ref{lem:est} holds, conditionally on the past of the read, with the same constants.
+\item Lemma~\ref{lem:final} holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The plays of level $k$ are fixed at the start of the level, so the noise mean of the level is $\sum_ta_t\xi_t(Px_t)$ over its $2n_k$ rounds with predictable weights $\pm1/n_k$, $\sum_ta_t^2=2/n_k$. Lemma~\ref{lem:fn}~(b), applied to it and to its negative, bounds the probability that it exceeds $w_k$ in absolute value by $2e^{-n_kw_k^2}\le2e^{-n_kw_k^2/4}$. The rest of the proof of Lemma~\ref{lem:screen} is deterministic on $\mathcal G$. This is \decl{BcoDim.Lib.Bandit.Machine.screen_olawF_compl_le} in the formalization.
+
+(b) The proof of Theorem~\ref{thm:near} (Appendix~\ref{app:near}) uses the noise once, through the variable $\zeta$ of its estimate, the weighted noise of $2m$ reads in distinct rounds at the points $y_k\pm\sigma W_k$. By Lemma~\ref{lem:fn}~(a) given $(y_k,W_k)$ and the earlier rounds, $\E[\zeta\mid y_k,W_k]=0$, the cross terms vanish, and $\E[\zeta^2\mid y_k,W_k]\le2m\cdot\frac14/m^2\le2/m$. So $\E[\zeta W_k\mid y_k]=0$, the cross term of $\zeta$ with the noise-free difference vanishes, and $\E[\zeta^2|W_k|^2\mid y_k]\le\frac2m\E|W_k|^2$: these are the two facts the proof uses. This is \decl{BcoDim.Lib.Bandit.octavePriceF_le_near} in the formalization.
+
+(c) A read is $Y=e(m_1+\frac12L_1W)+\xi_t(P(m_1+\frac12L_1W))$. Given $W$ and the past, its noise is centred with conditional variance at most $\frac14$, so $\E Y=\bar F(0)$ and $\operatorname{Var}Y\le\frac{25}{16}\cdot\frac2d+\frac14\le1.07$. The reads are in distinct rounds with fresh directions and independent losses, so they are independent and identically distributed given the frame, and the proof of Lemma~\ref{lem:ref} applies. This is \decl{BcoDim.PRun.ref_devF} in the formalization.
+
+(d) Write $\xi_\pm$ for the noises of the two reads at $X_\pm$. By Lemma~\ref{lem:fn}~(a), applied to each round given $W$, the past and, for the second, the first read: $\E[\xi_\pm\mid W]=0$, $\E[\xi_+\xi_-\mid W]=0$, $\E[\xi_\pm^2\mid W]\le\frac14$ and $|\xi_\pm|\le1$. So in the proof of Lemma~\ref{lem:est}, (a) holds as written; in (b) the cross term $\E[\Delta e\,\Delta\xi|W|^2]=\E[\Delta e|W|^2\E[\Delta\xi\mid W]]$ vanishes and $\E[\Delta\xi^2\mid W]\le\frac12$, which gives the bounds of (b) with $\frac d2$ and $\frac12$ in place of $2d$ and $2$, and $h^2\E(\hat\psi-\psi(w))^2\le\frac{25}{8d}+\frac18\le1$; in (c), $|\Delta\xi|\le2\le2\sqrt t$ and $|\frac12(\xi_++\xi_-)|\le1\le\sqrt t$ on every path, as $t\ge1$, so the noise conditions of the screen never fail and $\Prob(\mathcal S^c)\le5e^{-t}$; (d) is deterministic, and (e) uses only (a) to (c). This is \decl{BcoDim.Persp.ReadAux.psReadF_spec} in the formalization.
+
+(e) In the proof of Lemma~\ref{lem:final}, the noise part of $\hat g_j$ is $\frac\kappa2(\xi-\xi')W_j$ with $\xi,\xi'$ the noises of the two reads at $c_j\pm W_j/\kappa$. Given $W_j$ and the past they are centred and uncorrelated, with conditional variances at most $\frac14$, so the noise part is centred, its cross term with the noise-free estimate vanishes, and its second moment is at most $\frac{\kappa^2}4\cdot\frac12\cdot d$. This is \decl{BcoDim.PRun.final_value_rhoF} in the formalization.
+\end{proof}
+
+\subsection{The sampler}\label{sec:field-sampler}
+
+The calibration of Algorithm~\ref{alg:sampler} measures the variance of the noise of its probe pairs by a pair of reads at one point. Under random losses that variance depends on the point, so the sampler of the learner for random losses reads its calibration pairs at a fresh point of the cloud of its probes.
+
+\begin{algorithm}[The sampler for random losses]\label{alg:field-sampler}
+Algorithm~\ref{alg:sampler}, except that the calibration pair of block $i$ of step $m$ reads twice the point $y+x_m+W'_i/\kappa$, with $W'_i\sim N(0,I)$ drawn fresh and independent of everything else, in place of $y+x_m$.
+\end{algorithm}
+
+The learner for random losses is Algorithm~\ref{alg:ps} with the sampler of Algorithm~\ref{alg:field-sampler} in place of that of Algorithm~\ref{alg:sampler}. Its sampler reads $F$ of Section~\ref{sec:learner} at the frame point $x$ through the play at the physical point $\mathsf a(x)=P(m_1+L_1x)$; the map $\mathsf a$ is $\|L_1\|$-Lipschitz with $\|L_1\|\le(2/d)^{1/2}$. Write $\bar{\mathsf v}(z)=\E\mathsf v(\mathsf a(z+W/\kappa))$ for the mean variance of the noise on the cloud of the probes at $z$. The count uses the sampler of the learner for random losses through the following lemma, in place of Lemma~\ref{lem:sampler}.
+
+\begin{lemma}[The sampler for random losses]\label{lem:field-sampler}
+For every law $\mathcal D$, with $\mathcal G$ holding the random functions of the earlier rounds, the sampler of Algorithm~\ref{alg:field-sampler} satisfies the conclusions of Lemma~\ref{lem:sampler}, with the same shares and the same bill, and with the failure probability $p^{\rm F}_{\rm smp}=(\Lambda_q\iota/b_3)^p+7\delta'$ in place of $p_{\rm smp}$. At the parameters of Table~\ref{tab:params}, $Kp^{\rm F}_{\rm smp}$ is of order $d^{-3/2}$.
+\end{lemma}
+
+The proof follows Appendix~\ref{app:sampler}, with the notation there, $z=y+x_m$ the point of step $m$ and $s=1/\kappa$. Let $\mathcal G^0$ be $\mathcal G$ with the coins of the sampler, $\mathcal F_m$ everything before step $m$ (the random functions of the earlier rounds included), and $\mathcal H_m$ the $\sigma$-field $\mathcal F_m$ with the coins of step $m$, the random functions of its rounds and its calibration points $W'_i$. For the probe pair of block $i$, in rounds $a\ne b$, put
+\[
+ \zeta_i(W)=\xi_a(\mathsf a(z+sW))-\xi_b(\mathsf a(z-sW)),\qquad\bar\zeta_i=\E_W\zeta_i(W),\qquad\tilde\zeta_i=\zeta_i-\bar\zeta_i,
+\]
+the mean $\E_W$ over a standard Gaussian $W$ at fixed random functions, and
+\[
+ \bar X_m=\frac{\sum_i\bar\zeta_i^2+2B_0P_m}{4B_0}.
+\]
+
+\emph{The noise of a step.} With $\Delta_i$ the noise-free difference of the probe pair of block $i$, the noise part $-\frac{\eta\kappa}4\sum_i\zeta_i(W_i)W_i+\frac{\eta\kappa}4(2B_0P_m)^{1/2}\Xi$ of the step is
+\[
+ (2h'\nu\bar X_m)^{1/2}Z_m-\frac{h'}{B_0}\sum_i\frac\kappa2\tilde\zeta_i(W_i)W_i,\qquad Z_m=\frac{-\sum_i\bar\zeta_iW_i+(2B_0P_m)^{1/2}\Xi}{(4B_0\bar X_m)^{1/2}}.
+\]
+The numbers $\bar\zeta_i$ and $P_m$ are $\mathcal H_m$-measurable, and the directions $W_i$ and $\Xi$ are independent standard Gaussian vectors independent of $\mathcal H_m$; so $Z_m\sim N(0,I)$ given $\mathcal H_m$, and $(Z_m)$ is a sequence of independent standard Gaussian vectors independent of $\mathcal G^0$. The term in $\tilde\zeta_i$ joins the finite-difference error: write $\delta_{m,i}=\frac\kappa2(\Delta_i+\tilde\zeta_i(W_i))W_i-g(x_m)$.
+
+\emph{The calibration.} The number $\bar\zeta_i$ is the difference of $\E_Wl_a(\mathsf a(z+sW))$ and $\E_Wl_b(\mathsf a(z-sW))$, the means of $f$ cancelling by the symmetry $W\mapsto-W$, and $C_i$ is the difference of two values of losses at one point; so $\bar\zeta_i^2,C_i^2\in[0,1]$, $P_m\ge\frac32$ and $|\bar X_m-1|\le\frac14$. Given $\mathcal F_m$ and the coins of step $m$, the $2B_0$ numbers $\bar\zeta_i^2$, $C_i^2$ are independent (distinct rounds, independent losses, fresh $W'_i$), $\E\bar\zeta_i^2=2v_{\rm sm}(z)$ with $v_{\rm sm}(z)=\operatorname{Var}\E_Wl_1(\mathsf a(z+sW))$, and $\E C_i^2=2\bar{\mathsf v}(z)$. Since $\bar{\mathsf v}(z)-v_{\rm sm}(z)=\E\operatorname{Var}_W\xi_1(\mathsf a(z+sW))$ and $W\mapsto\xi_1(\mathsf a(z+sW))$ is $2\|L_1\|s$-Lipschitz (Lemma~\ref{lem:fn}~(c)), the Gaussian Poincar\'e inequality gives $0\le\bar{\mathsf v}(z)-v_{\rm sm}(z)\le8/(d\kappa^2)$. Hence, given $\mathcal F_m$ and the coins,
+\begin{enumerate}[label=(X\arabic*)]
+\item\label{X1} $\E\bar X_m=1-\frac12(\bar{\mathsf v}(z)-v_{\rm sm}(z))\in[1-4/(d\kappa^2),1]$;
+\item\label{X2} $\operatorname{Var}\bar X_m\le2B_0\cdot\frac14/(4B_0)^2=1/(32B_0)$, so $\mathsf Y_m=(\bar X_m-1)^2$ has $\E \mathsf Y_m\le\mu_Y=\frac1{32B_0}+\frac{16}{d^2\kappa^4}$;
+\item\label{X3} $\Prob(|\bar X_m-\E\bar X_m|\ge t)\le2e^{-16B_0t^2}$ for $t\ge0$, by Hoeffding's inequality.
+\end{enumerate}
+
+\emph{Item 3.} For every realisation of the losses of a pair, $W\mapsto\Delta(z,W)+\zeta_i(W)$ is $5C_L/(\kappa d^{1/2})$-Lipschitz, as the extension of every realised loss is $\frac52$-Lipschitz (Lemma~\ref{lem:ext}), and its mean over $W$ is $\bar\zeta_i$; so $\Delta+\tilde\zeta_i$ is, given the losses of the pair, a centred Lipschitz function of $W$ of the constant of the proof of Lemma~\ref{lem:item3}~(4), and Gaussian concentration gives it the same moments. With the $\sigma$-fields $\mathcal F_m$ enlarged by the directions and the losses of the pairs $1,\dots,j$, the $\delta_{m,j}$ are centred: $\E_{\rm losses}\tilde\zeta_j(W)=0$ for every $W$, and Stein's identity with the symmetry $W\mapsto-W$ gives the mean of $\frac\kappa2\Delta W$. The sampler and the chain $\tilde x$ driven by $(2h'\nu\bar X_m)^{1/2}Z_m$ have the same injected noise, so the proof of Lemma~\ref{lem:item3}~(4) gives its conclusion given $\mathcal G^0$.
+
+\emph{Item 4, on every path.} The chain $\hat x$ is driven by $(2h'\nu)^{1/2}Z_m$, as in Appendix~\ref{app:sampler}. The following lemma replaces Lemma~\ref{lem:item4}.
+
+\begin{lemma}[Item 4 for random losses]\label{lem:item4-path}
+Let $B_0=d$, $\delta'\in(0,1)$, $\ell_\delta=\ln(1/\delta')$, $t_c^2=\ln(4T_{\rm h}/\delta')/(16B_0)$ and $t_\ast=t_c+4/(d\kappa^2)$. Given $\mathcal G^0$, off an event of probability at most $4\delta'$,
+\[
+ \frac{D_1}{\gamma G}|\bar{\tilde x}-\bar{\hat x}|\le r_4b_4,\qquad r_4^2=\frac18\Bigl(10.575\,d\mu_Y+0.1923\,\frac{d\ell_\delta}{T_{\rm h}}+8.205\,\frac{t_\ast^2\ell_\delta}{T_{\rm h}}+4.208\,\frac{t_\ast^2\ell_\delta}{a'T_{\rm h}}\Bigr).
+\]
+At the parameters of Table~\ref{tab:params}, $r_4\to(10.575/256)^{1/2}=0.2032\ldots$ as $d\to\infty$, so $r_4\le0.21$ for $d\ge d_0$.
+\end{lemma}
+
+\begin{proof}
+Put $d'_m=\tilde x_m-\hat x_m$, $u_m=|d'_m|^2$ and $c_m=(2h'\nu)^{1/2}(\bar X_m^{1/2}-1)$, which is $\mathcal H_m$-measurable. Then $d'_{m+1}=\Phi'_m+c_mZ_m$ with $\Phi'_m=((1-a')\tilde x_m-h'g(\tilde x_m))-((1-a')\hat x_m-h'g(\hat x_m))$, $|\Phi'_m|\le(1-a')|d'_m|$ by the contraction of Appendix~\ref{app:sampler}. So $u_{m+1}\le(1-a')^2u_m+2\mathsf M_m+c_m^2|Z_m|^2$ with $\mathsf M_m=c_m\ip{\Phi'_m,Z_m}$, and summing from $u_0=0$, with $\mathsf U=\sum_{m=1}^{2T_{\rm h}}u_m$, $\mathsf S=\sum_{m<2T_{\rm h}}\mathsf M_m$ and $\mathsf Q=\sum_{m<2T_{\rm h}}c_m^2|Z_m|^2$: $(1-(1-a')^2)\mathsf U\le2\mathsf S+\mathsf Q$, and $1-(1-a')^2\ge1.95\,a'$ as $a'\le\frac1{20}$.
+
+By~\ref{X3} and a union bound over the $2T_{\rm h}$ steps, the event $\cE_c$ that $|\bar X_m-\E[\bar X_m\mid\mathcal F_m,\text{coins}]|\le t_c$ at every step fails with probability at most $4T_{\rm h}e^{-16B_0t_c^2}=\delta'$. On $\cE_c$, by~\ref{X1} and $(\sqrt x-1)^2\le(x-1)^2$, $c_m^2\le\bar c^2=2h'\nu t_\ast^2$ at every step.
+
+\emph{The martingale.} Put $\tilde{\mathsf M}_m=\mathsf M_m\mathbf 1\{c_m^2\le\bar c^2\}$. Given $\mathcal H_m$, $\tilde{\mathsf M}_m$ is a centred Gaussian of variance at most $\bar c^2(1-a')^2u_m$, so $\exp(\lambda\sum_{m<k}\tilde{\mathsf M}_m-\frac{\lambda^2}2\bar c^2(1-a')^2\sum_{m<k}u_m)$ is a supermartingale for each $\lambda>0$. By Markov's inequality at $k=2T_{\rm h}$ and $\lambda=(1-(1-a')^2)/(2\bar c^2(1-a')^2)$, off probability $\delta'$, $2\sum_m\tilde{\mathsf M}_m\le\frac12(1-(1-a')^2)\mathsf U+4\bar c^2(1-a')^2\ell_\delta/(1-(1-a')^2)$; on $\cE_c$, $\tilde{\mathsf M}_m=\mathsf M_m$.
+
+\emph{The squares.} For $0\le u<\frac12$, $\ln\E e^{u(|Z|^2-d)}=-du-\frac d2\ln(1-2u)\le du^2/(1-2u)$, by comparing the power series. With $\lambda_Q=1/(4\bar c^2)$ and $c_m^2\le\bar c^2$ this gives $\E[e^{\lambda_Q c_m^2(|Z_m|^2-d)}\mid\mathcal H_m]\le e^{2\lambda_Q^2\bar c^2dc_m^2}$, and the same supermartingale argument with the truncation gives, off probability $\delta'$ and on $\cE_c$, $\sum_mc_m^2(|Z_m|^2-d)\le\frac d2\sum_mc_m^2+4\bar c^2\ell_\delta$; so $\mathsf Q\le\frac32d\sum_mc_m^2+4\bar c^2\ell_\delta$.
+
+\emph{The calibration errors.} $\sum_mc_m^2\le2h'\nu\sum_m\mathsf Y_m$. Each $\mathsf Y_m\in[0,\frac1{16}]$ has $\E[\mathsf Y_m\mid\mathcal F_m,\text{coins}]\le\mu_Y$ by~\ref{X2}, and $e^{16y}\le1+16(e-1)y$ on $[0,\frac1{16}]$; so off probability $\delta'$, $\sum_{m<2T_{\rm h}}\mathsf Y_m\le2(e-1)T_{\rm h}\mu_Y+\ell_\delta/16$.
+
+\emph{Collecting.} Off probability $4\delta'$, $\frac12(1-(1-a')^2)\mathsf U\le \mathsf Q+4\bar c^2\ell_\delta/(1-(1-a')^2)$, so
+\[
+ \mathsf U\le\frac2{1.95a'}\Bigl(3dh'\nu\bigl(2(e-1)T_{\rm h}\mu_Y+\tfrac{\ell_\delta}{16}\bigr)+4\bar c^2\ell_\delta\Bigr)+\frac{8\bar c^2\ell_\delta}{(1.95a')^2}.
+\]
+Divide by $T_{\rm h}$, use $h'/a'=\gamma$ and $\bar c^2=2h'\nu t_\ast^2$; Jensen's inequality bounds $|\bar{\tilde x}-\bar{\hat x}|^2$ by the mean of $u_m$ over the second half, at most $\mathsf U/T_{\rm h}$; and $b_4^2=(\frac{D_1}{\gamma G})^2\cdot8\gamma\nu d/B_0$ (proof of Lemma~\ref{lem:item4}). This gives the bound, with $12(e-1)/1.95\le10.575$, $6/31.2\le0.1923$, $16/1.95\le8.205$ and $16/1.95^2\le4.208$.
+
+At the parameters, $d\mu_Y=\frac1{32}+16d^{-5/3}$; $a'T_{\rm h}\ge M$ and $T_{\rm h}\ge2MT_B$ with $T_B\ge\max(10^6,d)$ (Lemma~\ref{lem:sampler-cond}); $\ln T_{\rm h}$ is of order $\mathcal L\le2d^{c_1}$, so $t_\ast^2$ is of order $d^{c_1-1}$; and $\ell_\delta=2\ln d$. So the last three terms of $r_4^2$ tend to $0$.
+This is \decl{BcoDim.Stage.N3.item4PathF} in the formalization.
+\end{proof}
+
+\emph{Items 5 and 6.} Lemma~\ref{lem:ula} is about the chain $\hat x$ driven by independent standard Gaussian vectors from $0$, and holds as written; and $\E[\bar{\hat x}\mid\mathcal G^0]=\E\bar{\hat x}$ is a function of the centre. The fluctuation is taken on $\hat x$: put $\varepsilon^{\rm G}=-(\bar{\hat x}-\E\bar{\hat x})/\gamma$. Given $\mathcal G^0$ it is a function of the sequence $(Z_m)$, Lipschitz with a constant whose square is at most $\frac{(2T_B)^2}{\gamma^2T_{\rm h}^2}\,2h'\nu\cdot2T_{\rm h}=\frac{4\nu}{h'T_{\rm h}}\le\frac{4\nu}{M\gamma}\le L_0^2$, on every path. So Lemma~\ref{lem:pisier}~(1) applies to it given $\mathcal G^0$, for the three sets of the proof of the three bounds in Appendix~\ref{app:sampler}.
+
+\emph{The three bounds.} Put $\mathsf e^{\rm ng}=\mathsf e-\varepsilon^{\rm G}$, so that
+\[
+ \gamma \mathsf e^{\rm ng}=\bigl(m(y)-\E\bar{\hat x}\bigr)+\bigl(\bar{\hat x}-\bar{\tilde x}\bigr)+\bigl(\bar{\tilde x}-\bar x\bigr).
+\]
+Let $\cH$ be the intersection of the event $\frac{D_1}\gamma|\bar x-\bar{\tilde x}|\le b_3G$ of item~3, of the complement of the exceptional event of Lemma~\ref{lem:item4-path}, and of the three events on which $\varepsilon^{\rm G}$ stays under its Gaussian tail at the level $\delta'$. Its events are functions of the draws of the sampler and of the random functions of its rounds, so $\cH\in\mathcal F^{\rm in}$, and $\Prob(\cH^c\mid\mathcal G^0)\le(\Lambda_q\iota/b_3)^p+4\delta'+3\delta'$. On $\cH$, $D_1|\mathsf e^{\rm ng}|\le(b_5+b_{\rm bu}+0.21b_4+b_3)G\le b_{\rm ng}G$, and~\ref{S1}, \ref{S2} and~\ref{S3} follow as in Appendix~\ref{app:sampler}. Averaging over the coins gives the bound given $\mathcal G$. At the parameters, $K(\Lambda_q\iota/b_3)^{24}$ is of order $d^{1/2-4}$ and $7K\delta'$ of order $d^{-3/2}$ (Lemma~\ref{lem:shares}).
+
+\emph{The bill.} In the proof of the bill of Lemma~\ref{lem:sampler} two things change. A calibration play at $z+sW'$ is billed $F(z+sW')-F_\star$, of mean $\hat F(z)-F_\star$ over $W'$, as a play of a probe pair is; so a step is still billed at most $4B_0(\hat F(z)-F_\star)$ in mean. In the second moment of the step, the cross terms of the noise with the finite-difference errors vanish, since $\E[\zeta_i(W_i)\mid W_i,\mathcal F_m,\text{coins}]=0$ by Lemma~\ref{lem:fn}~(a). For the noise itself, $\E[\zeta_i(W_i)^2|W_i|^2]=\E[(\mathsf v(\mathsf a(z+sW))+\mathsf v(\mathsf a(z-sW)))|W|^2]\le2d\bar{\mathsf v}(z)+(2d)^{1/2}/4$: the two terms have the same mean by the symmetry $W\mapsto-W$, and $\E[\mathsf v(\mathsf a(z+sW))(|W|^2-d)]\le\frac14\E(|W|^2-d)_+=\frac18\E\bigl||W|^2-d\bigr|\le\frac18(2d)^{1/2}$, as $0\le\mathsf v\le\frac14$ and $\operatorname{Var}|W|^2=2d$; and $\E[2B_0P_md]=2B_0d(2-\bar{\mathsf v}(z))$, as $\E C_i^2=2\bar{\mathsf v}(z)$ and $P_m$ is never clipped. The noise terms of a step thus have second moment at most $\frac{h'^2}{B_0}\kappa^2d(1+(2d)^{1/2}/(16d))$, and $(2d)^{1/2}/(16d)\le\frac16$ takes the place of $D_4/(32B_0)\le\frac16$. The rest of the proof is about $\hat F$ and the chain, and holds for every $y$ and $w$.
+This is \decl{BcoDim.Stage.lemmaStage_atF} in the formalization. \qed
+
+\subsection{Proof of Theorem~\ref{thm:field}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+\emph{The anchor.} The anchor reads $\varphi=\frac25e$, so the noise of its read in round $t$ is $\sigma\xi_t(PX_t)$ with $\sigma=\frac25$. Appendix~\ref{app:mod} assumes of the noise of a read that it is centred and independent of $W_t$ and of the past, with the moment generating function $e^{s^2/2}$, and uses this in four places, each of which needs only the conditional form: given $W_t$ and the past, the noise is centred, with the moment generating function at most $e^{s^2/2}$. Lemma~\ref{lem:fn}~(a) gives that form, with $e^{s^2/8}$; the noise condition of Lattimore and Gy\"orgy \cite[(1)]{LG23} is conditional on the past and the action in the same way, and $X_t=\mu_t+A_tW_t$ with $A_t$ invertible. The four places are these. In the equality of the reads, $\E_{t-1}[(Y_t-Y_{t-1})u]=\E_{t-1}[\varphi(X_t)u]$, the noise term is $\E_{t-1}[u\,\E[\sigma\xi_t(PX_t)\mid W_t,\mathcal F_{t-1}]]=0$, and $Y_{t-1}\E_{t-1}u=0$. In the fourth moment of $Y_t-Y_{t-1}$ and in the level of $F_t$, $Y_t-F_t$ is sub-Gaussian with variance proxy $2/d+\sigma^2/4\le3$ by the tower property, $\E e^{s(\varphi(X_t)-F_t+\sigma\xi_t(PX_t))}=\E[e^{s(\varphi(X_t)-F_t)}\E[e^{s\sigma\xi_t(PX_t)}\mid W_t,\mathcal F_{t-1}]]$ given the past. In the selection of Appendix~\ref{app:frame}, the noise term of a candidate is the mean of $N$ noises at points drawn before the reads, and Lemma~\ref{lem:fn}~(b) bounds it as Lemma~\ref{lem:noise} does, the cloud term being bounded separately as there. So Theorem~\ref{thm:frame} and Proposition~\ref{prop:alone} hold for every law $\mathcal D$, a sub-run started at a stopping time facing the same law by Lemma~\ref{lem:fn}~(d).
+
+\emph{The middle range.} Run the learner for random losses at the scale $G$. Its first two phases are billed and succeed as in Lemmas~\ref{lem:ref} and~\ref{lem:cut}, by Lemma~\ref{lem:field-reads}~(c). In the count of Section~\ref{sec:count}, $\mathcal G_t$, $\mathcal F^{\rm in}_t$ and $\mathcal G_{t+1}$ hold the random functions of the rounds before them, and each sampler and each solve plays in rounds after the $\sigma$-field it is conditioned on, whose losses are independent of it by Lemma~\ref{lem:fn}~(d). The count uses a sampler through its event $\cH_t$ with $\Prob(\cH_t^c\mid\mathcal G_t)$ bounded, its bounds on $\cH_t$ and its bill, which Lemma~\ref{lem:field-sampler} gives with $p^{\rm F}_{\rm smp}$, and $Kp^{\rm F}_{\rm smp}\to0$. It uses a solve through Theorem~\ref{thm:solve}, whose proof (Appendix~\ref{app:solve}) uses the noise through Lemma~\ref{lem:est}, given by Lemma~\ref{lem:field-reads}~(d), and, in the law of a run in the proof of Lemma~\ref{lem:rt}, through the independence of the noise of the solve's rounds from the past of the call: under random losses the trajectory of a run is a function of that past, of its draws and of the random functions of its rounds, which are independent of law $\mathcal D$ and independent of the past by Lemma~\ref{lem:fn}~(d); so the law of its output given the past depends only on its level and its class, and the proof holds as written. The final phase is Lemma~\ref{lem:final}, by Lemma~\ref{lem:field-reads}~(e). The perspective operation and the steps of the count are deterministic. So Theorem~\ref{thm:count} and Lemma~\ref{lem:bill} hold for every law $\mathcal D$, with the rows of Table~\ref{tab:bill}, and the learner for random losses is a valid stage for random losses at scale $G$, at a price at most $Cd^{17/6}\ln^{s_0}(2d/G)$, for $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-5/12}$.
+
+\emph{The ranges and the reduction.} Theorem~\ref{thm:near} for $Q^{\rm F}_d$ (Lemma~\ref{lem:field-reads}~(b)), Proposition~\ref{prop:alone} and the middle range give, as in Lemma~\ref{lem:ranges}, $Q^{\rm F}_d(G)\le C'd^{17/6}\ln^{s'}(2d/G)$ for every $d\ge1$ and $0<G\le1$. The proof of Proposition~\ref{prop:reduction} (Appendix~\ref{app:octave}) uses the noise through Lemma~\ref{lem:screen}, given by Lemma~\ref{lem:field-reads}~(a), and through runs of a stage from one centre, each started at a stopping time: by Lemma~\ref{lem:fn}~(d) each faces the law $\mathcal D$ given its past, and fails with conditional probability at most $q$, which gives the bound $q^\Upsilon$ of Lemma~\ref{lem:pickbest}. So the learner of Proposition~\ref{prop:reduction} built from these stages has expected bill at most $152(\max(C',0)+142561)^{1/2}d^{17/12}\sqrt n\ln^{s'+2}(2dn)$ for every law $\mathcal D$, and Lemma~\ref{lem:gap} adds at most $4(dn\ln(2dn))^{1/2}\le4d^{17/12}\sqrt n\ln(2dn)$.
+This is \decl{BcoDim.theoremField12} in the formalization.
+\end{proof}

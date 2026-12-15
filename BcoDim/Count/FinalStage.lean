@@ -12,10 +12,10 @@ public import BcoDim.Stage.BatchUla.Moments
 @[expose] public section
 
 /-!
-# The final stage of Lemma 5.6 of the paper
+# The final stage of Lemma 4.6 of the paper
 
 From the last iterate `c = x_K`, a stochastic descent on the ball
-`B(c, ρ)` (`ρ = 60 D`, as in Section 6 of the paper) for `F_c(z) = f̂(z) + (λ/2)‖z - c‖²` (`λ = 1/(100 γ)`), with the
+`B(c, ρ)` (`ρ = 60 D`, as in Section "The accelerated learner" of version 1.2 of the paper) for `F_c(z) = f̂(z) + (λ/2)‖z - c‖²` (`λ = 1/(100 γ)`), with the
 antithetic pairs. Pair `t` draws `W ∼ N(0, I)`, plays `z + sW` and `z - sW`, and with the two observations `H₀`, `H₁`
 forms `ĝ = (κ/2)(H₀ - H₁) W`. The damping is taken by its exact proximal step, `y = c + (z - η ĝ - c)/(1 + η λ)`,
 then the radial projection on the ball (`ballProj`): `z' = Π(y)`. The state `(c, z, m, j)` carries the mean `m` of the
@@ -26,7 +26,7 @@ then the radial projection on the ball (`ballProj`): `z' = Π(y)`. The state `(c
   (the proximal step is exact on the damping, and the projection moves towards every point of the ball).
 * in mean over a pair, with `ĝ = pairEst + (κ/2)(ζ₀ - ζ₁) W` (`est_hist`), Stein's identity
   (`integral_pairEst`), the second moment `(17/2) n L²` about the mean (`integral_norm_sub_pairEst_le`, the bound
-  behind Lemma 5.3 of the paper), `‖∇f̂‖ ≤ L`, the noise part `κ² n/2` and the first-order convexity of `f̂`:
+  behind Lemma 4.3 of the paper), `‖∇f̂‖ ≤ L`, the noise part `κ² n/2` and the first-order convexity of `f̂`:
   `F_c(z) - ψ⋆ + E A(z') ≤ A(z) + F_c(w) - ψ⋆ + ηV/2`, with `A(x) = ‖x - w‖²/(2η) + (λ/2)‖x - c‖²` and
   `V = (17 n/2 + 1) L² + κ² n/2` (`finV`).
 * the expected bill of a pair is `2(f̂(z) - ψ⋆)`.

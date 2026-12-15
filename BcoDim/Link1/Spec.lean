@@ -15,7 +15,7 @@ public import BcoDim.Lib.Bandit.N3.Play
 
 Two statements that the assembly proves from the anchor's interfaces and that the counting part reads.
 
-* `Link1 k C a` (Theorem 4.6 of the paper, with the stopping rule), for a loss `f ∈ LossB D` read with unit
+* `Link1 k C a` (Theorem 3.7 of the paper, with the stopping rule), for a loss `f ∈ LossB D` read with unit
   noise: one machine, built before the loss, from a point `v` fixed before the run to a frame `(m, A, S)` (the centre
   of the selected cloud, its factor, `Σ = A Aᵀ`, and the inverse factor `S`). On every path the frame passes the
   checks of the stopping rule and `S A = A S = I` (`LinkFrameOK`).
@@ -25,7 +25,7 @@ Two statements that the assembly proves from the anchor's interfaces and that th
   the machine plays at most `n₁ + C log²(2/δ)/h²` times on every path. `n₁ = anchorHorizon k D h`,
   `D₁ = (anchorPar k D n₁).D1`, `ρ_v = η n₁ (φ(v) - φ(xo))/F_max` with `φ = anchorLoss f` (`linkRho`). The second
   frame is this statement for the loss `ε`, read through `simulate`.
-* `RegThreeHalvesN C s` (the three-halves regret bound, the black box `B` of the accelerated method of Section 7 of the
+* `RegThreeHalvesN C s` (the three-halves regret bound, the black box `B` of the accelerated method of Section "The accelerated method" of version 1.2 of the
   paper), in machine form:
   for every `D ≥ 1` and `T ≥ 2`, one machine whose first `T` plays have expected physical regret at most
   `C D^{3/2} T^{1/2} log^s(2DT)` on every loss of `LossB D`.

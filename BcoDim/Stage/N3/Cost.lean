@@ -14,7 +14,7 @@ public import BcoDim.Stage.BatchUla.Bill
 /-!
 # The bill of the calibrated stage (class N3)
 
-The bill of the calibrated stage (Algorithm 5.4 of the paper) for `stageN`, the cost field of the stage
+The bill of the calibrated stage (Algorithm 4.4 of the paper) for `stageN`, the cost field of the stage
 hypothesis: under every noise `N ∈ noiseN3`,
 the mean bill of a stage from `y` is at most `stagePlaysN P · (f̂(y + w) - ψ⋆ + (3/10)‖w‖²/γ + G/(3 C₀))` for every
 `w` (`stageN_ecostN_le`).
@@ -231,7 +231,7 @@ theorem step_realN {φ : E → ℝ} {ψs : ℝ} {Kout : Set E} (hR : RegimeCore 
   have hc := stageN_const_le hR hCL hV (stageN_delta_le hR)
   linarith
 
-/-- The bill of the calibrated stage (Algorithm 5.4 of the paper), the cost field of the stage hypothesis:
+/-- The bill of the calibrated stage (Algorithm 4.4 of the paper), the cost field of the stage hypothesis:
 under every noise of the class N3, the
 mean bill of a stage from `y` is at most `stagePlaysN P · (f̂(y + w) - ψ⋆ + (3/10)‖w‖²/γ + G/(3 C₀))` for every
 `w`. -/

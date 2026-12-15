@@ -7,6 +7,7 @@ module
 
 public import BcoDim.Solve.SpecOracle
 public import BcoDim.Stage.BatchUla.Moments
+public import BcoDim.Count.Smooth
 
 /-!
 # The oracle's mean is the gradient of a convex function

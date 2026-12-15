@@ -14,9 +14,9 @@ public import BcoDim.Count.Defs
 @[expose] public section
 
 /-!
-# The run of Algorithm 6.1 of the paper as a machine
+# The run of Algorithm "The accelerated learner" of version 1.2 of the paper as a machine
 
-The run of Algorithm 6.1 of the paper, with a threshold oracle, as a machine, built from a stage `St` (a
+The run of Algorithm "The accelerated learner" of version 1.2 of the paper, with a threshold oracle, as a machine, built from a stage `St` (a
 machine from a centre to a point `x̄`) and an oracle `O` (a machine from a direction to a flag and a point).
 It plays only through `St` and `O`.
 

@@ -13,7 +13,7 @@ public import Mathlib.Topology.Sheaves.Presheaf
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper, stability: the trace of the precision
+# Theorem 3.3 of the paper, stability: the trace of the precision
 
 One round moves the trace of the precision by `tr P' - tr P = Σ_i ‖S e_i‖² y(e_i)` (`trInc`, from
 `Width.Blk.norm_run_succ_S_sq_eq_mul`). On a stable cloud of round `r ≥ 1` its mean is at most

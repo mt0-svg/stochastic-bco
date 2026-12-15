@@ -13,7 +13,7 @@ public import BcoDim.Width.CentreSum
 # The good event of Proposition C.1 of the paper
 
 Lemma C.5 of the paper with the events it rests on kept: under `P1N` and `3 d L_P ≤ n`, except on an event of
-probability at most `13/n`, the run meets `ModGood` (Theorem 4.2 of the paper), `Sandwich` (Lemma C.2 of the paper) and
+probability at most `13/n`, the run meets `ModGood` (Theorem 3.3 of the paper), `Sandwich` (Lemma C.2 of the paper) and
 `CentreIneq` at every horizon `T ≤ n` and every `y` with `‖S_T(y - μ_T)‖ ≤ D₁` (`Blk.awGood`).
 -/
 

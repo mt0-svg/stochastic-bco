@@ -12,7 +12,7 @@ public import BcoDim.Stage.N3.Fourth
 /-!
 # The calibration statistic of the stage in the class N3
 
-A step of the calibrated stage (Algorithm 5.4 of the paper) reads `4 B` rounds in `B` blocks of
+A step of the calibrated stage (Algorithm 4.4 of the paper) reads `4 B` rounds in `B` blocks of
 four. A fair coin `c i` per block chooses its stage pair: rounds `4i, 4i+1` when `c i = true`,
 rounds `4i+2, 4i+3` otherwise; the other pair of the block plays one point twice, so its read
 difference is the noise difference alone. With `S` the sum over the stage pairs and `C` the sum

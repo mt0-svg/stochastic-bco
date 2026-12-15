@@ -21,7 +21,7 @@ phase (BcoDim/Link1/Sel.lean) selects a cloud.
 * `traj_recMachine`: before the halt the state is the round, the seed, the anchor's run on `anchorLoss f` with the
   noise `(2/5) z`, and the record of the rounds before it.
 * `cost_recMachine`, `ecostN_recMachine_le`: the bill is the regret of the `T` plays of the anchor, at most
-  `(5/2) F_max/η + 12` in expectation by Lemma 4.3 of the paper under every noise of the class N3, and in particular
+  `(5/2) F_max/η + 12` in expectation by Lemma 3.4 of the paper under every noise of the class N3, and in particular
   at the standard Gaussian noise.
 * `olawN_recMachine`: the law of the output under the noise laws `nz` is the image of the anchor's probability
   setting `Alone.settingN` by the record of the run.
@@ -192,7 +192,7 @@ end Run
 
 variable {k : LGConst} {T : ℕ}
 
-/-- Lemma 4.3 of the paper bounds the expected bill of the first phase under the noise laws
+/-- Lemma 3.4 of the paper bounds the expected bill of the first phase under the noise laws
 `nz ∈ noiseN3` by `(5/2) F_max/η + 12`. -/
 lemma ecostN_recMachine_le (hR : LemmaREGTN) (hk : k.Valid) (hD : 1 ≤ D) (hT : 2 ≤ T)
     (hS : (anchorPar k D T).SizeOK) {f : Euc D → ℝ} (hf : f ∈ LossB D) {nz : NoiseSeq} (hnz : nz ∈ noiseN3)

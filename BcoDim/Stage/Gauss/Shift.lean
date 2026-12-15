@@ -24,7 +24,7 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
   for `N(0, σ² I)`.
 * `lintegral_smul_le`: for `g ≥ 0` and `0 < λ ≤ 1`, `λⁿ E g(λ W) ≤ E g(W)` (the density of `λ W` is at most `λ⁻ⁿ`
   times that of `W`); its scaled form compares `N(0, λ²σ² I)` with `N(0, σ² I)`.
-  This is the Gaussian test law of Lemma 5.2 of the paper (item 3) without the KL divergence.
+  This is the Gaussian test law of Lemma 4.2 of the paper (the bound `Φ(c) ≤ f̂(c) + G/50`) without the KL divergence.
 -/
 
 open MeasureTheory ProbabilityTheory Real Set

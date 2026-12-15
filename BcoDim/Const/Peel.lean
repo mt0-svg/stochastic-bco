@@ -25,7 +25,7 @@ the oracle lemma):
 * the cap `C_b ≤ C_b^max` (the width inside `b_F` is taken there);
 * `6/(n+1) ≤ ε` (the oracle's second moment in the solve's variables);
 * the kept part `λ' (a_max + t₀⋆) ≤ R`, with `a_max = abortS G/R₀` and
-  `t₀⋆ = (2 (κ_f/λ'²) lo C₁ h + c_max²/ε)^{1/2}`, `c_max = (τ₀/(C_B h)) clip η` (Lemma H.4 of the paper).
+  `t₀⋆ = (2 (κ_f/λ'²) lo C₁ h + c_max²/ε)^{1/2}`, `c_max = (τ₀/(C_B h)) clip η` (Lemma "Kept size" of version 1.2 of the paper).
 -/
 
 open Real

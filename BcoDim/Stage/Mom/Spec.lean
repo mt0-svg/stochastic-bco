@@ -5,7 +5,9 @@ Authors: mt0-svg
 -/
 module
 
+public import BcoDim.Stage.AntiConc.Lemma
 public import BcoDim.Stage.N3.Couple
+public import BcoDim.Lib.Probability.Moments.SpecMoment
 public import BcoDim.Const.Mom
 
 @[expose] public section

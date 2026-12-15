@@ -1,0 +1,47 @@
+\section{The bill, and the proof of Theorem~\ref{thm:octave}}\label{sec:proof}
+
+This section bounds the expected bill of the learner of the middle range row by row, and proves Theorem~\ref{thm:octave}.
+
+The currency is $G$ times the expected sum of the excesses of the plays, a play at mean excess $x$ costing $Gx$, and a play costs at most $2G$ on every path, as $f$ is $1$-Lipschitz on $\Ball$. Every phase has its number of plays bounded on every path: the anchor by Theorem~\ref{thm:frame}, the reference value by $2k_{\rm ref}N_{\rm ref}$, a sampler by $16M(\lceil T_{\rm smp}\rceil+B_0)$, a solve by $6N_{j_1}$ (Theorem~\ref{thm:solve}), the final phase by $2T_{\rm fin}$. The number $N_{j_1}$ is fixed by $d$ and $G$: the learner gives every solve $\gamma_{\max}=1$ on every path, and $N_{j_1}$ is computed from the parameters and $\gamma_{\max}$ (Section~\ref{sec:solve}), with $V_{\rm s}$ bounded by Proposition~\ref{prop:solve-regime}~(b). With $N$ stages, the learner makes at most $N_{\rm path}$ plays on every path, of order $K^3dR^2/h^2$ up to logarithms. A phase whose plays depend on the past is billed by the expectation of its plays given that past, so each row of Table~\ref{tab:bill} is billed whatever the outcome of the earlier phases.
+
+\begin{table}[ht]
+\centering\small
+\caption{The bill of the learner of the middle range (Algorithm~\ref{alg:ps}), row by row, as a power of $d$ up to powers of $\mathcal L=\ln(2d/G)$, at $\kappa=d^{1/6}$, $R\asymp K\asymp d^{1/2}$, $D_1\asymp d$, uniformly over $\exp(-d^{c_1})\le G<d^{-5/12}$. The rows of the failures carry the probabilities $\delta_{\rm ref}=G^2/d^4$ of Lemma~\ref{lem:ref} and $C/n_1+\delta_1$ of Theorem~\ref{thm:frame}.}\label{tab:bill}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Row & Bound & Power of $d$\\
+\midrule
+anchor & $G(1+C\ln^2(2/\delta_1)/(h_1^2n_1))(\frac12h_1n_1+12)\asymp d^3/\kappa$ & $\frac{17}6$\\
+reference value & $2Gh\,k_{\rm ref}N_{\rm ref}\asymp\mathcal L/\kappa$ & $-\frac16$\\
+samplers & $N\cdot16M(\lceil T_{\rm smp}\rceil+B_0)G^2(1.6\,C_y+\frac1{75})\asymp K\kappa^2dR^2$ & $\frac{17}6$\\
+solves & $N\cdot CK(dR^2+K^2R^2+K^3)\mathcal L^8/h\cdot G\asymp K^2dR^2/\kappa$ & $\frac{17}6$\\
+final phase & $2T_{\rm fin}G^2(1.06\,\E J(\xi_N)+0.006675)\asymp\kappa^2dR^2$ & $\frac73$\\
+failure of the reference value & $\delta_{\rm ref}\cdot2G\cdot N_{\rm path}$ & $-\frac54$\\
+failure of the frame & $(C/n_1+\delta_1)\cdot2G\cdot N_{\rm path}$ & $\frac1{12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proof of Theorem~\ref{thm:octave} below uses the learner of the middle range as a stage through the following lemma.
+
+\begin{lemma}[Bill of the learner]\label{lem:bill}
+There are absolute constants $c_1>0$, $d_0$, $C$ and $s_0\in\mathbb N$ such that for every $d\ge d_0$, every $G$ with $\exp(-d^{c_1})\le G<d^{-5/12}$, every $f\in\mathscr F_d$, every $c$ with $\Delta(c)\le G$ and every noise sequence, the learner of the middle range (Algorithm~\ref{alg:ps}) at the scale $G$ from the centre $c$ has expected bill at most $Cd^{17/6}\mathcal L^{s_0}/G$ and returns a point of excess above $0.46\,G$ with probability at most $\frac45$.
+\end{lemma}
+
+\begin{proof}
+\emph{The rows.} The anchor's row is Theorem~\ref{thm:frame}, and the reference value's is Lemma~\ref{lem:ref}. On $\cA_1\cap\mathcal R$, the samplers and the final phase are billed by Theorem~\ref{thm:count}~(c), with $\E J(\xi_N)$ at most a constant by Theorem~\ref{thm:count}~(b) and the bound on $\bar P$ in its proof, and the solves by Theorem~\ref{thm:solve} with Proposition~\ref{prop:solve-regime}: each of the at most $N$ solves is called with $|\hat g_t|\le12$ and the data of Lemma~\ref{lem:cut}, which satisfy the setting of Section~\ref{sec:solve} with $\gamma_{\max}=1$, so its conditions hold by Proposition~\ref{prop:solve-regime}~(a), and its expected bill given its past is at most $Ch\mathcal L\cdot C\mathcal L^3V_{\rm s}K\le C^3K(dR^2+K^2R^2+K^3)\mathcal L^8/h$ by Theorem~\ref{thm:solve} and Proposition~\ref{prop:solve-regime}~(b). Off $\mathcal R$, of probability at most $\delta_{\rm ref}$, and off $\cA_1$, of probability at most $C/n_1+\delta_1$, every play costs at most $2G$ and there are at most $N_{\rm path}$ of them.
+
+\emph{The powers.} With $\kappa=d^{1/6}$, $h\asymp d^{1/6}G$, $R\asymp K\asymp d^{1/2}$ and $D_1\asymp d$ up to powers of $\mathcal L$: the anchor is $d^3/\kappa$; the samplers $K\cdot\kappa^2R^2d$; the solves $N\cdot KdR^2/\kappa\asymp K^2dR^2/\kappa=dD_1^2/\kappa$; the final phase $\kappa^2R^2d$; the reference value $\mathcal L/\kappa$. The failure rows are $G\,N_{\rm path}$ times $\delta_{\rm ref}=G^2/d^4$ and $C/n_1+G^2/d^4$, with $N_{\rm path}$ of order $K^3dR^2/h^2$ and $n_1$ of order $d^3/(\kappa^2G^2)$, at most $d^{-5/4}$ and $d^{1/12}$ up to logarithms on the range. So every row is a constant times $d^e\mathcal L^tG^g$ with $e\le\frac{17}6$ after the power of $G$ is bounded at $G<d^{-5/12}$ (Table~\ref{tab:bill}). Every row carries a fixed power of $\mathcal L$: the anchor by its horizon $n_1$, the samplers by Theorem~\ref{thm:count}~(c), the solves by $NK(dR^2+K^2R^2+K^3)\le C(KR)^2d\mathcal L\le4CdD_1^2\mathcal L$, as $K^2\le\mathcal Ld$ and $K\le R^2$, and $D_1^2\le Cd^2\mathcal L^3$; and $s_0$, an existential constant, is taken large enough for every row. On the range, $\mathcal L\le2d^{c_1}$, so a row with $e<\frac{17}6$ is at most $d^{17/6}\mathcal L^{s_0}$ once $c_1(t-s_0)\le\frac{17}6-e$, which holds for $c_1=\frac1{30}$ and every row (Appendix~\ref{app:cond}).
+
+\emph{The success.} By Theorem~\ref{thm:count}~(e) and Lemma~\ref{lem:count-const}, on $\cA_1\cap\mathcal R$ the point returned has excess above $0.46\,G$ with probability at most $\varepsilon_{\rm run}+(1.06\,c_{\rm out}+0.006675)/0.46\le Np_{\rm smp}+\frac1{80}+0.4602\le0.5727$, by Lemma~\ref{lem:count-const} and $Np_{\rm smp}\le\frac1{10}$ (Lemma~\ref{lem:shares}). So it has excess above $0.46\,G$ with probability at most $0.5727+C/n_1+\delta_1+\delta_{\rm ref}$, which is below $\frac45$ for $d\ge d_0$, as $n_1\ge d$ and $\delta_1=\delta_{\rm ref}=G^2/d^4$.
+This is \decl{BcoDim.PMain.runAt12_of_point} in the formalization.
+\end{proof}
+
+The learner of the middle range is thus a valid stage at the price that Theorem~\ref{thm:octave} claims.
+
+\begin{proof}[Proof of Theorem~\ref{thm:octave}]
+Let $c_1$, $d_0$, $C$ and $s_0$ be those of Lemma~\ref{lem:bill}, $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-5/12}$. Let the stage be the learner of the middle range at the scale $G$, with the centre as its input point. From every centre $c$ with $\Delta(c)\le G$ and under every noise sequence, Lemma~\ref{lem:bill} bounds its expected bill by $Cd^{17/6}\mathcal L^{s_0}/G$, and it returns a point of excess at most $0.46\,G\le G/2$ with probability at least $\frac15$. So the stage is valid at scale $G$, and its price is at most $Cd^{17/6}\ln^{s_0}(2d/G)$.
+
+The proof does not compute $d_0$: it is obtained from finitely many conditions of the form ``for $d$ large enough'', those of Appendix~\ref{app:cond}.
+This step is \decl{BcoDim.PMain.stageRange12_of_run} in the formalization.
+\end{proof}

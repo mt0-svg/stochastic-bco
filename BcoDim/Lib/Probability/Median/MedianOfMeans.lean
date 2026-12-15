@@ -6,8 +6,8 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.Spec
-public import Aesop.Main
-public import Mathlib.Tactic.Lemma
+public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Probability.Independence.Basic
 
 /-!
 # Chebyshev for a mean and the median tail

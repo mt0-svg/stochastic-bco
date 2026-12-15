@@ -5,6 +5,7 @@ Authors: mt0-svg
 -/
 module
 
+public import BcoDim.Solve.SpecOracle
 public import BcoDim.Stage.AntiConc.Lemma
 
 /-!

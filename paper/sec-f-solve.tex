@@ -1,0 +1,328 @@
+\section{Proofs of Section~\ref{sec:solve}}\label{app:solve}
+
+Throughout this appendix the setting of Section~\ref{sec:solve} holds and everything is conditional on the past of the call of the solve, which fixes $m_1$, $L_1$, $R$, $K$, $h$, $f_{\rm ref}$, $\bar\psi$, $U$, $a$ and the constants. The noise of the rounds of the solve, from its first round on, is independent of that past, and each of its laws lies in $\mathcal N$. In a run, $x_i=(p_i,r_i,q_i)$ and $w_i=p_i/r_i$; $\E_i$ is the conditional mean given everything before the read of step $i$ of the run, the plays of the other runs of the solve included. Write $x^\ast=(p^\ast,r^\ast,q^\ast)$ for the point of Lemma~\ref{lem:sad}, $D_i=\|x_i-x^\ast\|_{\rm s}^2$, and $\ip{g,x}$ for the pairing of a vector $g=(g_{p,\perp},g_{p,U},g_r,g_q)$ with $x=(p,r,q)$, so that $|\ip{g,x}|\le\|g\|_{{\rm s},*}\|x\|_{\rm s}$. With $\dim U\le1$, the screen of Section~\ref{sec:solve} tests at most two directions.
+
+\subsection{The deterministic lemmas}
+
+The mean square bound of a run (Lemma~\ref{lem:sams}) compares the run with a point $x^\ast$ built from the minimiser of~\eqref{eq:persp}; the following lemma defines it and bounds the distance of the start to it.
+
+For a real $s$ put $\phi_s(q)=q(s-\bar\psi)-\mathcal P(q)$ on $[0,2]$. As $\mathcal P''\ge1$, $\phi_s$ is strongly concave, so it has exactly one maximiser $q_s$; the condition of first order on the interval, $(s-\bar\psi-\mathcal P'(q_s))(q'-q_s)\le0$ for $q'\in[0,2]$, gives $\phi_s(q')\le\phi_s(q_s)-\frac12(q'-q_s)^2$, and the two conditions at levels $s$ and $s'$, added, give $|q_s-q_{s'}|\le|s-s'|$. Since $\mathscr L(p,r,q)=\frac12|p_\perp-a_\perp|^2+\frac{\rho_U}2|p_U|^2+\frac\omega2r^2+rb+r\phi_{\psi(p/r)}(q)$ and $r>0$, the objective of~\eqref{eq:persp} at $(p,r)$ is $\mathscr L(p,r,q_{\psi(p/r)})=\max_q\mathscr L(p,r,q)$.
+
+\begin{lemma}[The point $x^\ast$]\label{lem:sad}
+Let $(p^\ast,r^\ast)$ be the minimiser of~\eqref{eq:persp}, $q^\ast$ the maximiser of $\phi_{\psi(p^\ast/r^\ast)}$ on $[0,2]$, and $x^\ast=(p^\ast,r^\ast,q^\ast)$. Then $v(a)=p^\ast_\perp+a_U$, $\|x_0-x^\ast\|_{\rm s}\le\Delta_0$ and $|p^\ast_\perp|\le\Delta_0$ for the start $x_0=(0,r_0,0)$ of a run.
+\end{lemma}
+
+\begin{proof}
+The minimiser exists and is unique by Lemma~\ref{lem:persp}, which gives $v(a)=p^\ast_\perp+a_U$. For the distances, inequality~\eqref{eq:p-size} at the minimiser gives $|p^\ast_\perp-a_\perp|^2+\rho_U|p^\ast_U|^2+\omega r^{\ast2}\le s^2:=|a_\perp|^2+2br_0+\omega r_0^2\le C_a^2+3$. So $|p^\ast_\perp|^2\le2|a_\perp|^2+2s^2\le4C_a^2+6$, $\rho_U|p^\ast_U|^2\le C_a^2+3$, $(r^\ast-r_0)^2\le r^{\ast2}\le(C_a^2+3)/\omega$ and $\sigma_qq^{\ast2}\le4c_\sigma r_0^3\le4$. The sum is at most $(6C_a^2+16)/\omega=\Delta_0^2$, as $\omega\le1$; and $|p^\ast_\perp|^2\le4C_a^2+6\le\Delta_0^2$.
+This is \decl{BcoDim.Lib.sad_dist} in the formalization.
+\end{proof}
+
+The run contracts towards $x^\ast$ because the operator $\mathscr F$ is strongly monotone about $x^\ast$ in the metric of the solve; Lemma~\ref{lem:sams} uses it in the following form.
+
+\begin{lemma}[Strong monotonicity at $x^\ast$]\label{lem:mono}
+For every $x\in X$, $\ip{\mathscr F(x),x-x^\ast}\ge\omega\|x-x^\ast\|_{\rm s}^2$.
+\end{lemma}
+
+\begin{proof}
+Write $y=(p,r)$, $y^\ast=(p^\ast,r^\ast)$, $\mathscr L(y,q)=Q(y)+G(y,q)$ with $Q(p,r)=\frac12|p_\perp-a_\perp|^2+\frac{\rho_U}2|p_U|^2+\frac\omega2r^2$ and $G=qr\psi(p/r)+r(b-q\bar\psi-\mathcal P(q))$. For $q\ge0$, $G(\cdot,q)$ is convex and differentiable on $\mathcal C$, as in the proof of Lemma~\ref{lem:persp}; at a fixed $y$, $G(y,\cdot)$ is concave with $-\partial_q^2G=r\mathcal P''(q)\ge r$.
+
+\emph{The variational inequality in $y$.} Let $y\in\mathcal C$ and, for $t\in(0,1]$, $y_t=y^\ast+t(y-y^\ast)$, $w_t=p_t/r_t$ and $q_t=q_{\psi(w_t)}$. The inequality of first order of the convex function $\mathscr L(\cdot,q_t)$ at $y_t$ towards $y^\ast$, where $y^\ast-y_t=-t(y-y^\ast)$, and the minimality of $y^\ast$ give
+\begin{multline*}
+ t\ip{\nabla_y\mathscr L(y_t,q_t),y-y^\ast}\ge\mathscr L(y_t,q_t)-\mathscr L(y^\ast,q_t)=\max_q\mathscr L(y_t,q)-\mathscr L(y^\ast,q_t)\\
+ \ge\max_q\mathscr L(y^\ast,q)-\mathscr L(y^\ast,q_t)\ge0.
+\end{multline*}
+As $t\to0$, $\psi(w_t)\to\psi(p^\ast/r^\ast)$, so $q_t\to q^\ast$; as $\nabla_y\mathscr L$ is continuous, $\ip{\nabla_y\mathscr L(y^\ast,q^\ast),y-y^\ast}\ge0$.
+
+\emph{The combination.} Let $x=(y,q)\in X$. Convexity of $G$ in $y$ at $(y,q)$ towards $y^\ast$ and at $(y^\ast,q^\ast)$ towards $y$, and strong concavity in $q$ at $(y,q)$ towards $q^\ast$ and at $(y^\ast,q^\ast)$ towards $q$, give four inequalities whose sum is
+\begin{multline*}
+ \ip{\nabla_yG(y,q),y-y^\ast}-\partial_qG(y,q)(q-q^\ast)\\
+ \ge\ip{\nabla_yG(y^\ast,q^\ast),y-y^\ast}-\partial_qG(y^\ast,q^\ast)(q-q^\ast)+\frac{r+r^\ast}2(q-q^\ast)^2.
+\end{multline*}
+On the right, $\ip{\nabla_yG(y^\ast,q^\ast),y-y^\ast}\ge-\ip{\nabla Q(y^\ast),y-y^\ast}$ by the variational inequality, and $-\partial_qG(y^\ast,q^\ast)(q-q^\ast)=-r^\ast(\psi(p^\ast/r^\ast)-\bar\psi-\mathcal P'(q^\ast))(q-q^\ast)\ge0$ by the condition of first order at $q^\ast$. Adding $\ip{\nabla Q(y),y-y^\ast}$ to both sides,
+\begin{multline*}
+ \ip{\mathscr F(x),x-x^\ast}\ge\ip{\nabla Q(y)-\nabla Q(y^\ast),y-y^\ast}+\frac{r+r^\ast}2(q-q^\ast)^2\\
+ =|p_\perp-p^\ast_\perp|^2+\rho_U|p_U-p^\ast_U|^2+\omega(r-r^\ast)^2+\frac{r+r^\ast}2(q-q^\ast)^2.
+\end{multline*}
+The first three terms are at least $\omega$ times the first three terms of $\|x-x^\ast\|_{\rm s}^2$, as $\omega\le1$, and $\frac{r+r^\ast}2\ge r_0\ge\omega c_\sigma r_0^3=\omega\sigma_q$.
+This is \decl{BcoDim.Lib.sad} in the formalization.
+\end{proof}
+
+The update of $q$ in Procedure~\ref{alg:run} has no cap at $2$. The following lemma shows that none is needed while the step is small against $\sigma_q$; Lemma~\ref{lem:sams} uses it at every step of a run.
+
+\begin{lemma}[{The multiplier stays in $[0,2]$}]\label{lem:cap}
+At a step $i$ of a run, if $q_i\in[0,2]$, $\tilde\psi_i-\bar\psi\le\mathcal P'(2)$ and $\eta r_i\sup_{[0,2]}\mathcal P''\le\sigma_q$, then $q_{i+1}\in[0,2]$. Always $\tilde\psi_i-\bar\psi\le H_{\rm cap}\le\mathcal P'(2)$ and $\sup_{[0,2]}\mathcal P''\le1+m_P^2H_{\rm cap}$, so the condition is $\eta r_i(1+m_P^2H_{\rm cap})\le\sigma_q$.
+\end{lemma}
+
+\begin{proof}
+Put $\phi(q)=q+\frac{\eta r_i}{\sigma_q}(\tilde\psi_i-\bar\psi-\mathcal P'(q))$. On $[0,2]$, $\phi'=1-\frac{\eta r_i}{\sigma_q}\mathcal P''\ge0$, so $\phi(q_i)\le\phi(2)=2+\frac{\eta r_i}{\sigma_q}(\tilde\psi_i-\bar\psi-\mathcal P'(2))\le2$, and $q_{i+1}=\phi(q_i)_+\in[0,2]$. For the constants: $m_P=\max(2,\lceil\log_2H_{\rm cap}\rceil+1)$ and $H_{\rm cap}\ge13$ give $H_{\rm cap}\le2^{m_P-1}<2H_{\rm cap}$, so $2^{m_P-2}<H_{\rm cap}$. Then $\mathcal P'(2)=2+m_P2^{m_P-1}\ge H_{\rm cap}$ and $\mathcal P''(q)=1+m_P(m_P-1)q^{m_P-2}\le1+m_P^22^{m_P-2}\le1+m_P^2H_{\rm cap}$ on $[0,2]$. The bound $\tilde\psi_i-\bar\psi\le H_{\rm cap}$ holds at every state of a run, from the screen alone: on $\mathcal S$, $\tilde\psi_i=\hat\psi_i\le B_2/h$ by the last test of the screen, and $\bar\psi\ge\psi(0)\ge-\gamma_{\max}-1/h$ by the bound on $|\psi(0)|$ in the proof of Lemma~\ref{lem:est}~(d), so $\tilde\psi_i-\bar\psi\le(B_2+1+\gamma_{\max}h)/h\le H_{\rm cap}$; off $\mathcal S$, $\tilde\psi_i=\bar\psi$.
+This is \decl{BcoDim.Lib.cap_step} in the formalization.
+\end{proof}
+
+The projection on the cone has the sign that the accounting of the levels needs, and it is nonexpansive; Lemmas~\ref{lem:account}, \ref{lem:sams} and~\ref{lem:exit} use the following two facts.
+
+\begin{lemma}[The projected step]\label{lem:proj}
+At a step $i$ of a run:
+\begin{enumerate}[label=(\roman*)]
+\item $r_{i+1}\ge r_i-\eta\hat{\mathscr F}_{i,r}$ and $r_{i+1}\ge r_0$;
+\item if $q_i\le2$ and $q_{i+1}\le2$, then $\|x_{i+1}-x_i\|_{\rm s}\le\eta\|\hat{\mathscr F}_i\|_{{\rm s},*}$ and, for every $x\in X$,
+\[
+ \|x_{i+1}-x\|_{\rm s}^2\le\|x_i-x\|_{\rm s}^2-2\eta\ip{\hat{\mathscr F}_i,x_i-x}+\eta^2\|\hat{\mathscr F}_i\|_{{\rm s},*}^2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $(\tilde p,\tilde r)$ be the point that is projected and $(p',r')=\Pi_{\mathcal C}(\tilde p,\tilde r)$, so $r'\ge r_0$. If $r'<\tilde r$, then $(p',\tilde r)$ lies in $\mathcal C$, since $\tilde r>r'\ge r_0$ and $p'\in r'E\subseteq\tilde rE$ as $0\in E$ and $E$ is convex; it is strictly closer to $(\tilde p,\tilde r)$, the norm having no cross term between $p$ and $r$. So $r'\ge\tilde r=r_i-\eta\hat{\mathscr F}_{i,r}$.
+(ii) The update of $q$ is $q_{i+1}=[q_i-\eta\hat{\mathscr F}_{i,q}/\sigma_q]_+$, which is the projection on $[0,2]$ when the result is at most $2$. The norm $\|\cdot\|_{\rm s}$ is block diagonal between $(p,r)$ and $q$, and $X=\mathcal C\times[0,2]$, so under the hypothesis $x_{i+1}$ is the $\|\cdot\|_{\rm s}$-projection on $X$ of $x_i-\eta M^{-1}\hat{\mathscr F}_i$, where $M^{-1}g=(g_{p,\perp},g_{p,U}/\rho_U,g_r,g_q/\sigma_q)$ and $\|M^{-1}g\|_{\rm s}=\|g\|_{{\rm s},*}$. The projection is $1$-Lipschitz and fixes the points of $X$; expand $\|x_i-\eta M^{-1}\hat{\mathscr F}_i-x\|_{\rm s}^2$.
+This is \decl{BcoDim.Lib.sadStep_spec} in the formalization.
+\end{proof}
+
+\subsection{The accounting of the levels}
+
+The bill of a run is bounded through the update of the multiplier. The following lemma turns that update into a bound on the summed values read, on the interval of a run before it stops; Lemma~\ref{lem:level} applies it.
+
+\begin{lemma}[Accounting]\label{lem:account}
+Consider a run at the step $\eta$ and length $N'$, and $T=\min(\tau,N')$. Suppose that $q_i\in[0,2]$ for every $i\le T$; that $r_i\le r_{\max}$ for $i<T$ and $r_T\le r_{\max}^+$; that the estimates are bounded on $\{i<T\}$; and that for some $\beta_r\ge0$ and every $i$, on $\{i<T\}$, $\E_i\hat{\mathscr F}_{i,r}\le\omega r_i+b+\beta_r-\mathcal P(q_i)$. Then
+\begin{multline}\label{eq:acc-level}
+ \E\sum_{i<T}\tilde\psi_i\le\bar\psi\,\E T+\E\sum_{i<T}\mathcal P'(q_i)+\frac{2\sigma_q}{\eta r_0}+2\sigma_q\,\E T\Bigl(\frac\omega{r_0}+\frac{b+\beta_r}{r_0^2}\Bigr)\\
+ +\E\sum_{i<T}\Bigl(\frac{2\eta\sigma_q\hat{\mathscr F}_{i,r}^2}{r_0^3}+\frac{\eta|\hat{\mathscr F}_{i,q}\hat{\mathscr F}_{i,r}|}{r_0^2}\Bigr)
+\end{multline}
+and
+\begin{equation}\label{eq:acc-mult}
+ \E\sum_{i<T}\mathcal P(q_i)\le\E T\,(\omega r_{\max}+b+\beta_r)+\frac{r_{\max}^+}\eta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The values against the multiplier.} Since $[y]_+\ge y$, the update of $q$ gives, for $i<T$,
+\[
+ \tilde\psi_i\le\bar\psi+\mathcal P'(q_i)+\frac{\sigma_q}\eta\,\frac{q_{i+1}-q_i}{r_i}.
+\]
+\emph{Summation by parts with the complement.} Put $\bar q_i=2-q_i\in[0,2]$ for $i\le T$. The identity
+\[
+ \sum_{i<T}\frac{q_{i+1}-q_i}{r_i}=\frac{\bar q_0}{r_0}-\frac{\bar q_T}{r_T}+\sum_{i<T}\bar q_{i+1}\Bigl(\frac1{r_{i+1}}-\frac1{r_i}\Bigr),
+\]
+with $\bar q_0\le2$, the start $r_0$ and $\bar q_T\ge0$, bounds the left side by $2/r_0$ plus the last sum. Summing $(q_{i+1}-q_i)/r_i$ directly would ask an upper bound on the growth of $r$, which the projection does not give; the complement $\bar q$ turns it into a lower bound, which Lemma~\ref{lem:proj}~(i) gives.
+
+\emph{The reciprocal.} Let $y=\eta\hat{\mathscr F}_{i,r}$. By Lemma~\ref{lem:proj}~(i), $r_{i+1}\ge\max(r_0,r_i-y)$. If $r_i-y\ge r_0$, then $\frac1{r_{i+1}}-\frac1{r_i}\le\frac1{r_i-y}-\frac1{r_i}=\frac y{r_i^2}+\frac{y^2}{r_i^2(r_i-y)}\le\frac y{r_i^2}+\frac{y^2}{r_0^3}$. Otherwise $y>r_i-r_0=:u\ge0$ and $\frac1{r_{i+1}}-\frac1{r_i}\le\frac1{r_0}-\frac1{r_i}=\frac u{r_0r_i}=\frac u{r_i^2}+\frac{u^2}{r_0r_i^2}\le\frac y{r_i^2}+\frac{y^2}{r_0^3}$. So in both cases
+\[
+ \frac1{r_{i+1}}-\frac1{r_i}\le\frac{\eta\hat{\mathscr F}_{i,r}}{r_i^2}+\frac{\eta^2\hat{\mathscr F}_{i,r}^2}{r_0^3}.
+\]
+Multiply by $\bar q_{i+1}\in[0,2]$, and replace $\bar q_{i+1}$ by $\bar q_i$ in the first term at the cost $|\bar q_{i+1}-\bar q_i|\,\eta|\hat{\mathscr F}_{i,r}|/r_i^2$, with $|\bar q_{i+1}-\bar q_i|=|q_{i+1}-q_i|\le\eta|\hat{\mathscr F}_{i,q}|/\sigma_q$, since $|[q+y]_+-q|\le|y|$ for $q\ge0$. Collecting, pathwise,
+\[
+ \sum_{i<T}\tilde\psi_i\le\bar\psi T+\sum_{i<T}\mathcal P'(q_i)+\frac{2\sigma_q}{\eta r_0}+\sigma_q\sum_{i<T}\frac{\bar q_i\hat{\mathscr F}_{i,r}}{r_i^2}+\sum_{i<T}\Bigl(\frac{\eta|\hat{\mathscr F}_{i,q}\hat{\mathscr F}_{i,r}|}{r_0^2}+\frac{2\eta\sigma_q\hat{\mathscr F}_{i,r}^2}{r_0^3}\Bigr).
+\]
+\emph{Expectations.} The event $\{i<T\}=\{\tau>i\}\cap\{i<N'\}$ and the number $\bar q_i/r_i^2\ge0$ are known before the read of step $i$, so $\E[\mathbf 1_{i<T}\bar q_i\hat{\mathscr F}_{i,r}/r_i^2]\le\E[\mathbf 1_{i<T}\bar q_i(\omega r_i+b+\beta_r)/r_i^2]\le2\E[\mathbf 1_{i<T}](\omega/r_0+(b+\beta_r)/r_0^2)$, as $r_i\ge r_0$. This gives~\eqref{eq:acc-level}. For~\eqref{eq:acc-mult}, on $\{i<T\}$, $\mathcal P(q_i)\le\omega r_i+b+\beta_r-\hat{\mathscr F}_{i,r}+(\hat{\mathscr F}_{i,r}-\E_i\hat{\mathscr F}_{i,r})$ and $-\hat{\mathscr F}_{i,r}\le(r_{i+1}-r_i)/\eta$ by Lemma~\ref{lem:proj}~(i). Summing over $i<T$, the differences telescope to $(r_T-r_0)/\eta\le r_{\max}^+/\eta$, the centred terms have mean zero as $T\le N'$ is a bounded stopping time, and $r_i\le r_{\max}$ for $i<T$.
+This is \decl{BcoDim.Lib.sadLevel} in the formalization.
+\end{proof}
+
+\subsection{The read and the second moments}
+
+Every stochastic lemma of the solve rests on the following properties of one screened read; Lemma~\ref{lem:var} turns them into bounds on the estimate $\hat{\mathscr F}$, and the proof of Lemma~\ref{lem:level} uses~(e) for the values. Put $\delta_{\rm tr}=17e^{-t}$ and $\beta_{\rm v}=(H_\psi+1/h)\delta_{\rm tr}^{1/2}$.
+
+\begin{lemma}[One read]\label{lem:est}
+Fix $w\in E$ before a screened read.
+\begin{enumerate}[label=(\alph*)]
+\item $\E\hat\psi=\psi(w)$ and $\E\hat m=\nabla\psi(w)$.
+\item $\E(\hat\psi-\psi(w))^2\le1/h^2$, $\E|\hat m|^2\le15\,dR^2/h^2$, and $\E\ip{\hat m,u}^2\le15\,R^2|u|^2/h^2$ for every vector $u$ fixed before the read.
+\item $\Prob(\mathcal S^c)\le\delta_{\rm tr}$.
+\item Always $|\tilde\psi-\bar\psi|\le H_{\rm cap}$. On $\mathcal S$, $|\tilde m|\le\frac RhB_1(\sqrt d+\sqrt{2t})$, $|\tilde m_U|\le\frac RhB_1\sqrt{2t}$ and $|\ip{\tilde m,w}|\le\frac RhB_1\sqrt{2t}\,|w|$; off $\mathcal S$, $\tilde m=0$.
+\item $|\E\tilde\psi-\psi(w)|\le\beta_{\rm v}$; $|\ip{\E\tilde m-\nabla\psi(w),u}|\le\sqrt{15}R|u|\delta_{\rm tr}^{1/2}/h$ for every $u$ fixed before the read, so $|\E\tilde m-\nabla\psi(w)|\le\sqrt{15}R\delta_{\rm tr}^{1/2}/h$; and $\E(\tilde\psi-\bar\psi)^2\le\E(\hat\psi-\bar\psi)^2\le(H_\psi+1/h)^2$, $\E|\tilde m|^2\le\E|\hat m|^2$, $\E\ip{\tilde m,u}^2\le\E\ip{\hat m,u}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $Y_\pm=e(X_\pm)+\xi_\pm$, with $\xi_\pm$ the noises of the two rounds: independent, centred, independent of $W$, each $1$-subgaussian (Lemma~\ref{lem:noise}).
+
+(a) The vectors $W$ and $-W$ have the same law, so $\E e(X_\pm)=\bar F(Rw)$, and $\E\hat\psi=\psi(w)$. The function $\phi(W)=e(m_1+L_1(Rw+W/2))$ is Lipschitz, so Stein's identity gives $\E[\phi(W)W]=\E\nabla\phi(W)=\frac12\nabla\bar F(Rw)$, and $\E[e(X_-)W]=-\E[\phi(W)W]$ by the symmetry. So $\E[(Y_+-Y_-)W]=\nabla\bar F(Rw)$ and $\E\hat m=\frac Rh\nabla\bar F(Rw)=\nabla\psi(w)$.
+
+(b) Put $\Delta e=e(X_+)-e(X_-)$ and $\Delta\xi=\xi_+-\xi_-$. Then $|\Delta e|\le\frac52|L_1W|\le\frac52(2/d)^{1/2}|W|$, $\E\Delta\xi^2\le2$, and the cross term $\E[\Delta e\,\Delta\xi|W|^2]$ vanishes since $\Delta\xi$ is centred and independent of $W$. With $\E|W|^4=d(d+2)$,
+\[
+ \E|\hat m|^2=\frac{R^2}{h^2}\bigl(\E[\Delta e^2|W|^2]+\E\Delta\xi^2\,\E|W|^2\bigr)\le\frac{R^2}{h^2}\Bigl(\frac{25}{2d}d(d+2)+2d\Bigr)\le15\frac{dR^2}{h^2}
+\]
+for $d\ge50$. Along $u$, $\E[|W|^2\ip{W,u}^2]=(d+2)|u|^2$ gives $\frac{R^2|u|^2}{h^2}(\frac{25}2(1+\frac2d)+2)\le15\frac{R^2|u|^2}{h^2}$. For the value, $W\mapsto\frac12(e(X_+)+e(X_-))$ is $\frac54\|L_1\|$-Lipschitz, so its variance is at most $\frac{25}{16}\cdot\frac2d$ by the Gaussian Poincar\'e inequality, and $\operatorname{Var}\frac12(\xi_++\xi_-)\le\frac12$; so $h^2\E(\hat\psi-\psi(w))^2\le\frac12+\frac{25}{8d}\le1$.
+
+(c) By Laurent and Massart \cite[Lemma~1 and (4.3)]{LM00}, $\Prob(|W|^2>d+2\sqrt{dt}+2t)\le e^{-t}$; and $\Prob(|\ip{W,u}|>\sqrt{2t})\le2e^{-t}$ for each of the at most two directions tested. On the first event, $\|L_1\||W|\le(2/d)^{1/2}(\sqrt d+\sqrt{2t})\le\sqrt2+\frac14\sqrt t$ for $d\ge64$, so $|\Delta e|\le3.54+0.63\sqrt t$; and $\Delta\xi$ is $\sqrt2$-subgaussian, so $\Prob(|\Delta\xi|>2\sqrt t)\le2e^{-t}$; off these events $|Y_+-Y_-|\le B_1$. On the first event also $|X_\pm|\le|m_1+RL_1w|+\frac12\|L_1\||W|\le2.71+0.125\sqrt t$, so $0\le e(X_\pm)-\fs\le\frac52(|X_\pm|+1)\le9.28+0.32\sqrt t$, the minimiser of $e$ lying in the unit ball. With $|f_{\rm ref}-\fs|\le1$ and $\Prob(|\frac12(\xi_++\xi_-)|>\sqrt t)\le2e^{-t}$, as $\frac12(\xi_++\xi_-)$ is $2^{-1/2}$-subgaussian, $|\frac12(Y_++Y_-)-f_{\rm ref}|\le B_2$ off a further $2e^{-t}$. In all, $\Prob(\mathcal S^c)\le(1+4+2+2)e^{-t}=9e^{-t}\le\delta_{\rm tr}$.
+
+(d) On $\mathcal S$, $|\hat\psi|\le B_2/h$, and $\bar\psi\le\psi(0)+\beta_0$ with $|\psi(0)|=|(\bar F(0)-\fs)-(f_{\rm ref}-\fs)|/h\le\gamma_{\max}+1/h$, so $|\hat\psi-\bar\psi|\le(B_2+1+\gamma_{\max}h)/h+\beta_0=H_{\rm cap}$; off $\mathcal S$, $\tilde\psi-\bar\psi=0$. On $\mathcal S$, $|\hat m|\le\frac RhB_1|W|$ and $|\ip{\hat m,u}|\le\frac RhB_1\sqrt{2t}$ for the tested unit vectors $u$, which are the unit vectors of $U$ and $w/|w|$.
+
+(e) $\tilde\psi-\hat\psi=(\bar\psi-\hat\psi)\mathbf 1_{\mathcal S^c}$ and $\tilde m-\hat m=-\hat m\mathbf 1_{\mathcal S^c}$. By Cauchy and Schwarz with (b) and (c), $|\E\tilde\psi-\psi(w)|\le(\E(\hat\psi-\bar\psi)^2)^{1/2}\delta_{\rm tr}^{1/2}$, where $\E(\hat\psi-\bar\psi)^2=(\psi(w)-\bar\psi)^2+\E(\hat\psi-\psi(w))^2\le H_\psi^2+h^{-2}$ on $E$; likewise along $u$. The bias of $\tilde m$ is a vector fixed by the past; taking $u$ in its direction bounds its norm. The screened second moments are the raw ones restricted to $\mathcal S$.
+This is \decl{BcoDim.Persp.psRead_spec} in the formalization.
+\end{proof}
+
+The run's estimates have the following second moment, range and bias, which enter every later lemma through the constants $V_{\rm s}$, $\Gamma$ and $\beta=\delta_{\rm tr}^{1/2}Q_\beta$. Let
+\begin{gather*}
+ \Gamma^2=\Bigl(3\Delta_0+C_a+\frac{2R}hB_1(\sqrt d+\sqrt{2t})\Bigr)^2+\Bigl(3\Delta_0+\frac{2RK}{h\sqrt{c_\rho}}B_1\sqrt{2t}\Bigr)^2\\
+ +\Bigl(r_{\max}+3+6H_{\rm cap}+\frac{2R}hB_1\sqrt{2t}\,K\Bigr)^2\\
+ +\frac{r_{\max}^2K^3}{c_\sigma}\bigl(H_{\rm cap}+2+2m_PH_{\rm cap}\bigr)^2,\\
+ Q_\beta=\frac{2\sqrt{15}R}h+\frac{2\sqrt{15}RK}{h\sqrt{c_\rho}}+2\Bigl(H_\psi+\frac1h\Bigr)\\
+ +\frac{2\sqrt{15}RK}h+\frac{r_{\max}K^{3/2}}{\sqrt{c_\sigma}}\Bigl(H_\psi+\frac1h\Bigr).
+\end{gather*}
+
+\begin{lemma}[Moments of the estimate]\label{lem:var}
+At a step $i$ of a run with $\tau>i$ and $q_i\in[0,2]$, write $\zeta_i=\hat{\mathscr F}_i-\E_i\hat{\mathscr F}_i$ and $b_i=\E_i\hat{\mathscr F}_i-\mathscr F(x_i)$. Then $\E_i\|\hat{\mathscr F}_i\|_{{\rm s},*}^2\le V_{\rm s}$, $\|\hat{\mathscr F}_i\|_{{\rm s},*}\le\Gamma$, $\|b_i\|_{{\rm s},*}\le\beta$ and $|b_{i,r}|\le\beta$, with $V_{\rm s}$ of~\eqref{eq:Vs}.
+\end{lemma}
+
+\begin{proof}
+On $\{\tau>i\}$, $\|x_i-x_0\|_{\rm s}\le3\Delta_0$, so $|p_{i,\perp}|\le3\Delta_0$, $\rho_U^{1/2}|p_{i,U}|\le3\Delta_0$ and $r_i\le r_{\max}$; also $w_i\in E$, so $|w_i|\le K$, and $q_i\le2$. The four blocks of $\|\hat{\mathscr F}_i\|_{{\rm s},*}^2$ are bounded in mean by Lemma~\ref{lem:est}~(b),~(e), with $\mathcal P(q)\le\mathcal P(2)=2+2^{m_P}\le2+4H_{\rm cap}$ and $\mathcal P'(q)\le\mathcal P'(2)\le2+2m_PH_{\rm cap}$ (proof of Lemma~\ref{lem:cap}):
+\begin{gather*}
+ \E_i|\hat{\mathscr F}_{i,\perp}|^2\le2|p_{i,\perp}-a_\perp|^2+2q_i^2\E_i|\tilde m_\perp|^2\le2(3\Delta_0+C_a)^2+120\frac{dR^2}{h^2},\\
+ \frac{\E_i|\hat{\mathscr F}_{i,U}|^2}{\rho_U}\le2\rho_U|p_{i,U}|^2+\frac{2q_i^2\E_i|\tilde m_U|^2}{\rho_U}\le18\Delta_0^2+120\frac{K^2R^2}{c_\rho h^2},\\
+ \E_i\hat{\mathscr F}_{i,r}^2\le4\bigl[(\omega r_i+b)^2+\mathcal P(q_i)^2+q_i^2\E_i(\tilde\psi_i-\bar\psi)^2+q_i^2\E_i\ip{\tilde m_i,w_i}^2\bigr],\\
+ \frac{\E_i\hat{\mathscr F}_{i,q}^2}{\sigma_q}\le\frac{2r_i^2}{\sigma_q}\bigl(\E_i(\tilde\psi_i-\bar\psi)^2+\mathcal P'(q_i)^2\bigr),
+\end{gather*}
+where $\E_i|\tilde m_U|^2\le15R^2/h^2$ since $\dim U\le1$, $w_i$ is fixed before the read, and $1/\sigma_q=K^3/c_\sigma$; the four bounds add up to $V_{\rm s}$. The range $\Gamma$ follows from the same four blocks with the bounds of Lemma~\ref{lem:est}~(d) in place of the moments, for instance $|\hat{\mathscr F}_{i,r}|\le r_{\max}+1+2H_{\rm cap}+\mathcal P(2)+2|\ip{\tilde m_i,w_i}|$ and $|\tilde\psi_i-\bar\psi-\mathcal P'(q_i)|\le H_{\rm cap}+\mathcal P'(2)$. For the bias, the blocks of $b_i$ are $q_i(\E_i\tilde m-\nabla\psi(w_i))_\perp$, $q_i(\E_i\tilde m-\nabla\psi(w_i))_U$, $q_i(\E_i\tilde\psi-\psi(w_i))-q_i\ip{\E_i\tilde m-\nabla\psi(w_i),w_i}$ and $-r_i(\E_i\tilde\psi-\psi(w_i))$; Lemma~\ref{lem:est}~(e) with $q_i\le2$, $r_i\le r_{\max}$, $|w_i|\le K$, $\beta_{\rm v}\le(H_\psi+1/h)\delta_{\rm tr}^{1/2}$, and the dual norm at most the sum of its weighted blocks, give $\|b_i\|_{{\rm s},*}\le\delta_{\rm tr}^{1/2}Q_\beta$, and $|b_{i,r}|$ is one of its terms.
+This is \decl{BcoDim.Persp.psRunHyp_of} in the formalization.
+\end{proof}
+
+\subsection{One run}
+
+The accuracy of one run comes from its mean square distance to $x^\ast$, on the event that it has not stopped. Lemma~\ref{lem:run} uses the following bound.
+
+\begin{lemma}[Mean square of a run]\label{lem:sams}
+For a run at $(\eta,N')$ with $\eta\le1/(2\omega)$ and $\eta r_{\max}(1+m_P^2H_{\rm cap})\le\sigma_q$: $q_i\in[0,2]$ for every $i\le T$, and $\mathcal D_i=\E[D_i\mathbf 1_{\tau>i}]$ satisfies
+\[
+ \mathcal D_{N'}\le e^{-\omega\eta N'}\Delta_0^2+\frac{\eta V_{\rm s}}\omega+\frac{\beta^2}{\omega^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $i<T$, $r_i\le r_{\max}$, so Lemma~\ref{lem:cap} and induction from $q_0=0$ give $q_{i+1}\in[0,2]$; hence $q_i\in[0,2]$ for $i\le T$. On $\{\tau>i\}$, Lemma~\ref{lem:proj}~(ii) at $x=x^\ast$, the split $\hat{\mathscr F}_i=\mathscr F(x_i)+b_i+\zeta_i$, Lemma~\ref{lem:mono}, which gives $\ip{\mathscr F(x_i),x_i-x^\ast}\ge\omega D_i$, and $2\eta\|b_i\|_{{\rm s},*}D_i^{1/2}\le\omega\eta D_i+\eta\beta^2/\omega$ give, with Lemma~\ref{lem:var},
+\[
+ \E_iD_{i+1}\le(1-\omega\eta)D_i+\eta^2V_{\rm s}+\eta\beta^2/\omega.
+\]
+The event $\{\tau>i\}$ is known before the read of step $i$ and $\mathbf 1_{\tau>i+1}\le\mathbf 1_{\tau>i}$, so $\mathcal D_{i+1}\le(1-\omega\eta)\mathcal D_i+\eta^2V_{\rm s}+\eta\beta^2/\omega$, with $0\le1-\omega\eta<1$. Unroll from $\mathcal D_0=D_0\le\Delta_0^2$ (Lemma~\ref{lem:sad}).
+This is \decl{BcoDim.Lib.sadMS} in the formalization.
+\end{proof}
+
+A run stops early only when it leaves the ball of radius $3\Delta_0$ about its start, which a bound of Bernstein's type on the distance to $x^\ast$ makes rare. Lemma~\ref{lem:run} uses the following bound.
+
+\begin{lemma}[Exit of a run]\label{lem:exit}
+Assume the hypotheses of Lemma~\ref{lem:sams} and $\eta\Gamma\le\Delta_0$. Put $v=128\eta^2V_{\rm s}\Delta_0^2+2\eta^4\Gamma^2V_{\rm s}$ and $c=8\eta\Gamma\Delta_0+\eta^2\Gamma^2$. If $\lambda'>0$ and
+\[
+ \Delta_0^2+N'(\eta^2V_{\rm s}+8\eta\beta\Delta_0)+(2N'v\lambda')^{1/2}+\frac{c\lambda'}3\le4\Delta_0^2,
+\]
+then $\Prob(\tau\le N')\le e^{-\lambda'}$.
+\end{lemma}
+
+\begin{proof}
+For $i<\tau$, $\|x_i-x^\ast\|_{\rm s}\le\|x_i-x_0\|_{\rm s}+\|x_0-x^\ast\|_{\rm s}\le4\Delta_0$. Lemma~\ref{lem:proj}~(ii) at $x=x^\ast$ gives $D_{i+1}\le D_i+X_i$ for $i<\tau$, with $X_i=-2\eta\ip{\hat{\mathscr F}_i,x_i-x^\ast}+\eta^2\|\hat{\mathscr F}_i\|_{{\rm s},*}^2$; after the stop the run does not move, and we put $X_i=0$. As $\|\hat{\mathscr F}_i\|_{{\rm s},*}\le\Gamma$, $X_i\le c$. By the split $\hat{\mathscr F}_i=\mathscr F(x_i)+b_i+\zeta_i$, Lemma~\ref{lem:mono} and $\|b_i\|_{{\rm s},*}\le\beta$, $\E_iX_i\le-2\eta\omega D_i+8\eta\beta\Delta_0+\eta^2V_{\rm s}\le a:=\eta^2V_{\rm s}+8\eta\beta\Delta_0$; and $\E_iX_i^2\le8\eta^2\cdot16\Delta_0^2\E_i\|\hat{\mathscr F}_i\|_{{\rm s},*}^2+2\eta^4\E_i\|\hat{\mathscr F}_i\|_{{\rm s},*}^4\le v$.
+
+\emph{Bennett's step.} For $u\le tc$ with $t\ge0$, $e^u\le1+u+\varphi(tc)u^2/(tc)^2$ with $\varphi(z)=e^z-1-z$, since $(e^u-1-u)/u^2$ is nondecreasing. So, for $t\ge0$, $\E_ie^{tX_i}\le1+ta+\varphi(tc)v/c^2\le\exp(ta+\varphi(tc)v/c^2)$, and by induction, with $D_0\le\Delta_0^2$ (Lemma~\ref{lem:sad}), $\E e^{tD_{N'}}\le\exp\bigl(t(\Delta_0^2+N'a)+\varphi(tc)N'v/c^2\bigr)$.
+
+\emph{Chernoff's bound.} As $\varphi(z)\le z^2/(2(1-z/3))$ for $0\le z<3$, the variable $Y=D_{N'}-\Delta_0^2-N'a$ has $\ln\E e^{tY}\le N'vt^2/(2(1-ct/3))$ for $0\le t<3/c$; so $\Prob(Y>(2N'v\lambda')^{1/2}+c\lambda'/3)\le e^{-\lambda'}$ \cite[Sections~2.4 and~2.8]{BLM13}. On $\{\tau\le N'\}$, $D_{N'}=D_\tau>(3\Delta_0-\Delta_0)^2=4\Delta_0^2$, so $Y>4\Delta_0^2-\Delta_0^2-N'a\ge(2N'v\lambda')^{1/2}+c\lambda'/3$ by the condition.
+This is \decl{BcoDim.Persp.sadExit} in the formalization.
+\end{proof}
+
+The argument is the stopped-run induction of Gorbunov, Danilova, Dobre, Dvurechensky, Gasnikov and Gidel \cite[Theorem~D.3]{GDDDGG22} for strongly monotone stochastic problems under heavy tails: an event on the whole trajectory, bounded increments and a Bernstein-type bound for the martingale, here with the screen in place of their clipping and a fixed ball in place of their shrinking one.
+
+The guarantees of a run at level $j$ collect Lemmas~\ref{lem:sams} and~\ref{lem:exit} under the following conditions, the conditions of Section~\ref{sec:solve} at the level $j$:
+\begin{gather*}
+ \text{(C}_j\text{)}\ \ \eta_jr_{\max}(1+m_P^2H_{\rm cap})\le\sigma_q,\qquad\text{(B}_j\text{)}\ \ \beta^2\le\omega^22^{-j}/4,\qquad\text{(G}_j\text{)}\ \ \eta_j\Gamma\le\Delta_0,\\
+ \text{(X}_j\text{)}\ \ L_j\bigl(17\cdot2^{-j}L_j+16\eta_j\Gamma\Delta_0+\eta_j^2\Gamma^2\bigr)\le\Delta_0^2,\qquad\text{(D}_j\text{)}\ \ \tfrac142^{-j}L_j+9\beta\Delta_0L_j/\omega\le\Delta_0^2.
+\end{gather*}
+
+The telescoping sum (Lemma~\ref{lem:rt}) uses each run through the following lemma.
+
+\begin{lemma}[A run at level $j$]\label{lem:run}
+Under the conditions (C), (G), (X), (D) and $j_0<j_1$ of Section~\ref{sec:solve}, the conditions (C$_j$), (B$_j$), (G$_j$), (X$_j$) and (D$_j$) hold at every level $j_0\le j\le j_1$, and there the output $v_j$ of a run at $(\eta_j,N_j)$ satisfies $\E|v_j-v|^2\le2^{-j}$, $\Prob(\tau\le N_j)\le2^{-j}/(4\Delta_0^2)\le\frac12$, and $\E T\le N_j\le1+4V_{\rm s}2^j(L_j-1)/\omega^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{The levels.} The step $\eta_j$ is proportional to $2^{-j}$, and for $a\in\{1,2\}$ the function $\epsilon\mapsto\epsilon(\ln(4\Delta_0^2/\epsilon)+1)^a$ increases on $(0,4\Delta_0^2e^{1-a}]\ni2^{-j}$, as $4\Delta_0^2\ge96$; so $2^{-j}L_j$, $2^{-j}L_j^2$, $\eta_jL_j$ and $\eta_j^2L_j$ decrease in $j$, and (C), (G), (X) at $j_0$ give (C$_j$), (G$_j$), (X$_j$) for $j\ge j_0$. In (D$_j$) the first term decreases in $j$ and the second increases, so (D) gives (D$_j$) for $j_0\le j\le j_1$. With $\delta_{\rm tr}=(\omega c_{\rm sh}/(3KQ_\beta))^2$, $\beta=\omega c_{\rm sh}/(3K)$, and $2^{-j_1}\ge c_{\rm sh}^2/(2K^2)$ by the choice of $j_1$; so $\beta^2\le\omega^22^{-j_1}/4\le\omega^22^{-j}/4$ for $j\le j_1$, which is (B$_j$). This is \decl{BcoDim.Persp.psLevels} in the formalization.
+
+\emph{A run.} Since $2^{-j}\le1\le V_{\rm s}$ and $\omega\le1$, $\eta_j\le\omega/4\le1/(2\omega)$, so Lemma~\ref{lem:sams} applies, by (C$_j$). As $\omega\eta_jN_j\ge L_j-1=\ln(4\Delta_0^22^j)$, it gives $\mathcal D_{N_j}\le\frac142^{-j}+\frac{\eta_jV_{\rm s}}\omega+\frac{\beta^2}{\omega^2}\le\frac342^{-j}$, by the choice of $\eta_j$ and (B$_j$). Next, $N_j\le(L_j-1)/(\omega\eta_j)+1$ gives $N_j\eta_j^2V_{\rm s}\le\frac142^{-j}(L_j-1)+\eta_j^2V_{\rm s}\le\frac142^{-j}L_j$, as $\omega\eta_j\le1$, and $8N_j\eta_j\beta\Delta_0\le8\beta\Delta_0(L_j-1)/\omega+8\eta_j\beta\Delta_0\le9\beta\Delta_0L_j/\omega$. By (G$_j$), Lemma~\ref{lem:exit} applies at $\lambda'=L_j-1=\ln(4\Delta_0^22^j)>0$. Its condition holds: $N_j(\eta_j^2V_{\rm s}+8\eta_j\beta\Delta_0)\le\frac142^{-j}L_j+9\beta\Delta_0L_j/\omega\le\Delta_0^2$ by (D$_j$); $v\le\eta_j^2V_{\rm s}(128\Delta_0^2+2\eta_j^2\Gamma^2)\le130\eta_j^2V_{\rm s}\Delta_0^2$ by (G$_j$), so $2N_jv\lambda'\le65\cdot2^{-j}L_j^2\Delta_0^2$; and $c\lambda'/3\le L_j(16\eta_j\Gamma\Delta_0+\eta_j^2\Gamma^2)/3$. With $\alpha=17\cdot2^{-j}L_j^2/\Delta_0^2\le1$, (X$_j$) bounds the last term by $(1-\alpha)\Delta_0^2/3$, so the last two terms of the condition are at most $((65\alpha/17)^{1/2}+(1-\alpha)/3)\Delta_0^2\le(65/17)^{1/2}\Delta_0^2\le2\Delta_0^2$, the bracket being nondecreasing in $\alpha\in[0,1]$. So $\Prob(\tau\le N_j)\le e^{-\lambda'}=2^{-j}/(4\Delta_0^2)$. On $\{\tau>N_j\}$, $|v_j-v|^2=|p_{N_j,\perp}-p^\ast_\perp|^2\le D_{N_j}$; on $\{\tau\le N_j\}$, $v_j=a_U$ and $|v_j-v|^2=|p^\ast_\perp|^2\le\Delta_0^2$ (Lemma~\ref{lem:sad}). So $\E|v_j-v|^2\le\mathcal D_{N_j}+\Delta_0^2\Prob(\tau\le N_j)\le2^{-j}$. Finally $T\le N_j=\lceil4V_{\rm s}2^j(L_j-1)/\omega^2\rceil$.
+This is \decl{BcoDim.Persp.psRun_of} in the formalization.
+\end{proof}
+
+\subsection{The telescoping sum}
+
+The bias and the second moment of Theorem~\ref{thm:solve} come from the following lemma on the output of Procedure~\ref{alg:solve}. Its proof uses that, in the interleaved schedule, the law of a run depends only on its level and on the residue class of its pairs of rounds.
+
+\begin{lemma}[The telescoping sum]\label{lem:rt}
+Under the conditions (C), (G), (X), (D) and $j_0<j_1$ of Section~\ref{sec:solve} and every noise sequence, the output $\hat v$ of Procedure~\ref{alg:solve} satisfies $|\E\hat v-v|\le c_{\rm sh}/K$ and $\E|\hat v-v|^2\le c_{\rm sh}/K$. The lengths $N_j$ do not decrease in $j$, and $6\sum_{j_0<j\le j_1}\pi_jN_j\le30+2688\,j_1^2L_{j_1}V_{\rm s}K/(c_{\rm sh}\omega^2)$.
+\end{lemma}
+
+\begin{proof}
+\emph{The law of a run.} Let $s_0$ be the first round of the solve, a stopping time fixed by the past $\mathcal F$ of the call. A run at level $j$ whose steps are in the pairs of the class $k\in\{0,1,2\}$ makes its step $i$ in the rounds $s_0+6i+2k$ and $s_0+6i+2k+1$, whatever the other runs do, since a pair whose run has stopped is filled with plays at $m_1$. Its trajectory and output are a measurable function of $\mathcal F$, of its own Gaussian draws and of the noise of these rounds. The noise from the round $s_0$ on is independent of $\mathcal F$, its rounds are independent with laws in $\mathcal N$, and it is independent of $\bar j$, of $\vartheta$ and of the draws of the runs, which are independent of each other. So the conditional law of the output of a run at level $j$ in the class $k$, given $\mathcal F$, $\bar j$ and $\vartheta$, depends only on $(j,k)$ and $\mathcal F$; write $m(j,k)$ for its mean and $\mathcal M(j)=\frac13\sum_{k=0}^2m(j,k)$. Lemma~\ref{lem:run} holds for each such run, since its proof uses, at each step, only the conditional moments of the read given everything before it, which Lemma~\ref{lem:est} gives whatever the plays of the other runs; so $\E|v-v^{(j,k)}|^2\le2^{-j}$ for the output $v^{(j,k)}$ of such a run, $j_0\le j\le j_1$, and $m(j,k)$ is finite.
+
+\emph{The mean.} Given $\bar j=j$ and $\vartheta$, the three runs are at the levels $(j_0,j,j-1)$ in the classes $(\vartheta({\rm base}),\vartheta({\rm fine}),\vartheta({\rm coarse}))$. The shift $u$ is uniform and independent of $\bar j$, so each $\vartheta(\varrho)$ is uniform on $\{0,1,2\}$ given $\bar j$, and averaging over $\vartheta$,
+\[
+ \E[\hat v\mid\bar j=j]=\mathcal M(j_0)+\frac{\mathcal M(j)-\mathcal M(j-1)}{\pi_j}.
+\]
+Averaging over $\bar j$ telescopes: $\E\hat v=\mathcal M(j_0)+\sum_{j_0<j\le j_1}(\mathcal M(j)-\mathcal M(j-1))=\mathcal M(j_1)$, and by Jensen's inequality $|\mathcal M(j_1)-v|\le\frac13\sum_k|m(j_1,k)-v|\le2^{-j_1/2}\le c_{\rm sh}/K$, the last step by the choice of $j_1$.
+
+\emph{The second moment.} With $|\hat v-v|^2\le2|v_{\rm base}-v|^2+2|v_{\rm fine}-v_{\rm coarse}|^2/\pi_{\bar j}^2$ and $|v_{\rm fine}-v_{\rm coarse}|^2\le2|v_{\rm fine}-v|^2+2|v_{\rm coarse}-v|^2$, whatever the classes, and $1/\pi_j\le2^{j-j_0}$,
+\begin{multline*}
+ \E|\hat v-v|^2\le2\cdot2^{-j_0}+2\sum_{j_0<j\le j_1}\pi_j\frac{2(2^{-j}+2^{1-j})}{\pi_j^2}\\
+ \le2\cdot2^{-j_0}+12\sum_{j_0<j\le j_1}2^{-j}2^{j-j_0}=2\cdot2^{-j_0}\bigl(1+6(j_1-j_0)\bigr),
+\end{multline*}
+at most $c_{\rm sh}/K$ since $2^{j_0}\ge2(1+6j_1)K/c_{\rm sh}$. This is \decl{BcoDim.Persp.psTele_of} in the formalization.
+
+\emph{The lengths.} $N_j=\lceil4V_{\rm s}2^j(L_j-1)/\omega^2\rceil$ does not decrease in $j$, as $L_j$ increases. With $N_j\le1+4V_{\rm s}2^jL_{j_1}/\omega^2$ for $j\le j_1$ and $\pi_j\le2\cdot2^{-(j-j_0)}$, as $1-2^{-(j_1-j_0)}\ge\frac12$, $\sum_{j_0<j\le j_1}\pi_jN_j\le1+8(j_1-j_0)V_{\rm s}2^{j_0}L_{j_1}/\omega^2$. As $2^{j_0}\le4(1+6j_1)K/c_{\rm sh}$ and $8\cdot4\cdot6\,j_1(1+6j_1)\le2688\,j_1^2$ for $j_1\ge1$, $6\sum_j\pi_jN_j\le30+2688\,j_1^2L_{j_1}V_{\rm s}K/(c_{\rm sh}\omega^2)$.
+This is \decl{BcoDim.Persp.psPlays} in the formalization.
+\end{proof}
+
+\subsection{The levels of the plays}
+
+The bill of a run is the level of its plays, which the accounting of Lemma~\ref{lem:account} bounds by a constant times the number of steps, at every accuracy. The proof of Theorem~\ref{thm:solve} uses the following bound for each of the three runs.
+
+\begin{lemma}[Levels of a run]\label{lem:level}
+Let a run at level $j$ satisfy (C$_j$), (B$_j$), (G$_j$), (X$_j$), (D$_j$) and $2^{-j}\le1/K$, with $\beta,\beta_{\rm v}\le\frac14$. Then
+\begin{gather*}
+ \E\sum_{i<T}\psi(w_i)\le\Lambda\,\E T,\\
+ \Lambda=\bar\psi+\beta_{\rm v}+\tfrac{11}4+m_P\bigl(1+\omega r_{\max}+b+\beta+2r_{\max}^+\bigr)+2c_\sigma\bigl(\omega r_0^2+(b+\beta)r_0+2r_0^2\bigr),
+\end{gather*}
+Moreover $\Lambda-\bar\psi\le4+3m_Pr_{\max}^+$, and the expected bill of the run is at most $2h\,\E T\,(\beta_0+\gamma_{\max}+4+3m_Pr_{\max}^+)$.
+\end{lemma}
+
+\begin{proof}
+\emph{The hypotheses of Lemma~\ref{lem:account}.} By Lemma~\ref{lem:sams}, $q_i\in[0,2]$ for $i\le T$. For $i<T$, $r_i\le r_{\max}$, and $r_T\le r_0+\|x_T-x_0\|_{\rm s}\le r_0+3\Delta_0+\eta_j\Gamma\le r_{\max}^+$ by Lemma~\ref{lem:proj}~(ii) and (G$_j$). By convexity, $\psi(w)-\ip{\nabla\psi(w),w}\le\psi(0)\le\bar\psi$, so with $q_i\ge0$ the component of $\mathscr F(x_i)$ in $r$ is at most $\omega r_i+b-\mathcal P(q_i)$, and $\E_i\hat{\mathscr F}_{i,r}\le\omega r_i+b+\beta-\mathcal P(q_i)$ by Lemma~\ref{lem:var}. So Lemma~\ref{lem:account} holds with $\beta_r=\beta$.
+
+\emph{The terms.} By Lemma~\ref{lem:est}~(e), $\E\sum_{i<T}\psi(w_i)\le\E\sum_{i<T}\tilde\psi_i+\beta_{\rm v}\E T$. On $[0,2]$, $\mathcal P'(q)=q+m_Pq^{m_P-1}\le2+m_P+m_P\mathcal P(q)$, so by~\eqref{eq:acc-mult} $\E\sum_{i<T}\mathcal P'(q_i)\le(2+m_P)\E T+m_P\E T(\omega r_{\max}+b+\beta)+m_Pr_{\max}^+/\eta_j$. By Lemma~\ref{lem:run}, $\Prob(\tau\le N_j)\le\frac12$, so $\E T\ge N_j/2$, and $1/\eta_j\le\omega N_j/(L_j-1)\le N_j\le2\E T$; hence $m_Pr_{\max}^+/\eta_j\le2m_Pr_{\max}^+\E T$ and $2\sigma_q/(\eta_jr_0)=2c_\sigma r_0^2/\eta_j\le4c_\sigma r_0^2\E T$. The deterministic term of~\eqref{eq:acc-level} is $2\sigma_q\E T(\omega/r_0+(b+\beta)/r_0^2)=2c_\sigma\E T(\omega r_0^2+(b+\beta)r_0)$. For the stochastic terms, $\E_i\hat{\mathscr F}_{i,r}^2\le V_{\rm s}$ and $\E_i\hat{\mathscr F}_{i,q}^2\le\sigma_qV_{\rm s}$ (Lemma~\ref{lem:var}), so
+\begin{gather*}
+ \frac{2\eta_j\sigma_q}{r_0^3}\E_i\hat{\mathscr F}_{i,r}^2\le2c_\sigma\eta_jV_{\rm s}=\frac{c_\sigma\omega2^{-j}}2\le\frac12,\\
+ \frac{\eta_j}{r_0^2}\E_i|\hat{\mathscr F}_{i,q}\hat{\mathscr F}_{i,r}|\le\eta_jK^2\sigma_q^{1/2}V_{\rm s}=\frac{\omega2^{-j}}4c_\sigma^{1/2}K^{1/2}\le\frac14,
+\end{gather*}
+using $2^{-j}\le1/K$ and $c_\sigma\le1$. Collecting the terms of~\eqref{eq:acc-level} gives $\Lambda$.
+
+\emph{The constants.} With $\beta,\beta_{\rm v}\le\frac14$, $c_\sigma\le1$ and $r_0\le\frac18$, the part of $\Lambda-\bar\psi$ outside the bracket of $m_P$ is at most $\frac14+\frac{11}4+2(\frac1{64}+\frac{1.25}8+\frac2{64})\le4$, and $1+\omega r_{\max}+b+\beta+2r_{\max}^+\le r_{\max}+\frac94+2r_{\max}^+\le3r_{\max}^+$, since $r_{\max}^+=r_{\max}+\Delta_0$ and $\Delta_0\ge\frac94$. This is \decl{BcoDim.Persp.psRunLevel_of} in the formalization.
+
+\emph{The bill.} A step plays $X_\pm$, each billed at most $e(X_\pm)-\fs$, with $\E_i e(X_\pm)=\bar F(Rw_i)$, and $\bar F(Rw)-\fs=h(\psi(w)-\psi(0))+(\bar F(0)-\fs)\le h(\psi(w)-\bar\psi)+h(\beta_0+\gamma_{\max})$. A step is made exactly when $i<T$, so the bill is at most $2h\E\sum_{i<T}(\psi(w_i)-\bar\psi+\beta_0+\gamma_{\max})\le2h\E T(\Lambda-\bar\psi+\beta_0+\gamma_{\max})$. This is \decl{BcoDim.Persp.psRunBill_of} in the formalization.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:solve} and Proposition~\ref{prop:solve-regime}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:solve}]
+The bias and the second moment are Lemma~\ref{lem:rt}. The solve ends after the pair $3\max_\varrho T_\varrho-1$, so it makes $6\max_\varrho T_\varrho\le6\sum_\varrho T_\varrho$ plays: $2\sum_\varrho T_\varrho$ in the steps of the runs, the rest at $m_1$. On every path $T_{\rm base}\le N_{j_0}$ and $T_{\rm fine},T_{\rm coarse}\le N_{\bar j}\le N_{j_1}$, as $N_j$ increases with $j$, so at most $6N_{j_1}$ plays are made. In expectation the plays are at most $6\E N_{\bar j}=6\sum_{j_0<j\le j_1}\pi_jN_j\le30+2688\,j_1^2L_{j_1}V_{\rm s}K/(c_{\rm sh}\omega^2)$, by Lemma~\ref{lem:rt}. Each step plays at $m_1+L_1(Rw_i\pm W/2)$ with $w_i\in E$.
+
+For the bill, $\beta=\omega c_{\rm sh}/(3K)\le\frac1{24}$ and $\beta_{\rm v}\le\beta/2$, since $Q_\beta\ge2(H_\psi+1/h)$; and $2^{-j}\le2^{-j_0}\le1/K$ for $j\ge j_0$. So Lemma~\ref{lem:level} applies to each run given $\bar j$ and $\vartheta$, and bills the run's steps at most $h(\beta_0+\gamma_{\max}+4+3m_Pr_{\max}^+)$ a play in expectation, the bound being linear in its $\E T$. A play at $m_1$ is billed $f(Pm_1)-\fs\le e(m_1)-\fs\le\bar F(0)-\fs\le\gamma_{\max}h$, by Lemma~\ref{lem:ext} and Jensen's inequality, which is at most the same rate. Summing over the plays, the expected bill is at most the rate times the bound on the expected plays.
+This is \decl{BcoDim.Persp.psSolve_of} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:solve-regime}]
+At these constants $\Delta_0^2=(6C_a^2+16)/\omega=5.5\cdot10^{13}$, $r_{\max}=1/K+3\Delta_0\in[2.22485\cdot10^7,2.22486\cdot10^7]$ and $\omega c_{\rm sh}=1.6\cdot10^{-22}$; $\dim U\le1$ throughout.
+
+(a) We prove the conditions for every $d\ge64$, $K\ge8$, $R\ge1$ and $h\in(0,1]$, a set that contains the window of the statement.
+
+\emph{The levels.} Since $\lceil x\rceil<x+1$, $j_0<j_1$ follows from $4(1+6j_1)\le u:=K/c_{\rm sh}$, which holds as $j_1\le2\log_2u+1$ and $u\ge8\cdot10^{11}$. Also $j_1\ge80$, so $1+6j_1\ge481$, and $2^{-j_0}\le c_{\rm sh}/(2(1+6j_1)K)$, so $\eta_{j_0}\le\omega c_{\rm sh}/(8(1+6j_1)KV_{\rm s})$.
+
+\emph{The screen's parameter and the range.} Write $Q_\beta$ as the sum of its five terms. Against the rows of~\eqref{eq:Vs}, $60R^2/h^2\le V_{\rm s}/128$ as $d\ge64$, $60R^2K^2/(c_\rho h^2)\le V_{\rm s}/2$, $4(H_\psi+\frac1h)^2\le V_{\rm s}/4$, $60R^2K^2/h^2\le V_{\rm s}/4$ and $r_{\max}^2K^3(H_\psi+\frac1h)^2/c_\sigma\le V_{\rm s}/2$, so $Q_\beta^2\le5\cdot1.508\,V_{\rm s}\le8V_{\rm s}$. Hence $t=\ln(153K^2Q_\beta^2/(\omega c_{\rm sh})^2)\le2\ln K+\ln V_{\rm s}+107.5$, and $t\ge100$ as $Q_\beta\ge2/h\ge2$. With $(x+y)^2\le2x^2+2y^2$ and $(x+y+z)^2\le3(x^2+y^2+z^2)$, each of the four squared terms of $\Gamma^2$ is bounded by rows of $V_{\rm s}$: the first by $V_{\rm s}(1+\frac2{15}B_1^2(1+\frac t{32}))$, the second by $V_{\rm s}(1+\frac2{15}tB_1^2)$, the third by $V_{\rm s}(3+\frac{108}{64}+\frac1{10}tB_1^2)$, using $4(2+4H_{\rm cap})^2\ge64H_{\rm cap}^2$, and the fourth by $\frac98V_{\rm s}$, as $H_{\rm cap}+2+2m_PH_{\rm cap}\le\frac32(2+2m_PH_{\rm cap})$. With $B_1\le7\sqrt t$ and $t\ge100$, $\Gamma^2\le V_{\rm s}(7.82+B_1^2(0.134+0.238t))\le26t^2V_{\rm s}$.
+
+\emph{The last row.} Since $m_P\ge2$ and $H_{\rm cap}\ge(B_2+1)/h+\beta_0\ge14.5$, the last row of~\eqref{eq:Vs} gives $V_{\rm s}\ge8r_{\max}^2K^3m_P^2H_{\rm cap}^2/c_\sigma\ge1.70\cdot10^{21}$.
+
+(G). $\eta_{j_0}\Gamma/\Delta_0\le\omega c_{\rm sh}\sqrt{26}\,t/(8\cdot481\,KV_{\rm s}^{1/2}\Delta_0)=2.86\cdot10^{-32}\,t/(KV_{\rm s}^{1/2})$. The function $(2\ln K+\ln V+107.5)/(KV^{1/2})$ decreases in $K\ge8$ and in $V\ge e^2$, so the ratio is at most $1.4\cdot10^{-41}$.
+
+(X). The ratio is $17\cdot2^{-j_0}L_{j_0}^2/\Delta_0^2+L_{j_0}(16\rho+\rho^2)$ with $\rho=\eta_{j_0}\Gamma/\Delta_0$, and $L_{j_0}\le\ln(4\Delta_0^2)+\ln(4(1+6j_1)K/c_{\rm sh})+1$, which is $69.0$ at $K=8$, with $1+6j_1\le445.5+17.32\ln K$. The first term is at most $17c_{\rm sh}L_{j_0}^2/(2(1+6j_1)K\Delta_0^2)$, decreasing in $K$ and $1.92\cdot10^{-24}$ at $K=8$. The second is at most $16.01\cdot2.86\cdot10^{-32}L_{j_0}t/(KV_{\rm s}^{1/2})$, which is $1.6\cdot10^{-38}$ at $K=8$ and $V_{\rm s}=1.70\cdot10^{21}$ and decreases in both: its logarithmic derivative in $K$ is at most $(0.016+0.013-1)/K$, since the bound on $L_{j_0}$ above is at least $68.9$ and $t\ge160$ there.
+
+(D). The ratio is $2^{-j_0}L_{j_0}/(4\Delta_0^2)+3c_{\rm sh}L_{j_1}/(K\Delta_0)$, as $9\beta/\omega=3c_{\rm sh}/K$. With $L_{j_1}\le85.4+2\ln K$ the second term is at most $4.53\cdot10^{-17}$, at $K=8$, and decreases in $K$; the first is below $10^{-27}$.
+
+(C). Since $m_P^2H_{\rm cap}\ge58$, $1+m_P^2H_{\rm cap}\le1.02\,m_P^2H_{\rm cap}$, and with the bounds on $\eta_{j_0}$ and on $V_{\rm s}$ by its last row,
+\begin{multline*}
+ \frac{\eta_{j_0}r_{\max}(1+m_P^2H_{\rm cap})}{\sigma_q}\le\frac{1.02\,\omega c_{\rm sh}r_{\max}m_P^2H_{\rm cap}K^2}{8(1+6j_1)c_\sigma}\cdot\frac{c_\sigma}{8r_{\max}^2K^3m_P^2H_{\rm cap}^2}\\
+ =\frac{1.02\,\omega c_{\rm sh}}{64(1+6j_1)r_{\max}KH_{\rm cap}}\le2.1\cdot10^{-36}.
+\end{multline*}
+This is \decl{BcoDim.PMain.solveRegime} in the formalization.
+
+(b) Take $d_0$ with $(C_0d)^{1/2}\ge c_R$, so $R\le D_1$, $K\le2(C_0d)^{1/2}/c_R$ and $K\le(C_0d)^{1/2}/c_R+1$. The window of~(a) holds for $d\ge d_0$: $K\ge8$ by Lemma~\ref{lem:sampler-cond}, $R=c_RD_1/(C_0d)^{1/2}\ge c_R(d/C_0)^{1/2}\ge1$, $K\le d$, $R\le D_1\le d^2$, $h=\kappa G/40\ge\exp(-d^{1/20})$ as $G\ge\exp(-d^{c_1})$, and $K^2/R^2\le4C_0^2/c_R^4\le d^{1/10}$, $C_0$ being of order $\mathcal L\le2d^{c_1}$. Against $V_0=dR^2/h^2$, the rows of~\eqref{eq:Vs} are: $120$; $120K^2/(c_\rho d)\le3000\mathcal L(1+o(1))/(c_\rho c_R^2)$, as $C_0=25\mathcal L$; $240K^2/d\le960C_0/c_R^2\le1.3\cdot10^{-11}\mathcal L$; the rows $2(3\Delta_0+C_a)^2$, $18\Delta_0^2$ and $4(r_{\max}+1)^2$, $O(h^2/(dR^2))$; the rows $4(2+4H_{\rm cap})^2$ and $16(H_\psi+\frac1h)^2$, of orders $t/h^2$ and $1/h^2$, so $O(\mathcal L/(dR^2))$; and the last row, at most $16r_{\max}^2C_0^{5/2}c_R^{-5}d^{-1/2}((A_E+\beta_0+1)^2+(2+2m_P(B_2+3.5))^2)/c_\sigma$, by $K^3/(dR^2)\le8C_0^{5/2}/(c_R^5d^{1/2})$. Here $Q_\beta$ is a polynomial in $K$, $R$ and $1/h$, with $\ln(1/h)\le\mathcal L+4$, so $t$ and $m_P$ are at most a constant times $\mathcal L$, and the last row is at most a constant times $\mathcal L^{5.5}d^{-1/2}$, a negative power of $d$ on the range, as $\mathcal L\le2d^{c_1}$. Each row is at most a constant times $\mathcal L$, so $V_{\rm s}\le C\mathcal L\,dR^2/h^2$, which gives the bound on $V_{\rm s}$ as $\mathcal L\ge1$. With $K\le d$, $j_1^2L_{j_1}\le C\ln^3d\le C\mathcal L^3$, which gives the bound on the expected plays, as $V_{\rm s}\ge1$; the rate $h(\beta_0+\gamma_{\max}+4+3m_Pr_{\max}^+)$ is at most $Ch\mathcal L$.
+\end{proof}

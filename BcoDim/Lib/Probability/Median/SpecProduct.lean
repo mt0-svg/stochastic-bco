@@ -6,6 +6,9 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.Spec
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # The product test: statements

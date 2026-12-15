@@ -16,8 +16,8 @@ public import BcoDim.Link1.SelProb
 # Link 1
 
 `link1N`: from Proposition C.1 of the paper under the noise class N3 (`Link1InputsN`), for constants `k` meeting
-`k.Valid`, the size conditions and `k.HorizonOK`, there are `C`, `a` with `Link1N k C a`. Theorem 4.2 of the paper,
-Lemma 4.4 of the paper, Lemma 4.3 of the paper, the stopping rule of the anchor and the factor identity along the run
+`k.Valid`, the size conditions and `k.HorizonOK`, there are `C`, `a` with `Link1N k C a`. Theorem 3.3 of the paper,
+Lemma 3.5 of the paper, Lemma 3.4 of the paper, the stopping rule of the anchor and the factor identity along the run
 are proved in the anchor files (`theoremMODN`, `lemmaAnchorMN`, `lemmaREGTN`, `ruleStopA`, `runFactorInv`). `link1_on`
 gives link 1 for the noises of a set `S ⊆ N3` on whose settings the width event is small.
 
@@ -27,17 +27,17 @@ The machine (`link1Machine`): the anchor at level `h` for its `n₁` rounds with
 
 * Every output passes the checks (`selMachine_out_mem`, `linkFrameOK_init`); the machine plays at most
   `n₁ + 30000 log²(2/δ)/h²` times (`selK_mul_selN_le`).
-* The bill (`ecostN_link1_le`): the anchor's `(5/2) F_max/η + 12 ≤ h n₁/2 + 12` (Lemma 4.3 of the paper,
+* The bill (`ecostN_link1_le`): the anchor's `(5/2) F_max/η + 12 ≤ h n₁/2 + 12` (Lemma 3.4 of the paper,
   `k.HorizonOK`), and per read of the selection the mean bill of a recorded cloud, at most `h/2` on the conclusions of
-  Theorem 4.2 of the paper at `xo` (item 2 bounds the sum of the clouds' excess means by `F_max/η`; `avgBill_le`) and
+  Theorem 3.3 of the paper at `xo` (item 2 bounds the sum of the clouds' excess means by `F_max/η`; `avgBill_le`) and
   at most `2` off them (probability at most `6/n₁`). The selection's bill does not depend on the noise
   (`ecostN_selMachine`).
-* The good event (`olawN_link1_bad_le`): off the conclusions of Theorem 4.2 of the paper at `xo` and at `v` and the
+* The good event (`olawN_link1_bad_le`): off the conclusions of Theorem 3.3 of the paper at `xo` and at `v` and the
   width event of Proposition C.1 of the paper (probability at most `(12 + |C_W|)/n₁`), the record is good
   (`recOf_mem_goodRec`): every recorded cloud passes the checks (the stopping rule, the factor identity), has
-  `‖A‖ ≤ (2/D)^{1/2}`, holds `xo` at depth below `D₁` (Lemma 4.4 of the paper, item 1) and `v` below
-  `(1 + ρ_v)^{1/2} D₁` (item 2 of Theorem 4.2 of the paper at `v` with `F_r ≥ φ(xo)`) and has the width bound, and at
-  least half of the rounds have mean at most `f(xo) + h` (Lemma 4.4 of the paper, item 2). On a good record the
+  `‖A‖ ≤ (2/D)^{1/2}`, holds `xo` at depth below `D₁` (the depth bound of Lemma 3.5 of the paper) and `v` below
+  `(1 + ρ_v)^{1/2} D₁` (item 2 of Theorem 3.3 of the paper at `v` with `F_r ≥ φ(xo)`) and has the width bound, and at
+  least half of the rounds have mean at most `f(xo) + h` (the count of good rounds of Lemma 3.5 of the paper). On a good record the
   selection misses with probability at most `δ` under every noise of N3 (`sel_goodN`, from `selMachine_olawN_bad` and
   `selFail_le`); the good records form a
   measurable set (`measurableSet_goodRec`), which is what the composition under a noise sequence
@@ -133,7 +133,7 @@ lemma integral_ext_eq (s : LGState D) :
 
 /-! ### The bill of the selection -/
 
-/-- On the conclusions of Theorem 4.2 of the paper at `xo`, the mean bill of a recorded cloud is at most `h/2`. -/
+/-- On the conclusions of Theorem 3.3 of the paper at `xo`, the mean bill of a recorded cloud is at most `h/2`. -/
 lemma avgBill_le (H : Hyp k D h f xo) {m : ℕ} (hm : m + 1 = anchorHorizon k D h) {w : ℕ → Euc D} {z : ℕ → ℝ}
     (hG : ModGood (anchorPar k D (anchorHorizon k D h)) (anchorLoss f) (2 / 5) xo w z) :
     (m + 1 : ℝ≥0∞)⁻¹ * ∑ b : Fin (m + 1),
@@ -180,7 +180,7 @@ lemma avgBill_le (H : Hyp k D h f xo) {m : ℕ} (hm : m + 1 = anchorHorizon k D 
           rw [hY, ← hm]
           congr 1
           exact Fin.sum_univ_eq_sum_range (fun r => ∫ x, ext f ((s r).mu + (s r).A x) ∂gam D - f xo) (m + 1)
-  -- item 2 of Theorem 4.2 of the paper at `t = n₁`
+  -- item 2 of Theorem 3.3 of the paper at `t = n₁`
   have hY2 : Y ≤ h * n / 2 := by
     have hmg := hG.2.2 n le_rfl
     have hpot : 0 ≤ pot (s n) xo := by unfold pot; positivity
@@ -255,7 +255,7 @@ lemma measurableSet_goodRec (hf : f ∈ LossB D) (k : LGConst) (C : ℝ) (a : �
         (measurableSet_setOfPred.1 ((hfr b) (measurableSet_goodM hf)))
   · exact measurableSet_setOfPred.1 (hcard (Set.to_countable {n : ℕ | 2 * n ≤ m + 1}).measurableSet)
 
-/-- On the conclusions of Theorem 4.2 of the paper at `xo` and at `v` and on the width event, the record is good. -/
+/-- On the conclusions of Theorem 3.3 of the paper at `xo` and at `v` and on the width event, the record is good. -/
 theorem recOf_mem_goodRec (H : Hyp k D h f xo) {v : Euc D} {C CW : ℝ} {a : ℕ} (hC : CW ≤ C) {m : ℕ}
     (hm : m + 1 = anchorHorizon k D h) {w : ℕ → Euc D} {z : ℕ → ℝ}
     (hGx : ModGood (anchorPar k D (anchorHorizon k D h)) (anchorLoss f) (2 / 5) xo w z)
@@ -300,7 +300,7 @@ theorem recOf_mem_goodRec (H : Hyp k D h f xo) {v : Euc D} {C CW : ℝ} {a : ℕ
       show ∫ x, ext f ((recOf p f w z n b).1 + (recOf p f w z n b).2.1 x) ∂gam D = _
       rw [hrec b]
       exact integral_ext_eq (s b)
-  -- at least half of the rounds have mean at most `f(xo) + h` (Lemma 4.4 of the paper, item 2)
+  -- at least half of the rounds have mean at most `f(xo) + h` (the count of good rounds of Lemma 3.5 of the paper)
   have hhalf : 2 * (univ.filter fun b : Fin (m + 1) => f xo + h < cloudF f (v, recOf p f w z n) b).card ≤
       m + 1 := by
     set Gr := (range n).filter fun t => 5 / 2 * cloudMean (anchorLoss f) (s t) - f xo ≤ h with hGr
@@ -333,7 +333,7 @@ theorem recOf_mem_goodRec (H : Hyp k D h f xo) {v : Euc D} {C CW : ℝ} {a : ℕ
       rw [hcF b] at hbF
       linarith
     refine ⟨hOKb b, h1a, (hAM.1 b hbn).2.le, ?_, fun l0 hl0 => ?_⟩
-    · -- (1b) at `v`: item 2 of Theorem 4.2 of the paper at `v`, the cloud means at least `φ(xo)`
+    · -- (1b) at `v`: item 2 of Theorem 3.3 of the paper at `v`, the cloud means at least `φ(xo)`
       have hpot : pot (s b) v + p.eta * ∑ r ∈ range b, (cloudMean (anchorLoss f) (s r) - anchorLoss f v) <
           p.Fmax := hGv.2.2 b hbn
       have hcm : ∀ r, anchorLoss f xo ≤ cloudMean (anchorLoss f) (s r) := fun r =>
@@ -459,7 +459,7 @@ theorem ecostN_link1_le (H : Hyp k D h f xo) {δ : ℝ} {nz : NoiseSeq} (hnz : n
   have h1 : (recMachine p n).ecostN nz (physOracle f) (physBill f) v ≤ ENNReal.ofReal (h * n / 2 + 12) :=
     (ecostN_recMachine_le lemmaREGTN H.valid H.one_le_D H.two_le_n H.sizeOK hf hnz v).trans
       (ENNReal.ofReal_le_ofReal (by linarith [H.horizon]))
-  -- the event off which item 2 of Theorem 4.2 of the paper holds at `xo`
+  -- the event off which item 2 of Theorem 3.3 of the paper holds at `xo`
   set Bx := {ω : (ℕ → Euc D) × (ℕ → ℝ) | ¬ ModGood p (anchorLoss f) (2 / 5) xo ω.1 ω.2} with hBx
   have hBxP : P Bx ≤ ENNReal.ofReal (6 / n) :=
     theoremMODN k H.valid D n H.one_le_D H.two_le_n H.sizeOK _ (anchorLoss_convex radialExtFacts hf)

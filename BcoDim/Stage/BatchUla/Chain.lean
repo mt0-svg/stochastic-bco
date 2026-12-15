@@ -60,7 +60,7 @@ The randomness of one step of a stage (Machine.lean) is a pair `ξ = (W, z)`, th
 observation noise, of law `xiLaw P = N(0, I)^{B₀} ⊗ noise`; one step is the map `stepMap P φ`. The law of the state
 after `m` runs of `stageStep P` is the image of `xiLaw P ^ m` under `pathMap (stepMap P φ) m q`,
 so the output of a stage is the second-half mean of the path from `stageInit y` after `nsteps P`
-steps. The statements of Lemma 5.5 of the paper and of Lemmas D.2 to D.5 are statements about this map; the
+steps. The statements of Lemma 4.5 of the paper and of Lemmas D.2 to D.5 are statements about this map; the
 couplings of Lemmas D.2 and D.3 are paths of step maps on pairs of states.
 -/
 

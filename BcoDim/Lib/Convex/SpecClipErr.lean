@@ -6,6 +6,7 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Convex.Spec
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
 
 /-!
 # The error of the radial clip: statements

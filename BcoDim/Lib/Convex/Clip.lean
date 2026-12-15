@@ -6,7 +6,7 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Convex.Spec
-public import Mathlib.Tactic.Lemma
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # The radial clip lands in the ball and does not move points away from it

@@ -6,9 +6,9 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.Spec
-public import BcoDim.Lib.Probability.Median.Median
-public import BcoDim.Lib.Probability.Median.Count
-public import BcoDim.Lib.Probability.Median.MedianOfMeans
+import BcoDim.Lib.Probability.Median.Median
+import BcoDim.Lib.Probability.Median.Count
+import BcoDim.Lib.Probability.Median.MedianOfMeans
 
 /-!
 # The median trick

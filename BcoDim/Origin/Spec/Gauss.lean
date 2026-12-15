@@ -12,7 +12,7 @@ public import BcoDim.Stage.AntiConc.Gradient
 /-!
 # The Gaussian smoothing at a scale: its smoothness, its growth in the scale, the two-read estimate
 
-Statements for the origin's descent (Lemmas F.1 and F.2 of the paper, at every scale `s > 0`). The smoothing is
+Statements for the origin's descent (Lemma "Smoothness" of version 1.2 and Lemma "Two-point estimate" of version 1.2 of the paper, at every scale `s > 0`). The smoothing is
 `smoothed φ s y = E φ(y + sW)` with `W` standard Gaussian, its gradient in Stein form is
 `steinGrad φ s y = s⁻¹ E[φ(y + sW) W]` (`hasGradientAt_smoothed`).
 

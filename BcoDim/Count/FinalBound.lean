@@ -12,7 +12,7 @@ public import BcoDim.Stage.AntiConc.Lemma
 @[expose] public section
 
 /-!
-# The final stage of Lemma 5.6 of the paper: its value and its bill
+# The final stage of Lemma 4.6 of the paper: its value and its bill
 
 The analysis of the machine `finalM` of FinalStage.lean, for a loss `φ` that is convex, `L`-Lipschitz and at least
 `ψ⋆` (`FinHyp`), with `F_c = Fobj P φ λ c`, `A(q) = ‖z - w‖²/(2η) + (λ/2)‖z - c‖²` (`FinPar.Apot`) and

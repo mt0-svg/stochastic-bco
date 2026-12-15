@@ -6,11 +6,16 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.SpecMeanPi
-public import BcoDim.Lib.Probability.Pi.Blocks
-public import BcoDim.Lib.Probability.Median.MedianOfMeans
-public import BcoDim.Lib.Probability.Median.MedianTrick
-public import BcoDim.Lib.Probability.Median.CoordMedian
-public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+import BcoDim.Lib.Probability.Pi.Blocks
+import BcoDim.Lib.Probability.Median.MedianOfMeans
+import BcoDim.Lib.Probability.Median.MedianTrick
+import BcoDim.Lib.Probability.Median.CoordMedian
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+import Mathlib.Probability.Moments.Variance
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Medians of means on a finite product: proofs

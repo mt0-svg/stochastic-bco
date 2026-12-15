@@ -18,7 +18,7 @@ public import Mathlib.RingTheory.TotallySplit
 
 The anchor's learner `A(1/2, d^{1/2})`, run as a stage of the octave task, gives
 `Q_D(G) ≤ C D³ log⁸(2D/G)` (`octaveBound_anchorAloneN`), from the two statements of the interface:
-one valid choice of the constants (`ExistsValid`) and Lemma 4.3 of the paper (`LemmaREGTN`). Lemma 2.2 of the paper
+one valid choice of the constants (`ExistsValid`) and Lemma 3.4 of the paper (`LemmaREGTN`). Lemma 2.2 of the paper
 is `radialExtFacts` (BcoDim/Lib/Bandit/Extension.lean). This is the source `OctaveBound (3/2) C_A s_A` of
 `octaveBound18_of_ranges` (BcoDim/Main/Ranges.lean) for `D < D₀` and for `G < exp(-D^{c₁})`.
 
@@ -33,7 +33,7 @@ played points `retr X_t`.
   round `t` independent of it (`indepFun_prod_pair`, two independent pairs on two factors) with law
   `N(0, I) ⊗ N(0, 1)`.
 * Before it halts, the machine's state is the anchor's run (`traj_machine`), so its bill is the run's regret
-  (`cost_machine`), and Lemma 4.3 of the paper bounds its expected bill by `(5/2) F_max/η + 12`.
+  (`cost_machine`), and Lemma 3.4 of the paper bounds its expected bill by `(5/2) F_max/η + 12`.
 * By convexity the output's excess is at most the mean regret (`excess_avg_le`); by Markov's inequality the output
   has excess at most `G/2` with probability at least `3/4` once `(5/2) F_max/η + 12 ≤ T G/8`
   which `HorizonOK` (`5 F_max/η ≤ h T`) and `C_hor log⁸ 2 > 1` give; so it meets the octave task
@@ -426,7 +426,7 @@ lemma excess_avg_le {f : Euc D → ℝ} (hf : f ∈ LossB D) {T : ℕ} (hT : 0 <
 
 variable {k : LGConst} {T : ℕ}
 
-/-- Lemma 4.3 of the paper read on a law `P` of the paths `(w, z)`: the expected regret of the anchor's `T`
+/-- Lemma 3.4 of the paper read on a law `P` of the paths `(w, z)`: the expected regret of the anchor's `T`
 plays on `anchorLoss f` with the noise `(2/5) z` is at most the bound `B` of that lemma. -/
 lemma lintegral_regret_le_of {P : Measure ((ℕ → Euc D) × (ℕ → ℝ))} {f : Euc D → ℝ} (hf : f ∈ LossB D) {B : ℝ}
     (hreg : ∀ xo ∈ Metric.closedBall (0 : Euc D) 1, (∀ x ∈ Metric.closedBall (0 : Euc D) 1, f xo ≤ f x) →
@@ -453,7 +453,7 @@ lemma lintegral_regret_le_of {P : Measure ((ℕ → Euc D) × (ℕ → ℝ))} {f
         (ofReal_integral_eq_lintegral_ofReal hI hnn).symm
     _ ≤ _ := ENNReal.ofReal_le_ofReal hB
 
-/-- Lemma 4.3 of the paper on the setting `settingN D nz hnz` of the class N3. -/
+/-- Lemma 3.4 of the paper on the setting `settingN D nz hnz` of the class N3. -/
 lemma lintegral_regret_leN (hR : LemmaREGTN) (hk : k.Valid) (hD : 1 ≤ D) (hT : 2 ≤ T)
     (hS : (anchorPar k D T).SizeOK) {f : Euc D → ℝ} (hf : f ∈ LossB D) {nz : NoiseSeq} (hnz : nz ∈ noiseN3) :
     ∫⁻ ω, ENNReal.ofReal (∑ t ∈ range T, excess f ((anchorPar k D T).runPlay (anchorLoss f) (2 / 5) ω.1 ω.2 t))
@@ -461,7 +461,7 @@ lemma lintegral_regret_leN (hR : LemmaREGTN) (hk : k.Valid) (hD : 1 ≤ D) (hT :
   lintegral_regret_le_of hf fun xo hxo hmin =>
     hR radialExtFacts k hk D T hD hT hS f hf xo hxo hmin _ (settingN D nz hnz)
 
-/-- Lemma 4.3 of the paper bounds the expected bill of the stage under the noise laws `nz ∈ noiseN3` by
+/-- Lemma 3.4 of the paper bounds the expected bill of the stage under the noise laws `nz ∈ noiseN3` by
 `(5/2) F_max/η + 12`. -/
 lemma ecostN_machine_le (hR : LemmaREGTN) (hk : k.Valid) (hD : 1 ≤ D) (hT : 2 ≤ T)
     (hS : (anchorPar k D T).SizeOK) {f : Euc D → ℝ} (hf : f ∈ LossB D) {nz : NoiseSeq} (hnz : nz ∈ noiseN3)
@@ -625,7 +625,7 @@ end Alone
 
 open Alone in
 /-- **The anchor alone** (Theorem 1.1 of the paper, first two ranges) under the noise class N3: from one valid
-choice of the anchor's constants and Lemma 4.3 of the paper on the settings of the class,
+choice of the anchor's constants and Lemma 3.4 of the paper on the settings of the class,
 `Q_D(G) ≤ (4⁹ C_hor + 13/log⁸ 2) D³ log⁸(2D/G)` in
 the class N3 for every `D ≥ 1` and `0 < G ≤ 1`, the stage being chosen before the noise. -/
 theorem octaveBound_anchorAloneN (hA : AnchorAloneInputsN) : ∃ C : ℝ, OctaveBoundN (3 / 2) C 8 := by

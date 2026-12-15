@@ -7,6 +7,9 @@ module
 
 public import BcoDim.Lib.Probability.Gaussian.GaussianWidth
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The Gaussian width of a hull with a point, and at a wider cut: statements

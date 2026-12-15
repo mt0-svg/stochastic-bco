@@ -17,9 +17,9 @@ public import Mathlib.Probability.Moments.SubGaussian
 @[expose] public section
 
 /-!
-# The statement of Theorem 1.1
+# The game, and the regret bound of version 1.0 of the paper
 
-Stochastic bandit convex optimisation on the Euclidean unit ball `B^D` of `ℝ^D`, the game of Section 1.1 of the paper.
+Stochastic bandit convex optimisation on the Euclidean unit ball `B^D` of `ℝ^D`, the game of the paper.
 
 * A round: the learner plays `a_t ∈ B^D` and observes `Y_t = f a_t + Z_t`. Rounds are numbered `t = 0, ..., n - 1`;
   the action of round `t` is a measurable function of the learner's seed and of the observations `Y_0, ..., Y_{t-1}`
@@ -34,9 +34,9 @@ Stochastic bandit convex optimisation on the Euclidean unit ball `B^D` of `ℝ^D
 * The noises `Z_0, ..., Z_{n-1}` are independent and independent of the learner's seed, and `Z_t` has law
   `ν t ∈ SubG1` (`expRegN`). The laws are unknown to the learner (it is chosen before them), may differ from round to
   round and may depend on `f`.
-* Theorem 1.1 (`TheoremOct30`): there are constants `C` and `s` such that for every dimension `D ≥ 1` and horizon
-  `n ≥ 2` some learner has, for every `f ∈ Flip D` and every sequence `ν` of laws in `SubG1`, an integrable regret of
-  expectation at most `C D^{22/15} √n log^s(2Dn)`.
+* `TheoremOct30`, the bound of version 1.0 of the paper: there are constants `C` and `s` such that for every
+  dimension `D ≥ 1` and horizon `n ≥ 2` some learner has, for every `f ∈ Flip D` and every sequence `ν` of laws in
+  `SubG1`, an integrable regret of expectation at most `C D^{22/15} √n log^s(2Dn)`.
 
 Junk values. `fmin` is the infimum of `f` over the compact ball, attained since `f` is continuous on it. The
 integrability of the regret is part of the conclusion, so that the Bochner integral in `expRegN` cannot be `0` by
@@ -97,7 +97,7 @@ noncomputable def expRegN {D : ℕ} {Ω : Type} [MeasurableSpace Ω] (μ : Measu
   ∫ p : Ω × (Fin n → ℝ), regret f (fun t => pol t p.1) (padNoise p.2) n
     ∂(μ.prod (Measure.pi fun t : Fin n => (ν t : Measure ℝ)))
 
-/-- Theorem 1.1 of the paper. -/
+/-- The regret bound at exponent `22/15`, the bound of version 1.0 of the paper. -/
 def TheoremOct30 : Prop :=
   ∃ (C : ℝ) (s : ℕ), ∀ D : ℕ, 1 ≤ D → ∀ n : ℕ, 2 ≤ n →
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)

@@ -5,7 +5,8 @@ Authors: mt0-svg
 -/
 module
 
-public import BcoDim.Lib.Bandit.Play
+public import BcoDim.Lib.Bandit.N3.Play
+public import BcoDim.Lib.Bandit.N3.Restrict
 
 @[expose] public section
 

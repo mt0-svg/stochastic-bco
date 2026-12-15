@@ -14,7 +14,7 @@ public import BcoDim.Anchor.Learner.Stab
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper at a general comparator
+# Theorem 3.3 of the paper at a general comparator
 
 The comparator `v` is fixed before the run, `‖v‖ ≤ d^{1/2}` and `η n (φ(v) - φ(x)) ≤ 9.9 F_max` for every `x`.
 
@@ -557,7 +557,7 @@ theorem nX_le :
     (Real.sq_sqrt (by linarith : (0 : ℝ) ≤ (anchorPar k d n).LP)) (Real.sqrt_nonneg _) (etaD_bounds hb).1
   exact hstep.trans h
 
-/-- **The constants of Theorem 4.2 of the paper** close by `R7` of `LGConst.Valid`. -/
+/-- **The constants of Theorem 3.3 of the paper** close by `R7` of `LGConst.Valid`. -/
 theorem mod_arith :
     (d : ℝ) / 2 * d + nX (anchorPar k d n) + 6 * (anchorPar k d n).eta +
         (anchorPar k d n).eta * (√(d : ℝ) + 1) +
@@ -636,7 +636,7 @@ theorem cloudMean_init_sub_le {φ : Euc d → ℝ} (hφL : LipschitzWith 1 φ) (
   rw [hmu] at h3
   linarith
 
-/-- **The deterministic core of Theorem 4.2 of the paper**: on `S`, off `E_W`, off `G_B` and off `G_X`, the
+/-- **The deterministic core of Theorem 3.3 of the paper**: on `S`, off `E_W`, off `G_B` and off `G_X`, the
 potential bound `½|μ_T - v|²_{P_T} + η Σ_{r<T} (F_r - φ(v)) < F_max` holds at every `T ≤ n`. -/
 theorem pot_det (hBA : BiasAN) (hBB : BiasBN) (hFY : FocusY) (hCF : CloudFacts) {φ : Euc d → ℝ}
     (hφc : ConvexOn ℝ Set.univ φ) (hφL : LipschitzWith 1 φ) {σ : ℝ} (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) {v : Euc d}
@@ -774,7 +774,7 @@ theorem pot_det (hBA : BiasAN) (hBB : BiasBN) (hFY : FocusY) (hCF : CloudFacts) 
 
 /-! ## The event -/
 
-/-- **Theorem 4.2 of the paper** at `v`, from the facts of (P1) it uses. -/
+/-- **Theorem 3.3 of the paper** at `v`, from the facts of (P1) it uses. -/
 theorem measure_not_modGood_le (hBA : BiasAN) (hBB : BiasBN) (hFY : FocusY) (hCF : CloudFacts) (hRM : RunMeasN)
     {φ : Euc d → ℝ} (hφc : ConvexOn ℝ Set.univ φ) (hφL : LipschitzWith 1 φ) {v : Euc d} (hv : ‖v‖ ≤ √(d : ℝ))
     (hρ : ∀ x, (anchorPar k d n).eta * n * (φ v - φ x) ≤ 9.9 * (anchorPar k d n).Fmax)
@@ -860,8 +860,8 @@ theorem measure_not_modGood_le (hBA : BiasAN) (hBB : BiasBN) (hFY : FocusY) (hCF
 
 end Blk
 
-/-! ## Theorem 4.2 of the paper and (P1) -/
-/-- **Theorem 4.2 of the paper** under the noise class N3, items 1 and 2 at a general comparator. -/
+/-! ## Theorem 3.3 of the paper and (P1) -/
+/-- **Theorem 3.3 of the paper** under the noise class N3, items 1 and 2 at a general comparator. -/
 theorem theoremMODN : TheoremMODN := by
   intro k hk d n hd hn hs φ hφc hφL v hv hρ σ hσ0 hσ1 Ω _ G
   have hb : Blk k d n := blk_of_p1Step p1Step hk hd hn hs

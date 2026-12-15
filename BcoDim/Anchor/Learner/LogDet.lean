@@ -13,7 +13,7 @@ public import BcoDim.Width.SandPath
 @[expose] public section
 
 /-!
-# The trace of the precision steps (Theorem 4.2 of the paper)
+# The trace of the precision steps (Theorem 3.3 of the paper)
 
 Round `r` multiplies the precision by `I + X_r`, `X_r = c_r (W_r W_rᵀ - I)` in whitened coordinates, through the
 factor `S_{r+1} = (I + X_r)^{1/2} S_r` (`sqrtFactor`). So `det S` is multiplicative along the run:

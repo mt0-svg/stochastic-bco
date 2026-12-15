@@ -12,7 +12,7 @@ public import BcoDim.Stage.Gauss.Shift
 @[expose] public section
 
 /-!
-# Lemma 5.2 of the paper: the descent bound
+# Lemma 4.2 of the paper: the descent bound
 
 The free energy `Φ = -ν log Z` of Count/Defs.lean is `1/γ`-smooth with gradient `-m/γ`, proved without
 differentiating under the integral:
@@ -92,7 +92,7 @@ theorem partitionFn_add (c δ : E) :
   simp only
   rw [show c + δ + x = c + (x + δ) by abel]
 
-/-- The descent bound of Lemma 5.2 of the paper, by Jensen's inequality: `Φ(c + δ) ≤ Φ(c) - ⟪m(c), δ⟫/γ + ‖δ‖²/(2γ)`. -/
+/-- The descent bound of Lemma 4.2 of the paper, by Jensen's inequality: `Φ(c + δ) ≤ Φ(c) - ⟪m(c), δ⟫/γ + ‖δ‖²/(2γ)`. -/
 theorem freeEnergy_add_le (c δ : E) :
     freeEnergy fh ν γ (c + δ) ≤
       freeEnergy fh ν γ c - ⟪gibbsMean fh ν γ c, δ⟫ / γ + ‖δ‖ ^ 2 / (2 * γ) := by
@@ -136,7 +136,7 @@ theorem freeEnergy_add_le (c δ : E) :
   rw [e3, e1]
   linarith
 
-/-- Item 2 of Lemma 5.2 of the paper, the descent half of `FirstOrder` at the gradient `-m/γ` and the constant `1/γ`. -/
+/-- The quadratic upper bound of Lemma 4.2 of the paper, the descent half of `FirstOrder` at the gradient `-m/γ` and the constant `1/γ`. -/
 theorem freeEnergy_descent (x y : E) :
     freeEnergy fh ν γ y ≤ freeEnergy fh ν γ x + ⟪-(1 / γ) • gibbsMean fh ν γ x, y - x⟫ +
       1 / γ / 2 * ‖y - x‖ ^ 2 := by

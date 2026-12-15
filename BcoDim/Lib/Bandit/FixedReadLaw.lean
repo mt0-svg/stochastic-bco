@@ -7,6 +7,8 @@ module
 
 public import BcoDim.Lib.Bandit.FixedRead
 public import BcoDim.Lib.Bandit.N3.Restrict
+public import BcoDim.Lib.Bandit.N3.Run
+public import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!
 # The law of the output of a fixed schedule, as an image measure

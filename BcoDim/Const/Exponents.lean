@@ -5,11 +5,8 @@ Authors: mt0-svg
 -/
 module
 
-public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.Tactic.NormNum.Abs
-public import Mathlib.Tactic.NormNum.DivMod
-public import Mathlib.Tactic.NormNum.OfScientific
-public import Mathlib.Tactic.NormNum.Pow
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
@@ -90,7 +87,7 @@ def solveChangeRow : ℚ := E.solvePlays + (E.a - E.q - 5 * E.ρ / 2 + 1 / 4) - 
 def termARow : ℚ := E.a + 5 / 2 - E.ρ - E.k
 
 /-- The linear term of the solve's level, term B of Proposition G.5 (e) of the paper, through the levels of
-the plays above the minimiser's (in the proof of Lemma G.1 of the paper):
+the plays above the minimiser's (in the proof of Lemma "The iteration" of version 1.2 of the paper):
 `K^{3/2} A' n² / κ`. -/
 def termBRow : ℚ := E.a + 11 / 4 - 3 * E.ρ / 2 - E.k
 

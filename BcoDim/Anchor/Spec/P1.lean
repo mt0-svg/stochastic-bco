@@ -18,7 +18,7 @@ that the anchor part proves; the width part reads only these.
 
 ## The facts, against the paper
 
-* The event `E` with (E-a), (E-b), (E-pot): Theorem 4.2 of the paper at the minimiser `v = x⋆` (probability `6/n`).
+* The event `E` with (E-a), (E-b), (E-pot): Theorem 3.3 of the paper at the minimiser `v = x⋆` (probability `6/n`).
   On `ModGood`, `StabAB` is (E-a) and (E-b), and the potential conjunct with `F_r ≥ φ(x⋆)` gives (E-pot). It is not
   restated here.
 * (bias-a), (bias-b): the bias bounds, one cloud at a time. The truncation biases `E₁ = ḡ - ĝ` and `E₂ = λ H̄ - Ĥ`
@@ -34,7 +34,7 @@ that the anchor part proves; the width part reads only these.
   `H̄ ⪰ 0` for a convex loss, `|x|²_{H̄} ≤ (2/π)^{1/2} ‖S‖ |x|²` and `|x|²_M ≤ (2/π)^{1/2} ‖A‖ |x|²` for a
   `1`-Lipschitz one (Stein's identity).
 * Measurability: the state before round `t` is `F t`-measurable (every concentration step of the width needs it, and so
-  does Theorem 4.2 of the paper).
+  does Theorem 3.3 of the paper).
 
 ## Rounds and indexing
 
@@ -50,7 +50,7 @@ expectation given `F t` (`Conc.condExp_freeze`).
 `P1N` is `P1` when the noise of round `t` has a `1`-subgaussian law of its own (BcoDim/Lib/Bandit/N3/Noise.lean): the cloud facts
 that integrate over the noise (`BiasAN`, `BiasBN`, `PsiAN`, `BCondN`) hold for every law `ν₀ ∈ subG1Laws`, read
 through `nuN d ν₀ = N(0, I) ⊗ ν₀` (`meanGN`, `meanHN`, `biasGN`, `biasHN`),
-and Theorem 4.2 of the paper and the measurability
+and Theorem 3.3 of the paper and the measurability
 of the run hold on every setting of the class (`TheoremMODN`, `RunMeasN`, over `LGSettingN`).
 
 ## Junk values

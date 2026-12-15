@@ -1,0 +1,51 @@
+/* The arithmetic of Lemmas 8.2 (d), G.1 and G.3 and of Section 6 of the paper (v1.3) at the constants of Table 1, the steps that the
+   paper prints. The bounds themselves are proved in Lean (BcoDim/PMain/Params/Shares.lean, CountValid.lean,
+   Fail.lean); this file recomputes the printed numbers. Run: BC_LINE_LENGTH=0 bc -l < constants.bc > constants.out */
+scale = 12
+print "== Lemma G.3: the weights\n"
+print "c_k^2 = 1 <= c_A/4 = ", 4 / 4, "\n"
+print "Pi_0 / K^2 <= 1.045 c_A + 1/2 = ", 1.045 * 4 + 0.5, "  (117/25 = ", 117 / 25, ")\n"
+print "== Section 6: the factor 1/(c_sh omega^2) at c_sh = 10^-11, omega = 16 10^-12\n"
+print "1/(c_sh omega^2) = 10^11 / (2.56 10^-22) = 10^33 / 2.56 = ", 10^33 / 2.56, "\n"
+print "== Lemma G.3: C_J\n"
+cx = 2.42 + 30 * 28 / 2
+y = (2 + cx) / 4
+print "C_xi = ", cx, "\nY_max = ", y, "\n"
+print "0.09 + 0.6 C_xi + C_xi^2 + Y_max^2 = ", 0.09 + 0.6 * cx + cx^2 + y^2, "  (C_J = 190000)\n"
+print "== Lemma G.3: the force condition\n"
+jg = (4 * 1.045 + 0.5 + 0.1) / 4
+vg = 8 * (4 * 1.045 + 0.5 + 0.1 + 0.045 * 28) / 4
+print "J_good = ", jg, "\nV_good = ", vg, "\n"
+print "sqrt(V_good) = ", sqrt(vg), "  sqrt(4x/(9 c_A)) = ", sqrt(0.4 / 36), "  sqrt(28) = ", sqrt(28), "\n"
+yb = (4.42 + 5.3 * (3.5 + 0.11) / 2) / 4
+print "Y_good <= (4.42 + 5.3 (3.5 + 0.11)/2)/4 = ", yb, "  (<= 7/2)\n"
+print "2 (2 J_good + (7/2)^2) = ", 2 * (2 * jg + 3.5^2), "  (<= 121)\n"
+print "== Lemma G.3: the lead, v_max\n"
+print "sqrt(144 + 2b + omega) at r_0 = 1: ", sqrt(144 + 2 * 10^-4 + 16 * 10^-12), "  (<= 12.05)\n"
+print "beta_lead <= 10^-4 + 8 10^-6 12.05 = ", 10^-4 + 8 * 10^-6 * 12.05, "\n"
+print "(2b r_0 + omega r_0^2)^(1/2) at r_0 = 1/8: ", sqrt(2 * 10^-4 / 8 + 16 * 10^-12 / 64), "  (<= 0.01)\n"
+print "== Lemma G.3: the proviso and the sign at b_K, b_U <= 10^-6\n"
+amax = 4 + 1 * 28
+cs = 2 * 1 + amax * 13 / 2
+print "a_max = ", amax, "  C_varsigma = ", cs, "\n"
+print "coefficients: 28*2 = ", 28 * 2, "  28*(2 + a_max 5/4) = ", 28 * (2 + amax * 5 / 4), "  28*(2 + a_max 5/2 + 12 a_max) = ", 28 * (2 + amax * 5 / 2 + 12 * amax), "  28*C_varsigma = ", 28 * cs, "\n"
+print "proviso <= ", 56 * 1.964 * 10^-4 + (1176 + 13048) * 10^-6 + 5880 * 10^-11, "  (1/30 = ", 1 / 30, ")\n"
+print "sign C_nu (b_K + 2 b_U) <= ", 2.5 * 3 * 10^-6, "  (b = 10^-4)\n"
+print "== Lemma G.3: epsilon_run, N <= 28 K, a_Y = K^2/30, C_v - v_max >= 5, c_sh = 10^-11\n"
+t1 = 28 * 10^-11 / 25
+t2 = 28 * cs^2 * 900 * 10^-11 * (1 + 3 * 10^-11)
+t3 = 3 * 28 * amax * 30 * 10^-11 / 4
+print "Chebyshev ", t1, "  Kolmogorov ", t2, "  Markov ", t3, "  sum ", t1 + t2 + t3, "  (1/80 = ", 1 / 80, ")\n"
+print "== Lemma G.3: the final phase\n"
+cout = (4 * 1.045 + 0.5 + 0.1 + 27 * 0.045) / 31
+print "c_out = ", cout, "  1199/6200 = ", 1199 / 6200, "\n"
+print "(1.06 c_out + 0.006675)/0.46 = ", (1.06 * cout + 0.006675) / 0.46, "  (<= 0.4602)\n"
+print "1/10 + 1/80 + 0.4602 = ", 0.1 + 1 / 80 + 0.4602, "\n"
+print "== Lemma G.1: the shares, in units of 1/c_R0\n"
+print "b_3 + b_4 <= 31 * 1.5 = ", 31 * 1.5, "\n"
+print "b_Lip <= (9/4)(13 * 16/5 + 6)/2 = ", (9 / 4) * (13 * 16 / 5 + 6) / 2, "  (<= 87)\n"
+print "first term of b_U <= (9/8)(16/10 + 2) = ", (9 / 8) * (16 / 10 + 2), "  (<= 5)\n"
+print "b_ng <= 46.5 + 1 = 47.5, plus 2 b_5\n"
+print "b_K <= (87 + 3 * 47.5) 10^-9 + 6 10^-7 = ", (87 + 3 * 47.5) * 10^-9 + 6 * 10^-7, "\n"
+print "b_U <= (5 + 47.5) 10^-9 + 2 10^-7 = ", (5 + 47.5) * 10^-9 + 2 * 10^-7, "\n"
+print "burn-in: 1235 * 10^-6 <= 1: ", 1235 * 10^-6, "\n"

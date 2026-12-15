@@ -15,7 +15,7 @@ public import Mathlib.Tactic.TypeStar
 /-!
 # The spans of a run as orthogonal families of unit or zero vectors
 
-The machine of Algorithm 6.1 of the paper carries the span `S_k` as a family `e : Fin m → E` of pairwise
+The machine of Algorithm "The accelerated learner" of version 1.2 of the paper carries the span `S_k` as a family `e : Fin m → E` of pairwise
 orthogonal vectors, each of norm one or zero (`OnFam`), so that the projection on the span is the explicit sum
 `fproj e w = Σ ⟪e_i, w⟫ e_i`
 (`starProjection_fspan`), jointly continuous in the family and the point (`continuous_fproj`). A new direction `v` is

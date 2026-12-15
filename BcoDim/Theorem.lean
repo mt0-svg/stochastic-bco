@@ -10,16 +10,15 @@ public import BcoDim.Statement
 @[expose] public section
 
 /-!
-# The regret bound at a general exponent, and the theorem the tree proves
+# The regret bound at a general exponent
 
-Frozen after its statement referee (2026-12-03). The game, the class of losses `Flip`, the noise class `SubG1`, the
-learners `IsLearner`, the regret and the expected regret `expRegN` are those of `BcoDim.Statement` (the statement file
-of stochastic-bco v1.0.1), unchanged; only the exponent of the dimension is a parameter.
+The game, the class of losses `Flip`, the noise class `SubG1`, the learners `IsLearner`, the regret and the expected
+regret `expRegN` are those of `BcoDim.Statement`, unchanged; only the exponent of the dimension is a parameter.
 
 * `RegretBound b`: there are constants `C` and `s` such that for every dimension `D ≥ 1` and horizon `n ≥ 2` some
   learner has, for every `f ∈ Flip D` and every sequence `ν` of laws in `SubG1`, an integrable regret of expectation
   at most `C D^b √n log^s(2Dn)`. So the dimension exponent of the game is at most `b`.
-* `TheoremOct18 = RegretBound (13 / 9)`, with `13/9 = 3/2 - 1/18`. A raise of the exponent changes this literal.
+* `TheoremOct18 = RegretBound (13 / 9)`, with `13/9 = 3/2 - 1/18`, the bound of versions 1.1 and 1.2 of the paper.
 
 `TheoremOct30` of `BcoDim.Statement` is `RegretBound (22 / 15)` by `rfl`.
 
@@ -43,7 +42,7 @@ def RegretBound (b : ℝ) : Prop :=
           (μ.prod (Measure.pi fun t : Fin n => (ν t : Measure ℝ))) ∧
         expRegN μ pol f n ν ≤ C * (D : ℝ) ^ b * √(n : ℝ) * log (2 * (D : ℝ) * n) ^ s
 
-/-- Theorem 1.1 of the paper: the regret bound at exponent `13/9 = 3/2 - 1/18`. -/
+/-- The regret bound at exponent `13/9 = 3/2 - 1/18`, the bound of versions 1.1 and 1.2 of the paper. -/
 def TheoremOct18 : Prop := RegretBound (13 / 9)
 
 end BcoDim

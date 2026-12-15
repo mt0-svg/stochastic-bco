@@ -6,6 +6,7 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Origin.Spec.Gauss
+public import Mathlib.Probability.Moments.Variance
 
 /-!
 # The value test's difference: statement

@@ -6,8 +6,10 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Const.Exponents
+public import BcoDim.Const.Abs
 public import BcoDim.Const.AbsLim
 public import BcoDim.Const.Stage
+public import BcoDim.Const.Peel
 public import BcoDim.Const.Solve
 public import BcoDim.Const.Origin
 public import BcoDim.Count.Spec.Params

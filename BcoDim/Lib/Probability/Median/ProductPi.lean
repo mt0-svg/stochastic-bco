@@ -9,7 +9,12 @@ public import BcoDim.Lib.Probability.Median.SpecMeanPi
 public import BcoDim.Lib.Probability.Pi.Blocks
 public import BcoDim.Lib.Probability.Median.Product
 public import BcoDim.Lib.Probability.Median.DirectionalMoments
+public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Probability.Independence.Basic
 
 /-!
 # The product test on a finite product of laws

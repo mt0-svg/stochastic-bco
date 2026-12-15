@@ -6,11 +6,17 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Moments.SpecMoment
-public import BcoDim.Lib.Probability.Moments.BatchMoment
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
-public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-public import Mathlib.Tactic.Linter.Style
+import BcoDim.Lib.Probability.Moments.BatchMoment
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # The one-step moment inequality

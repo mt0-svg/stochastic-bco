@@ -5,6 +5,7 @@ Authors: mt0-svg
 -/
 module
 
+public import BcoDim.Origin.Est
 public import BcoDim.Origin.Gauss.Est
 public import BcoDim.Origin.Gauss.Value
 public import BcoDim.Origin.Spec.Value
@@ -16,7 +17,7 @@ public import BcoDim.Lib.Bandit.PairRead
 The tests of the origin and the tilt are schedules of pairs (`BcoDim.Lib.Bandit.pairRead`) whose pair `k` plays
 `fr (ix i) (x₀ i + s W)` and `fr (ix i) (x₁ i + s W')` from a seed `(W, W')` of two standard Gaussian vectors
 (`gaussQ`). Under the noise laws, a pair's observations make, with its seed, a point of the law
-`estLaw E (N (2k)) (N (2k + 1))`: the estimate of Lemma F.2 of the paper (`estObs`, at `x₀ = x₁`) is `estVal` of that
+`estLaw E (N (2k)) (N (2k + 1))`: the estimate of Lemma "Two-point estimate" of version 1.2 of the paper (`estObs`, at `x₀ = x₁`) is `estVal` of that
 point and the value test's difference (`diffObs`, at `x₁ = 0`, `s = 1/2`) is `valDiff`. Their moments under the class N3
 (`estVal_moments`) and the bill of a pair (`lintegral_bill_pair_le`).
 -/
@@ -47,7 +48,7 @@ theorem measurable_gaussQ {fr : κ → E → X} (hfr : Measurable fun p : κ × 
   · exact hfr.comp ((hix.comp measurable_fst).prodMk ((h₁.comp measurable_fst).add
       ((measurable_snd.comp measurable_snd).const_smul s)))
 
-/-- The estimate of Lemma F.2 of the paper from a pair's seed and observations: `s⁻¹ (H₀ - H₁) W`. -/
+/-- The estimate of Lemma "Two-point estimate" of version 1.2 of the paper from a pair's seed and observations: `s⁻¹ (H₀ - H₁) W`. -/
 noncomputable def estObs (s : ℝ) (u : (E × E) × (ℝ × ℝ)) : E := (s⁻¹ * (u.2.1 - u.2.2)) • u.1.1
 
 theorem measurable_estObs (s : ℝ) : Measurable (estObs (E := E) s) := by
@@ -64,7 +65,7 @@ theorem measurable_diffObs : Measurable (diffObs (E := E)) :=
 
 omit [MeasurableSpace X] [MeasurableSpace κ] [MeasurableSpace ι] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- A pair at one point reads the estimate of Lemma F.2 of the paper. -/
+/-- A pair at one point reads the estimate of Lemma "Two-point estimate" of version 1.2 of the paper. -/
 theorem estObs_pairNoisy (φ : X → ℝ) (fr : κ → E → X) (ix : ι → κ) (x : ι → E) (s : ℝ) (i : ι)
     (u : (E × E) × (ℝ × ℝ)) :
     estObs s (pairNoisy φ (gaussQ fr ix x x s) i u) = estVal (fun y => φ (fr (ix i) y)) s (x i) u := by
@@ -78,7 +79,7 @@ theorem diffObs_pairNoisy (φ : X → ℝ) (fr : κ → E → X) (ix : ι → κ
     diffObs (pairNoisy φ (gaussQ fr ix x (fun _ => 0) (1 / 2)) i u) = valDiff (fun y => φ (fr (ix i) y)) (x i) u := by
   simp [diffObs, pairNoisy, gaussQ, valDiff]
 
-/-- The moments of Lemma F.2 of the paper on one pair under the class N3. -/
+/-- The moments of Lemma "Two-point estimate" of version 1.2 of the paper on one pair under the class N3. -/
 theorem estVal_moments {ψ : E → ℝ} {L s : ℝ} (hL : 0 ≤ L) (hs : 0 < s)
     (hlip : ∀ x y, |ψ x - ψ y| ≤ L * ‖x - y‖) {ν₀ ν₁ : ProbabilityMeasure ℝ} (h₀ : ν₀ ∈ subG1Laws)
     (h₁ : ν₁ ∈ subG1Laws) (x : E) :

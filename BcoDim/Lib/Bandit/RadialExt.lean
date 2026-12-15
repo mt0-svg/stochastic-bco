@@ -18,7 +18,7 @@ of `BcoDim.Lib.Bandit.Game`: for `f` convex and
 `1`-Lipschitz on the closed unit ball, (i) `ext f = f` on the ball, (ii) `ext f` is convex on `ℝ^D`, (iii) it is
 `5/2`-Lipschitz on `ℝ^D`, (iv) `ext f x ≥ f (retr x) + 2 (‖x‖ - 1)` for `‖x‖ ≥ 1`.
 
-The anchor's learner runs on `(2/5) ext f` (Algorithm 4.1 of the paper): a round plays `retr x`, observes `f`
+The anchor's learner runs on `(2/5) ext f` (Algorithm 3.2 of the paper): a round plays `retr x`, observes `f`
 there plus noise, and adds `betaR (max 1 ‖x‖)`. Items (i) and (iv) give the same minimum and minimisers and the
 comparison of the physical excess with the extension's.
 

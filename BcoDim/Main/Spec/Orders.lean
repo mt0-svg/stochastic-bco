@@ -5,7 +5,7 @@ Authors: mt0-svg
 -/
 module
 
-public import BcoDim.Main.Params
+public import BcoDim.Main.Asymp
 
 @[expose] public section
 

@@ -6,7 +6,8 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Convex.SpecClipErr
-public import Mathlib.Tactic.Lemma
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+import Mathlib.MeasureTheory.Group.Arithmetic
 
 /-!
 # The error of the radial clip

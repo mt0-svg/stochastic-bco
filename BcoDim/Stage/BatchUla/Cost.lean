@@ -12,11 +12,11 @@ public import BcoDim.Stage.BatchUla.Moments
 @[expose] public section
 
 /-!
-# One step of a stage, for the bill of Lemma 5.5 of the paper
+# One step of a stage, for the bill of Lemma 4.5 of the paper
 
 The moments and the descent of one step, for the bill of the stage (Bill.lean), the cost field of the stage
-hypothesis (the bill of Lemma 5.5 of the paper). With `a = 1/T_B = h/γ`, `c` the centre, `g = ∇f̂(c + x)` and `X` the
-antithetic estimate of Lemma 5.3 of the paper:
+hypothesis (the bill of Lemma 4.5 of the paper). With `a = 1/T_B = h/γ`, `c` the centre, `g = ∇f̂(c + x)` and `X` the
+antithetic estimate of Lemma 4.3 of the paper:
 
 * `x' - w = v - Σ_j ζ_j u_j` with `ζ_j = z(2j) - z(2j+1)` the observation noise of pair `j`;
 * `E ‖x' - w‖² = ‖(1 - a)x - w - h g‖² + (h²/B₀)(E ‖X - g‖² + κ² n/2)` (`integral_noise_step`, `integral_pi_step`,

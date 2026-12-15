@@ -11,17 +11,17 @@ public import BcoDim.Anchor.Learner.Stop
 @[expose] public section
 
 /-!
-# The anchor's run: Lemma 4.4 of the paper, items 1 to 3
+# The anchor's run: Lemma 3.5 of the paper and the expected regret of the run
 
 The anchor runs `A(1/2, d^{1/2})` on `φ = (2/5) e`, `e = ext f`, with noise `(2/5) Z`, up to the horizon
-`n₁ = anchorHorizon k d h`. On the conclusions of Theorem 4.2 of the paper at the minimiser `x_o`:
+`n₁ = anchorHorizon k d h`. On the conclusions of Theorem 3.3 of the paper at the minimiser `x_o`:
 1. every state `t ≤ n₁` has `Σ ⪯ (2/d) I` (Rule STOP, `stopOK_of_modGood`) and holds `x_o` at whitened depth below
    `D₁`: the sum of the potential is nonnegative at a minimiser, so `|S(μ - x_o)|²/2 < F_max = D₁²/2`
    (`anchorM_item1`);
-2. with `Δ_t = (5/2) F_t - f(x_o) = (5/2)(F_t - φ(x_o)) ≥ 0`, item 2 of Theorem 4.2 of the paper at `t = n₁` gives
+2. with `Δ_t = (5/2) F_t - f(x_o) = (5/2)(F_t - φ(x_o)) ≥ 0`, item 2 of Theorem 3.3 of the paper at `t = n₁` gives
    `Σ_{t<n₁} Δ_t < (5/2) F_max/η ≤ h n₁/2` (the horizon condition), so fewer than `n₁/2` rounds have `Δ_t > h`
    (`anchorM_item2`, Markov's count);
-3. the expected physical regret over the `n₁` rounds is Lemma 4.3 of the paper at `T = n₁` (`reg_core`).
+3. the expected physical regret over the `n₁` rounds is Lemma 3.4 of the paper at `T = n₁` (`reg_core`).
 -/
 
 open MeasureTheory Real Finset Metric
@@ -35,7 +35,7 @@ open BcoDim.Width
 
 variable {d : ℕ} {k : LGConst} {f : Euc d → ℝ} {xo : Euc d}
 
-/-- Item 1 of Lemma 4.4 of the paper at any horizon `n`. -/
+/-- The covariance and depth bounds of Lemma 3.5 of the paper at any horizon `n`. -/
 theorem anchorM_item1 (hR : RadialExtFacts) (hk : k.Valid) (hd : 1 ≤ d) (hf : f ∈ LossB d)
     (hxo : xo ∈ closedBall (0 : Euc d) 1) (hmin : ∀ x ∈ closedBall (0 : Euc d) 1, f xo ≤ f x) {n : ℕ}
     {w : ℕ → Euc d} {z : ℕ → ℝ} (hG : ModGood (anchorPar k d n) (anchorLoss f) (2 / 5) xo w z) {t : ℕ}
@@ -72,7 +72,7 @@ theorem anchorM_item1 (hR : RadialExtFacts) (hk : k.Valid) (hd : 1 ≤ d) (hf : 
     linarith
   exact (pow_lt_pow_iff_left₀ (by rw [e]; exact norm_nonneg _) hD10 two_ne_zero).mp h2
 
-/-- Item 2 of Lemma 4.4 of the paper at any horizon `n` meeting `5 F_max/η ≤ h n`: at least half of the rounds
+/-- The count of good rounds of Lemma 3.5 of the paper at any horizon `n` meeting `5 F_max/η ≤ h n`: at least half of the rounds
 `t < n` have cost `(5/2) F_t - f(x_o) ≤ h`. -/
 theorem anchorM_item2 (hR : RadialExtFacts) {n : ℕ} (hb : Blk k d n) (hf : f ∈ LossB d)
     (hxo : xo ∈ closedBall (0 : Euc d) 1) (hmin : ∀ x ∈ closedBall (0 : Euc d) 1, f xo ≤ f x) {h : ℝ}
@@ -136,7 +136,7 @@ theorem anchorM_item2 (hR : RadialExtFacts) {n : ℕ} (hb : Blk k d n) (hf : f �
   have hfin : (n : ℝ) ≤ 2 * ((range n).filter fun t => Δ t ≤ h).card := by linarith
   exact_mod_cast hfin
 
-/-- **Lemma 4.4 of the paper**, items 1 to 3, under the noise class N3 (`LemmaAnchorMN`). -/
+/-- **Lemma 3.5 of the paper** and the expected regret of the run (Lemma 3.4 of the paper at `T = n₁`), under the noise class N3 (`LemmaAnchorMN`). -/
 theorem lemmaAnchorMN : LemmaAnchorMN := by
   intro hR k hk hsz hH d hd f hf xo hxo hmin h hh hh1
   obtain ⟨h2, h5, -⟩ := hH d hd h hh hh1

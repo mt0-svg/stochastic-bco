@@ -45,7 +45,7 @@ with Chernoff's parameter). At `p_v = n⁻⁵/K` the compensator `(K ω p_v)^{1/
 bound `P̄` as a post-fixed point, `c_fin ≤ c̄_fin`, the cut's cover of the sign step's noise, `E_max ≤ 2` and
 `C₁, lo, clip, abortS ≥ 0`.
 The ledgers' constants (`r`, `Γ_B G/R₀`, `pert_1 + m_E2`, `β_B σ̂²/2 + pert_2`, `b_sv D₁/D`) and the additive
-term of Lemma 3.4 of the paper, `C₁ h + cmpLev G`, are named for the induction (Spec/Induction).
+term of Lemma "Lead of a smoothed gradient" of version 1.2 of the paper, `C₁ h + cmpLev G`, are named for the induction (Spec/Induction).
 -/
 
 open Real
@@ -235,7 +235,7 @@ noncomputable def bς : ℝ := C.βB * C.σh ^ 2 / 2 + C.kr / 2 * (C.bsv ^ 2 * (
 /-- The bias's share of (M-u) in units of `G` a unit of weight, `b_sv D₁/D`. -/
 noncomputable def bu : ℝ := C.bsv * C.D1 / C.D
 
-/-- The additive term of Lemma 3.4 of the paper at the comparator, `L_c = C₁ h + cmpLev G`. -/
+/-- The additive term of Lemma "Lead of a smoothed gradient" of version 1.2 of the paper at the comparator, `L_c = C₁ h + cmpLev G`. -/
 noncomputable def leadAdd : ℝ := C.C1 * C.h + C.cmpLev * C.G
 
 /-- The inequalities of the count. -/

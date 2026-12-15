@@ -9,7 +9,6 @@ module
 public import BcoDim.Vendor.AdversarialBco.Lemmas
 public import BcoDim.Vendor.AdversarialBco.Gauss.Integrability
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

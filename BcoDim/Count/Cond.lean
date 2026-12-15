@@ -16,7 +16,7 @@ public import BcoDim.Lib.Bandit.N3.Run
 pair of seeds. Its expected bill and the law of its output are those of the machine it runs, for an input in `A`,
 and their `not_mem` forms outside `A`; under any noise sequence `N`, the same in the noisy forms. With a machine
 that halts at once as `M₁`, it skips a call on the inputs of `A`. Written for the peel of the accelerated method
-of Section 7 of the paper, where an oracle call is skipped once the peel has stopped.
+of Section "The accelerated method" of version 1.2 of the paper, where an oracle call is skipped once the peel has stopped.
 -/
 
 open MeasureTheory ProbabilityTheory

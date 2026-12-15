@@ -1,6 +1,7 @@
 {
   "challenge_module": "BcoDim.Challenge",
   "solution_module": "BcoDim.Solution",
-  "theorem_names": ["BcoDim.theoremOct18", "BcoDim.Sanity.hyps_satisfiable"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": ["BcoDim.theoremOct12", "BcoDim.Sanity.hyps_satisfiable", "BcoDim.theoremField12", "BcoDim.SanityField.fieldHyps_satisfiable"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "external_kernels": {"nanoda": ["nanoda_bin"]}
 }

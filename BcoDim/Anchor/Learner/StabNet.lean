@@ -11,7 +11,7 @@ public import BcoDim.Anchor.Learner.PsiB
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper, stability: `Σ ⪯ 2 Σ₁` for the next state
+# Theorem 3.3 of the paper, stability: `Σ ⪯ 2 Σ₁` for the next state
 
 The gate of the stability induction is `gateR T`: every state up to `T` has `Σ ⪯ 2 Σ₁`, `tr P ≤ Σ_max⁻¹` and the
 states of rounds `1, …, T` have `|F - Y_prev| ≤ D_max/2`. Under the gate at `T` and `tr P_{T+1} ≤ Σ_max⁻¹`, the next

@@ -29,7 +29,7 @@ In terms of these reads, Theorem~\ref{thm:main} is proved through the following 
 Let $0<G\le1$. A \emph{stage} is a learner whose input is a point $c\in\R^d$, the \emph{centre}, and whose output is a point $Y\in\R^d$. It is \emph{valid at scale $G$} if, for every $f\in\mathscr F_d$, every noise sequence and every centre with $\Delta(c)\le G$, $\Prob\{\Delta(Y)\le G/2\}\ge\frac15$. Its \emph{price} at scale $G$ is the supremum of $G\,\E\sum_t\Delta(X_t)$, the sum over its plays $X_t$, over $f\in\mathscr F_d$, the noise sequences and the centres with $\Delta(c)\le G$. The octave price $Q_d(G)$ is the infimum of the prices of the stages valid at scale $G$.
 \end{definition}
 
-The price is $G$ times the expected bill of the stage, and the stage is chosen before the loss and the noise. A stage that plays at excess about $G$ for $m$ rounds has price about $G^2m$, and resolving a difference $G$ of means under unit noise takes about $G^{-2}$ rounds, so that the price of a stage that halves the excess with few reads at each scale is of order $1$. Any fixed success probability would do, at the price of a constant factor in the repetitions; $\frac15$ is the one Lemma~\ref{lem:bill} proves for the accelerated learner.
+The price is $G$ times the expected bill of the stage, and the stage is chosen before the loss and the noise. A stage that plays at excess about $G$ for $m$ rounds has price about $G^2m$, and resolving a difference $G$ of means under unit noise takes about $G^{-2}$ rounds, so that the price of a stage that halves the excess with few reads at each scale is of order $1$. Any fixed success probability would do, at the price of a constant factor in the repetitions; $\frac15$ is the one Lemma~\ref{lem:bill} proves for the learner of the middle range.
 
 A valid stage can fail with probability up to $\frac45$, while the reduction to the regret needs a failure probability of order $n^{-2}$ at each scale. It repeats the stage from the same centre and compares each candidate point with the centre by the following screen. Fix an integer $L\ge0$, integers $n_0,\dots,n_L\ge1$, numbers $w_0,\dots,w_L\ge0$ and a threshold $\theta$. A \emph{screen} of a candidate $y$ against a centre $c$ runs the levels $k=0,\dots,L$ in turn; level $k$ reads $n_k$ pairs, the candidate then the centre, and \emph{passes} if the mean of its $n_k$ differences of observations is at most $\theta+w_k$. Once a level has failed, the candidate's plays are made at the centre. The output is the mean of level $L$ if every level passed, and $2\theta$ otherwise. Write $\Delta_{y,c}=f(Py)-f(Pc)$ and let $\mathcal G$ be the event that at every level $k$ the mean of the noise differences $\xi_{2u}-\xi_{2u+1}$ over the pairs of the level is at most $w_k$ in absolute value; the plays are fixed in advance round by round, so $\mathcal G$ is an event of the noise alone.
 
@@ -72,23 +72,23 @@ There is an absolute constant $C$ such that $Q_d(G)\le Cd^3\ln^8(2d/G)$ for ever
 The proof is in Section~\ref{sec:anchor}, after Lemma~\ref{lem:regt}. The three ranges are put together as follows.
 
 \begin{lemma}[Ranges]\label{lem:ranges}
-Let $c_1>0$, $d_0\ge1$, $C_A,C_S$ and $s_A,s_S\in\mathbb N$ be such that $Q_d(G)\le C_Ad^3\ln^{s_A}(2d/G)$ for every $d\ge1$ and $0<G\le1$, and $Q_d(G)\le C_Sd^{26/9}\ln^{s_S}(2d/G)$ for every $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-4/9}$. Then $Q_d(G)\le Cd^{26/9}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, with $s=\max(s_A+\lceil1/(9c_1)\rceil,s_S)$ and $C=(2\cdot10^7+\max(C_A,0)(d_0+1)+\max(C_S,0))/\ln^s2$.
+Let $c_1>0$, $d_0\in\mathbb N$, $C_A,C_S$ and $s_A,s_S\in\mathbb N$ be such that $Q_d(G)\le C_Ad^3\ln^{s_A}(2d/G)$ for every $d\ge1$ and $0<G\le1$, and $Q_d(G)\le C_Sd^{17/6}\ln^{s_S}(2d/G)$ for every $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-5/12}$. Then $Q_d(G)\le Cd^{17/6}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, with $s=\max(s_A+\lceil1/(6c_1)\rceil,s_S)$ and $C=(2\cdot10^7+\max(C_A,0)(d_0+1)+\max(C_S,0))/\ln^s2$.
 \end{lemma}
 
 \begin{proof}
-For $G\ge d^{-4/9}$, Theorem~\ref{thm:near} gives $2\cdot10^7d^2/G^2\le2\cdot10^7d^{26/9}$. For $d<d_0$, $d^3\le d_0d^{26/9}$. For $G<\exp(-d^{c_1})$, $\ln(2d/G)\ge d^{c_1}$, so $d^{1/9}\le\ln^{\lceil1/(9c_1)\rceil}(2d/G)$. The remaining $(d,G)$ are those of the second hypothesis. Every power of $\ln(2d/G)$ at most $s$ is at most $\ln^s(2d/G)/\ln^s2$, since $\ln(2d/G)\ge\ln2$.
-This is \decl{BcoDim.octaveBound18_of_ranges} in the formalization.
+For $G\ge d^{-5/12}$, Theorem~\ref{thm:near} gives $2\cdot10^7d^2/G^2\le2\cdot10^7d^{17/6}$. For $d<d_0$, $d^3\le d_0d^{17/6}$. For $G<\exp(-d^{c_1})$, $\ln(2d/G)\ge d^{c_1}$, so $d^{1/6}\le\ln^{\lceil1/(6c_1)\rceil}(2d/G)$. The remaining $(d,G)$ are those of the second hypothesis. Every power of $\ln(2d/G)$ at most $s$ is at most $\ln^s(2d/G)/\ln^s2$, since $\ln(2d/G)\ge\ln2$.
+This is \decl{BcoDim.PMain.octaveBound12_of_ranges} in the formalization.
 \end{proof}
 
 The second hypothesis is the main theorem of the paper on the octave price.
 
 \begin{theorem}[Middle range]\label{thm:octave}
-There are absolute constants $c_1>0$, $d_0$, $C$ and $s\in\mathbb N$ such that $Q_d(G)\le Cd^{26/9}\ln^s(2d/G)$ for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-4/9}$.
+There are absolute constants $c_1>0$, $d_0$, $C$ and $s\in\mathbb N$ such that $Q_d(G)\le Cd^{17/6}\ln^s(2d/G)$ for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-5/12}$.
 \end{theorem}
 
-Its proof occupies Sections~\ref{sec:extension} to~\ref{sec:proof}. With it, the three ranges and the reduction give Theorem~\ref{thm:main}.
+Its proof occupies Sections~\ref{sec:anchor} to~\ref{sec:proof}. With it, the three ranges and the reduction give Theorem~\ref{thm:main}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Lemma~\ref{lem:ranges}, with Proposition~\ref{prop:alone} and Theorem~\ref{thm:octave}, gives $Q_d(G)\le Cd^{26/9}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, and Proposition~\ref{prop:reduction} with $b=\frac{13}9$ gives the theorem.
-This is \decl{BcoDim.theoremOct18_of_ranges} in the formalization.
+Lemma~\ref{lem:ranges}, with Proposition~\ref{prop:alone} and Theorem~\ref{thm:octave}, gives $Q_d(G)\le Cd^{17/6}\ln^s(2d/G)$ for every $d\ge1$ and $0<G\le1$, and Proposition~\ref{prop:reduction} with $b=\frac{17}{12}$ gives the theorem.
+This is \decl{BcoDim.theoremOct12} in the formalization.
 \end{proof}

@@ -1,6 +1,6 @@
 name = "stochastic-bco"
-version = "1.2.0"
-description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(13/9) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws"
+version = "1.3.0"
+description = "Stochastic bandit convex optimisation on the unit ball of R^d: a learner whose expected regret is at most a constant times d^(17/12) sqrt(n) up to logarithms, for convex 1-Lipschitz losses and independent centred 1-subgaussian noise of unknown laws, and for losses drawn independently from one law"
 keywords = ["math", "formal verification", "bandit convex optimisation", "online learning", "minimax regret"]
 license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
@@ -26,10 +26,11 @@ name = "LMLExplore"
 git = "https://github.com/LeanMachineLearning/LMLExplore"
 rev = "e2b4c53fb446645d0e125099f66b092c58d09abf"
 
-# The statement of Theorem 1.1: the game (Statement) and the regret bound at a general exponent (Theorem).
+# The statements: Theorem 1.1, the game (Statement), the regret bound at a general exponent (Theorem) and its
+# instance at 17/12 (TheoremOct12); Theorem 10.1, the regret bound for losses drawn at random (TheoremField).
 [[lean_lib]]
 name = "Statement"
-roots = ["BcoDim.Statement", "BcoDim.Theorem"]
+roots = ["BcoDim.Statement", "BcoDim.Theorem", "BcoDim.TheoremOct12", "BcoDim.TheoremField"]
 
 # General mathematics: probability, convex analysis, stochastic approximation and the bandit model. It imports
 # Mathlib, LMLExplore and Vendor only.
@@ -42,10 +43,10 @@ globs = ["BcoDim.Lib.+"]
 name = "Vendor"
 globs = ["BcoDim.Vendor.+"]
 
-# The proof of Theorem 1.1, one folder per part of the paper (README, Layout).
+# The proofs of Theorems 1.1 and 10.1, one folder per part of the paper, Theorem 10.1 in BcoDim/Field/ (README, Layout).
 [[lean_lib]]
 name = "Main"
-globs = ["BcoDim.Anchor.+", "BcoDim.Asymp.+", "BcoDim.Const.+", "BcoDim.Count.+", "BcoDim.FarBody.+", "BcoDim.Learner.+", "BcoDim.Link1.+", "BcoDim.Main.+", "BcoDim.Origin.+", "BcoDim.Solve.+", "BcoDim.Stage.+", "BcoDim.Width.+"]
+globs = ["BcoDim.Anchor.+", "BcoDim.Asymp.+", "BcoDim.Const.+", "BcoDim.Count.+", "BcoDim.Field.+", "BcoDim.Learner.+", "BcoDim.Link1.+", "BcoDim.Main.+", "BcoDim.Origin.+", "BcoDim.Persp.+", "BcoDim.PMain.+", "BcoDim.PRun.+", "BcoDim.Solve.+", "BcoDim.Stage.+", "BcoDim.Width.+"]
 
 # The statement with `sorry`, which nothing imports, and the modules that prove it: the pair Comparator checks
 # (config.json).
@@ -55,4 +56,4 @@ globs = ["BcoDim.Challenge", "BcoDim.Challenge.+"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["BcoDim.Solution", "BcoDim.Sanity"]
+roots = ["BcoDim.Solution", "BcoDim.Sanity", "BcoDim.SanityField"]

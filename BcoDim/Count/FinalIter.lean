@@ -10,7 +10,7 @@ public import BcoDim.Count.FinalBound
 @[expose] public section
 
 /-!
-# The final stage of Lemma 5.6 of the paper: the iteration
+# The final stage of Lemma 4.6 of the paper: the iteration
 
 The `T` pairs of `finalM` (FinalStage.lean) through `PotLe.iterM_idx` (Pot.lean), the index counting the pairs left:
 

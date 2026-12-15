@@ -20,7 +20,7 @@ public import Std.Tactic.BVDecide.Normalize.Bool
 /-!
 # The calibrated stage as a machine (class N3)
 
-The stage of Algorithm 5.4 of the paper, with the fair-coin choice of the calibration pairs. Step `m` reads
+The stage of Algorithm 4.4 of the paper, with the fair-coin choice of the calibration pairs. Step `m` reads
 `4 B₀` rounds in `B₀` blocks of four; the seed of the step is a coin per block, `B₀` directions
 `W_i = V (castSucc i)` and a padding direction `Ξ = V (last B₀)`, all fresh (`seedLaw`). In block `i`, the coin
 `c i = true` plays `c + x + s W_i, c + x - s W_i, c + x, c + x`, the coin `false` plays

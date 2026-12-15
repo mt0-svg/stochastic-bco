@@ -10,10 +10,10 @@ public import BcoDim.Count.Defs
 @[expose] public section
 
 /-!
-# Interface: the stage, Lemma 5.5 of the paper, in the form of the stage hypothesis
+# Interface: the stage, Lemma 4.5 of the paper, in the form of the stage hypothesis
 
-The stage hypothesis of the accelerated method of Section 7 of the paper (for the far body of a threshold oracle),
-which Lemma 5.5 of the paper proves.
+The stage hypothesis of the accelerated method of Section "The accelerated method" of version 1.2 of the paper (for the far body of a threshold oracle),
+which Lemma 4.5 of the paper proves.
 
 A stage is a machine from a centre `y` to a point `x̄`, playing frame points against the loss `φ`
 of the octave. With `m` the Gibbs mean of `f̂ = smoothed φ s` (Count/Defs.lean) and `e = ĝ - ∇Φ(y) = (m(y) - x̄)/γ`,
@@ -27,14 +27,14 @@ of the octave. With `m` the Gibbs mean of `f̂ = smoothed φ s` (Count/Defs.lean
   inequality on item 3).
   The far body lies in `3D B₂`: with `e = e^f + e^b`, the stage bounds `sup_{K_out} |⟪e^f, p⟫|` by `G/160` (the
   padding scaled to `3D`) and `‖e^b‖` by `3G/(4000 D)`, so `b_F = 1/160 + 9/4000 = 0.0085` on `K_out` (the bound
-  `0.007` holds at points of norm at most `D`). The accelerated method of Section 7 of the paper closes with
+  `0.007` holds at points of norm at most `D`). The accelerated method of Section "The accelerated method" of version 1.2 of the paper closes with
   `0.0085` at the comparator as well
   (`P_k ≤ 7.82 D²` against the invariant `8.85 D²`, the output at most `0.3378 G ≤ 0.34 G`, the sign lemma at
   `0.0105 G ≤ τ₀`);
-* `cost`: the bill of Lemma 5.5 of the paper with the factor `1 + 2/T_B` of its check, bounded by
+* `cost`: the bill of Lemma 4.5 of the paper with the factor `1 + 2/T_B` of its check, bounded by
   `(3/10)‖w‖²/γ` for `T_B ≥ 10`: the mean excess of the plays over `f⋆` is at most
   `f̂(y + w) - f⋆ + (3/10)‖w‖²/γ + G/(3 C₀)` for every `w`. Its two consequences in the stage hypothesis,
-  `2.5(Φ(y) - f⋆) + G` at `w = m(y)` and `G + ‖v - y‖²/(2γ)` at `w = v - y`, are derived from Lemma 5.2 of the paper
+  `2.5(Φ(y) - f⋆) + G` at `w = m(y)` and `G + ‖v - y‖²/(2γ)` at `w = v - y`, are derived from Lemma 4.2 of the paper
   and the frame hypotheses.
 
 The stage lemma asks for a stage under the regime (R) (`Regime`), chosen from the parameters
@@ -49,7 +49,7 @@ inequality on the second moment of item 3, the term (b2) of `Regime` at the shar
 item 6) need explicit lower bounds on `n`, which the regime must supply.
 
 The class (N3): `StageSpecN` and `LemmaStageN` ask the same of a stage under every noise `N ∈ noiseN3`, the stage being
-fixed before the noise; the calibrated stage of Algorithm 5.4 of the paper plays at most
+fixed before the noise; the calibrated stage of Algorithm 4.4 of the paper plays at most
 `stagePlaysN P = 4 stagePlays P` times (twice the steps at the step `η/2`, twice the rounds of a step for the
 calibration pairs), and `p_st`, the accuracies, `StageFrame` and the bound per play are those above (Appendix D of the
 paper).

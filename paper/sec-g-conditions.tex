@@ -1,0 +1,67 @@
+\section{The conditions at the parameters of the learner}\label{app:cond}
+
+The parameters of Table~\ref{tab:params} are explicit functions of $d$ and $G$. This appendix gives the shares of the sampler, lists the inequalities between the parameters that the proofs of Sections~\ref{sec:sampler} to~\ref{sec:proof} use, and shows that each holds for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-5/12}$, for a threshold $d_0$ that the proof does not compute. Each condition compares two products of powers of $d$, of $\mathcal L=\ln(2d/G)$, of $\ln d$ and of the constants of Theorem~\ref{thm:frame}; on the range, $\mathcal L\le2d^{c_1}$, so a condition whose two sides differ by a positive power of $d$ holds for $d$ large once $c_1$ is small enough that the powers of $\mathcal L$ do not reach it.
+
+The proof takes $c_1=\frac1{30}$. It uses $4c_1<\frac16$ (the condition $\rho_{Pc}\le1$ of Lemma~\ref{lem:sampler-cond}) and, in the proof of Lemma~\ref{lem:bill}, that every row of Table~\ref{tab:bill} below $d^{17/6}$ absorbs its powers of $\mathcal L$; below $\exp(-d^{c_1})$ the anchor alone costs $d^3\mathcal L^8\le d^{17/6}\mathcal L^{8+1/(6c_1)}=d^{17/6}\mathcal L^{13}$.
+
+\subsection{The shares of the sampler}
+
+Write $s=1/\kappa$, $\eta$, $\nu$, $h'$ for the sampler's quantities of Section~\ref{sec:sampler}, $h_{\rm smp}=2h'$, $L_{\mathcal U}=\frac52C_L(2/\pi)^{1/2}\kappa d^{-1/2}+1/\gamma$, $\Lambda_{\rm smp}=\frac52C_L\kappa+d/\gamma$, $\iota$ of Appendix~\ref{app:sampler}, and $\Lambda_q$ the moment factor of Lemma~\ref{lem:item3} at $q=p/2$. The sampler lemma (Lemma~\ref{lem:sampler}) takes its constants from the following lemma, and the count (Lemma~\ref{lem:count-const}) its bounds on the shares.
+
+\begin{lemma}[Shares]\label{lem:shares}
+The constants of Lemma~\ref{lem:sampler} are $L_0=\sqrt5\,G/(2(MC_0d)^{1/2}R)$, $\ell_Z=\frac\pi2+(2\ln(1/\delta')/d)^{1/2}$, $p_{\rm smp}=(\Lambda_q\iota/b_3)^p+3\delta'+p_\zeta$ with $p_\zeta=\frac{180}{B_0T_{\rm h}}+\frac{20B_0}{T_{\rm h}}$ of Lemma~\ref{lem:item4}, and
+\begin{gather*}
+ b_4=\frac{\sqrt2\,D_1}{R(C_0B_0)^{1/2}},\quad b_3=30\,b_4,\quad b_5=\frac{D_1}{\gamma G}W_2,\\
+ b_{\rm bu}=\frac{D_1}{\gamma G}e^{-M}\Bigl(\bigl(\tfrac{R^2}{2C_0}\bigr)^{1/2}+(2C_J)^{1/2}KR+W_2\Bigr),\\
+ b_{\rm ng}=b_3+b_4+b_5+b_{\rm bu},\\
+ W_2^2=\frac43h_{\rm smp}^2\nu L_{\mathcal U}\Lambda_{\rm smp}\gamma+h_{\rm smp}^2\gamma^2\bigl(L_{\mathcal U}^2\nu\Lambda_{\rm smp}+9C_L^2\kappa^4\nu^2\bigr),\\
+ b_{\rm Lip}=\frac{L_0}G\Bigl(\pi w^\sharp+3D_1(2\ln\tfrac1{\delta'})^{1/2}\Bigr),\quad b_{\cK}=b_{\rm Lip}+3b_{\rm ng},\\
+ b_U=\frac{D_1L_0}G\Bigl(\frac\pi2+(2\ln\tfrac1{\delta'})^{1/2}\Bigr)+b_{\rm ng}.
+\end{gather*}
+Moreover $\iota/b_3=75^{1/2}C_L/(30\sqrt2\kappa)$. With $c_{R0}=10^9$, so that $c_R=c_{R0}\max(1,w_d)$, for every $d\ge d_0$ and every $G$ with $\exp(-d^{c_1})\le G<d^{-5/12}$:
+\[
+ b_4=\frac{\sqrt2}{c_R}\le\frac{1.5}{c_{R0}},\quad b_5\le10^{-7},\quad b_{\rm bu}\le\frac1{c_{R0}}+b_5,\quad b_{\rm Lip}\le\frac{87}{c_{R0}},\quad b_{\rm ng}\le\frac{47.5}{c_{R0}}+2b_5,
+\]
+so $b_{\cK}\le10^{-6}$ and $b_U\le10^{-6}$; and $Np_{\rm smp}\le\frac1{10}$.
+\end{lemma}
+
+\begin{proof}
+The shares $b_4$ and $b_5$ are $D_1/\gamma$ times the bounds of items~4 and~5 of the comparison chain, relative to $G$ (Lemmas~\ref{lem:item4} and~\ref{lem:ula}); item~3 exceeds $b_3G$ with probability at most $(\Lambda_q\iota/b_3)^p$ by Markov's inequality at the moment $p$. With $R=c_RD_1/(C_0d)^{1/2}$ and $B_0=d$, $b_4=\sqrt2/c_R$, which is at most $1.5/c_{R0}$ as $c_R\ge c_{R0}$; and $\iota/b_3=75^{1/2}C_L/(30\sqrt2\kappa)$.
+
+\emph{The bias.} At the parameters of the table, $h_{\rm smp}\le G/\kappa^2$, $\nu\le G/d$, $\gamma=R^2/G$, $L_{\mathcal U}\le4\kappa/d^{1/2}$, $\Lambda_{\rm smp}\le5\kappa$, $C_L^2=2$, $Gd\le R^2$ and $G\kappa\le1$ for $d\ge d_0$; the three terms of $W_2^2$ are then at most $\frac{80}3$, $80$ and $18$ times $R^4G/(\kappa d^2)$, so $W_2^2\le125R^4G/(\kappa d^2)$. As $D_1/(\gamma G)=D_1/R^2$, this gives $b_5\le(D_1/d)(125G/\kappa)^{1/2}$. Here $D_1/d\le C\ln^{3/2}(2d/h_1)$ is a power of $\mathcal L$, as $\ln(2d/h_1)\le2\mathcal L$, and $G/\kappa\le d^{-7/12}$ on the range; so $b_5\le10^{-7}$ for $d\ge d_0$.
+
+\emph{The burn-in.} Put $r=D_1/R=(C_0d)^{1/2}/c_R$; for $d\ge d_0$, $r\ge8$ and $K\le r+1\le2r$. The three terms of $b_{\rm bu}$ are $e^{-M}$ times $\frac{D_1}{R^2}(\frac{R^2}{2C_0})^{1/2}\le r\le r^2$, $r(2C_J)^{1/2}K\le617\cdot2r^2$ and $b_5$. As $e^{-M}\le1/(10^6C_0d)$ by the choice of $M$, $e^{-M}r^2\le10^{-6}/c_R^2\le10^{-6}/c_{R0}$, so $b_{\rm bu}\le1235\cdot10^{-6}/c_{R0}+b_5\le1/c_{R0}+b_5$.
+
+\emph{The Gaussian shares.} $D_1L_0/G=\sqrt5/(2M^{1/2}c_R)$, and $(2\ln\frac1{\delta'})^{1/2}=2(\ln d)^{1/2}\le2M^{1/2}$ as $M\ge\ln d$. Since $d\le D_1$, $w^\sharp=13w_dd\le13\max(1,w_d)D_1$, so $c_{R0}w^\sharp\le13c_RD_1$. With $\sqrt5\le\frac94$, $\pi\le\frac{16}5$ and $M\ge1$, $b_{\rm Lip}\le\frac94(13\cdot\frac{16}5+6)/(2c_{R0})\le87/c_{R0}$, and the first term of $b_U$ is at most $\frac98(\frac{16}{10}+2)/c_{R0}\le5/c_{R0}$. Then $b_{\rm ng}=31b_4+b_5+b_{\rm bu}\le47.5/c_{R0}+2b_5$, $b_{\cK}=b_{\rm Lip}+3b_{\rm ng}\le229.5\cdot10^{-9}+6\cdot10^{-7}\le10^{-6}$ and $b_U\le52.5\cdot10^{-9}+2\cdot10^{-7}\le10^{-6}$.
+
+\emph{The failure.} $(\Lambda_q\iota/b_3)^{24}=\Lambda_q^{24}/(12^{12}d^4)$ at $p=24$, $C_L=\sqrt2$ and $\kappa=d^{1/6}$; $3\delta'=3/d^2$; and $p_\zeta\le11d^2/(MT_{\rm smp})=11dG^2/(MC_0\kappa^2R^2)$. With $N\le C_{\rm run}K+1\le28K$ and $K\asymp d^{1/2}$ up to powers of $\mathcal L$, $Np_{\rm smp}$ is at most a power of $\mathcal L$ times $d^{-7/2}+d^{-3/2}+d^{1/6}G^2$, and $d^{1/6}G^2\le d^{-2/3}$ on the range; so $Np_{\rm smp}\le\frac1{10}$ for $d\ge d_0$.
+These are \decl{BcoDim.PMain.PSAt.Shares.bFAt_le} and \decl{BcoDim.PMain.PSAt.Shares.bSAt_le} in the formalization.
+\end{proof}
+
+\subsection{The conditions of the sampler and of the frame}
+
+Besides the shares, Lemma~\ref{lem:sampler}, its proof in Appendix~\ref{app:sampler}, Lemma~\ref{lem:frame-facts} and the count use the following conditions.
+
+\begin{lemma}[Conditions]\label{lem:sampler-cond}
+For $d\ge d_0$: $\kappa\le d^{1/4}$; $R\le D_1$, that is $c_R\le(C_0d)^{1/2}$; $T_{\rm smp}/B_0\ge\max(10^6,d)$; $h_{\rm smp}(\frac52C_L\kappa d^{-1/2}+1/\gamma)\le\frac12$ and $16h_{\rm smp}L_{\mathcal U}\le1$; $C_0\ge25\ln(250C_LR/(Gd^{1/2}))$; $64K(3\delta'+p_\zeta)\le1$; $d\ge525C_L^2\kappa^{-2}$ and $d\ge432C_L^2$; $\rho_{Pc}\le1$ whenever $\Delta(c)\le G$; $\sigma_G\le\frac12$; and $K\ge\max(8,K_0)$, with $K_0$ the constant of Lemma~\ref{lem:path}~(d).
+\end{lemma}
+
+\begin{proof}
+Here $\kappa=d^{1/6}$; $(C_0d)^{1/2}/c_R$ is of order $d^{1/2}$ up to powers of $\mathcal L$ of either sign, and so are $R$ and $K$: on the range and for $d\ge10^{66}$, $5\sqrt2\,d^{\frac12-(a_w-\frac12)c_1}/(c_{R0}\max(2^{a_w},C4^{a_w}))\le K\le(50d^{1+c_1})^{1/2}/c_{R0}+1$, with $C$ and $a_w$ those of $w_d$, which needs $a_w>\frac12$ and holds at the $a_w=6$ of Theorem~\ref{thm:frame}; so $K\ge K_0$ and $K\ge8$ hold for $d\ge d_0$, and every condition that asks $K$ small is a negative power of $d$ uniformly in $G$. The ratio $T_{\rm smp}/B_0=C_0\kappa^2R^2/G^2\ge d^{1/3}R^2d^{5/6}$; $h_{\rm smp}=G/(C_0\kappa^2)$, so $16h_{\rm smp}L_{\mathcal U}\le45.2\,G/(C_0\kappa d^{1/2})+16G^2/(C_0\kappa^2R^2)$, a negative power of $d$. The condition on $C_0=25\mathcal L$ holds once $250C_LR\le2d^{3/2}$. $Kp_\zeta$ and $K\delta'$ are negative powers of $d$ (Lemma~\ref{lem:shares}). For $\rho_{Pc}$: $\rho_v=\eta n_1(\varphi(v)-\varphi(x^\circ))/F_{\max}$ at the horizon $n_1(h_1)$, and $\varphi(Pc)-\varphi(x^\circ)\le\frac25G$, so $\rho_{Pc}\le\frac{c_\eta}{C_DC_F}\bigl(C_{\rm hor}^{1/2}\ln^4(2d/h_1)/h_1+1\bigr)\frac25G$ by the values of Algorithm~\ref{alg:learner} at $n=n_1$; with $G/h_1=80/\kappa$ and $\ln^4(2d/h_1)\le(3d^{c_1})^4$, this is at most a constant times $d^{4c_1-1/6}$, below $1$ for $d$ large as $4c_1<\frac16$. $\sigma_G=\sqrt5\,\ell_Z/(2(MC_0)^{1/2})\le\sqrt5\cdot1.6/(2\cdot275^{1/2})$ as $M\ge\ln(10^6C_0d)\ge11$ and $C_0\ge25$. The constants $C_L$, $K_0$ are fixed.
+This is \decl{BcoDim.PMain.PSAt.Shares.stage_regime} in the formalization.
+\end{proof}
+
+The margins are small powers: $\rho_{Pc}\le1$ has $d^{1/6-4c_1}=d^{1/30}$ against a constant that holds $C_{\rm hor}^{1/2}=2^{100}$, and $c_R\le(C_0d)^{1/2}$ needs $d$ beyond about $c_R^2$; so $d_0$ is very large, and the construction is a statement about large $d$.
+
+\subsection{The constants of the count}
+
+The proofs of Theorem~\ref{thm:count} and Lemma~\ref{lem:bill} use the constants of the count at the values of Table~\ref{tab:params} through the following lemma.
+
+\begin{lemma}[Constants of the count]\label{lem:count-const}
+At the constants of Table~\ref{tab:params}: $a^2\le A_0/4$, $a_{\max}=32$, $C_\varsigma=210$, $\Pi_0\le\frac{117}{25}K^2$, $c_{\rm out}=\frac{1199}{6200}$, $J_{\rm good}=1.195$; $0.09+0.6\,C_\xi+C_\xi^2+Y_{\max}^2\le189950.47\le C_J$; $Y_{\rm good}\le\frac72$, so $2(2J_{\rm good}+Y_{\rm good}^2)\le29.28\le121$; $\beta_{\rm lead}\le1.964\cdot10^{-4}$ and $v_{\max}\le24.01$. If $b_{\cK},b_U\le10^{-6}$, the left side of the proviso of Theorem~\ref{thm:count}~(d), $56\beta_{\rm lead}+1176\,b_{\cK}+13048\,b_U+5880\,c_{\rm sh}$, is at most $0.0253\le x/3$ at $x=\frac1{10}$, and $C_\nu\bar\nu_S\le7.5\cdot10^{-6}\le b$. Moreover $\varepsilon_{\rm run}\le Np_{\rm smp}+\frac1{80}$, and $(1.06\,c_{\rm out}+0.006675)/0.46\le0.4602$.
+\end{lemma}
+
+\begin{proof}
+Exact arithmetic on the values of the table: $c_k^2=1=c_A/4$; $a_{\max}=c_A+c_k(C_{\rm run}+1)=32$; $C_\varsigma=2c_k+6.5\,a_{\max}=210$; $\Pi_0\le(1.045c_A+\frac12)K^2=4.68K^2$; $c_{\rm out}=(4.78+27\cdot0.045)/31=5.995/31$; $J_{\rm good}=4.78/4$. With $C_\xi=422.42$ and $Y_{\max}=106.105$, $0.09+0.6\,C_\xi+C_\xi^2+Y_{\max}^2=189950.469425$. Next $V_{\rm good}=12.08\le3.5^2$, $(4x/(9c_A))^{1/2}\le0.11$ and $(C_{\rm run}+1)^{1/2}\le5.3$, so $Y_{\rm good}\le\frac14(4.42+5.3\cdot3.61/2)\le\frac72$ and $2(2J_{\rm good}+Y_{\rm good}^2)\le2(2.39+12.25)=29.28$. The lead: $\omega^{1/2}=\frac12c_\rho^{1/2}=4\cdot10^{-6}$ and, as $r_0=1/K\le1$, $144+2br_0+\omega r_0^2\le12.05^2$, so $\beta_{\rm lead}\le10^{-4}+8\cdot10^{-6}\cdot12.05=1.964\cdot10^{-4}$; and $v_{\max}\le24.01$ by Lemma~\ref{lem:path}~(a). The proviso's coefficients are $C_{\rm run}+1=28$ times those of $D+C_\varsigma c_{\rm sh}$, with $C_\nu=\frac52$: $56=28\cdot2c_k$ for $\beta_{\rm lead}$, $1176=28(2c_k+\frac12a_{\max}C_\nu)$ for $b_{\cK}$, $13048=28(2c_k+a_{\max}C_\nu+12a_{\max})$ for $b_U$, and $5880=28\,C_\varsigma$ for $c_{\rm sh}$; at $b_{\cK},b_U\le10^{-6}$ the left side is at most $56\cdot1.964\cdot10^{-4}+14224\cdot10^{-6}+5880\cdot10^{-11}\le0.0253$, and $C_\nu\bar\nu_S=\frac52(b_{\cK}+2b_U)\le7.5\cdot10^{-6}$. The run: with $N\le C_{\rm run}K+1\le28K$, $a_Y=K^2/30$ and $C_v-v_{\max}\ge5$, the three terms of $\varepsilon_{\rm run}$ other than $Np_{\rm smp}$ are at most $28c_{\rm sh}/25$, $28\cdot210^2\cdot900\,c_{\rm sh}(1+3c_{\rm sh})\le0.01112$ and $\frac34\cdot28\cdot32\cdot30\,c_{\rm sh}\le2.1\cdot10^{-7}$, whose sum is below $\frac1{80}$. The final phase: $(1.06\cdot5.995/31+0.006675)/0.46\le0.4602$.
+This is \decl{BcoDim.PMain.PSAt.Shares.count_valid} in the formalization.
+\end{proof}

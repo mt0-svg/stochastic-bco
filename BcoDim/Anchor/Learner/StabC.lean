@@ -12,7 +12,7 @@ public import BcoDim.Width.SandStep
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper, stability: the level of the next cloud
+# Theorem 3.3 of the paper, stability: the level of the next cloud
 
 For the state `s` before round `t` with `Σ ⪯ 2 Σ₁` and the read `Y = φ(s.play W) + σ Z`, the next state `s'` has
 `|F' - Y| ≤ |F' - F| + |F - Y|`:

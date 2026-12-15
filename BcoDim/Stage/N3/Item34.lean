@@ -20,7 +20,7 @@ Given the coins and the noise `ζ k` of every step, the input of step `k` has th
 
 * Item 3 (`item3N_le`): the stage and the chain with the exact gradient and the same noise differ at each step by the
   error of the batch estimate only, so one step brings `‖x - x̃‖²` to at most `(1 - a')² ‖x - x̃‖² + (h'²/B₀) V`
-  (`V = (17/2) n L²` of Lemma 5.3 of the paper), and by `lintegral_cOut_le` and Markov's inequality the
+  (`V = (17/2) n L²` of Lemma 4.3 of the paper), and by `lintegral_cOut_le` and Markov's inequality the
   second-half means differ by more than `γG/(4000D)` with probability at most `(R/D)²/(64K)`. The constant is that of
   the stage: `2 (h/2)² V/(B₀ (1 - (1 - a/2)²)) ≤ V₀ ≤ ηγV` (`item3N_const_le`).
 * Item 4 (`lintegral_out_tilde_ula_le`): the chain with the exact gradient and the ULA chain at `(h', a', ν)` driven

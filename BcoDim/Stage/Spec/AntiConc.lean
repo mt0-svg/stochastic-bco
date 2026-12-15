@@ -10,9 +10,9 @@ public import BcoDim.Count.Defs
 @[expose] public section
 
 /-!
-# Interface: Lemma 5.3 of the paper, item 1
+# Interface: Lemma 4.3 of the paper
 
-Item 1 of Lemma 5.3 of the paper, as the final stage of the accelerated method of Section 7 of the paper reads it.
+Lemma 4.3 of the paper, as the final stage of the accelerated method of Section "The accelerated method" of version 1.2 of the paper reads it.
 
 An antithetic pair at `y` plays `y + sW` and `y - sW`, `W ∼ N(0, I)`; without the observation noise its estimate is
 `pairEst P φ y W = (κ/2)(φ(y + sW) - φ(y - sW)) W`, `κ = 1/s`. For `φ` that is `(5/2) C_L n^{-1/2}`-Lipschitz, the

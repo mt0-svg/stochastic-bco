@@ -6,7 +6,7 @@ Authors: mt0-svg
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
@@ -22,7 +22,7 @@ breaks exactly the conjuncts it enters. The inequalities that involve `n` or `G`
 component parameters (`StageParams`, `PeelParams`, `SolveParams`, `OriginParams`, `TiltParams`) and are proved
 eventually in `n` by `Main.params_valid`.
 
-* The origin (Proposition F.8 of the paper): its target `η = c' h / D₁`, the distance test at
+* The origin (Proposition "The origin with high probability" of version 1.2 of the paper): its target `η = c' h / D₁`, the distance test at
   `dTest C₁ h / η`, the value test
   at `vTest C₁ h` with `vN / (C₁ h)²` differences a mean, the gradient test at `gTest η²`, the clip of the tilt at
   `clip η`. The gradient test accepts every point with `|∇M| ≤ gLo η` and rejects every point with `|∇M| > clip η`

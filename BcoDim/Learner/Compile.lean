@@ -7,8 +7,6 @@ module
 
 public import BcoDim.Lib.Bandit.Loss
 public import BcoDim.Statement
-public import BcoDim.Lib.Bandit.N3.Play
-public import BcoDim.Lib.Bandit.N3.Restrict
 
 
 @[expose] public section

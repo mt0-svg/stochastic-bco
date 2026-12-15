@@ -6,8 +6,16 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.Spec
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Disjoint
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Group.Arithmetic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 /-!
 # The lower median: a median, its order, its measurability

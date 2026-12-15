@@ -1,0 +1,58 @@
+Constants
+Delta_0^2 = (6 C_a^2 + 16)/omega: 5.50000000000 e13  (paper equal 5.50000 e13)  OK
+r_max >= 3 Delta_0 (r_max = 1/K + 3 Delta_0, 0 < 1/K <= 1/8): 22248595.4613  (paper lower 2.22485 e7)  OK
+r_max <= 3 Delta_0 + 1/8: 22248595.5863  (paper upper 2.22486 e7)  OK
+omega c_sh: 1.60000000000 e-22  (paper equal 1.60000 e-22)  OK
+
+(a) The levels
+u = K/c_sh at K = 8: 8.00000000000 e11  (paper equal 8.00000 e11)  OK
+u - 4(7 + 12 log2 u) at u = 8e11 (must be >= 0): 7.99999998074 e11  (paper lower 0)  OK
+j_1 >= ceil(2 log2 u) at u = 8e11: 80.0000000000  (paper lower 80.0000)  OK
+1 + 6 j_1 at j_1 = 80: 481.000000000  (paper equal 481.000)  OK
+
+(a) The screen's parameter and the range
+1/128 + 1/2 + 1/4 + 1/4 + 1/2 (shares of V_s in Q_beta^2/5): 1.50781250000  (paper upper 1.50800)  OK
+5 * 1.508: 7.54000000000  (paper upper 8.00000)  OK
+ln(153 * 8/(omega c_sh)^2): 107.483616296  (paper upper 107.500)  OK
+t >= ln(153 K^2 Q^2/(omega c_sh)^2) at K = 8, Q = 2: 110.949352199  (paper lower 100.000)  OK
+1 + 1 + 3 + 108/64 + 9/8 (constant part of Gamma^2/V_s): 7.81250000000  (paper upper 7.82000)  OK
+2/15 (coefficient of B_1^2): 0.133333333333  (paper upper 0.134000)  OK
+(2/15)/32 + 2/15 + 1/10 (coefficient of t B_1^2): 0.237500000000  (paper upper 0.238000)  OK
+(7.82 + 49 t (0.134 + 0.238 t))/t^2 at t = 100: 11.7284420000  (paper upper 26.0000)  OK
+
+(a) The last row
+H_cap >= (B_2 + 1)/h + beta_0 with B_2 >= 12, h <= 1: 14.5000000000  (paper equal 14.5000)  OK
+V_s >= 8 r_max^2 K^3 m_P^2 H_cap^2/c_sigma at r_max = 3 Delta_0: 1.70514432000 e21  (paper lower 1.70000 e21)  OK
+
+(G)
+omega c_sh sqrt(26)/(8 * 481 Delta_0): 2.85884262350 e-32  (paper upper 2.86000 e-32)  OK
+2.86e-32 (2 ln K + ln V + 107.5)/(K V^(1/2)) at K = 8, V = 1.70e21: 1.39201885906 e-41  (paper upper 1.40000 e-41)  OK
+
+(X)
+7 + 12 log2(1/c_sh) (constant of the bound on 1 + 6 j_1): 445.494508525  (paper upper 445.500)  OK
+12/ln 2 (coefficient of ln K): 17.3123404907  (paper upper 17.3200)  OK
+L_{j_0} <= ln(4 Delta_0^2) + ln(4(445.5 + 17.32 ln K) K/c_sh) + 1 at K = 8: 68.9957598976  (paper upper 69.0000)  OK
+the same bound at K = 8, from below (its least value on K >= 8): 68.9957598976  (paper lower 68.9000)  OK
+17 c_sh 69.0^2/(2 * 481 K Delta_0^2) at K = 8: 1.91213853714 e-24  (paper upper 1.92000 e-24)  OK
+16.01 * 2.86e-32 * 69.0 t/(K V^(1/2)) at K = 8, V = 1.70e21: 1.53774931342 e-38  (paper upper 1.60000 e-38)  OK
+t at K = 8, V = 1.70e21 (2 ln K + ln V + 107.5), from below: 160.543798287  (paper lower 160.000)  OK
+K times the log-derivative of the L bound: (1 + 17.32/481)/68.9: 0.0150364051670  (paper upper 0.0160000)  OK
+K times the log-derivative of t: 2/160: 0.0125000000000  (paper upper 0.0130000)  OK
+
+(D)
+ln(4 Delta_0^2 * 2) + 2 ln(1/c_sh) + 1 (constant of the bound on L_{j_1}): 85.3746678887  (paper upper 85.4000)  OK
+3 c_sh (85.4 + 2 ln K)/(K Delta_0) at K = 8: 4.52854399929 e-17  (paper upper 4.53000 e-17)  OK
+c_sh 69.0/(2 * 481 K * 4 Delta_0^2) at K = 8 (first term): 4.07531657532 e-28  (paper upper 1.00000 e-27)  OK
+
+(C)
+m_P^2 H_cap at m_P = 2, H_cap = 14.5: 58.0000000000  (paper equal 58.0000)  OK
+(1 + 58)/58: 1.01724137931  (paper upper 1.02000)  OK
+1.02 omega c_sh/(64 * 481 r_max K H_cap) at r_max = 2.22485e7, K = 8, H_cap = 14.5: 2.05416998335 e-36  (paper upper 2.10000 e-36)  OK
+
+(b)
+120 * 25 (the row 120 K^2/(c_rho d), C_0 = 25 L): 3000.00000000  (paper equal 3000.00)  OK
+240 * 4 (the row 240 K^2/d, K^2 <= 4 C_0 d/c_R^2): 960.000000000  (paper equal 960.000)  OK
+960 * 25/c_R^2 at c_R = 1e9: 2.40000000000 e-14  (paper upper 1.30000 e-11)  OK
+2^3 (K^3/(d R^2) <= 8 C_0^(5/2)/(c_R^5 d^(1/2))): 8.00000000000  (paper equal 8.00000)  OK
+
+FAIL lines: 0

@@ -2,7 +2,7 @@
 
 \begin{proof}[Proof of Lemma~\ref{lem:noise}]
 The function $\lambda\mapsto e^{\lambda^2/2}-\E e^{\lambda\xi}$ is nonnegative and vanishes at $0$, so its derivative $-\E\xi$ vanishes there. From $1+x^2/2\le\cosh x$, $1+\lambda^2\E\xi^2/2\le\E\cosh(\lambda\xi)\le e^{\lambda^2/2}$ for every $\lambda>0$, and $\E\xi^2\le1$ as $\lambda\to0$. The moment generating function of $r\xi+\sigma\xi'$ is at most $e^{r^2\lambda^2/2}e^{\sigma^2\lambda^2/2}$. The tail bound is the Chernoff bound, from the product of the moment generating functions of the independent $a_t\xi_t$.
-This is \decl{BcoDim.Lib.Bandit.noiseOf_wsum_abs} in the formalization.
+This is \decl{BcoDim.Lib.Bandit.noiseOf_wsum_ge} in the formalization.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:ext}]
@@ -48,7 +48,7 @@ Let $0<G\le1$ and $X\ge0$ with $Q_d(G)\le X$. There is a stage $S$ valid at scal
 
 \begin{proof}
 The stage exists by the definition of the infimum. Here $n_kw_k^2=m$, so Lemma~\ref{lem:screen} gives $\Prob(\mathcal G^c)\le2(L+1)e^{-m/4}\le\frac{36}Ge^{-m/4}$; $w_L\le G/8$, so $G/2+2w_L\le\frac34G$; and $q=\frac45$ in Lemma~\ref{lem:pickbest}. With $\delta\le G$ and $\sum_{k\le L}4^k\le\frac43\cdot(18/G)^2$, the bound $B_{\rm scr}$ of Lemma~\ref{lem:pickbest} is at most $3168m/G$.
-This is \decl{BcoDim.Lib.Bandit.exists_stage_of_octavePrice_le} in the formalization.
+This is \decl{BcoDim.Lib.Bandit.boostStage_spec} in the formalization.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:reduction}]

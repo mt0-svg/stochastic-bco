@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Convex.Integral
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper: common tools
+# Theorem 3.3 of the paper: common tools
 
 * The freezing lemma for an event (`measure_frozen_le`): if `U` is independent of `m` and `B` is measurable for
   `m ⊗ B`, then `P((ω, U ω) ∈ B) ≤ δ` as soon as every section `{u | (ω, u) ∈ B}` has law at most `δ`. On a setting of

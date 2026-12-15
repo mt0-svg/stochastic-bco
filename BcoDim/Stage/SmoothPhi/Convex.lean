@@ -12,7 +12,7 @@ public import BcoDim.Stage.Gauss.Shift
 @[expose] public section
 
 /-!
-# Item 1 of Lemma 5.2 of the paper: the free energy is convex
+# Lemma 4.2 of the paper: the free energy is convex
 
 By the Prekopa-Leindler inequality (TauCeti e0e414c, `TauCeti.hasPrekopaLeindler_volume` and
 `MeasureTheory.Measure.HasPrekopaLeindler.withDensity`, `.map`, `.integral`, imported as they are):
@@ -109,7 +109,7 @@ theorem partitionFn_rpow_mul_le (hfc : ConvexOn ℝ Set.univ fh) (c₀ c₁ : E)
     rw [e, neg_div]
     exact neg_le_neg hd
 
-/-- Item 1 of Lemma 5.2 of the paper: for convex `f̂` the free energy `Φ = -ν log Z` is convex. -/
+/-- The convexity in Lemma 4.2 of the paper: for convex `f̂` the free energy `Φ = -ν log Z` is convex. -/
 theorem convexOn_freeEnergy (hfc : ConvexOn ℝ Set.univ fh) : ConvexOn ℝ Set.univ (freeEnergy fh ν γ) := by
   refine ⟨convex_univ, fun c₀ _ c₁ _ a b ha hb hab => ?_⟩
   obtain rfl : a = 1 - b := by linarith

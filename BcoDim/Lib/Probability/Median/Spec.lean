@@ -5,6 +5,7 @@ Authors: mt0-svg
 -/
 module
 
+public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Moments.Variance
 
 /-!

@@ -6,7 +6,8 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Pi.SpecPi
-public import Mathlib.Tactic.Lemma
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Probability.Independence.Basic
 
 /-!
 # Functions of disjoint blocks of coordinates of a finite product are independent

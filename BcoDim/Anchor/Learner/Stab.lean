@@ -10,7 +10,7 @@ public import BcoDim.Anchor.Learner.StabTr
 @[expose] public section
 
 /-!
-# Theorem 4.2 of the paper: the stability of the run
+# Theorem 3.3 of the paper: the stability of the run
 
 Off the bad events of Steps 2, 3 and 4 (`Blk.measure_badRead_le`, `Blk.measure_badTrace_le`, `Blk.measure_badNet_le`,
 each of probability at most `1/n`), the gate holds at every `T ≤ n` by induction (`Blk.gateR_of_good`): the start is

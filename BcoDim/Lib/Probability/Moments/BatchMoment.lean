@@ -6,7 +6,6 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Moments.SpecMoment
-public import Mathlib.Tactic.Lemma
 
 /-!
 # The batch moment bound on real sequences

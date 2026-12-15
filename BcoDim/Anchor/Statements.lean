@@ -34,8 +34,8 @@ explicit horizon `n₁ = ⌈C_hor d³ log⁸(2d/h)/h²⌉` meets `5 F_max/η ≤
 
 ## Choices of the statements
 
-The regret bound comes from item 2 of Theorem 4.2 of the paper in expectation, with no bridge to
-`BcoDim.Vendor.AdversarialBco.TheoremUW` and no regret event; item 3 of Theorem 4.2 of the paper is not a target. Theorem 4.2 of the
+The regret bound comes from item 2 of Theorem 3.3 of the paper in expectation, with no bridge to
+`BcoDim.Vendor.AdversarialBco.TheoremUW` and no regret event; a bound on the realised regret with high probability is not a target. Theorem 3.3 of the
 paper is stated once at a comparator `v` fixed before the run with `ρ_v ≤ 9.9`; the centre-depth proposition is its
 instances `v = c` and `v = 0`, with no statement of its own; the kept share of the curvature,
 `(1 - θ₀)(ηλ/8) Σ_s |μ_s - v|²_{H̄_s}`, leaves the potential (the algorithm keeps `θ₀ = 1/2`); and the anchor's horizon
@@ -43,8 +43,8 @@ is explicit, with `F_max/η` in place of `R⋆_n`.
 
 ## Not stated here
 
-The selection of the frame by estimated costs (the second part of Lemma 4.4 of the paper), the regret bound in its
-polylog form (from Lemma 4.3 of the paper, the two branches of `F_max/η`), Lemmas C.2, C.4, C.5 and C.7 of the paper,
+The selection of the frame by estimated costs (the second part of Lemma 3.5 of the paper), the regret bound in its
+polylog form (from Lemma 3.4 of the paper, the two branches of `F_max/η`), Lemmas C.2, C.4, C.5 and C.7 of the paper,
 and the focus lemma.
 
 Junk values: `ENNReal.ofReal` of a negative number is `0` (never: `n ≥ 2`); the depth and potential read `S`, the
@@ -151,7 +151,7 @@ noncomputable def anchorHorizon (k : LGConst) (d : ℕ) (h : ℝ) : ℕ :=
   ⌈k.Chor * (d : ℝ) ^ 3 * log (2 * d / h) ^ 8 / h ^ 2⌉₊
 
 /-- The horizon condition, checked once at the explicit horizon: for `d ≥ 1` and `0 < h ≤ 1`, `n₁ ≥ 2`,
-`5 F_max/η ≤ h n₁` at `n₁` (`F_max/η` in place of `R⋆_{n₁}`, which item 3 of Lemma 4.4 of the paper bounds), and the
+`5 F_max/η ≤ h n₁` at `n₁` (`F_max/η` in place of `R⋆_{n₁}`, as in the regret bound of Lemma 3.4 of the paper), and the
 part of the width block's conditions that is a condition on the horizon, `n₁ ≥ 3 d L_P` at `n₁`. All three
 hold for `C_hor` large against the other constants (`L_P ≤ C log(2d/h)` at `n₁`), so no constant grows with `d`,
 `n` or `h`. -/
@@ -168,9 +168,9 @@ depend on `k` is stated after `k` is fixed. -/
 def ExistsValid : Prop :=
   ∃ k : LGConst, k.Valid ∧ (∀ d n : ℕ, 1 ≤ d → 2 ≤ n → (anchorPar k d n).SizeOK) ∧ k.HorizonOK
 
-/-! ## Theorem 4.2 of the paper -/
+/-! ## Theorem 3.3 of the paper -/
 
-/-- The conclusions of Theorem 4.2 of the paper on one path, for the run of `p` on `φ` with noise `σ z` and the
+/-- The conclusions of Theorem 3.3 of the paper on one path, for the run of `p` on `φ` with noise `σ z` and the
 comparator `v`:
 1. stability: for every state `t ≤ n` (the paper's `Σ_{t+1}`), `Σ ⪯ 2 Σ₁` and `tr Σ⁻¹ ≤ Σ_max⁻¹`, and for
    `1 ≤ t ≤ n`, `|E Y - Y_prev| ≤ D_max/2`;
@@ -193,7 +193,7 @@ def LGPar.StopOK (p : LGPar d) (s : LGState d) : Prop :=
   (∀ x : Euc d, ‖ContinuousLinearMap.adjoint s.A x‖ ^ 2 ≤ 2 / d * ‖x‖ ^ 2) ∧ precTrace s.S ≤ p.SigInvMax ∧
     ‖s.mu‖ ≤ p.rStar
 
-/-- **The stopping rule, item (a).** On the conclusions of Theorem 4.2 of the paper at a minimiser in the
+/-- **The stopping rule, item (a).** On the conclusions of Theorem 3.3 of the paper at a minimiser in the
 unit ball, no state of the run of
 `A(1/2, d^{1/2})` fails the conditions of the stop, so the stopped run equals the run. (Part (b), the bounds on every
 path of the stopped run, holds by construction of the stopped learner.) The minimality makes the sum of the potential
@@ -216,7 +216,7 @@ def LemmaTRStep : Prop :=
   ∀ (d : ℕ) (c r : ℝ), 1 ≤ d → |c| ≤ 1 / 2 → |c * (r - 1)| ≤ 1 / 2 →
     c * (r - d) ≤ log (1 + c * (r - 1)) + (d - 1) * log (1 - c) + c ^ 2 * ((r - 1) ^ 2 + (d - 1))
 
-/-! ## Lemma 4.4 of the paper, items 1 to 3 -/
+/-! ## Lemma 3.5 of the paper and the expected regret of the run -/
 
 /-- The loss the anchor's learner reads, `φ = (2/5) e`, `e = ext f` the radial extension of `f`. A play
 `x` is played physically at `retr x`. -/
@@ -234,7 +234,7 @@ noncomputable def cutFrame (p : LGPar d) (e : Euc d → ℝ) (l0 : ℝ) (s : LGS
 The statements above that read a probability setting, on a setting of the class N3 (`LGSettingN`): the noise of
 round `t` is `σ Z_t` with `Z_t` of law `N t`, `N ∈ noiseN3`, each round `1`-subgaussian of its own law. -/
 
-/-- **Theorem 4.2 of the paper** under the noise class N3. -/
+/-- **Theorem 3.3 of the paper** under the noise class N3. -/
 def TheoremMODN : Prop :=
   ∀ k : LGConst, k.Valid → ∀ d n : ℕ, 1 ≤ d → 2 ≤ n → (anchorPar k d n).SizeOK →
     ∀ φ : Euc d → ℝ, ConvexOn ℝ Set.univ φ → LipschitzWith 1 φ →
@@ -244,7 +244,7 @@ def TheoremMODN : Prop :=
     ∀ (Ω : Type) [MeasurableSpace Ω] (G : LGSettingN d Ω),
       G.P {ω | ¬ ModGood (anchorPar k d n) φ σ v (G.wseq ω) (G.zseq ω)} ≤ ENNReal.ofReal (6 / n)
 
-/-- **Lemma 4.4 of the paper**, items 1 to 3, under the noise class N3. -/
+/-- **Lemma 3.5 of the paper** and the expected regret of the run, under the noise class N3. -/
 def LemmaAnchorMN : Prop :=
   RadialExtFacts →
   ∀ k : LGConst, k.Valid → (∀ d n : ℕ, 1 ≤ d → 2 ≤ n → (anchorPar k d n).SizeOK) → k.HorizonOK →
@@ -264,7 +264,7 @@ def LemmaAnchorMN : Prop :=
       ∫ ω, ∑ t ∈ range n₁, (f (retr (p.runPlay (anchorLoss f) (2 / 5) (G.wseq ω) (G.zseq ω) t)) - f xo) ∂G.P
         ≤ (5 / 2) * (p.Fmax / p.eta) + 12
 
-/-- **Lemma 4.3 of the paper** under the noise class N3. -/
+/-- **Lemma 3.4 of the paper** under the noise class N3. -/
 def LemmaREGTN : Prop :=
   RadialExtFacts →
   ∀ k : LGConst, k.Valid → ∀ d T : ℕ, 1 ≤ d → 2 ≤ T → (anchorPar k d T).SizeOK →

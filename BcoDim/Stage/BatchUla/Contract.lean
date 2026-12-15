@@ -11,7 +11,7 @@ public import TauCeti.Probability.Distributions.Gaussian.Moments
 @[expose] public section
 
 /-!
-# The step map of a stage is a contraction (in the proof of Lemma 5.5 of the paper)
+# The step map of a stage is a contraction (in the proof of Lemma 4.5 of the paper)
 
 For `φ` convex and `L`-Lipschitz and `s > 0`, the gradient of `f̂ = smoothed φ s` is `L_sm`-Lipschitz with
 `L_sm = √(2/π) L/s` (`steinGrad_lip`): `∇f̂(x) - ∇f̂(y) = s⁻¹ E[(φ(x + sW) - φ(y + sW)) W]`, and

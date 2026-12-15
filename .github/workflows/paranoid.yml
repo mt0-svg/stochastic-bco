@@ -47,6 +47,11 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
 
+      # config.json names nanoda by its command, nanoda_bin, which lake comparator looks up on PATH; the toolchain ships
+      # it in its bin directory, which elan does not put on PATH.
+      - name: Put the toolchain's bin directory on PATH
+        run: echo "$(lean --print-prefix)/bin" >> "$GITHUB_PATH"
+
       - uses: actions/download-artifact@v4
         timeout-minutes: 20
         with:

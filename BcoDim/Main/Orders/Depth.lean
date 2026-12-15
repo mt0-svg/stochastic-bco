@@ -6,7 +6,6 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Main.Spec.Orders
-public import BcoDim.Main.Asymp
 
 @[expose] public section
 

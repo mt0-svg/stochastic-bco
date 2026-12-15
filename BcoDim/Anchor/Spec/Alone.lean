@@ -14,7 +14,7 @@ public import BcoDim.Anchor.Statements
 
 What the assembly reads of the anchor for range (b) of `G` and for the dimensions below the stage's threshold
 (Proposition 2.8 of the paper, the anchor alone): one valid choice of the constants, `ExistsValid`,
-and Lemma 4.3 of the paper (regret at a horizon), `LemmaREGTN`, both exactly as stated in `Anchor/Statements.lean`.
+and Lemma 3.4 of the paper (regret at a horizon), `LemmaREGTN`, both exactly as stated in `Anchor/Statements.lean`.
 Nothing is restated here; the two statements are frozen as interfaces.
 
 How the assembly uses them: `ExistsValid` gives `k` with `k.Valid`, the size conditions at every `d ≥ 1`, `n ≥ 2`, and
@@ -28,7 +28,7 @@ open BcoDim.Lib BcoDim.Lib.Bandit
 
 namespace BcoDim.Anchor
 
-/-- What the assembly reads of the anchor alone under the noise class N3: `ExistsValid` and Lemma 4.3 of the paper on a
+/-- What the assembly reads of the anchor alone under the noise class N3: `ExistsValid` and Lemma 3.4 of the paper on a
 setting of the class (`LemmaREGTN`). -/
 def AnchorAloneInputsN : Prop := ExistsValid ∧ LemmaREGTN
 

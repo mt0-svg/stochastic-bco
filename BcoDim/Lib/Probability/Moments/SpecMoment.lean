@@ -6,6 +6,10 @@ Authors: mt0-svg
 module
 
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # The one-step moment inequality and the moment recursions: statements

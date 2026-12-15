@@ -10,16 +10,16 @@ public import BcoDim.Anchor.Learner.Mod
 @[expose] public section
 
 /-!
-# Lemma 4.3 of the paper: the expected physical regret of the anchor's learner
+# Lemma 3.4 of the paper: the expected physical regret of the anchor's learner
 
 The run of `A(1/2, d^{1/2})` on `φ = (2/5) e`, `e = ext f`, with noise `(2/5) Z`, plays `X_t` and is billed
 `c(X_t) = f(retr X_t) - f(x_o)`. Three facts on the cost:
 * `0 ≤ c(x) ≤ 2`, both points lying in the unit ball, where `f` is `1`-Lipschitz (`cost_le_two`);
 * `c(x) ≤ (5/2)(φ(x) - φ(x_o))`, since `e ≥ f ∘ retr` (`le_ext`, the radial term `β ≥ 0`) and `e(x_o) = f(x_o)`
   (`cost_le_phi`);
-* `x_o` minimises `φ` on `ℝ^d` (`anchorLoss_min`), so `ρ_{x_o} = 0` and Theorem 4.2 of the paper applies at `v = x_o`.
+* `x_o` minimises `φ` on `ℝ^d` (`anchorLoss_min`), so `ρ_{x_o} = 0` and Theorem 3.3 of the paper applies at `v = x_o`.
 The mean cost of round `t` given the past is `g(s_t) = E_W c(μ_t + A_t W)` (the freezing lemma,
-`integral_frozen_eq`), and `g(s) ≤ 2`, `g(s) ≤ (5/2)(F(s) - φ(x_o))`. On the event of Theorem 4.2 of the paper, item 2
+`integral_frozen_eq`), and `g(s) ≤ 2`, `g(s) ≤ (5/2)(F(s) - φ(x_o))`. On the event of Theorem 3.3 of the paper, item 2
 at `t = T` gives `η Σ_{t<T} (F_t - φ(x_o)) < F_max`, so `Σ_t g(s_t) ≤ (5/2) F_max/η`; off it `Σ_t g(s_t) ≤ 2T`, on an
 event of probability at most `6/T`. In expectation, `E Σ_t c(X_t) ≤ (5/2) F_max/η + 2T · 6/T`.
 -/
@@ -175,9 +175,9 @@ theorem integral_frozen_eq {Ω : Type} [MeasurableSpace Ω] (G : LGSettingN d Ω
   refine ⟨hint, hgi, ?_⟩
   rw [← integral_condExp (G.F.le t), integral_congr_ae hfr]
 
-/-! ## Lemma 4.3 of the paper -/
+/-! ## Lemma 3.4 of the paper -/
 
-/-- **Lemma 4.3 of the paper**, on explicit hypotheses. -/
+/-- **Lemma 3.4 of the paper**, on explicit hypotheses. -/
 theorem reg_core (hR : RadialExtFacts) {k : LGConst} (hk : k.Valid) {T : ℕ} (hd : 1 ≤ d) (hT : 2 ≤ T)
     (hs : (anchorPar k d T).SizeOK) {f : Euc d → ℝ} (hf : f ∈ LossB d) {xo : Euc d}
     (hxo : xo ∈ closedBall (0 : Euc d) 1) (hmin : ∀ x ∈ closedBall (0 : Euc d) 1, f xo ≤ f x)
@@ -302,7 +302,7 @@ theorem reg_core (hR : RadialExtFacts) {k : LGConst} (hk : k.Valid) {T : ℕ} (h
         field_simp
         ring
 
-/-- **Lemma 4.3 of the paper** under the noise class N3 (`LemmaREGTN`). -/
+/-- **Lemma 3.4 of the paper** under the noise class N3 (`LemmaREGTN`). -/
 theorem lemmaREGTN : LemmaREGTN :=
   fun hR _k hk _d _T hd hT hs _f hf _xo hxo hmin _Ω _ G => reg_core hR hk hd hT hs hf hxo hmin G
 

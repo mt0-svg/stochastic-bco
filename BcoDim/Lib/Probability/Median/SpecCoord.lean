@@ -6,6 +6,7 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.Spec
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 
 /-!
 # Medians coordinate by coordinate: statements

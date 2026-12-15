@@ -13,7 +13,7 @@ public import BcoDim.Const.Mom
 /-!
 # The parameters of a stage at the regime (R') and its shares
 
-A stage (the octave without the leader, Lemma 5.5 of the paper with Lemmas D.2 to D.5) is read at the parameters
+A stage (the octave without the leader, Lemma 4.5 of the paper with Lemmas D.2 to D.5) is read at the parameters
 of an octave (`Count.OctParams`: the
 dimension `n`, the accuracy `G`, the probe scale `s`, the depth `D`, the radius `R = R₀`, the constants `C₀`, `M`,
 `B₀`, `C_L`) and four more: the moment `p` of item 3 with its factor `Λ_q`, the confidence `δ'` of item 6, the

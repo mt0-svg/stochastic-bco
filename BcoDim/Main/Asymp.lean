@@ -8,7 +8,6 @@ module
 public import BcoDim.Main.Params
 public import BcoDim.Asymp.Basic
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

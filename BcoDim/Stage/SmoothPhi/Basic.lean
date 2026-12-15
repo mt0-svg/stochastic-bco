@@ -10,9 +10,9 @@ public import BcoDim.Stage.Gauss.Transfer
 @[expose] public section
 
 /-!
-# Lemma 5.2 of the paper: the Gibbs weight, the partition function, the Gibbs law
+# Lemma 4.2 of the paper: the Gibbs weight, the partition function, the Gibbs law
 
-Setting of Lemma 5.2 of the paper, in the simplified form used here:
+Setting of Lemma 4.2 of the paper, in the simplified form used here:
 `f̂` with `|f̂ x - f̂ y| ≤ L ‖x - y‖` and `f̂ ≥ f⋆`, a temperature
 `ν > 0` and a step `γ > 0`; the reference law `N = N(0, νγ I) = gaussianScaled √(νγ)`, the weight
 `w_c(x) = exp(-f̂(c + x)/ν) ∈ (0, exp(-f⋆/ν)]`, the partition function `Z c = ∫ w_c dN`, the free energy
@@ -71,7 +71,7 @@ theorem integral_mul_exp_ge' {α : Type*} [MeasurableSpace α] {μ : Measure α}
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The hypotheses of Lemma 5.2 of the paper on `f̂` (Lipschitz constant `L`, lower bound `f⋆`) and the temperature. -/
+/-- The hypotheses of Lemma 4.2 of the paper on `f̂` (Lipschitz constant `L`, lower bound `f⋆`) and the temperature. -/
 structure GibbsHyp (fh : E → ℝ) (L ψs ν γ : ℝ) : Prop where
   hL : 0 ≤ L
   lip : ∀ x y, |fh x - fh y| ≤ L * ‖x - y‖

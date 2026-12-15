@@ -11,7 +11,7 @@ public import BcoDim.Width.CSEvents
 @[expose] public section
 
 /-!
-# The quadratic part of Theorem 4.2 of the paper at a general comparator and the event `E_W`
+# The quadratic part of Theorem 3.3 of the paper at a general comparator and the event `E_W`
 
 * The gate of the events at `v` (`gateV`): `StabAB` and `‖S(μ - v)‖² ≤ 2 (1 + 9.9) F_max`, the depth that the
   potential gives at a comparator with `ρ_v ≤ 9.9`; it reads the state only, so it is measurable for the past.
@@ -36,7 +36,7 @@ variable {d : ℕ}
 
 /-! ## The gate -/
 
-/-- The gate of the events of Theorem 4.2 of the paper at `v`. -/
+/-- The gate of the events of Theorem 3.3 of the paper at `v`. -/
 def gateV (p : LGPar d) (v : Euc d) (s : LGState d) : Prop :=
   p.StabAB s ∧ ‖s.S (s.mu - v)‖ ^ 2 ≤ 2 * (1 + 9.9) * p.Fmax
 

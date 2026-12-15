@@ -10,7 +10,7 @@ public import BcoDim.Stage.BatchUla.Good
 @[expose] public section
 
 /-!
-# Lemma 5.5 of the paper, conditional on Lemma D.4 of the paper
+# Lemma 4.5 of the paper, conditional on Lemma D.4 of the paper
 
 The stage `stage P` serves every stage frame: `plays` is the play bound, `cost` is the bill, and `good` is
 items 3 to 6 with the failure budget

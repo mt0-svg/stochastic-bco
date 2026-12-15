@@ -6,17 +6,19 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Origin.Spec.Gauss
+public import BcoDim.Stage.Gauss.Transfer
 public import BcoDim.Lib.Bandit.FixedReadLaw
 public import BcoDim.Lib.Bandit.N3.Calculus
+public import BcoDim.Lib.Bandit.N3.Class
 public import BcoDim.Lib.Probability.Median.SpecProduct
 
 /-!
-# The estimate of Lemma F.2 of the paper as an oracle machine
+# The estimate of Lemma "Two-point estimate" of version 1.2 of the paper as an oracle machine
 
 `estRead fr s`: from the query `(i, x)` and two independent standard Gaussian directions `W₁, W₂`, the machine plays
 `fr i (x + s W₁)` and `fr i (x + s W₂)` and returns `s⁻¹ (H₀ - H₁) W₁` from its two observations: a fixed schedule of
 two reads (`fixedRead`). Under the noise laws `N` its output has the law of `estVal` under
-`estLaw E (N 0) (N 1)` (`olawN_estRead`), so the moments of Lemma F.2 of the paper (`EstMeanSpec`, `EstDirSpec`) are
+`estLaw E (N 0) (N 1)` (`olawN_estRead`), so the moments of Lemma "Two-point estimate" of version 1.2 of the paper (`EstMeanSpec`, `EstDirSpec`) are
 those of the oracle under every noise of the class N3 (`estRead_moments`), and its bill is that of two plays at the
 smoothing's level (`ecostN_estRead_le`).
 -/
@@ -59,7 +61,7 @@ theorem measurable_estOut (s : ℝ) :
   exact (measurable_const.mul (((measurable_pi_apply 0).comp measurable_snd).sub
     ((measurable_pi_apply 1).comp measurable_snd))).smul (measurable_fst.comp (measurable_snd.comp measurable_fst))
 
-/-- The oracle of Lemma F.2 of the paper at the scale `s` in the frame `fr`: two plays, one estimate of the gradient of
+/-- The oracle of Lemma "Two-point estimate" of version 1.2 of the paper at the scale `s` in the frame `fr`: two plays, one estimate of the gradient of
 the smoothing at the query. -/
 noncomputable def estRead (fr : ι → E → X) (hfr : Measurable fun p : ι × E => fr p.1 p.2) (s : ℝ) :
     Machine X (ι × E) E :=
@@ -94,7 +96,7 @@ theorem olawN_estRead {fr : ι → E → X} (hfr : Measurable fun p : ι × E =>
     Machine.olawN_fixedRead]
   congr 1
 
-/-- The oracle's moments under every noise of the class N3 (Lemma F.2 of the paper at the scale `s`): square integrable,
+/-- The oracle's moments under every noise of the class N3 (Lemma "Two-point estimate" of version 1.2 of the paper at the scale `s`): square integrable,
 unbiased for the gradient of the smoothing, directional second moments about the mean at most `(2 + 10 s² L²)/s²`, and
 second moment about the mean at most `dim E` times that. -/
 theorem estRead_moments (hM : EstMeanSpec) (hD : EstDirSpec) (hT : BcoDim.Lib.TraceMomentSpec) {fr : ι → E → X}

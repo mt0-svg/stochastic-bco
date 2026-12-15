@@ -1,0 +1,101 @@
+\section{The perspective solve}\label{sec:solve}
+
+The learner cannot compute the operation $v(a)$ of Definition~\ref{def:persp}: the function $\psi$ is a smoothed loss, known only through noisy reads. This section gives a procedure that returns an estimate $\hat v$ of $v(a)$ with bias and second moment at most $c_{\rm sh}/K$, for a share $c_{\rm sh}$ fixed in advance, at an expected number of plays of order $KdR^2/h^2$ up to logarithms, each play billed at the level $h$ up to logarithms. The proofs are in Appendix~\ref{app:solve}.
+
+\subsection{The setting}
+
+The solve is called by the learner of Section~\ref{sec:learner} with the following data, all fixed by the past of the call. Let $d\ge64$, an integer $K\ge8$, $R\ge1$, $0<h\le1$ and a frame $(m_1,L_1)$ with $\|L_1\|\le(2/d)^{1/2}$ and $|m_1|\le1+h/2$. With $e$ the radial extension of the loss (Lemma~\ref{lem:ext}) and $\fs=\min e$, put
+\begin{gather*}
+ \bar F(x)=\E e\bigl(m_1+L_1(x+W/2)\bigr),\qquad\psi(w)=\frac{\bar F(Rw)-f_{\rm ref}}h,\\
+ E=\bigl\{w\in\R^d:|w|\le K,\ |m_1+RL_1w|\le2\bigr\},
+\end{gather*}
+for a number $f_{\rm ref}$ with $|f_{\rm ref}-\fs|\le1$. So $\bar F$ is the Gaussian smoothing of a convex $\frac52\|L_1\|$-Lipschitz function, convex and infinitely differentiable, and so is $\psi$; $E$ is compact and convex, and $0\in E$. Let $\gamma_{\max}\ge0$ be a number with $\bar F(0)-\fs\le\gamma_{\max}h$, and let the level $\bar\psi$ satisfy $\psi(0)\le\bar\psi\le\psi(0)+\beta_0$ for a number $\beta_0\ge0$. On $E$, $|RL_1w|\le2+|m_1|\le\frac72$, as $|m_1|\le1+\frac h2\le\frac32$, so $|\bar F(Rw)-\bar F(0)|\le A_E:=\frac{35}4$ and $|\psi(w)-\bar\psi|\le H_\psi:=A_E/h+\beta_0$. Let $U$ be a line or $\{0\}$, and $a\in\R^d$ with $|a|\le C_a:=12$. Problem~\eqref{eq:persp} is taken with these $E$, $\psi$, $\bar\psi$, $U$, $a$, with constants $\omega,b\in(0,1]$ and $c_\rho,c_\sigma\in(0,1]$, and
+\[
+ r_0=\frac1K,\qquad\rho_U=\frac{c_\rho}{K^2},\qquad\sigma_q=c_\sigma r_0^3,\qquad\mathcal P(q)=\frac{q^2}2+q^{m_P},
+\]
+for an integer $m_P\ge2$ fixed below; so $C_{\mathcal P}=\frac32$. The solve works on $X=\mathcal C\times[0,2]$ with the norm
+\[
+ \|(p,r,q)\|_{\rm s}^2=|p_\perp|^2+\rho_U|p_U|^2+r^2+\sigma_qq^2
+\]
+and its dual $\|(g_p,g_r,g_q)\|_{{\rm s},*}^2=|g_{p,\perp}|^2+|g_{p,U}|^2/\rho_U+g_r^2+g_q^2/\sigma_q$. A \emph{read of $e$ at $x$} is one play (Section~\ref{sec:octave}).
+
+\subsection{The read, one run, and the schedule}
+
+The solve estimates the operator~\eqref{eq:saddle-op} at a point $w\in E$ from two reads of $e$ at an antithetic pair, which gives the value and the gradient of $\psi$ at $w$ by Stein's identity. Reads are screened by an observable event, so that the estimates are bounded; off the screen the estimate is discarded but the plays are made. For a number $t\ge1$ put
+\begin{gather*}
+ B_1=4+3\sqrt t,\qquad B_2=12+\tfrac32\sqrt t,\\
+ H_{\rm cap}=\frac{B_2+1+\gamma_{\max}h}h+\beta_0,\qquad m_P=\max\bigl(2,\lceil\log_2H_{\rm cap}\rceil+1\bigr).
+\end{gather*}
+
+\emph{The screened read at $w\in E$.} Draw $W\sim N(0,I)$, read $e$ at $X_\pm=m_1+L_1(Rw\pm W/2)$ with the results $Y_\pm$, and put $\hat\psi=(\frac12(Y_++Y_-)-f_{\rm ref})/h$ and $\hat m=\frac Rh(Y_+-Y_-)W$. The \emph{screen} $\mathcal S$ is the event that $|W|^2\le d+2\sqrt{dt}+2t$, $|\ip{W,u}|\le\sqrt{2t}$ for the unit vectors $u$ of $U$ and for $u=w/|w|$ (when $w\ne0$), $|Y_+-Y_-|\le B_1$ and $|\frac12(Y_++Y_-)-f_{\rm ref}|\le B_2$. The read returns $(\tilde\psi,\tilde m)=(\hat\psi,\hat m)$ on $\mathcal S$ and $(\bar\psi,0)$ off $\mathcal S$.
+
+At $x=(p,r,q)\in X$ and $w=p/r$, a read gives the estimate of $\mathscr F(x)$
+\[
+ \hat{\mathscr F}=\Bigl(p_\perp-a_\perp+q\tilde m_\perp,\ \rho_Up_U+q\tilde m_U,\ \omega r+b+q\bigl(\tilde\psi-\bar\psi-\ip{\tilde m,w}\bigr)-\mathcal P(q),\ -r\bigl(\tilde\psi-\bar\psi-\mathcal P'(q)\bigr)\Bigr).
+\]
+Let $\Delta_0^2=(6C_a^2+16)/\omega$, $r_{\max}=r_0+3\Delta_0$ and $r_{\max}^+=r_{\max}+\Delta_0$.
+
+\begin{procedure}[One run]\label{alg:run}
+Input: a step $\eta>0$ and a length $N'\ge1$. Start at $x_0=(0,r_0,0)$. At $i=0,1,\dots$: stop if $i=N'$ or $\|x_i-x_0\|_{\rm s}>3\Delta_0$; otherwise make a screened read at $w_i=p_i/r_i$, form $\hat{\mathscr F}_i$ at $x_i$, and move to
+\[
+ (p_{i+1},r_{i+1})=\Pi_{\mathcal C}\bigl((p_i,r_i)-\eta(\hat{\mathscr F}_{i,\perp},\hat{\mathscr F}_{i,U}/\rho_U,\hat{\mathscr F}_{i,r})\bigr),\qquad q_{i+1}=\Bigl[q_i+\frac{\eta r_i}{\sigma_q}\bigl(\tilde\psi_i-\bar\psi-\mathcal P'(q_i)\bigr)\Bigr]_+,
+\]
+with $\Pi_{\mathcal C}$ the projection on $\mathcal C$ for the norm $|p_\perp|^2+\rho_U|p_U|^2+r^2$, computed exactly without plays. Let $\tau$ be the first $i$ with $\|x_i-x_0\|_{\rm s}>3\Delta_0$ and $T=\min(\tau,N')$. Output $p_{N',\perp}+a_U$ if $\tau>N'$, and $a_U$ otherwise.
+\end{procedure}
+
+The run is projected stochastic approximation on the saddle function~\eqref{eq:saddle}, gradient descent in $(p,r)$ and ascent in $q$, in the metric $\|\cdot\|_{\rm s}$. The update of $q$ has no cap at $2$; Lemma~\ref{lem:cap} shows it never needs one, and the penalty $q^{m_P}$ is there for that. The stop keeps every iterate in a ball of radius $3\Delta_0$ about the start, where the estimates are bounded.
+
+A run at a step $\eta$ has mean square error of order $\eta$ times the second moment of the estimates, and costs about $1/(\omega\eta)$ steps. The solve runs it at the accuracies $2^{-j}$ and combines three runs into a randomised telescoping sum: the single-term estimator of Rhee and Glynn \cite[(10) and Theorem~5~(c)]{RG15}, after the debiasing of McLeish \cite[(2.1) and Theorem~2.1]{McL11}, with its law of levels cut at a last level and a raised first level, as in Carmon and Hausler \cite[Algorithm~2 and Lemma~10]{CH22} and in Alacaoglu, Kim and Wright \cite[Lemma~C.9]{AKW24}. The bias is that of the last level, the cost that of the first. The three runs are interleaved, each in the pairs of rounds of one residue class modulo $3$, and the classes are assigned to the three roles at random, so that under every noise sequence the runs in the two roles at one level have the same mean. With the second moment bound
+\begin{multline}\label{eq:Vs}
+ V_{\rm s}=2(3\Delta_0+C_a)^2+120\frac{dR^2}{h^2}+18\Delta_0^2+120\frac{K^2R^2}{c_\rho h^2}\\
+ +4\Bigl[(r_{\max}+1)^2+(2+4H_{\rm cap})^2+4\Bigl(H_\psi+\frac1h\Bigr)^2+60\frac{K^2R^2}{h^2}\Bigr]\\
+ +\frac{2r_{\max}^2K^3}{c_\sigma}\Bigl[\Bigl(H_\psi+\frac1h\Bigr)^2+(2+2m_PH_{\rm cap})^2\Bigr]
+\end{multline}
+of Lemma~\ref{lem:var}, put, for $j\ge0$,
+\[
+ \eta_j=\frac{\omega2^{-j}}{4V_{\rm s}},\qquad L_j=\ln(4\Delta_0^22^j)+1,\qquad N_j=\Bigl\lceil\frac{L_j-1}{\omega\eta_j}\Bigr\rceil,
+\]
+and, for the share $c_{\rm sh}\in(0,1]$, $j_1=\lceil2\log_2(K/c_{\rm sh})\rceil$, $j_0=\lceil\log_2(2(1+6j_1)K/c_{\rm sh})\rceil$ and $\pi_j=2^{-(j-j_0)}/(1-2^{-(j_1-j_0)})$ for $j_0<j\le j_1$.
+
+\begin{procedure}[The solve]\label{alg:solve}
+Input: $a$, $U$ and the data of the setting, and the share $c_{\rm sh}$; the screen's parameter $t=\ln(17/\delta_{\rm tr})$ with $\delta_{\rm tr}=(\omega c_{\rm sh}/(3KQ_\beta))^2$ and $Q_\beta$ of Lemma~\ref{lem:var}. Draw $\bar j\in\{j_0+1,\dots,j_1\}$ with the law $\pi$ and a uniform $u\in\{0,1,2\}$, independent of each other and of everything else, and assign the roles \emph{base}, \emph{fine}, \emph{coarse} to the classes $\vartheta({\rm base})=u$, $\vartheta({\rm fine})=u+1$, $\vartheta({\rm coarse})=u+2$, modulo $3$. The base run is a run at level $j_0$, the fine run at level $\bar j$, the coarse run at level $\bar j-1$, a run at level $j$ being Procedure~\ref{alg:run} at $(\eta_j,N_j)$ with draws of its own. Number the pairs of rounds of the solve $k=0,1,\dots$; the run in role $\varrho$ makes its step $i$ in the pair $3i+\vartheta(\varrho)$, and a pair whose run has stopped makes two plays at $m_1$, whose reads are discarded. When the three runs have stopped, return
+\[
+ \hat v=v_{\rm base}+\frac{v_{\rm fine}-v_{\rm coarse}}{\pi_{\bar j}}.
+\]
+\end{procedure}
+
+\subsection{The guarantees}
+
+The theorem holds under finitely many conditions on the parameters, which the proof of Proposition~\ref{prop:solve-regime} checks at the parameters of the learner. They read, with $\beta=\delta_{\rm tr}^{1/2}Q_\beta$ and $\Gamma$ of Lemma~\ref{lem:var}:
+\begin{gather*}
+ \text{(C)}\ \ \eta_{j_0}r_{\max}(1+m_P^2H_{\rm cap})\le\sigma_q,\qquad\text{(G)}\ \ \eta_{j_0}\Gamma\le\Delta_0,\\
+ \text{(X)}\ \ L_{j_0}\bigl(17\cdot2^{-j_0}L_{j_0}+16\eta_{j_0}\Gamma\Delta_0+\eta_{j_0}^2\Gamma^2\bigr)\le\Delta_0^2,\\
+ \text{(D)}\ \ \tfrac142^{-j_0}L_{j_0}+9\beta\Delta_0L_{j_1}/\omega\le\Delta_0^2,\qquad\text{and}\quad j_0<j_1.
+\end{gather*}
+
+The count of Section~\ref{sec:count} uses the following theorem at every stage, for the bias and the second moment of the step, and the bill of Section~\ref{sec:proof} for the price of the solves.
+
+\begin{theorem}[The solve]\label{thm:solve}
+In the setting above, under the conditions (C), (G), (X), (D) and $j_0<j_1$, let $v=v(a)$ be the minimiser's output of Definition~\ref{def:persp}. Conditionally on the past of the call, under every noise sequence, the output $\hat v$ of Procedure~\ref{alg:solve} satisfies
+\[
+ |\E\hat v-v|\le\frac{c_{\rm sh}}K,\qquad\E|\hat v-v|^2\le\frac{c_{\rm sh}}K;
+\]
+the solve makes at most $6N_{j_1}$ plays on every path, and its expected bill is at most
+\[
+ h\bigl(\beta_0+\gamma_{\max}+4+3m_Pr_{\max}^+\bigr)\Bigl(30+\frac{2688\,j_1^2L_{j_1}V_{\rm s}K}{c_{\rm sh}\omega^2}\Bigr).
+\]
+\end{theorem}
+
+Three mechanisms give the theorem. The saddle operator is strongly monotone with modulus $\omega$ about the point $x^\ast$ built from the minimiser, in the metric $\|\cdot\|_{\rm s}$, so a run at the step $\eta_j$ reaches the mean square error $2^{-j}$ in about $2^jV_{\rm s}/\omega^2$ steps, and its exit from the ball is exponentially rare, by a bound of Bernstein's type on its distance to $x^\ast$ (Lemma~\ref{lem:run}). The telescoping sum has the bias of the last level, $2^{-j_1/2}\le c_{\rm sh}/K$, and the second moment and cost of the first, $2^{-j_0}(1+6j_1)\le c_{\rm sh}/(2K)$ (Lemma~\ref{lem:rt}). The levels of the plays are bounded through the update of the multiplier $q$: a run that reads above $\bar\psi+\mathcal P'(q)$ raises $q$, and a summation by parts against the growth of $r$, which the projection on the cone provides, bounds the summed levels by a constant times the number of steps, at every accuracy (Lemma~\ref{lem:level}). The level of a play is thus of order $m_Pr_{\max}^+$ in units of $h$, a power of $\ln(2d/h)$, whatever the accuracy.
+
+At the constants of the learner the conditions hold at every large $d$, in a window of $K$, $R$ and $h$ that contains the parameters of the learner; there the plays and the bill are of the orders of Section~\ref{sec:proof}.
+
+\begin{proposition}[The regime of the solve]\label{prop:solve-regime}
+Take $\omega=16\cdot10^{-12}$, $c_\rho=64\cdot10^{-12}$, $c_\sigma=1$, $c_{\rm sh}=10^{-11}$, $\beta_0=\frac32$, $\gamma_{\max}=1$ and $b=10^{-4}$.
+\begin{enumerate}[label=(\alph*)]
+\item There is $d_0$ such that, in the setting above, $j_0<j_1$ and (C), (G), (X), (D) hold whenever $d\ge d_0$, $8\le K\le d$, $1\le R\le d^2$, $\exp(-d^{1/20})\le h\le1$ and $K^2\le d^{1/10}R^2$.
+\item At the parameters of Table~\ref{tab:params}, with $\mathcal L=\ln(2d/G)$, there are $d_0$ and $C$ such that for $d\ge d_0$ and $\exp(-d^{c_1})\le G<d^{-5/12}$ the conditions on $K$, $R$ and $h$ in~(a) hold, $V_{\rm s}\le C(dR^2+K^2R^2+K^3)\mathcal L^4/h^2$, the bound $30+2688\,j_1^2L_{j_1}V_{\rm s}K/(c_{\rm sh}\omega^2)$ on the expected plays in Theorem~\ref{thm:solve} is at most $C\mathcal L^3V_{\rm s}K$, and the rate $h(\beta_0+\gamma_{\max}+4+3m_Pr_{\max}^+)$ is at most $Ch\mathcal L$.
+\end{enumerate}
+\end{proposition}
+
+The constants are large: at the constants of the learner (Table~\ref{tab:params}), $c_{\rm sh}=10^{-11}$ and $\omega=16\cdot10^{-12}$, the factor $1/(c_{\rm sh}\omega^2)$ of the expected plays is about $3.9\cdot10^{32}$. They are constants, and none multiplies a power of $d$.

@@ -1,0 +1,139 @@
+\section{The learner of the middle range}\label{sec:learner}
+
+This section states the learner of the middle range (Algorithm~\ref{alg:ps}), the stage of Theorem~\ref{thm:octave}, with all its parameters, and proves the two facts about its first phases that the count of Section~\ref{sec:count} uses: a reference value of the smoothed loss at the frame's centre (Lemma~\ref{lem:ref}), and the cut set on which the noise of the samplers is measured (Lemma~\ref{lem:cut}).
+
+\subsection{Coordinates and the algorithm}
+
+Let $f\in\mathscr F_d$, $e$ its radial extension and $P$ the radial projection (Lemma~\ref{lem:ext}): $e$ is convex and $\frac52$-Lipschitz on $\R^d$ with minimum $\fs$, a read of $e$ at $x$ is one play at $Px$, and that play is billed at most $e(x)-\fs$. The anchor (step~1 below) returns a frame $(m_1,L_1)$ with $\|L_1\|\le(2/d)^{1/2}$ on every path (Theorem~\ref{thm:frame}). In the frame coordinates $z\leftrightarrow m_1+L_1z$ write
+\[
+ F(z)=e(m_1+L_1z),\qquad F_s(z)=\E F(z+sW)\quad(s>0),\qquad\hat F=F_{1/\kappa},\qquad\bar F=F_{1/2},
+\]
+and $F_\star=\fs$. So $F$ is convex with infimum $F_\star$ and $\ell_F$-Lipschitz with $\ell_F=\frac52C_Ld^{-1/2}$, $C_L=\sqrt2$; each $F_s$ is convex, $\ell_F$-Lipschitz and differentiable, and $s\mapsto F_s(z)$ is nondecreasing, so $F\le F_s\le F_{s'}$ for $s\le s'$ by Jensen's inequality. A play at the frame point $z$ is a play of $e$ at $m_1+L_1z$.
+
+The learner descends on the free energy $\Phi$ of $\hat F$ at the padding $R$ (Definition~\ref{def:free}), in the coordinates scaled by $R$. Put
+\[
+ J(\xi)=\frac{\Phi(R\xi)-F_\star}G\qquad(\xi\in\R^d).
+\]
+By Lemma~\ref{lem:smooth-phi}, with $\gamma=R^2/G$, $J$ is convex and differentiable, $J\ge0$, $J(\xi+\delta)\le J(\xi)+\ip{\nabla J(\xi),\delta}+\frac12|\delta|^2$, and $|\nabla J|^2\le2J$; and $-\nabla J(\xi)=m(R\xi)/R$, so the output $\bar x$ of a sampler at the centre $R\xi$ gives the estimate $\bar x/R$ of $-\nabla J(\xi)$, with the error $\bar x/R+\nabla J(\xi)=-\frac RG\mathsf e$ in the notation of Lemma~\ref{lem:sampler}.
+
+\begin{algorithm}[The learner of the middle range]\label{alg:ps}
+Input: a point $c$ at a scale $G$ with $\exp(-d^{c_1})\le G<d^{-5/12}$. The parameters are those of Table~\ref{tab:params}. Every phase uses fresh plays.
+\begin{enumerate}
+\item \emph{Anchor.} Run the anchor of Algorithm~\ref{alg:anchor} at the level $h_1=h/2$ and the confidence $\delta_1$. Let $(m_1,L_1)$ be its frame, and $x_0=(1-\frac1\kappa)L_1^{-1}(Pc-m_1)$.
+\item \emph{Reference value.} Make $k_{\rm ref}$ groups of $N_{\rm ref}$ pairs of reads of $e$, a pair at $m_1+\frac12L_1W$ and $m_1+\frac12L_1W'$ with fresh $W,W'$, and let $f_{\rm ref}$ be the median of the means over the groups of the averages of the pairs. Put
+\begin{gather*}
+ \psi(w)=\frac{\bar F(Rw)-f_{\rm ref}}h,\qquad E=\bigl\{w:|w|\le K,\ |m_1+RL_1w|\le2\bigr\},\\
+ \bar\psi=\frac54,\qquad S=\{w\in E:\psi(w)\le\bar\psi+1\}.
+\end{gather*}
+\item \emph{The loop.} Weights $A_0=c_AK^2$ and $A_{t+1}=A_t+a$ with $a=c_kK$. Start $\xi_0=x_0/R$, $z_0=0$. For $t=0,\dots,N-1$:
+ \begin{enumerate}[label=(\alph*)]
+ \item $y_t=(A_t\xi_t+az_t)/A_{t+1}$;
+ \item \emph{sampler:} run the sampler of Algorithm~\ref{alg:sampler} on $F$ at the centre $Ry_t$; for its output $\bar x_t$ put $\hat g_t=\bar x_t/R$; abort if $|\hat g_t|>12$;
+ \item \emph{solve:} $U_t=\operatorname{span}(z_t)$; let $\hat v_t$ be the output of Procedure~\ref{alg:solve} with the input $a=\hat g_t$, the subspace $U_t$, the data $(m_1,L_1)$, $R$, $h$, $K$, $f_{\rm ref}$, $E$, $\bar\psi$, $\beta_0=\frac32$, $\gamma_{\max}=1$ and the share $c_{\rm sh}$; abort if $|\hat v_t|>C_v$;
+ \item \emph{step:} $\xi_{t+1}=y_t+\frac12\hat v_t$ and $z_{t+1}=\Pi_{K\Ball}(z_t+a\hat v_t)$, the projection on the ball $K\Ball$.
+ \end{enumerate}
+ An abort ends the learner, which returns $m_1+L_1x_0$.
+\item \emph{Final phase.} Run the final phase of Lemma~\ref{lem:final} on $F$ from $c=R\xi_N$ with the damping $1/\gamma_f$, the radius $\rho_f$, $T_{\rm fin}$ pairs and the step $R/(\kappa(dT_{\rm fin})^{1/2})$. Return $m_1+L_1\bar c$ for its output $\bar c$.
+\end{enumerate}
+\end{algorithm}
+
+The learner is one stochastic procedure: no phase waits on a test, and the number of plays of each phase is bounded on every path (Section~\ref{sec:proof}). Its loop is the accelerated method in the form of a weighted average $y_t$ of a primal sequence $\xi_t$ and a dual sequence $z_t$ \cite[method (3) to (5)]{Nes83}, with constant increments of the weights and the perspective operation of Section~\ref{sec:persp} in place of the gradient step. Each feature has one use in the count of Section~\ref{sec:count}:
+\begin{itemize}
+\item The first weight $A_0=c_AK^2$ and the constant increment $a=c_kK$, with $a^2\le A_0/4$, keep the potential of the count at $O(K^2)$ from the start, so that every centre $y_t$ stays at free energy $O(1)$ in mean (Theorem~\ref{thm:count}~(b)); Nesterov's growing weights from $A_0=0$ would let early centres wander at depth $K$.
+\item The line $U_t$ holds the dual point $z_t$. The output of the solve keeps $\hat g_t$ on $U_t$ and discards a part orthogonal to $z_t$, which is what the identity of the step needs (Lemma~\ref{lem:step}~(ii)); a line is enough, and the noise of a sampler on a line is of order $1/K$ (\ref{S2}).
+\item The two aborts bound every path: the first bounds the input of the solve, the second its output, and together they keep every centre within $O(K)$ of the comparator and at free energy at most $C_JK^2G$ (Lemma~\ref{lem:path}), the level at which the sampler lemma holds.
+\item The reference value fixes the far function $\psi$ and the cut set $S$ before the first stage, from reads at the frame's own cloud, which the anchor has placed at level $h$ (Lemma~\ref{lem:cut}).
+\end{itemize}
+
+\subsection{The parameters}
+
+Table~\ref{tab:params} lists the parameters as functions of $d$ and $G$. Write $\mathcal L=\ln(2d/G)$. The constants $C$ and $a_w$ are those of Theorem~\ref{thm:frame} (there called $a$), $D_1$ is the depth of that theorem at the level $h_1$, so $d\le D_1\le Cd\ln^{3/2}(2d/h_1)$, and $w_d=C\ln^{a_w}(2d/h_1)$, so that by Theorem~\ref{thm:frame}~(c) the level set at height $\ell_0$ cut at $D_1$ has Gaussian width at most $w_dd((\ell_0-\fs)/h_1+1)$. The shares $b_{\cK}$, $b_U$, $b_{\rm ng}$, $b_4$ of a sampler are the functions of the parameters of Lemma~\ref{lem:shares} (Appendix~\ref{app:cond}). Up to powers of $\mathcal L$,
+\[
+ \kappa=d^{1/6},\qquad R\asymp K\asymp d^{1/2},\qquad D_1\asymp d,\qquad h\asymp d^{1/6}G,
+\]
+and every constant of the count and of the perspective operation is free of $d$ and $G$.
+
+\begin{table}[ht]
+\centering\small
+\caption{The parameters of Algorithm~\ref{alg:ps}, as functions of $d$, $G$ and the constants of Theorem~\ref{thm:frame}; $\mathcal L=\ln(2d/G)$ and $\lceil\cdot\rceil$ the ceiling.}\label{tab:params}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.80\textwidth}@{}}
+\toprule
+Part & Values\\
+\midrule
+scale & $c_1=\frac1{30}$, $\kappa=d^{1/6}$, $h=\kappa G/40$\\
+frame & $h_1=h/2$, $\delta_1=G^2/d^4$, $D_1$ of Theorem~\ref{thm:frame} at $h_1$, $w_d=C\ln^{a_w}(2d/h_1)$, $\ell_F=\frac52C_Ld^{-1/2}$, $C_L=\sqrt2$\\
+padding & $C_0=25\mathcal L$, $c_R=10^9\max(1,w_d)$, $R=c_RD_1/(C_0d)^{1/2}$, $K=\lceil D_1/R\rceil$, $\gamma=R^2/G$\\
+sampler & $B_0=d$, $T_{\rm smp}=C_0\kappa^2R^2d/G^2$, $\delta'=d^{-2}$, the moment $p=24$, $w^\sharp=13\,w_dd$, $M=\lceil\ln(10^6C_0d)\rceil$\\
+count & $c_A=4$, $c_k=1$, $A_0=c_AK^2$, $a=c_kK$, $C_{\rm run}=27$, $N=\lceil C_{\rm run}K\rceil$, $C_v=30$, $C_\xi=2.42+\frac12C_v(C_{\rm run}+1)=422.42$, $Y_{\max}=\frac{c_k}{c_A}(2+C_\xi)=106.105$, $C_J=190000$\\
+perspective & $\bar\psi=\frac54$, $\mathcal P(q)=\frac{q^2}2+q^{m_P}$ ($C_{\mathcal P}=\frac32$), $b=10^{-4}$, $\omega=16\cdot10^{-12}$, $c_\rho=64\cdot10^{-12}$, $c_\sigma=1$, $c_{\rm sh}=10^{-11}$, $\beta_0=\frac32$, $\gamma_{\max}=1$, $r_0=1/K$, $\rho_U=c_\rho/K^2$, $\sigma_q=c_\sigma r_0^3$\\
+reference & $\delta_{\rm ref}=G^2/d^4$, $N_{\rm ref}=\lceil69/h^2\rceil$, $k_{\rm ref}=\lceil8\ln(1/\delta_{\rm ref})\rceil$\\
+final phase & $\gamma_f=100\gamma$, $\rho_f=R(0.02+4C_JK^2)^{1/2}$, $T_{\rm fin}=\lceil100C_0\kappa^2R^2d/G^2\rceil$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The choices are these. The probe scale $\kappa=d^{1/6}$ balances the anchor, of price $d^3/\kappa$, against the samplers and the solves, of prices $K\kappa^2dR^2$ and $KdD_1^2/(\kappa K)$ (Section~\ref{sec:proof}); the padding $R\asymp d^{1/2}$ is the least at which the noise of a sampler on $\cK$ is a small constant times $G$ (Lemma~\ref{lem:shares}), and $c_R$ makes that constant small enough for the count (Lemma~\ref{lem:count-const}). The constants of the perspective operation are fixed by the count: $b$ bounds the lead~\eqref{eq:p-lead} and must exceed the sign's noise $C_\nu\bar\nu_S$; $\omega$ and $c_\rho$ make the lead terms $\omega r$ and $\rho_U|p_U|\,|u_U|$ small through~\eqref{eq:p-size}; $r_0=1/K$ makes the sign's error $C_\nu\nu_Sr_0$ of order $1/K$ per stage. The constants of the count make the number of stages $N$ large enough for the potential to bring the free energy below a fifth of $G$ (Theorem~\ref{thm:count}~(e)). The final phase's radius $\rho_f$ holds the comparator it needs on every path (Lemma~\ref{lem:path}).
+
+\subsection{The frame, the reference value and the cut}
+
+The count measures everything against the comparator
+\[
+ u=\Bigl(1-\frac1\kappa\Bigr)L_1^{-1}(x^\circ-m_1),\qquad\bar u=u/R,
+\]
+for a minimiser $x^\circ$ of $f$ on $\Ball$. Let $\cA_1$ be the event of Theorem~\ref{thm:frame} at the level $h_1$, the confidence $\delta_1$ and $v=Pc$. The count of Section~\ref{sec:count} starts from the following facts, and the cut below uses them.
+
+\begin{lemma}[Frame facts]\label{lem:frame-facts}
+Let $d\ge d_0$, $\Delta(c)\le G$ and the parameters be those of Table~\ref{tab:params}. Then $\Prob(\cA_1^c)\le C/n_1+\delta_1$, and on $\cA_1$:
+\begin{equation}\label{eq:frame-facts}
+ F_1(0)\le F_\star+h,\enspace|u|\le D_1,\enspace\hat F(u)\le F_\star+\tfrac G{40},\enspace|x_0-u|\le(1+\sqrt2)D_1,\enspace\hat F(x_0)\le F_\star+1.025\,G;
+\end{equation}
+so $J(\bar u)\le0.045$, $|\nabla J(\bar u)|\le0.3$, $J(\xi_0)\le1.045$ and $|\xi_0-\bar u|\le2.42\,K$.
+\end{lemma}
+
+\begin{proof}
+As $\Delta(c)\le G$, $\varphi(Pc)-\varphi(x^\circ)\le\frac25G$ for $\varphi=\frac25e$, so $\rho_{Pc}\le1$ by Lemma~\ref{lem:sampler-cond}, and $|Pc|\le1$. Theorem~\ref{thm:frame} at $v=Pc$ gives the probability. On $\cA_1$, item (a) gives $F_1(0)\le F_\star+2h_1=F_\star+h$. Item (b) gives $|z^\circ|\le D_1$ for $z^\circ=L_1^{-1}(x^\circ-m_1)$ and $|z_c|\le(1+\rho_{Pc})^{1/2}D_1\le\sqrt2D_1$ for $z_c=L_1^{-1}(Pc-m_1)$; so $|u|\le D_1$, $|x_0|\le\sqrt2D_1$ and $|x_0-u|\le(1+\sqrt2)D_1$. The convexity of $F$ along $u+W/\kappa=(1-\frac1\kappa)z^\circ+\frac1\kappa W$ gives $\hat F(u)\le(1-\frac1\kappa)F(z^\circ)+\frac1\kappa F_1(0)\le F_\star+h/\kappa=F_\star+\frac G{40}$, since $F(z^\circ)=e(x^\circ)=F_\star$; along $x_0+W/\kappa$ it gives $\hat F(x_0)\le F_\star+G+\frac G{40}$, since $F(z_c)=e(Pc)=F_\star+\Delta(c)$. By Lemma~\ref{lem:smooth-phi}, $\Phi\le\hat F+G/50$, which gives $J(\bar u)\le0.045$ and $J(\xi_0)\le1.045$; $|\nabla J(\bar u)|^2\le2J(\bar u)\le0.09$; and $|\xi_0-\bar u|\le(1+\sqrt2)D_1/R\le2.42\,K$.
+This is \decl{BcoDim.PMain.psFrame_at} in the formalization.
+\end{proof}
+
+The reference value is a median of means of reads at the frame's cloud at half the scale, the cloud whose mean level the anchor bounds; it fixes the far function $\psi$ of the solves.
+
+\begin{lemma}[Reference value]\label{lem:ref}
+Let $d\ge90$. Under every noise sequence, on $\cA_1$, $|f_{\rm ref}-\bar F(0)|\le h/4$ except with probability at most $\delta_{\rm ref}$, and the reads of step~2 cost at most $2Gh\,k_{\rm ref}N_{\rm ref}$ in expectation in the octave currency; off $\cA_1$ each read costs at most $2G$.
+\end{lemma}
+
+\begin{proof}
+A read is $Y=e(m_1+\frac12L_1W)+\xi$, of mean $\bar F(0)$, as the noise is centred given the past. The map $W\mapsto e(m_1+\frac12L_1W)$ is $\frac54\|L_1\|$-Lipschitz, so its variance is at most $\frac{25}{16}\cdot\frac2d$ by the Gaussian Poincar\'e inequality, and $\E\xi^2\le1$ (Lemma~\ref{lem:noise}): $\operatorname{Var}Y\le1+\frac{25}{8d}\le1.07$. The $2N_{\rm ref}$ reads of a group are independent given the frame, so the mean of its pair averages, a mean of $2N_{\rm ref}$ reads, misses $\bar F(0)$ by more than $h/4$ with probability at most $16\cdot1.07/(2N_{\rm ref}h^2)\le16\cdot1.07/138\le\frac14$, by Chebyshev's inequality. The groups are independent, and the median misses only if half of them do, which has probability at most $e^{-2k_{\rm ref}/16}\le\delta_{\rm ref}$ by Hoeffding's inequality for independent indicators of means at most $\frac14$. A read is billed $e(m_1+\frac12L_1W)-\fs$, of mean $\bar F(0)-F_\star\le F_1(0)-F_\star\le h$ on $\cA_1$ by Jensen's inequality and~\eqref{eq:frame-facts}, and every play has excess at most $2$, as $f$ is $1$-Lipschitz on $\Ball$.
+This is \decl{BcoDim.PRun.ref_dev} in the formalization.
+\end{proof}
+
+Write $\mathcal R$ for the event $|f_{\rm ref}-\bar F(0)|\le h/4$. On $\cA_1\cap\mathcal R$ the objects of step~2 satisfy the hypotheses of the solve and of the sampler lemma. Since $R\le D_1$ (Lemma~\ref{lem:sampler-cond}) and $K=\lceil D_1/R\rceil$, $D_1\le KR\le D_1+R\le2D_1$.
+
+\begin{lemma}[The cut]\label{lem:cut}
+Let $d\ge d_0$. On $\cA_1\cap\mathcal R$:
+\begin{enumerate}[label=(\alph*)]
+\item the data passed to the solve satisfy the setting of Section~\ref{sec:solve} with $\beta_0=\frac32$ and $\gamma_{\max}=1$, for every input $a$ with $|a|\le C_a$;
+\item $u'=\bar u/2$ lies in $E$, with $\psi(u')\le\frac34+\frac1{2\kappa}\le\bar\psi$ and $|u'|\le K/2$; so $u'\in S$;
+\item $RS\subseteq\{x:F(x)\le F_\star+\frac72h\}\cap B(0,KR)$;
+\item $w(RS)\le w^\sharp=13\,w_dd$.
+\end{enumerate}
+The sets $E$ and $S$ and the point $u'$ are fixed before the first stage.
+\end{lemma}
+
+\begin{proof}
+(a) $F(0)\le F_1(0)\le F_\star+h$ by Jensen's inequality, and $e(x)-\fs\ge2(|x|-1)$ for $|x|\ge1$ (Lemma~\ref{lem:ext}), so $|m_1|\le1+h/2\le2$, and $0\in E$. The value $\bar F(0)-F_\star$ lies in $[0,h]$, as $F_\star\le F\le\bar F\le F_1$, so $\gamma_{\max}=1$ will do; with $\mathcal R$, $\psi(0)=(\bar F(0)-f_{\rm ref})/h\in[-\frac14,\frac14]$, so $\psi(0)\le\bar\psi=\frac54\le\psi(0)+\frac32$, and $f_{\rm ref}-F_\star\in[-\frac h4,\frac54h]$, so $|f_{\rm ref}-F_\star|\le1$. The frame has $\|L_1\|\le(2/d)^{1/2}$ (Theorem~\ref{thm:frame}). This is \decl{BcoDim.PRun.cut_psHyp} in the formalization.
+
+(b) The point $\frac12(u+W)$ is the midpoint of $u$ and $W$, so by convexity and Jensen's inequality
+\[
+ \bar F(u/2)=\E F\bigl(\tfrac12u+\tfrac12W\bigr)\le\tfrac12F(u)+\tfrac12F_1(0)\le\tfrac12\hat F(u)+\tfrac12(F_\star+h)\le F_\star+\frac G{80}+\frac h2.
+\]
+With $f_{\rm ref}\ge\bar F(0)-\frac h4\ge F_\star-\frac h4$ and $G/(80h)=1/(2\kappa)$, $\psi(u')=(\bar F(u/2)-f_{\rm ref})/h\le\frac1{2\kappa}+\frac34\le\bar\psi$. Next $|u'|=|u|/(2R)\le D_1/(2R)\le K/2$, and, by Lemma~\ref{lem:ext} at $F(u)\le\hat F(u)\le F_\star+\frac G{40}$, $|m_1+L_1u|\le1+\frac G{80}$, so $|m_1+RL_1u'|\le\frac12|m_1+L_1u|+\frac12|m_1|\le2$. This is \decl{BcoDim.PMain.cut_half} in the formalization.
+
+(c) On $S$, $\bar F(Rw)\le f_{\rm ref}+(\bar\psi+1)h\le\bar F(0)+\frac h4+\frac94h\le F_\star+\frac72h$, by the proof of (a), and $F\le\bar F$; and $|Rw|\le KR$ as $|w|\le K$ on $E$. This is \decl{BcoDim.PMain.cut_sub} in the formalization.
+
+(d) The set $RS$ is convex. By Theorem~\ref{thm:frame}~(c), the level set of $F$ at height $\ell$ cut at $D_1$ has width at most $\bar w(\ell)=w_dd((\ell-F_\star)/h_1+1)$. Lemma~\ref{lem:dilate} with $\phi=F$, $m=0$, $\phi_\star=F_\star$, $\eta_m=h$, $R'=KR$ and $\ell_0=F_\star+\frac72h$ gives, as $h=2h_1$, $w(RS)\le\frac{R'}{D_1}w_dd\bigl(3+7\frac{D_1}{R'}\bigr)=w_dd\bigl(3\frac{R'}{D_1}+7\bigr)\le13\,w_dd$, by $R'\le2D_1$. This is \decl{BcoDim.PMain.width_cut_le} in the formalization.
+
+The frame, $f_{\rm ref}$ and so $E$, $\psi$ and $S$ are fixed after step~2, and $u'$ by the frame.
+\end{proof}
+
+By (c) and (d), $\cK=RS$ satisfies the hypotheses of Lemma~\ref{lem:sampler}; and by (b), the scaled comparator $\bar u=2u'$ is twice a point of $S$ at level at most $\bar\psi$, where the lead inequality~\eqref{eq:p-lead} applies.

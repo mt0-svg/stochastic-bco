@@ -7,6 +7,7 @@ module
 
 public import BcoDim.Main.Frame
 public import BcoDim.Lib.Bandit.N3.PSimulate
+public import BcoDim.Lib.Bandit.N3.Class
 
 @[expose] public section
 

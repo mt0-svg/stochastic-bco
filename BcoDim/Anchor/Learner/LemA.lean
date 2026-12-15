@@ -12,7 +12,7 @@ public import BcoDim.Anchor.Learner.PsiB
 @[expose] public section
 
 /-!
-# The potential increment of Theorem 4.2 of the paper at a general comparator
+# The potential increment of Theorem 3.3 of the paper at a general comparator
 
 The increment of the potential bound is `ξ_t(v) = A_t(v) - 2η D_t(‖W_t‖² - d)` (`xiA`): the linear part of the step of the
 potential less its trace part, which Step 4 bounds through the log determinant (`Learner/LogDet.lean`), since

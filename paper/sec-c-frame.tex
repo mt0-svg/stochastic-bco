@@ -14,7 +14,7 @@ Let $k=\lceil2\ln(2/\delta)\rceil$ and $N=\lceil400\ln(8k/\delta)/h^2\rceil$ be 
 \emph{The record.} Call the record of the run good if every recorded cloud passes the three checks, has $\|A_t\|\le\Lambda$, holds $x^\circ$ at depth $|S_t(x^\circ-\mu_t)|\le D_1$ and $v$ at depth $|S_t(v-\mu_t)|\le(1+\rho_v)^{1/2}D_1$, and satisfies the width bound (c); and if at most half of the clouds have $\E e(\mu_t+A_tW)>\fs+h$. Off the events of Theorem~\ref{thm:mod} at $x^\circ$ and at $v$ and the event of Proposition~\ref{prop:anchor-width}, of probability at most $(12+C)/n_1$ with the constant $C$ of that proposition, the record is good. Indeed, item 1 of Theorem~\ref{thm:mod} and the depth of $x^\circ$ give the checks, as $|\mu_t|\le|x^\circ|+\|A_t\|D_1\le r_\star$; Lemma~\ref{lem:anchor-m} gives the depth of $x^\circ$ and the count of the clouds; item 2 of Theorem~\ref{thm:mod} at $v$, with $F_s\ge\varphi(x^\circ)$, gives the depth of $v$.
 
 \emph{The selection on a good record.} For a candidate cloud, its estimate is its mean $\E e(\mu_t+A_tW)$ plus a cloud term, the mean of $N$ centred values of the $\frac52\Lambda$-Lipschitz function $w\mapsto e(\mu_t+A_tw)$ at independent standard Gaussian vectors, plus a noise term, the mean of $N$ independent noise variables of the class. By Gaussian concentration for Lipschitz functions \cite[Theorem~5.5]{BLM13} and the Chernoff bound for a mean of independent sub-Gaussian variables, the cloud term exceeds $\frac h4$ in absolute value with probability at most $2\exp(-Nh^2/(32(5\Lambda/2)^2))$, and by Lemma~\ref{lem:noise} the noise term does with probability at most $2\exp(-Nh^2/32)$. All $k$ drawn clouds have mean above $\fs+h$ with probability at most $2^{-k}$. Off these events every estimate is within $\frac h2$ of its mean, and the kept cloud has mean at most $\fs+2h$, which is item (a); items (b) and (c) hold at every cloud of a good record. The three probabilities add up to at most $2^{-k}+k\bigl(2e^{-Nh^2/400}+2e^{-Nh^2/32}\bigr)\le\delta$ at the chosen $k$ and $N$. This gives the statement with the constant $C+12+30000$.
-This is \decl{BcoDim.Link1.link1N} in the formalization.
+This is \decl{BcoDim.Link1.link1_on} in the formalization.
 \end{proof}
 
 \subsection{The width}
@@ -135,7 +135,7 @@ Let $\mathcal G$ be the intersection of the event of Theorem~\ref{thm:mod} at $x
 
 (b) The mean part. Here $\bar A_t(y)=-\eta\ip{\bar g_t,\mu_t-y}+\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}+\eta\ip{E_{1,t},\mu_t-y}-\frac\eta{16}\ip{\mu_t-y,E_{2,t}(\mu_t-y)}$. By the focus inequality, $\frac{\eta\lambda}{16}|\mu_t-y|^2_{\bar H_t}\le\frac\eta2\bigl(\ip{\bar g_t,\mu_t-y}+2\tr M_t+\varphi(y)-F_t+\frac2n\bigr)$; by (bias-a), (bias-b) and (a) the biases are at most $\eta c_{\rm m}$ and $\frac{\bar\eta}2c_{\rm H}$. So
 \[
- \sum_{t<T}\bar A_t(y)\le-\frac\eta2\sum_{t<T}\ip{\bar g_t,\mu_t-y}+\frac\eta2\sum_{t<T}\bigl(2\tr M_t+\varphi(y)-F_t\bigr)+n\Bigl(\frac\eta n+\eta c_1+\frac{\bar\eta}2c_2\Bigr).
+ \sum_{t<T}\bar A_t(y)\le-\frac\eta2\sum_{t<T}\ip{\bar g_t,\mu_t-y}+\frac\eta2\sum_{t<T}\bigl(2\tr M_t+\varphi(y)-F_t\bigr)+n\Bigl(\frac\eta n+\eta c_{\rm m}+\frac{\bar\eta}2c_{\rm H}\Bigr).
 \]
 
 (c) The other terms of \eqref{eq:decomp}. Let $\mathcal G_A$ be the event that $N_T<\bar N_A$ for all $T$; by ($\psi$-A) on the gated rounds and Bernstein's inequality \cite[Lemma~13]{LG23} at $\delta=1/(n(n+1))$ for each $T$, $\Prob(\mathcal G_A^c)\le1/n$. Let $\mathcal G_B$ be the event that $B_t(x_\star)<\bar B_1$ at every gated round; by (B) and the union bound, $\Prob(\mathcal G_B^c)\le1/n$. The linear term is at most $2D_1U$ by Lemma~\ref{lem:u} and (a). The quadratic term: $\frac12b^{\mathsf T}Q_Tb\le\frac{\varepsilon_S}2|S_Tb|^2+\frac{\bar\eta}2\sum_t|S_tb|^2\varrho_H\le2\varepsilon_SD_1^2+2\bar\eta n\varrho_SD_1^2\varrho_H$, by Lemma~\ref{lem:sandwich} and (bias-b).
@@ -226,5 +226,5 @@ Collecting, $(1-\varepsilon_S)w(K)$ is at most $\sqrt2(2+\frac\delta2)d$ plus $2
  C_0=2^8+3K_N^2\bigl(8(K_XK_L+3K_cK_L)+K_W+16\bigr)\ge13 .
 \]
 As $\varepsilon_S\le\frac1{10}$, $w(K)\le2C_0\ell^6(\delta/h+1)d$, and $13/n_1\le2C_0/n_1$. This is the proposition with $C=2C_0$.
-This is \decl{BcoDim.Width.propAnchorWidthN} in the formalization.
+This is \decl{BcoDim.PMain.propAnchorWidthN6_of_p1N} in the formalization.
 \end{proof}

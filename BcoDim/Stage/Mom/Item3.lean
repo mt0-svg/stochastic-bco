@@ -10,7 +10,6 @@ public import BcoDim.Stage.Mom.Gauss
 public import BcoDim.Stage.Mom.Couple
 public import BcoDim.Stage.Spec.Item3Mom
 public import BcoDim.Stage.Lift.Good
-public import BcoDim.Stage.Mom.Pair
 
 @[expose] public section
 

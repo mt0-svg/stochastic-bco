@@ -17,7 +17,7 @@ public import BcoDim.Anchor.Learner.PsiB
   `(1/4) η λ D_max (1 + W_max²) ≤ 1/(2d)`, needs `R4` and `R6` of `LGConst.Valid` only (`step_bound_gen`, the proof of `p1Step` with
   `η ≥ 0` in place of `η > 0`), so `|c| (1 + ‖w‖²) ≤ ȳ ≤ 1/(4d)` at every round (`abs_precCoef_mul_le_gen`) and
   `S A = I` along the run (`run_SA_gen`).
-* `ruleStopA : RuleStopA`: on the conclusions of Theorem 4.2 of the paper at a minimiser `xs` in the unit ball,
+* `ruleStopA : RuleStopA`: on the conclusions of Theorem 3.3 of the paper at a minimiser `xs` in the unit ball,
   item (a) of the stability events gives `Σ ⪯ (2/d) I`, (E-b) gives `tr P ≤ Σ_max⁻¹`, and the potential, whose sum is
   nonnegative at a minimiser (`F_r ≥ φ(μ_r) ≥ φ(xs)`), gives `‖S(μ - xs)‖ ≤ D₁`, so
   `‖μ - xs‖ = ‖A S (μ - xs)‖ ≤ (2/d)^{1/2} D₁`.
@@ -165,7 +165,7 @@ theorem run_SA_gen (hk : k.Valid) (hd : 1 ≤ d) (φ : Euc d → ℝ) (σ : ℝ)
 
 /-! ## Rule STOP (a) -/
 
-/-- The three conditions of the stop on the conclusions of Theorem 4.2 of the paper at a minimiser in the unit ball. -/
+/-- The three conditions of the stop on the conclusions of Theorem 3.3 of the paper at a minimiser in the unit ball. -/
 theorem stopOK_of_modGood (hk : k.Valid) (hd : 1 ≤ d) {φ : Euc d → ℝ} (hφc : ConvexOn ℝ Set.univ φ)
     (hφL : LipschitzWith 1 φ) {xs : Euc d} (hxs : ∀ x, φ xs ≤ φ x) (hxs1 : ‖xs‖ ≤ 1) {σ : ℝ} {w : ℕ → Euc d}
     {z : ℕ → ℝ} (hG : ModGood (anchorPar k d n) φ σ xs w z) {t : ℕ} (ht : t ≤ n) :

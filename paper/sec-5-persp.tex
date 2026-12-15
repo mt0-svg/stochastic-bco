@@ -1,0 +1,92 @@
+\section{The perspective operation}\label{sec:persp}
+
+At each stage the learner of Section~\ref{sec:learner} receives from the sampler a noisy estimate $\hat g$ of a scaled gradient of the free energy, and moves along the output $v(\hat g)$ of a convex problem instead of along $\hat g$ itself. This section defines that problem and proves the four properties the count of Section~\ref{sec:count} uses: the part $\hat g-v$ that the step discards does not lead on the comparator (inequality~\eqref{eq:p-lead}), the step keeps a sign against the noise of the estimate (inequality~\eqref{eq:p-sign}), the output is not larger than the input up to constants (inequality~\eqref{eq:p-size}), and the problem has a saddle form that Section~\ref{sec:solve} solves from plays.
+
+The problem reads the loss through a convex function $\psi$, a scaled level of the smoothed loss, at the point $p/r$, where $r\ge r_0$ is a second variable. The scale $r$ is charged in the objective, and the level of $\psi$ above a threshold $\bar\psi$ is charged through a multiplier $q\in[0,2]$. The lead inequality needs $\omega r$ small, the sign inequality needs the floor $r_0$ small, and the plays of the solve are made at $p/r$, where the level is controlled; three parameters, $\omega$, $r_0$ and $\bar\psi$, serve these three needs separately.
+
+\subsection{The problem and its properties}
+
+Throughout this section $E$ is a compact convex subset of $\R^d$ with $0\in E$, $\psi$ is a convex function, finite on a neighbourhood of $E$, $\bar\psi\ge\psi(0)$ a number, and
+\[
+ S=\{w\in E:\psi(w)\le\bar\psi+1\}.
+\]
+The set $U$ is a subspace of $\R^d$; for $x\in\R^d$, $x_U$ and $x_\perp$ are its orthogonal projections on $U$ and on $U^\perp$. The numbers $r_0,\omega,\rho_U,b$ are positive, and $\mathcal P:[0,2]\to\R$ is convex and differentiable with $\mathcal P(0)=\mathcal P'(0)=0$, $\mathcal P\ge0$ and $\mathcal P(1)\le C_{\mathcal P}$. Put, for real $s$,
+\[
+ \chi(s)=\max_{0\le q\le2}\bigl\{q(s-\bar\psi)-\mathcal P(q)\bigr\}.
+\]
+As a maximum of affine functions of $s$ with slopes $q\ge0$, $\chi$ is convex and nondecreasing; $\chi(s)=0$ for $s\le\bar\psi$ (take $q=0$, and $\mathcal P\ge0$), and $\chi(s)\ge s-\bar\psi-C_{\mathcal P}$ (take $q=1$).
+
+\begin{definition}[Perspective operation]\label{def:persp}
+For $a\in\R^d$, let $(p,r)$ minimise
+\begin{equation}\label{eq:persp}
+ \frac12|p_\perp-a_\perp|^2+\frac{\rho_U}2|p_U|^2+\frac\omega2r^2+r\bigl(b+\chi(\psi(p/r))\bigr)\qquad\text{over }r\ge r_0,\ p\in rE,
+\end{equation}
+and put $v(a)=p_\perp+a_U$.
+\end{definition}
+
+The last term of~\eqref{eq:persp}, $r\phi(p/r)$ with $\phi=b+\chi\circ\psi$ on $E$, is the perspective of a convex function. The step of the learner is $v(\hat g)$: it keeps $\hat g$ on $U$, and replaces $\hat g_\perp$ by $p_\perp$, which is pulled towards $0$ when $\psi$ is high at $p/r$. The point $p/r$ is where the solve of Section~\ref{sec:solve} reads the loss; its level is held near $\bar\psi$ by the multiplier of $\chi$, and $p_\perp$ itself is small when $r$ is.
+
+\begin{lemma}[Perspective operation]\label{lem:persp}
+Problem~\eqref{eq:persp} is convex and has a unique minimiser $(p,r)$. With $v=v(a)$:
+\begin{enumerate}[label=(\roman*)]
+\item for every $u\in E$ with $\psi(u)\le\bar\psi$,
+\begin{equation}\label{eq:p-lead}
+ \ip{a-v,u}\le b+\omega r+\rho_U|p_U|\,|u_U|;
+\end{equation}
+\item with $s=\psi(p/r)$, $\ip{a_\perp-p_\perp,p_\perp}-\rho_U|p_U|^2\ge r\chi(s)$, with equality to $r(b+\chi(s))+\omega r^2$ when $r>r_0$;
+\item
+\begin{equation}\label{eq:p-size}
+ |p_\perp-a_\perp|^2+\rho_U|p_U|^2+\omega r^2\le|a_\perp|^2+2br_0+\omega r_0^2;
+\end{equation}
+\item if $a=g+\epsilon$ with $g,\epsilon\in\R^d$, $\nu_S=\sup_{w\in S}\ip{\epsilon_\perp,w}$ and $C_\nu=1+C_{\mathcal P}$ satisfy $C_\nu\nu_S\le\min(b,1)$, then
+\begin{equation}\label{eq:p-sign}
+ \ip{g-v,v}\ge-C_\nu\nu_Sr_0-\ip{\epsilon_U,a_U}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+The count uses~\eqref{eq:p-lead} at the comparator, where it bounds the lead of the discarded part $\hat g-v$ by the constants $b$ and $\omega r$; \eqref{eq:p-size} to bound $\omega r$ and $\rho_U|p_U|$; and~\eqref{eq:p-sign} as the sign of the step, where the noise of the estimate enters only through its supremum on $S$ and its part on $U$. For $U=\{0\}$ and $\epsilon=0$, \eqref{eq:p-sign} reads $\ip{a-v,v}\ge0$, the sign of a projection on a convex set; with noise, the sign loses the term $C_\nu\nu_Sr_0$, small with the floor $r_0$.
+
+\begin{proof}
+\emph{Convexity.} Put $\phi(w)=b+\chi(\psi(w))$ for $w\in E$ and $\Theta(p,r)=r\phi(p/r)$ on the closed convex cone $\{(p,r):r>0,\ p\in rE\}$. Since $\chi$ is convex and nondecreasing, $\phi$ is convex on $E$. For two points $(p_i,r_i)$ of the cone and $\theta\in[0,1]$, put $r=\theta r_1+(1-\theta)r_2$; then $p/r$, for $p=\theta p_1+(1-\theta)p_2$, is the convex combination of $p_1/r_1$ and $p_2/r_2$ with the weights $\theta r_1/r$ and $(1-\theta)r_2/r$, so it lies in $E$, and $r\phi(p/r)\le\theta r_1\phi(p_1/r_1)+(1-\theta)r_2\phi(p_2/r_2)$. So $\Theta$ is convex, and it is positively homogeneous of degree one. The feasible set $\{r\ge r_0,\ p\in rE\}$ is closed and convex, and $(0,r_0)$ lies in it as $0\in E$. The quadratic part of~\eqref{eq:persp} is strongly convex in $(p_U,p_\perp,r)$ since $\rho_U,\omega>0$, and $\Theta\ge rb\ge0$ is continuous on the feasible set, as $\psi$ is continuous on a neighbourhood of $E$; so~\eqref{eq:persp} has a unique minimiser. This is \decl{BcoDim.Lib.perspMin_spec} in the formalization.
+
+\emph{A subgradient.} Write $Q(p,r)=\frac12|p_\perp-a_\perp|^2+\frac{\rho_U}2|p_U|^2+\frac\omega2r^2$. At the minimiser, $0\in\nabla Q(p,r)+\partial(\Theta+I_r)(p,r)$ with $I_r$ the indicator of $\{r\ge r_0\}$. That set is polyhedral and meets the relative interior of the domain of $\Theta$, so $\partial(\Theta+I_r)=\partial\Theta+\partial I_r$ \cite[Theorem~23.8]{Roc70}. Hence there is a subgradient $(\lambda_p,\lambda_r)$ of $\Theta$ at $(p,r)$ with
+\[
+ \lambda_p=a_\perp-p_\perp-\rho_Up_U,\qquad\lambda_r=-\omega r+\mu,\qquad\mu\ge0,\quad\mu=0\text{ if }r>r_0.
+\]
+By homogeneity, $\Theta(t(p,r))=t\Theta(p,r)$ for $t$ near $1$ forces $\ip{\lambda_p,p}+\lambda_rr=\Theta(p,r)$, and then the subgradient inequality gives $\ip{\lambda_p,y}+\lambda_ry_r\le\Theta(y,y_r)$ for every point $(y,y_r)$ of the cone.
+
+\emph{(i).} Since $a_U=v_U$, $a-v=a_\perp-p_\perp$, and $\ip{a_\perp-p_\perp,u}=\ip{\lambda_p,u}+\rho_U\ip{p_U,u_U}$. At the point $(u,1)$ of the cone, $\Theta(u,1)=b+\chi(\psi(u))=b$ as $\psi(u)\le\bar\psi$; so $\ip{\lambda_p,u}\le b-\lambda_r\le b+\omega r$, which gives~\eqref{eq:p-lead}.
+
+\emph{(ii).} $\ip{\lambda_p,p}=\ip{a_\perp-p_\perp,p_\perp}-\rho_U|p_U|^2$. At the point $(0,r)$, $\Theta(0,r)=r(b+\chi(\psi(0)))=rb$ since $\psi(0)\le\bar\psi$; the subgradient inequality between $(p,r)$ and $(0,r)$ gives $rb\ge\Theta(p,r)-\ip{\lambda_p,p}=r(b+\chi(s))-\ip{\lambda_p,p}$, the inequality of (ii). When $r>r_0$, $\lambda_r=-\omega r$ and $\ip{\lambda_p,p}=\Theta(p,r)-\lambda_rr=r(b+\chi(s))+\omega r^2$.
+
+\emph{(iii).} The objective at $(p,r)$ is at most its value at $(0,r_0)$, which is $\frac12|a_\perp|^2+\frac\omega2r_0^2+r_0b$, and at least $Q(p,r)$, as $\Theta\ge0$. This and (i) are \decl{BcoDim.Lib.persp_lead} in the formalization.
+
+\emph{(iv).} Since $g-v=(a_\perp-p_\perp)-\epsilon$ and $a_\perp-p_\perp$ is orthogonal to $a_U$,
+\[
+ \ip{g-v,v}=\ip{a_\perp-p_\perp,p_\perp}-\ip{\epsilon_\perp,p}-\ip{\epsilon_U,a_U}.
+\]
+Let $w=p/r\in E$ and $t=\max(1,\psi(w)-\bar\psi)$. Then $w/t\in E$, as $0\in E$ and $t\ge1$, and $\psi(w/t)\le(1-\frac1t)\psi(0)+\frac1t\psi(w)\le\bar\psi+1$ by convexity, so $w/t\in S$ and $\ip{\epsilon_\perp,w}\le t\nu_S$; and $\nu_S\ge0$ as $0\in S$. With $\chi(s)\ge s-\bar\psi-C_{\mathcal P}$, $t\le C_\nu(1+\chi(s))$, so $\ip{\epsilon_\perp,p}\le C_\nu\nu_Sr(1+\chi(s))$. If $r>r_0$, (ii) gives
+\[
+ \ip{g-v,v}+\ip{\epsilon_U,a_U}\ge r(b-C_\nu\nu_S)+r\chi(s)(1-C_\nu\nu_S)+\omega r^2\ge0.
+\]
+If $r=r_0$, (ii) gives $\ip{g-v,v}+\ip{\epsilon_U,a_U}\ge r_0\chi(s)(1-C_\nu\nu_S)-C_\nu\nu_Sr_0\ge-C_\nu\nu_Sr_0$. Both cases use $C_\nu\nu_S\le\min(b,1)$.
+This and (ii) are \decl{BcoDim.Lib.persp_sign} in the formalization.
+\end{proof}
+
+The proof of (iv) is the dilation of a sublevel set of a convex function about a point of it: the noise is measured on the fixed set $S$, and a point of $E$ at a higher level of $\psi$ is brought back into $S$ by the factor $t$, which the multiplier pays through $\chi$.
+
+\subsection{The saddle form}
+
+The solve of Section~\ref{sec:solve} computes $v(a)$ from plays through the saddle form of~\eqref{eq:persp}. Let $\mathcal C=\{(p,r):r\ge r_0,\ p\in rE\}$ and, for $(p,r)\in\mathcal C$ and $q\in[0,2]$,
+\begin{equation}\label{eq:saddle}
+ \mathscr L(p,r,q)=\frac12|p_\perp-a_\perp|^2+\frac{\rho_U}2|p_U|^2+\frac\omega2r^2+r\bigl(b+q(\psi(p/r)-\bar\psi)-\mathcal P(q)\bigr).
+\end{equation}
+Its maximum over $q\in[0,2]$ is the objective of~\eqref{eq:persp}. When $\psi$ is differentiable, at $w=p/r$ the partial derivatives of $\mathscr L$ in $p$ and in $r$, and minus its derivative in $q$, are
+\begin{equation}\label{eq:saddle-op}
+\begin{split}
+ \mathscr F(p,r,q)=\Bigl(&p_\perp-a_\perp+q\nabla_\perp\psi(w),\ \rho_Up_U+q\nabla_U\psi(w),\\
+ &\omega r+b+q\bigl(\psi(w)-\bar\psi-\ip{\nabla\psi(w),w}\bigr)-\mathcal P(q),\ -r\bigl(\psi(w)-\bar\psi-\mathcal P'(q)\bigr)\Bigr),
+\end{split}
+\end{equation}
+written in the blocks $(p_\perp,p_U,r,q)$. Every component is an affine function of the value $\psi(w)$ and of the gradient $\nabla\psi(w)$ at the single point $w$; this is what makes it estimable from two reads of the loss near $w$ (Lemma~\ref{lem:est}).

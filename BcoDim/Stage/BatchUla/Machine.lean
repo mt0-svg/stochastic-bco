@@ -54,9 +54,9 @@ public import Std.Internal.Order.Automation
 @[expose] public section
 
 /-!
-# The stage as a machine: the sampler of Lemma 5.5 of the paper
+# The stage as a machine: the sampler of Lemma 4.5 of the paper
 
-The sampler of Lemma 5.5 of the paper, as a machine of the model part of the repository
+The sampler of Lemma 4.5 of the paper, as a machine of the model part of the repository
 (BcoDim/Lib/Bandit/Machine.lean) playing
 points of the frame against the loss `φ` of the octave. From the centre
 `c = y`, with `x₀ = 0`, step `m < 2 M T_B` (`T_B = ⌈T/B₀⌉` batches a relaxation time, `nb`) draws `B₀` directions

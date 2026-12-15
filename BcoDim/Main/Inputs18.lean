@@ -7,7 +7,6 @@ module
 
 public import BcoDim.Main.Params
 public import BcoDim.Anchor.Statements
-public import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

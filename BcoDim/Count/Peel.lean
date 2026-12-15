@@ -12,9 +12,9 @@ public import Mathlib.Tactic.TypeStar
 @[expose] public section
 
 /-!
-# Step 2 of the accelerated method of Section 7 of the paper: the polar peel, deterministic part
+# Step 2 of the accelerated method of Section "The accelerated method" of version 1.2 of the paper: the polar peel, deterministic part
 
-Step 2 of the count of the accelerated method of Section 7 of the paper. The peel projects the kept part
+Step 2 of the count of the accelerated method of Section "The accelerated method" of version 1.2 of the paper. The peel projects the kept part
 `θ` of the gradient estimate on the polyhedra `C^{(j)} = {x ∈ S^⊥ : ⟪x, p⟫ ≤ τ₀ for every listed p}`.
 
 * `cproj C θ`: the metric projection on a closed convex nonempty set (the Hilbert projection theorem,

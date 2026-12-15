@@ -6,8 +6,8 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Gaussian.WidthSpec
-public import BcoDim.Lib.Probability.Gaussian.WidthBasic
-public import BcoDim.Lib.Probability.Gaussian.HalfNormal
+import BcoDim.Lib.Probability.Gaussian.WidthBasic
+import BcoDim.Lib.Probability.Gaussian.HalfNormal
 
 /-!
 # The Gaussian width of a hull with a point, and at a wider cut

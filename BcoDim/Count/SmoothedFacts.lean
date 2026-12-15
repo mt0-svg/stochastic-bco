@@ -14,9 +14,9 @@ public import BcoDim.Stage.Spec.SmoothPhi
 # The smoothed loss `f̂ = E φ(· + s W)`: convex, Lipschitz, bounded below
 
 For a convex `L`-Lipschitz `φ ≥ ψ⋆` on a Euclidean space, its Gaussian smoothing `smoothed φ s` (Count/Defs.lean) is
-convex (`smoothed_convexOn`), `L`-Lipschitz (`smoothed_lip`) and at least `ψ⋆` (`smoothed_lower`); so Lemma 5.2 of the
+convex (`smoothed_convexOn`), `L`-Lipschitz (`smoothed_lip`) and at least `ψ⋆` (`smoothed_lower`); so Lemma 4.2 of the
 paper (`LemmaSmoothPhi`) applies to it in the regime (R) (`smoothPhiAt_of`). The inner
-octaves of the small-accuracy case of the leader lemma read Lemma 5.2 of the paper at `f̂` this way.
+octaves of the small-accuracy case of the leader lemma read Lemma 4.2 of the paper at `f̂` this way.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -68,7 +68,7 @@ lemma smoothed_convexOn (hc : ConvexOn ℝ Set.univ φ) (s : ℝ) : ConvexOn ℝ
     _ = a * ∫ w, φ (x + s • w) ∂stdGaussian E + b * ∫ w, φ (y + s • w) ∂stdGaussian E := by
         rw [integral_add (hix.const_mul a) (hiy.const_mul b), integral_const_mul, integral_const_mul]
 
-/-- **Lemma 5.2 of the paper at the smoothed loss**, in the regime (R), for a convex
+/-- **Lemma 4.2 of the paper at the smoothed loss**, in the regime (R), for a convex
 `(5/2) C_L n^{-1/2}`-Lipschitz `φ ≥ ψ⋆`. -/
 theorem smoothPhiAt_of (hSm : LemmaSmoothPhi) {P : OctParams} (hR : Regime P) (hdim : Module.finrank ℝ E = P.n)
     (hLe : L = 5 / 2 * P.CL / Real.sqrt P.n) (hc : ConvexOn ℝ Set.univ φ) {ψs : ℝ} (hlow : ∀ y, ψs ≤ φ y) :

@@ -12,12 +12,12 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 /-!
-# Lemma 5.5 of the paper: the bill of a stage
+# Lemma 4.5 of the paper: the bill of a stage
 
 The bill field of the stage hypothesis says: for every `w`, the expected bill of a stage from the centre `y` is at most
 `stagePlays P · (f̂(y + w) - ψ⋆ + (3/10)‖w‖²/γ + G/(3 C₀))`.
 
-The bill of Lemma 5.5 of the paper, from the one-step facts of Cost.lean, with `a = 1/T_B = h/γ`:
+The bill of Lemma 4.5 of the paper, from the one-step facts of Cost.lean, with `a = 1/T_B = h/γ`:
 
 * a step from `x` bills `2 B₀ (f̂(c + x) - ψ⋆)` in expectation, each play being `φ(c + x ± s W)` with
   `W ∼ N(0, I)`;

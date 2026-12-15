@@ -9,7 +9,6 @@ public import BcoDim.Origin.PairEst
 public import BcoDim.Lib.Probability.Median.MeanPi
 public import BcoDim.Lib.Probability.Median.ProductPi
 public import BcoDim.Lib.Probability.Median.Median
-public import BcoDim.Origin.Est
 
 /-!
 # The value test and the gradient test of the origin as schedules of Gaussian pairs

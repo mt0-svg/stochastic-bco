@@ -24,7 +24,7 @@
 \usepackage{xurl}
 \hypersetup{pdfauthor={311859884+mt0-svg@users.noreply.github.com},
             pdftitle={Breaking the d\textasciicircum(3/2) sqrt(n) barrier in stochastic bandit convex optimisation},
-            pdfkeywords={bandit convex optimisation, stochastic bandits, zeroth-order optimisation, minimax regret, dimension dependence, Langevin sampling, accelerated gradient method},
+            pdfkeywords={bandit convex optimisation, stochastic bandits, zeroth-order optimisation, minimax regret, dimension dependence, Langevin sampling, accelerated gradient method, perspective function},
             bookmarksnumbered=true}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 \emergencystretch=3em
@@ -51,10 +51,10 @@
 \numberwithin{equation}{section}
 
 % The one declaration named at the end of a formalized proof; breaks at the dots.
-\newcommand{\decl}[1]{\nolinkurl{#1}}
+\DeclareUrlCommand\decl{\def\UrlBreaks{\do\.}\def\UrlBigBreaks{}\urlstyle{tt}}
 % A paragraph opened by an italic label in a run of parallel ones (the open questions): never indented, a small space above.
 \newcommand{\leadin}[1]{\par\smallskip\noindent\emph{#1}\ }
-% Repository of the release.
+% Repository of the release (operator decision: stochastic-bco).
 \newcommand{\repo}{https://github.com/mt0-svg/stochastic-bco}
 % robust, so that the address passes through the title machinery as it is; \Name takes an explicit initial (the address has no forename)
 \DeclareRobustCommand{\authorlink}{\href{\repo/issues/new/choose}{\nolinkurl{311859884+mt0-svg@users.noreply.github.com}}}
@@ -89,7 +89,7 @@
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
-\badge{leangreen}{Proved in Lean 4} & Theorem~\ref{thm:main} is proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (\texttt{BcoDim.theoremOct18}).\\
+\badge{leangreen}{Proved in Lean 4} & Theorems~\ref{thm:main} and~\ref{thm:field} are proved in Lean~4 with Mathlib and only the standard axioms, with no hypothesis (\texttt{BcoDim.theoremOct12}, \texttt{BcoDim.theoremField12}).\\
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/stochastic-bco}}}\\
 \end{tabular}
@@ -98,21 +98,23 @@
 {\leftskip 20pt\rightskip 20pt \small\noindent{\bfseries MSC 2020:} Primary 68Q32; Secondary 90C25, 90C56, 62L05\par}\vskip 0.25ex
 
 \begin{keywords}
-Bandit convex optimisation; stochastic bandits; zeroth-order optimisation; minimax regret; dimension dependence; Langevin sampling; accelerated gradient method.
+Bandit convex optimisation; stochastic bandits; zeroth-order optimisation; minimax regret; dimension dependence; Langevin sampling; accelerated gradient method; perspective function.
 \end{keywords}
 
 \clearpage
 
 \input{sec-1-intro}
 \input{sec-2-octave}
-\input{sec-3-extension}
-\input{sec-4-anchor}
-\input{sec-5-sampler}
-\input{sec-6-learner}
-\input{sec-7-count}
-\input{sec-8-proof}
-\input{sec-9-open}
-\input{sec-10-formal}
+\input{sec-3-anchor}
+\input{sec-4-sampler}
+\input{sec-5-persp}
+\input{sec-6-solve}
+\input{sec-7-learner}
+\input{sec-8-count}
+\input{sec-9-proof}
+\input{sec-10-field}
+\input{sec-11-open}
+\input{sec-12-formal}
 
 \FloatBarrier
 \section*{Contact}
@@ -126,9 +128,8 @@ Questions, corrections and comments are welcome as issues on the repository: \ur
 \input{sec-c-frame}
 \input{sec-d-sampler}
 \input{sec-e-near}
-\input{sec-f-descent}
-\input{sec-g-solve}
-\input{sec-h-conditions}
+\input{sec-f-solve}
+\input{sec-g-conditions}
 \FloatBarrier
 
 \end{document}

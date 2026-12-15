@@ -5,7 +5,8 @@ Authors: mt0-svg
 -/
 module
 
-public import BcoDim.Lib.Bandit.N3.Noise
+public import BcoDim.Lib.Bandit.N3.Restrict
+public import Mathlib.Probability.ProductMeasure
 
 /-!
 # The noise read in consecutive pairs

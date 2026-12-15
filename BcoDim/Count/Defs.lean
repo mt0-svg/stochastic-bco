@@ -12,7 +12,7 @@ public import BcoDim.Lib.Bandit.N3.Run
 @[expose] public section
 
 /-!
-# The parameters, the frame and the regime of an octave (the frame facts of Section 7 of the paper)
+# The parameters, the frame and the regime of an octave (the frame facts of Section "The accelerated method" of version 1.2 of the paper)
 
 Everything is written in the frame coordinates `y` of the octave (the physical point is `m + L y`): the loss of the
 octave is `φ y = ψ (m + L y)`, observed with unit Gaussian noise; its plays are billed at most `φ - ψ⋆`.
@@ -20,7 +20,7 @@ octave is `φ y = ψ (m + L y)`, observed with unit Gaussian noise; its plays ar
 * `gaussianScaled σ`: the law `N(0, σ² I)` on `E`.
 * `smoothed φ s`: the smoothed loss `f̂ y = E φ (y + s W)`, `W ∼ N(0, I)`.
 * `freeEnergy f̂ ν γ`, `gibbsMean f̂ ν γ`: `Φ c = -ν log ∫ e^{-f̂(c+x)/ν} N(0, νγ I)(dx)` and the mean `m c` of the Gibbs
-  law `π^c ∝ e^{-f̂(c+·)/ν} N(0, νγ I)` (Lemma 5.2 of the paper); `∇Φ c = -m c / γ`.
+  law `π^c ∝ e^{-f̂(c+·)/ν} N(0, νγ I)` (Lemma 4.2 of the paper); `∇Φ c = -m c / γ`.
 * `OctParams`: the dimension `n`, the accuracy `G` (written `G'` in the notes), the probe scale `s`, the depth `D`, the
   padding `R`, and the constants of a stage (`C₀`, `M`, `B₀`, `C_L`, `C_pad`); the derived step `γ = R²/G`, number of
   stages `K = ⌈8√2 D/R⌉`, thresholds `τ₀ = G/40`, `τ₁ = 3G/80`, cap `N_tot = K + ⌈3.91·10⁵ (D/R)²⌉`.
@@ -123,7 +123,7 @@ noncomputable def T : ℝ := P.γ / P.η
 noncomputable def h : ℝ := P.B0 * P.η
 /-- The relaxation time in batches, `T_B = T/B₀`. -/
 noncomputable def TB : ℝ := P.T / P.B0
-/-- The bias constant of a stage, `L₀ = √5 G/(2 √(M C₀ n) R)` (Lemma 5.5 of the paper). -/
+/-- The bias constant of a stage, `L₀ = √5 G/(2 √(M C₀ n) R)` (Lemma 4.5 of the paper). -/
 noncomputable def L0 : ℝ := Real.sqrt 5 * P.G / (2 * Real.sqrt (P.M * P.C0 * P.n) * P.R)
 /-- The smoothness bound `L_U` of the potential of a stage. -/
 noncomputable def LU : ℝ := 5 / 2 * P.CL * P.κ * Real.sqrt (2 / π) / Real.sqrt P.n + 1 / P.γ
@@ -136,9 +136,9 @@ noncomputable def W2sq : ℝ :=
 
 end OctParams
 
-/-- The regime (R) of an octave: the terms of Lemma 5.5 of the paper as the accelerated method of Section 7 of the
+/-- The regime (R) of an octave: the terms of Lemma 4.5 of the paper as the accelerated method of Section "The accelerated method" of version 1.2 of the
 paper uses them, each below its share (`s r² ≪ n^{1/2}`, `s² r⁵ ≪ n C₀`, `r ≪ n^{3/8}`, `r ≤ n^{1/4}` and
-`r^{3/2} ≪ n^{1/2}`), the conditions on the constants of a stage, as Lemma 5.5 of the paper states them. The failure
+`r^{3/2} ≪ n^{1/2}`), the conditions on the constants of a stage, as Lemma 4.5 of the paper states them. The failure
 budget `p_st = (R/D)²/(32 K)` of a stage splits as `(R/D)²/(64 K)` for the term (b2), `(R/D)²/(128 K)` for the
 Gaussian tails (`fail_n`) and `(R/D)²/(128 K)` for the noise event (`fail_noise`). -/
 structure Regime (P : OctParams) : Prop where
@@ -151,7 +151,7 @@ structure Regime (P : OctParams) : Prop where
   pos_R : 0 < P.R
   R_le_D : P.R ≤ P.D
   CL_pos : 0 < P.CL
-  /-- `C₀ ≥ 25 log(250 C_L R/(G √n))`, and `C₀ ≥ 25` (Lemma 5.2 of the paper). -/
+  /-- `C₀ ≥ 25 log(250 C_L R/(G √n))`, and `C₀ ≥ 25` (Lemma 4.2 of the paper). -/
   C0_ge : 25 * Real.log (250 * P.CL * P.R / (P.G * Real.sqrt P.n)) ≤ P.C0 ∧ 25 ≤ P.C0
   /-- `M ≥ max(6, log(4·10⁴ D/R))`. -/
   M_ge : 6 ≤ P.M ∧ Real.log (40000 * P.r) ≤ P.M
@@ -163,7 +163,7 @@ structure Regime (P : OctParams) : Prop where
   r_le : P.r ≤ (P.n : ℝ) ^ (1 / 4 : ℝ)
   /-- (b2): the bill off the good event, Markov's inequality on the second moment of item 3,
   `K · 4000² · (D/γ)² · 75 C_L² η γ/G² · r² ≤ 1/64` (share `1/64`, so that a stage fails with probability at most
-  `(R/D)²/(32 K)` in Lemma 5.5 of the paper). -/
+  `(R/D)²/(32 K)` in Lemma 4.5 of the paper). -/
   term_b2 : P.K * 4000 ^ 2 * (P.D / P.γ) ^ 2 * (75 * P.CL ^ 2 * P.η * P.γ) / P.G ^ 2 * P.r ^ 2 ≤ 1 / 64
   /-- (c4): item 4, `(D/γ) √(2R²/(C₀ B₀))/G ≤ 1/4000`. -/
   term_c4 : P.D / P.γ * Real.sqrt (2 * P.R ^ 2 / (P.C0 * P.B0)) / P.G ≤ 1 / 4000
@@ -180,9 +180,9 @@ structure Regime (P : OctParams) : Prop where
     1 / 4000
   /-- (f): the Euclidean fluctuation scale `γ L₀ √n / R ≤ 1`. -/
   term_f : P.γ * P.L0 * Real.sqrt P.n / P.R ≤ 1
-  /-- `T_B ≥ 10` (Lemma 5.5 of the paper). -/
+  /-- `T_B ≥ 10` (Lemma 4.5 of the paper). -/
   TB_ge : 10 ≤ P.TB
-  /-- `432 C_L² ≤ n` (Lemma 5.5 of the paper, and the second moment of the final stage). -/
+  /-- `432 C_L² ≤ n` (Lemma 4.5 of the paper, and the second moment of the final stage). -/
   CL_n : 432 * P.CL ^ 2 ≤ P.n
   /-- `C_pad ≥ 160 √5 π` (on `K_out`, Lemma D.5 of the paper). -/
   Cpad_ge : 160 * Real.sqrt 5 * Real.pi ≤ P.Cpad
@@ -198,7 +198,7 @@ section Frame
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E]
 
-/-- (F1) to (F4), the frame facts of Section 7 of the paper, in the frame coordinates: the loss `φ` of the octave
+/-- (F1) to (F4), the frame facts of Section "The accelerated method" of version 1.2 of the paper, in the frame coordinates: the loss `φ` of the octave
 (convex, `(5/2) C_L n^{-1/2}`-Lipschitz, at least `ψs`), the comparator `v`, the start `x₀`, and the far body `K_out`
 with the padding condition. That a play at `y` returns `φ y` plus unit Gaussian noise and is billed at most
 `φ y - ψs` is the semantics of a `Machine` run against the oracle `φ` with the bill `octBill φ ψs`. -/

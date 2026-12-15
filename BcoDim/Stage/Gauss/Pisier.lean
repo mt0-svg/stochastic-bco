@@ -372,7 +372,7 @@ end Smoothing
 
 section Lip
 
-/-- Lemma D.5 of the paper, item 1: `E q(Ψ(W) - E Ψ(W)) ≤ (π/2) L E q(G)` for an `L`-Lipschitz `Ψ`. -/
+/-- Lemma D.5 of the paper, item 1, first part: `E q(Ψ(W) - E Ψ(W)) ≤ (π/2) L E q(G)` for an `L`-Lipschitz `Ψ`. -/
 theorem integral_supportFn_sub_le {Ψ : V → F} {L : ℝ} (hL : 0 ≤ L) (hΨ : ∀ x y, ‖Ψ x - Ψ y‖ ≤ L * ‖x - y‖)
     {T : Set F} (hT : T.Nonempty) {ρ : ℝ} (hM : ∀ p ∈ T, ‖p‖ ≤ ρ) :
     ∫ w, supportFn T (Ψ w - ∫ w', Ψ w' ∂stdGaussian V) ∂stdGaussian V ≤
@@ -445,7 +445,7 @@ theorem measureReal_ge_le_of_lip {f : V → ℝ} {K : ℝ} (hK : 0 ≤ K) (hf : 
   refine htail.trans_eq ?_
   congr 2
 
-/-- Lemma D.5 of the paper, item 2: the tail of `q(Ψ(W) - E Ψ(W))` above `(π/2) L E q(G)`. -/
+/-- Lemma D.5 of the paper, item 1, second part: the tail of `q(Ψ(W) - E Ψ(W))` above `(π/2) L E q(G)`. -/
 theorem measureReal_supportFn_ge_le {Ψ : V → F} {L : ℝ} (hL : 0 ≤ L) (hΨ : ∀ x y, ‖Ψ x - Ψ y‖ ≤ L * ‖x - y‖)
     {T : Set F} (hT : T.Nonempty) {ρ : ℝ} (hM : ∀ p ∈ T, ‖p‖ ≤ ρ) {t : ℝ} (ht : 0 ≤ t) :
     (stdGaussian V).real {w | π / 2 * (L * ∫ x, supportFn T x ∂stdGaussian F) + t ≤

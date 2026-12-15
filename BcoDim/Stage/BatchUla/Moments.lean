@@ -12,7 +12,7 @@ public import BcoDim.Stage.AntiConc.Gradient
 @[expose] public section
 
 /-!
-# Moments of the batch gradient estimate of a stage (for the bill and the step map of Lemma 5.5 of the paper)
+# Moments of the batch gradient estimate of a stage (for the bill and the step map of Lemma 4.5 of the paper)
 
 The facts on one step of the chain of a stage:
 

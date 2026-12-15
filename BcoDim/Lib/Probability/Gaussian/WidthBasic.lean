@@ -7,9 +7,8 @@ module
 
 public import BcoDim.Lib.Probability.Gaussian.GaussianWidth
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
-public import Mathlib.Probability.Distributions.Gaussian.Fernique
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Analysis.Convex.Hull
+import Mathlib.Probability.Distributions.Gaussian.Fernique
 
 /-!
 # Basic facts on the support function and the Gaussian width

@@ -11,10 +11,10 @@ public import BcoDim.Stage.Spec.SmoothPhi
 @[expose] public section
 
 /-!
-# Lemma 5.2 of the paper
+# Lemma 4.2 of the paper
 
 `lemmaSmoothPhi : LemmaSmoothPhi` (BcoDim/Stage/Spec/SmoothPhi.lean): the conclusions of Gibbs.lean at
-`L = (5/2) C_L n^{-1/2}`, `ν = G/(4 C₀ n)`, `γ = R²/G`. The constants of item 3 (`smoothPhi_consts`): with
+`L = (5/2) C_L n^{-1/2}`, `ν = G/(4 C₀ n)`, `γ = R²/G`. The constants of the bound `Φ(c) ≤ f̂(c) + G/50` (`smoothPhi_consts`): with
 `σ = √(νγ) = R/(2√(C₀ n))` the two error terms of `freeEnergy_le` are `(G/(4C₀)) log(1/λ)` and
 `5 C_L R λ/(4√(C₀ n))`; at `λ = min 1 (G √(C₀ n)/(125 C_L R))` each is at most `G/100`, the first since
 `125 C_L R/(G √(C₀ n)) ≤ 250 C_L R/(G √n)` and `25 log(250 C_L R/(G √n)) ≤ C₀`.
@@ -28,7 +28,7 @@ namespace BcoDim.Stage
 
 open BcoDim.Count
 
-/-- The constants of item 3 of Lemma 5.2 of the paper. -/
+/-- The constants of the bound `Φ(c) ≤ f̂(c) + G/50` of Lemma 4.2 of the paper. -/
 theorem smoothPhi_consts {G R CL C0 N : ℝ} (hN : 1 ≤ N) (hG : 0 < G) (hR : 0 < R) (hCL : 0 < CL)
     (hC0 : 25 ≤ C0) (hlog : 25 * Real.log (250 * CL * R / (G * Real.sqrt N)) ≤ C0) :
     ∃ lam : ℝ, 0 < lam ∧ lam ≤ 1 ∧ G / (4 * C0) * Real.log (1 / lam) ≤ G / 100 ∧
@@ -60,7 +60,7 @@ theorem smoothPhi_consts {G R CL C0 N : ℝ} (hN : 1 ≤ N) (hG : 0 < G) (hR : 0
         ≤ G / (4 * C0) * (C0 / 25) := mul_le_mul_of_nonneg_left hlg (by positivity)
       _ = G / 100 := by field_simp; ring
 
-/-- Lemma 5.2 of the paper, items 1 to 4. -/
+/-- Lemma 4.2 of the paper. -/
 theorem lemmaSmoothPhi : LemmaSmoothPhi := by
   intro E _ _ _ _ _ P fh ψs hn h1n hG hR hCL hC0 hlog hfc hlip hlow
   have hN : (1 : ℝ) ≤ P.n := by exact_mod_cast h1n

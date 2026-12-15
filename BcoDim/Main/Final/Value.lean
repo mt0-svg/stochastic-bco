@@ -15,13 +15,13 @@ public import BcoDim.Main.Final.Params
 
 The final stage `finalM (finalParOf Q) Q` from a centre `c`, for a convex `(5/2) C_L n^{-1/2}`-Lipschitz loss `φ` at
 least `f⋆` in a space of dimension `n`, at parameters `Q` in the core of the regime, under every noise of the class
-N3. With `Φ = freeEnergy f̂ ν γ` and `m(c)` the Gibbs mean (Lemma 5.2 of the paper at `f̂ = smoothed φ s`):
+N3. With `Φ = freeEnergy f̂ ν γ` and `m(c)` the Gibbs mean (Lemma 4.2 of the paper at `f̂ = smoothed φ s`):
 
 * `final_value_cmp`: against every comparator `w ∈ B(c, 60 D)`,
   `E[φ(x) - f⋆] ≤ f̂(w) - f⋆ + 0.015 G ‖w - c‖²/R² + 0.006375 G` (the value bound `finalM_valueN` with
   `φ ≤ f̂ ≤ F_c`, `(λ/2)‖w - c‖² = 0.005 G ‖w - c‖²/R²`, `‖c - w‖²/(2ηT) ≤ 0.01 G ‖w - c‖²/R²` from `R²/η ≤ GT/50`,
   and `ηV/2 ≤ 0.006375 G`);
-* `final_mean_sq`: `G ‖m(c)‖² ≤ R² (0.02 G + 4(Φ(c) - f⋆))` (item 4 of Lemma 5.2 of the paper with `C₀ ≥ 25`), so
+* `final_mean_sq`: `G ‖m(c)‖² ≤ R² (0.02 G + 4(Φ(c) - f⋆))` (the mean bound of Lemma 4.2 of the paper with `C₀ ≥ 25`), so
   `‖m(c)‖ ≤ 60 D` when `Φ(c) - f⋆ ≤ 800 G` (`final_mean_le`);
 * `final_value`: at the comparator `w = c + m(c)`, where `f̂(w) ≤ Φ(c)`, when `Φ(c) - f⋆ ≤ 0.8 G`:
   `E[φ(x) - f⋆] ≤ Φ(c) - f⋆ + (0.02 G + 4(Φ(c) - f⋆))/200 + 0.04 G`
@@ -76,7 +76,7 @@ theorem final_value_cmp (hR : RegimeCore Q) (hdim : Module.finrank ℝ E = Q.n) 
     linarith
 
 omit [BorelSpace E] in
-/-- Item 4 of Lemma 5.2 of the paper with `C₀ ≥ 25`: `G ‖m(c)‖² ≤ R² (0.02 G + 4(Φ(c) - f⋆))`. -/
+/-- The mean bound of Lemma 4.2 of the paper with `C₀ ≥ 25`: `G ‖m(c)‖² ≤ R² (0.02 G + 4(Φ(c) - f⋆))`. -/
 theorem final_mean_sq (hR : RegimeCore Q) (hS : SmoothPhiAt Q (smoothed φ Q.s) fs) (c : E) :
     Q.G * ‖gibbsMean (smoothed φ Q.s) Q.ν Q.γ c‖ ^ 2 ≤
       Q.R ^ 2 * (0.02 * Q.G + 4 * (freeEnergy (smoothed φ Q.s) Q.ν Q.γ c - fs)) := by

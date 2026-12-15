@@ -31,8 +31,10 @@ The constants $(3,15,\frac15,\frac1{10},10^8,400)$ satisfy \ref{AR1} to \ref{AR8
 \end{lemma}
 
 \begin{proof}
-Conditions~\ref{AR1} to~\ref{AR8} are numerical inequalities between the six constants. Each size condition is an inequality between explicit functions of $n$ and $d$ in which $c_P=M_P^{400}$, $M_P=\max(2,n,d)$, and $L_P=400\ln M_P$ enter; it reduces to a comparison of powers of $M_P$ and of $L_P$, and $m=400$ leaves a wide margin. For the horizon let $x=2d/h\ge2$. Since $d\le x$, $1/h\le x$ and $\ln x\le x$, at $n=n_1$ one has $M_P\le x^{214}$, so $L_P\le2^{17}\ln x$, and $n_1\ge d^3L_P$. In that range the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, so $5F_{\max}/\eta\le hn$ follows from $2^{73}d^3L_P^7\le h^2n$. At $n_1$ the left side is at most $2^{192}d^3\ln^7x\le2^{193}d^3\ln^8x$, below $h^2n_1$.
-This is \decl{BcoDim.Anchor.existsValid} in the formalization.
+Conditions~\ref{AR1} to~\ref{AR8} are numerical inequalities between the six constants. Each size condition is an inequality between explicit functions of $n$ and $d$ in which $c_P=M_P^{400}$, $M_P=\max(2,n,d)$, and $L_P=400\ln M_P$ enter; it reduces to a comparison of powers of $M_P$ and of $L_P$, and $m=400$ leaves a wide margin. This is \decl{BcoDim.Anchor.kStar_valid} in the formalization.
+
+For the horizon let $x=2d/h\ge2$. Since $d\le x$, $1/h\le x$ and $\ln x\le x$, at $n=n_1$ one has $M_P\le x^{214}$, so $L_P\le2^{17}\ln x$, and $n_1\ge d^3L_P$. In that range the minimum in $\eta$ is $(d/n)^{1/2}$ and $F_{\max}/\eta=(C_FC_D(1+d^{-1/2})/c_\eta)d^{3/2}n^{1/2}L_P^{7/2}$, so $5F_{\max}/\eta\le hn$ follows from $2^{73}d^3L_P^7\le h^2n$. At $n_1$ the left side is at most $2^{192}d^3\ln^7x\le2^{193}d^3\ln^8x$, below $h^2n_1$.
+This is \decl{BcoDim.Anchor.kStar_horizonOK} in the formalization.
 \end{proof}
 
 From the definitions: $\eta D_{\max}\le c_\eta(d/n)^{1/2}$ and $\eta D_{\max}\le c_\eta/(dL_P^{1/2})$; $\lambda=c_\lambda/(C_F^{1/2}dL_P^2)$; and $|c_t|(1+|W_t|^2)\le\bar y\le\frac1{4d}$ on every path, by \ref{AR4} and \ref{AR6}, so the step of Algorithm~\ref{alg:learner} is defined and $S_tA_t=I$ along the run.

@@ -1,0 +1,156 @@
+\section{The count}\label{sec:count}
+
+This section proves that the loop of Algorithm~\ref{alg:ps} keeps every centre at free energy $O(G)$ in mean, which bills its samplers, and that on an event of probability close to $1$ it ends at free energy at most a fifth of $G$, which makes the learner a valid stage (Theorem~\ref{thm:count}). The parameters are those of Table~\ref{tab:params}, $d\ge d_0$, and the analysis takes place on the event $\cA_1\cap\mathcal R$ of Section~\ref{sec:learner}, which is decided before the first stage.
+
+Write $\mathcal G_t$ for everything before stage $t$ (the frame, the reference reads, the samplers and the solves of the stages before $t$), $\mathcal F^{\rm in}_t$ for $\mathcal G_t$ with the plays and draws of the sampler of stage $t$, and so $\mathcal G_{t+1}$ is $\mathcal F^{\rm in}_t$ with those of its solve. The centre $y_t$, the dual point $z_t$, the line $U_t$ and the force $g_t=-\nabla J(y_t)$ are $\mathcal G_t$-measurable; the estimate $\hat g_t$ and its noise $\epsilon_t=\hat g_t-g_t$ are $\mathcal F^{\rm in}_t$-measurable. Write $v_t=v(\hat g_t)$ for the exact operation of Definition~\ref{def:persp} with the data of step~3(c), $(p_t,r_t)$ for its minimiser, and $\varsigma_t=\hat v_t-v_t$ for the error of the solve. The count follows the potential
+\[
+ \Psi_t=A_t\bigl(J(\xi_t)-J(\bar u)\bigr)+\tfrac12|z_t-\bar u|^2,
+\]
+the potential of the accelerated method with the comparator $\bar u=u/R$ of Lemma~\ref{lem:frame-facts}.
+
+\subsection{One step}
+
+The proof of Lemma~\ref{lem:mean} rests on the following inequality for one step of the loop, which holds for any estimates and any output of the solve. Its second form uses the two properties of the perspective operation, the lead at $u'=\bar u/2$ and the sign.
+
+\begin{lemma}[One step]\label{lem:step}
+Let $J$ be convex on $\R^d$ with $J(\xi+\delta)\le J(\xi)+\ip{\nabla J(\xi),\delta}+\frac12|\delta|^2$, $|\bar u|\le K$, $A,a>0$ with $a^2\le A/4$, $A_+=A+a$, $|z|\le K$, $y=(A\xi+az)/A_+$ and $g=-\nabla J(y)$. Let $\hat g\in\R^d$, $\epsilon=\hat g-g$, $U$ a subspace containing $z$, $v=v(\hat g)$ the operation of Definition~\ref{def:persp} on $U$, $\hat v\in\R^d$, $\varsigma=\hat v-v$, $\xi_+=y+\frac12\hat v$ and $z_+=\Pi_{K\Ball}(z+a\hat v)$. Put $\Psi=A(J(\xi)-J(\bar u))+\frac12|z-\bar u|^2$ and $\Psi_+=A_+(J(\xi_+)-J(\bar u))+\frac12|z_+-\bar u|^2$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $\Psi_+-\Psi\le a\ip{g-\hat v,\bar u-z}-\frac{A_+}2\ip{g,\hat v}+\bigl(\frac{A_+}8+\frac{a^2}2\bigr)|\hat v|^2$;
+\item if moreover $u'=\bar u/2$ lies in $E$ with $\psi(u')\le\bar\psi$, and $\nu_S=\sup_{w\in S}\ip{\epsilon_\perp,w}$ satisfies $C_\nu\nu_S\le\min(b,1)$ with $C_\nu=1+C_{\mathcal P}$, then
+\begin{multline*}
+ \Psi_+-\Psi\le2a\bigl(b+\omega r+\rho_U|p_U|\,|u'_U|\bigr)-a\ip{\epsilon,\bar u-z}-a\ip{\varsigma,\bar u-z}-\frac{A_+}8|v|^2\\
+ +\frac{A_+}2\bigl(C_\nu\nu_Sr_0+\ip{\epsilon_U,\hat g_U}\bigr)-\frac{A_+}2\ip{g,\varsigma}+\frac{3A_+}4|\varsigma|^2,
+\end{multline*}
+with $(p,r)$ the minimiser of~\eqref{eq:persp} at the input $\hat g$;
+\item always, $\Psi_+-\Psi\le a|g-\hat v|\,|\bar u-z|+\frac{A_+}4|\hat v-g|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The quadratic upper bound at $y$ with the step $\frac12\hat v$ gives $J(\xi_+)\le J(y)-\frac12\ip{g,\hat v}+\frac18|\hat v|^2$. Convexity at $y$ towards $\xi$ and towards $\bar u$ gives $A_+J(y)\le AJ(\xi)+aJ(\bar u)+\ip{g,A(\xi-y)+a(\bar u-y)}$, and $A(\xi-y)=a(y-z)$ by the definition of $y$, so the bracket is $a(\bar u-z)$. The projection on a ball that holds $\bar u$ gives $|z_+-\bar u|^2\le|z-\bar u|^2+2a\ip{\hat v,z-\bar u}+a^2|\hat v|^2$. Add the three, and subtract $A_+J(\bar u)=AJ(\bar u)+aJ(\bar u)$. This is \decl{BcoDim.PRun.stepPot_main} in the formalization.
+
+(ii) Write $g-\hat v=(\hat g-v)-\epsilon-\varsigma$. \emph{The lead.} $\hat g-v=\hat g_\perp-p_\perp$ is orthogonal to $U\ni z$, so $a\ip{\hat g-v,\bar u-z}=2a\ip{\hat g-v,u'}$, at most $2a(b+\omega r+\rho_U|p_U|\,|u'_U|)$ by~\eqref{eq:p-lead}. \emph{The sign.} $\ip{g,\hat v}=|v|^2+\ip{g-v,v}+\ip{g,\varsigma}\ge|v|^2-C_\nu\nu_Sr_0-\ip{\epsilon_U,\hat g_U}+\ip{g,\varsigma}$ by~\eqref{eq:p-sign}. \emph{The square.} $\frac{A_+}8+\frac{a^2}2\le\frac{A_+}4$ as $a^2\le A/4$, and $|v+\varsigma|^2\le\frac32|v|^2+3|\varsigma|^2$; then $-\frac{A_+}2|v|^2+\frac{3A_+}8|v|^2=-\frac{A_+}8|v|^2$. Insert the three into (i). This is \decl{BcoDim.PRun.stepGood} in the formalization.
+
+(iii) In (i), $\frac{A_+}4|\hat v|^2-\frac{A_+}2\ip{g,\hat v}=\frac{A_+}4(|\hat v-g|^2-|g|^2)$; and the Cauchy-Schwarz inequality. This is \decl{BcoDim.PRun.stepPotCrude} in the formalization.
+\end{proof}
+
+\subsection{Bounds on every path}
+
+The two aborts make every quantity of the loop bounded on every path, whatever the samplers and the solves return. The proofs below use these bounds where the good events fail.
+
+\begin{lemma}[Paths]\label{lem:path}
+On $\cA_1\cap\mathcal R$, for $t\le N$ and every path on which no abort has fired before stage $t$:
+\begin{enumerate}[label=(\alph*)]
+\item $|z_t|\le K$; $|\hat g_i|\le12$ and $|\hat v_i|\le C_v$ for $i<t$; and $|v(a)|\le2|a|+(2br_0+\omega r_0^2)^{1/2}\le v_{\max}:=24+(2br_0+\omega r_0^2)^{1/2}\le24.01$ for every $|a|\le12$;
+\item $|\xi_t-\bar u|\le C_\xi K$;
+\item $|y_t-\xi_t|\le\frac{c_k}{c_AK}|z_t-\xi_t|\le Y_{\max}$;
+\item $J(y_t)\le2J(\xi_t)+|y_t-\xi_t|^2\le(0.09+0.6\,C_\xi+C_\xi^2+Y_{\max}^2)K^2\le C_JK^2$, and $|g_t|\le(2J(y_t))^{1/2}$; at the constants of Table~\ref{tab:params} the last inequality is the condition $C_J\ge189950.47$;
+\item $|Ry_t-u|\le(C_\xi+Y_{\max})KR\le2(C_\xi+Y_{\max})D_1$, and a play of the sampler of stage $t$ costs at most $G(1+\frac12|y_t-\bar u|^2)$ in expectation given $\mathcal G_t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each $z_t$ is a projection on $K\Ball$, and the aborts bound $\hat g_i$ and $\hat v_i$. With $s=2br_0+\omega r_0^2$, \eqref{eq:p-size} gives $|p_\perp-a_\perp|\le(|a_\perp|^2+s)^{1/2}$, and $|v|^2=|p_\perp|^2+|a_U|^2\le(|a_\perp|+(|a_\perp|^2+s)^{1/2})^2+|a|^2-|a_\perp|^2\le4|a|^2+2|a|s^{1/2}+s\le(2|a|+s^{1/2})^2$; and $s^{1/2}\le0.01$ as $r_0\le\frac18$.
+
+(b) The difference $\xi_{i+1}-\bar u$ is the convex combination $(A_i(\xi_i-\bar u)+a(z_i-\bar u))/A_{i+1}$ plus $\frac12\hat v_i$, and $|z_i-\bar u|\le2K$, so $\max(|\xi_{i+1}-\bar u|,2K)\le\max(|\xi_i-\bar u|,2K)+\frac12|\hat v_i|$; by induction, Lemma~\ref{lem:frame-facts} and (a), $|\xi_t-\bar u|\le2.42K+\frac12C_v(C_{\rm run}K+1)\le C_\xi K$. This is \decl{BcoDim.PRun.invB_xi_le} in the formalization.
+
+(c) $y_t-\xi_t=\frac a{A_{t+1}}(z_t-\xi_t)$, $A_{t+1}\ge c_AK^2$, and $|z_t-\xi_t|\le2K+C_\xi K$. This is \decl{BcoDim.PRun.invB_cen_le} in the formalization.
+
+(d) The quadratic upper bound at $\xi_t$ and $\ip{\nabla J(\xi),y-\xi}\le(2J(\xi))^{1/2}|y-\xi|\le J(\xi)+\frac12|y-\xi|^2$ give the first inequality; at $\bar u$, $J(\xi_t)\le0.045+0.3\,C_\xi K+\frac12C_\xi^2K^2$ by Lemma~\ref{lem:frame-facts} and (b), so $J(y_t)\le(0.09+0.6\,C_\xi+C_\xi^2+Y_{\max}^2)K^2$ for $K\ge1$, and $0.09+0.6\,C_\xi+C_\xi^2+Y_{\max}^2=189950.469425$ at $C_\xi=422.42$, $Y_{\max}=106.105$. This is \decl{BcoDim.PRun.invB_J_cen} in the formalization.
+
+(e) The triangle inequality and $KR\le2D_1$ (Lemma~\ref{lem:cut}). The bill of Lemma~\ref{lem:sampler} at $w=u-Ry_t$, with $\hat F(u)-F_\star\le G/40$ and $|u-Ry_t|^2/\gamma=G|\bar u-y_t|^2$, is at most $G(\frac1{40}+\frac3{10}|y_t-\bar u|^2+\frac1{75})$ a play.
+\end{proof}
+
+\subsection{The stage and the drift of the potential}
+
+By Lemma~\ref{lem:path}~(d) every centre before an abort is at free energy at most $C_JK^2G$, so the sampler lemma applies at every stage, with $\cK=RS$ (Lemma~\ref{lem:cut}). In the scaled units of the count, $\epsilon_t=-\frac RG\mathsf e$ for the error $\mathsf e$ of Lemma~\ref{lem:sampler}, and its three bounds read as follows.
+
+\begin{lemma}[The stage in the count]\label{lem:stage-ps}
+On $\cA_1\cap\mathcal R$, at every stage $t$ on a path with no abort before $t$, there is an event $\cH_t\in\mathcal F^{\rm in}_t$ with $\Prob(\cH_t^c\mid\mathcal G_t)\le p_{\rm smp}$ on which, with $\hat z_t=z_t/|z_t|$ when $z_t\ne0$,
+\[
+ \sup_{w\in S}|\ip{\epsilon_t,w}|\le b_{\cK},\qquad|\ip{\epsilon_t,\hat z_t}|\le\frac{2b_U}K,\qquad|\epsilon_t|\le\sigma_G+\frac{2b_{\rm ng}}K\le1,
+\]
+with $\sigma_G=\sqrt5\,\ell_Z/(2(MC_0)^{1/2})$. Hence, on $\cH_t$, $|\ip{\epsilon_t,\bar u-z_t}|\le2b_{\cK}+2b_U$ and $\nu_{S,t}=\sup_{w\in S}\ip{\epsilon_{t,\perp},w}\le\bar\nu_S:=b_{\cK}+2b_U$; and on $\cH_t\cap\{|\hat g_t|\le12\}$, $|\ip{\epsilon_{t,U},\hat g_{t,U}}|\le24b_U/K$ and $|g_t|\le13$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:sampler} at the centre $Ry_t$, the line $U_t$ and $\cK=RS$, whose hypotheses hold by Lemma~\ref{lem:path}~(d) and Lemma~\ref{lem:cut}, gives $\cH_t$. Then $\sup_{w\in S}|\ip{\epsilon_t,w}|=G^{-1}\sup_{x\in RS}|\ip{\mathsf e,x}|\le b_{\cK}$ by~\ref{S1}; $|\ip{\epsilon_t,\hat z_t}|\le\frac RG|\Pi_{U_t}e|\le b_UR/D_1\le2b_U/K$ by~\ref{S2}, as $K\le D_1/R+1\le2D_1/R$; and $|\epsilon_t|\le\frac RG(L_0\ell_Zd^{1/2}+b_{\rm ng}G/D_1)\le\sigma_G+2b_{\rm ng}/K$ by~\ref{S3} and the value of $L_0$ (Lemma~\ref{lem:shares}), at most $1$ for $d\ge d_0$. For the consequences: $\bar u=2u'$ with $u'\in S$ (Lemma~\ref{lem:cut}~(b)), and $|z_t|\le K$; $\epsilon_{t,\perp}=\epsilon_t-\ip{\epsilon_t,\hat z_t}\hat z_t$ and $|w|\le K$ on $E$; $\ip{\epsilon_{t,U},\hat g_{t,U}}=\ip{\epsilon_t,\hat z_t}\ip{\hat g_t,\hat z_t}$; and $|g_t|\le|\hat g_t|+|\epsilon_t|$.
+This is \decl{BcoDim.PMain.stageHypPS_of_at} in the formalization.
+\end{proof}
+
+With the stage bounded pathwise on its good event and the solve bounded in mean, one step of the loop raises the potential in conditional mean by at most a small constant times $K$. Write $O_t=\{|\hat g_t|\le12\}\cap\{|\hat v_t|\le C_v\}$ for the event that stage $t$ does not abort, $\delta\Psi_t=\Psi_{t+1}-\Psi_t$ on $O_t$, freeze $\Psi$ after an abort, and put $a_{\max}=c_A+c_k(C_{\rm run}+1)$, so that $A_t\le a_{\max}K^2$ for $t\le N$.
+
+\begin{lemma}[Drift]\label{lem:mean}
+Assume $C_\nu\bar\nu_S\le\min(b,1)$, and let the solve satisfy the conclusions of Theorem~\ref{thm:solve} at every stage. On $\cA_1\cap\mathcal R$, on every path with no abort before $t$,
+\[
+ \E[\mathbf 1_{O_t}\delta\Psi_t\mid\mathcal G_t]\le K\mu+p_{\rm smp}K^2\Bigl(2c_k(C_v+|g_t|)+\tfrac12a_{\max}(C_v^2+|g_t|^2)\Bigr),
+\]
+\begin{gather*}
+ \mu=D+C_\varsigma c_{\rm sh}\Bigl(1+\frac1{C_v-v_{\max}}\Bigr)+\tfrac34a_{\max}c_{\rm sh},\qquad C_\varsigma=2c_k+6.5\,a_{\max},\\
+ D=2c_k\beta_{\rm lead}+2c_k(b_{\cK}+b_U)+\tfrac12a_{\max}C_\nu\bar\nu_S+12a_{\max}b_U,\\
+ \beta_{\rm lead}=b+\bigl(\omega^{1/2}+\tfrac12c_\rho^{1/2}\bigr)\bigl(144+2br_0+\omega r_0^2\bigr)^{1/2}.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Split $O_t$ into $O_t\cap\cH_t$ and $O_t\cap\cH_t^c$. On $O_t\cap\cH_t$, Lemma~\ref{lem:step}~(ii) applies with $u'$ of Lemma~\ref{lem:cut}~(b) and $\nu_{S,t}\le\bar\nu_S$ (Lemma~\ref{lem:stage-ps}); its terms, with $a=c_kK$, $A_{t+1}\le a_{\max}K^2$ and $|\bar u-z_t|\le2K$, are bounded as follows.
+\begin{itemize}
+\item \emph{Lead.} $\omega r\le\omega^{1/2}(\omega r^2)^{1/2}$ and $\rho_U|p_U|\,|u'_U|\le\rho_U^{1/2}(\rho_U|p_U|^2)^{1/2}\frac K2$, and by~\eqref{eq:p-size} $\omega r^2+\rho_U|p_U|^2\le|\hat g_t|^2+2br_0+\omega r_0^2\le144+2br_0+\omega r_0^2$: at most $2c_kK\beta_{\rm lead}$, on every path.
+\item $-a\ip{\epsilon_t,\bar u-z_t}$: at most $2c_kK(b_{\cK}+b_U)$, on every path of $\cH_t$ (Lemma~\ref{lem:stage-ps}).
+\item $-a\ip{\varsigma_t,\bar u-z_t}\mathbf 1_{O_t\cap\cH_t}$: $\cH_t$ and $\{|\hat g_t|\le12\}$ lie in $\mathcal F^{\rm in}_t$, and on $\{|\hat v_t|>C_v\}$, $|\varsigma_t|>C_v-v_{\max}\ge5.99$ by Lemma~\ref{lem:path}~(a); so $|\E[\varsigma_t\mathbf 1\{|\hat v_t|\le C_v\}\mid\mathcal F^{\rm in}_t]|\le\frac{c_{\rm sh}}K+\frac{\E[|\varsigma_t|^2\mid\mathcal F^{\rm in}_t]}{C_v-v_{\max}}\le\frac{c_{\rm sh}}K\bigl(1+\frac1{C_v-v_{\max}}\bigr)$ by Theorem~\ref{thm:solve}: at most $2c_kc_{\rm sh}K(1+\frac1{C_v-v_{\max}})$ in conditional mean.
+\item $-\frac{A_{t+1}}8|v_t|^2\le0$; and $\frac{A_{t+1}}2C_\nu\nu_{S,t}r_0\le\frac12a_{\max}C_\nu\bar\nu_SK$.
+\item $\frac{A_{t+1}}2\ip{\epsilon_{t,U},\hat g_{t,U}}$: at most $12a_{\max}b_UK$ on $O_t\cap\cH_t$ (Lemma~\ref{lem:stage-ps}).
+\item $-\frac{A_{t+1}}2\ip{g_t,\varsigma_t}\mathbf 1_{O_t\cap\cH_t}$: there $|g_t|\le13$, and $g_t$ is $\mathcal G_t$-measurable, so as in the third item at most $6.5\,a_{\max}c_{\rm sh}K(1+\frac1{C_v-v_{\max}})$ in conditional mean; and $\frac{3A_{t+1}}4|\varsigma_t|^2$, at most $\frac34a_{\max}c_{\rm sh}K$.
+\end{itemize}
+On $O_t\cap\cH_t^c$, Lemma~\ref{lem:step}~(iii) gives at most $2c_kK^2(C_v+|g_t|)+\frac14a_{\max}K^2(C_v+|g_t|)^2$, a $\mathcal G_t$-measurable bound, at conditional probability at most $p_{\rm smp}$. Collect.
+\end{proof}
+
+\subsection{The count}
+
+Summed over the $N=\lceil C_{\rm run}K\rceil$ stages, the drift of the potential $\Pi_t$ below is about $C_{\rm run}\mu'K^2$, a small fraction of its start $\Pi_0\asymp K^2$; and the weight $A_N\ge(c_A+C_{\rm run}c_k)K^2$ divides the potential by a constant larger than the one it started with. This brings the free energy from $J(\xi_0)\le1.045$ down to a fifth.
+
+\begin{theorem}[The count]\label{thm:count}
+Assume $C_\nu\bar\nu_S\le\min(b,1)$, that the solve satisfies the conclusions of Theorem~\ref{thm:solve} at every stage, and $Kp_{\rm smp}\le\epsilon_d$ with $\epsilon_d\to0$ as $d\to\infty$. On $\cA_1\cap\mathcal R$, with expectations given $\mathcal G_0$, for $d\ge d_0$:
+\begin{enumerate}[label=(\alph*)]
+\item the potential $\Pi_t=A_tJ(\xi_t)+\frac12|z_t-\bar u|^2$, frozen after an abort, has $\Pi_0\le(1.045c_A+\frac12)K^2$ and $\E[\Pi_{t+1}\mid\mathcal G_t]\le(1+p_{\rm smp}c_1)\Pi_t+K\mu'+p_{\rm smp}K^2c_0$ for $t<N$, where, with $\mu$ of Lemma~\ref{lem:mean},
+\begin{gather*}
+ \mu'=\mu+0.045\,c_k,\qquad c_1=\frac{2(2c_k+a_{\max})}{c_A},\\
+ c_0=2c_k(C_v+\tfrac12)+\tfrac12a_{\max}C_v^2+(2c_k+a_{\max})Y_{\max}^2+0.045\,c_k;
+\end{gather*}
+\item $\E J(\xi_N)\le\bar P/(c_AK^2)$, with $\bar P=(1+p_{\rm smp}c_1)^N\bigl((1.045c_A+\frac12)K^2+N(K\mu'+p_{\rm smp}K^2c_0)\bigr)$;
+\item with $C_y:=Y_{\max}^2+2\bar P/(c_AK^2)$, the expected price of the samplers is at most $N\cdot16M(\lceil T_{\rm smp}\rceil+B_0)\,G^2\,(1.6\,C_y+\frac1{75})$, and that of the final phase at most $2T_{\rm fin}G^2(1.06\,\E J(\xi_N)+0.006675)$;
+\item for $x>0$, with $v_{\max}$ of Lemma~\ref{lem:path}~(a), $C_\varsigma$ and $D$ of Lemma~\ref{lem:mean}, $a_Y=xK^2/3$ and
+\[
+ \varepsilon_{\rm run}=N\Bigl(p_{\rm smp}+\frac{c_{\rm sh}}{K(C_v-v_{\max})^2}\Bigr)+\frac{NC_\varsigma^2K^3c_{\rm sh}(1+3c_{\rm sh}/K)}{a_Y^2}+\frac{3Na_{\max}Kc_{\rm sh}}{4a_Y},
+\]
+under the proviso $(C_{\rm run}+1)(D+C_\varsigma c_{\rm sh})\le x/3$ and the condition $2(2J_{\rm good}+Y_{\rm good}^2)\le121$ on the numbers
+\begin{gather*}
+ J_{\rm good}=\frac{1.045c_A+\frac12+x}{c_A},\qquad V_{\rm good}=\frac8{c_A}\Bigl(1.045c_A+\frac12+x+0.045(C_{\rm run}+1)c_k\Bigr),\\
+ Y_{\rm good}=\frac{c_k}{c_A}\Bigl(4.42+\tfrac12(C_{\rm run}+1)^{1/2}\bigl(V_{\rm good}^{1/2}+(4x/(9c_A))^{1/2}\bigr)\Bigr):
+\end{gather*}
+off an event of probability at most $\varepsilon_{\rm run}$, no abort fires and $J(\xi_N)\le c_{\rm out}:=(1.045c_A+\frac12+x+0.045\,C_{\rm run}c_k)/(c_A+C_{\rm run}c_k)$;
+\item the output $Y$ of the learner has $\E[\Delta(Y)\mid\mathcal G_N]\le G(1.06\,J(\xi_N)+0.006675)$; so, given $\mathcal G_0$, $\Delta(Y)>0.46\,G$ with probability at most $\varepsilon_{\rm run}+(1.06\,c_{\rm out}+0.006675)/0.46$.
+\end{enumerate}
+\end{theorem}
+
+Items (a) to (c) bill the loop by expectations on every path, the paths of failed stages included, so that no failure probability multiplies a price; item (d) needs only a constant probability, and the validity of the stage asks only $\frac15$ (Definition~\ref{def:price}). At the constants of Table~\ref{tab:params} the conditions hold, and on $\cA_1\cap\mathcal R$ the output has excess above $0.46\,G$ with probability at most $Np_{\rm smp}+\frac1{80}+0.4602$ (Lemma~\ref{lem:count-const}).
+
+The potential $\Pi_t$ is the potential $\Psi_t$ of the start of this section plus $A_tJ(\bar u)$; the proof of (d) works with $\Psi_t$, whose drift Lemma~\ref{lem:mean} bounds.
+
+\begin{proof}
+(a) $\Pi_t=\Psi_t+A_tJ(\bar u)$ and $A_{t+1}-A_t=a=c_kK$, so on $O_t$, $\Pi_{t+1}-\Pi_t=\delta\Psi_t+c_kKJ(\bar u)\le\delta\Psi_t+0.045\,c_kK$ (Lemma~\ref{lem:frame-facts}), and $\Pi$ does not move after an abort. On every path with no abort before $t$, $|g_t|\le\frac12+\frac12|g_t|^2$, $|g_t|^2\le2J(y_t)\le2(2J(\xi_t)+Y_{\max}^2)$ by Lemma~\ref{lem:path}~(c) and~(d), and $c_AK^2J(\xi_t)\le A_tJ(\xi_t)\le\Pi_t$ as $J\ge0$; so the last term of Lemma~\ref{lem:mean} is at most
+\[
+ p_{\rm smp}K^2\bigl(2c_k(C_v+\tfrac12)+\tfrac12a_{\max}C_v^2+(2c_k+a_{\max})Y_{\max}^2\bigr)+p_{\rm smp}c_1\Pi_t\le p_{\rm smp}K^2c_0+p_{\rm smp}c_1\Pi_t,
+\]
+the last step as $c_0$ exceeds the bracket by $0.045\,c_k\ge0$.
+With Lemma~\ref{lem:mean}, this gives the recursion; and $\Pi_0=c_AK^2J(\xi_0)+\frac12|\bar u|^2\le(1.045c_A+\frac12)K^2$, as $z_0=0$ and $|\bar u|\le D_1/R\le K$.
+
+(b) By induction from (a), $\E\Pi_t\le(1+p_{\rm smp}c_1)^t(\Pi_0+t(K\mu'+p_{\rm smp}K^2c_0))\le\bar P$ for $t\le N$, and $c_AK^2J(\xi_t)\le\Pi_t$; so $\E J(\xi_t)\le\bar P/(c_AK^2)$, and $\E J(y_t)\le2\E J(\xi_t)+Y_{\max}^2\le C_y$ by Lemma~\ref{lem:path}~(c) and~(d), for every $t\le N$. As $N\le(C_{\rm run}+1)K$ and $Np_{\rm smp}\to0$, $\bar P/(c_AK^2)\le(1+o(1))\bigl(1.045+\frac1{2c_A}+(C_{\rm run}+1)\mu'/c_A\bigr)+o(1)$, a constant free of $d$ and $G$.
+
+(c) By Lemma~\ref{lem:sampler} at $w=m(Ry_t)$, with $\hat F(Ry_t+m)\le\Phi(Ry_t)$ and $|m|^2\le2\gamma(\Phi(Ry_t)-F_\star)$ (Lemma~\ref{lem:smooth-phi}), a play of the sampler of stage $t$ costs at most $1.6(\Phi(Ry_t)-F_\star)+G/(3C_0)\le G(1.6J(y_t)+\frac1{75})$ in mean, whatever $y_t$; multiply by the plays and $G$, and use $\E J(y_t)\le C_y$ (proof of (b)). For the final phase, take $c=R\xi_N$ and $w=c+m(c)$ in Lemma~\ref{lem:final}. On every path $J(\xi_N)\le\frac12C_JK^2$ by Lemma~\ref{lem:path}~(b) as in~(d) there, so $|m(c)|^2\le2R^2J(\xi_N)\le\rho_f^2$, and $w$ lies in the ball. There $F_c(w)-F_\star\le\Phi(c)-F_\star+|m(c)|^2/(200\gamma)=G\bigl(J(\xi_N)+0.005\,|m(c)|^2/R^2\bigr)$. The step $\eta=R/(\kappa(dT_{\rm fin})^{1/2})$ and $T_{\rm fin}\ge100C_0\kappa^2R^2d/G^2\ge2500\,\kappa^2R^2d/G^2$ give $R^2/\eta=\kappa R(dT_{\rm fin})^{1/2}\le GT_{\rm fin}/50$ and $\eta V_f\le GV_f/(10C_0^{1/2}\kappa^2d)\le0.01275\,G$ for $d\ge d_0$, as $V_f=\frac{\kappa^2d}2(1+o(1))$ and $C_0\ge25$, so $|c-w|^2/(2\eta T_{\rm fin})\le0.01\,G|m(c)|^2/R^2$ and $\eta V_f/2\le0.006375\,G$. The three terms of Lemma~\ref{lem:final} sum to at most $G(J(\xi_N)+0.015\,|m(c)|^2/R^2+0.006375)\le G(1.03J(\xi_N)+0.006375)$, which is at most $G(1.06J(\xi_N)+0.006675)$. The bill of Lemma~\ref{lem:final} is $2T_{\rm fin}$ times the same three terms, and the price is $G$ times the bill.
+
+(d) On $\bigcap_{i<t}(O_i\cap\cH_i)$, Lemma~\ref{lem:step}~(ii) gives $\Psi_t-\Psi_0\le\sum_{i<t}(D_i+L_i+Q_i)-\sum_{i<t}\frac{A_{i+1}}8|v_i|^2$, with $D_i\le KD$ on every path (the lead, the two stage terms and the sign, by Lemmas~\ref{lem:stage-ps} and~\ref{lem:mean}), $Q_i=\frac{3A_{i+1}}4|\varsigma_i|^2\ge0$, and the two solve terms $L_i=\ip{\varsigma_i,c_i}$, $c_i=-a(\bar u-z_i)-\frac{A_{i+1}}2g_i\mathbf 1\{|g_i|\le13\}$. The vector $c_i$ is $\mathcal F^{\rm in}_i$-measurable with $|c_i|\le2c_kK^2+6.5\,a_{\max}K^2=C_\varsigma K^2$, and given $\mathcal F^{\rm in}_i$ the mean of $\varsigma_i$ has norm at most $c_{\rm sh}/K$ and its second moment is at most $c_{\rm sh}/K$ (Theorem~\ref{thm:solve}). So $\E[L_i\mid\mathcal F^{\rm in}_i]\le C_\varsigma c_{\rm sh}K$; the centred term $L_i-\E[L_i\mid\mathcal F^{\rm in}_i]$ has conditional second moment at most $C_\varsigma^2K^3c_{\rm sh}\le w:=C_\varsigma^2K^3c_{\rm sh}(1+3c_{\rm sh}/K)$; and $\E[Q_i\mid\mathcal F^{\rm in}_i]\le q:=\frac34a_{\max}Kc_{\rm sh}$. As $N\le(C_{\rm run}+1)K$, the proviso gives $\sum_{i<N}(D_i+\E[L_i\mid\mathcal F^{\rm in}_i])\le a_Y$. The martingale $\sum_{i<t}(L_i-\E[L_i\mid\mathcal F^{\rm in}_i])$ exceeds $a_Y$ before $N$ with probability at most $Nw/a_Y^2$, by Kolmogorov's inequality (Doob's maximal inequality for the submartingale of its squares \cite[Theorem~4.4.2 and Example~4.4.3]{Dur19}). Markov's inequality gives $\Prob(\sum_{i<N}Q_i>a_Y)\le Nq/a_Y$. Chebyshev's inequality gives $\Prob(|\varsigma_t|>C_v-v_{\max}\mid\mathcal F^{\rm in}_t)\le c_{\rm sh}/(K(C_v-v_{\max})^2)$, summed over the stages, for the solve's abort, and $\Prob(\bigcup_t\cH_t^c)\le Np_{\rm smp}$. Off these four events, induction on $t$: if $\Psi_i\le\Psi_0+xK^2$ for $i\le t$, then, as $\Psi_0\le c_AK^2(J(\xi_0)-J(\bar u))+\frac12K^2$, $A_t\ge c_AK^2$ and $J(\bar u)\le0.045\le J_{\rm good}$, $J(\xi_t)\le J_{\rm good}$; $\sum_{i<t}|v_i|^2\le V_{\rm good}$, as $\Psi_t\ge-A_tJ(\bar u)$ and $A_t\le(c_A+(C_{\rm run}+1)c_k)K^2$; and $\sum_i|\varsigma_i|^2\le\frac{4x}{9c_A}$. As in the proof of Lemma~\ref{lem:path}~(b), and by Cauchy-Schwarz over at most $(C_{\rm run}+1)K$ terms, $|\xi_t-\bar u|\le2.42K+\frac12((C_{\rm run}+1)K)^{1/2}(V_{\rm good}^{1/2}+(4x/(9c_A))^{1/2})$; so $|y_t-\xi_t|\le\frac{c_k}{c_AK}(2K+|\xi_t-\bar u|)\le Y_{\rm good}$ as $K\ge1$, and $J(y_t)\le2J_{\rm good}+Y_{\rm good}^2$. On $\cH_t$, $|\hat g_t|\le|g_t|+1\le(2(2J_{\rm good}+Y_{\rm good}^2))^{1/2}+1\le12$, so the stage does not abort; nor does the solve, off the Chebyshev event, as $|\hat v_t|\le v_{\max}+|\varsigma_t|$. At $t=N$, $\Psi_N\le\Psi_0+xK^2$, so $A_NJ(\xi_N)\le A_NJ(\bar u)+\Psi_0+xK^2\le(A_N-c_AK^2)J(\bar u)+(c_AJ(\xi_0)+\frac12+x)K^2$. With $J(\bar u)\le0.045$, $J(\xi_0)\le1.045$ and $A_N\ge(c_A+C_{\rm run}c_k)K^2$, $J(\xi_N)\le0.045+(c_A+\frac12+x)K^2/A_N\le c_{\rm out}$.
+
+(e) As $\Delta(m_1+L_1\bar c)\le F(\bar c)-F_\star\le F_c(\bar c)-F_\star$, the chain of (c) gives $\E[\Delta(Y)\mid\mathcal G_N]\le G(1.06J(\xi_N)+0.006675)$, at most $G(1.06\,c_{\rm out}+0.006675)$ on the event of (d). Markov's inequality at $0.46\,G$ on that event, and the complement of the event.
+This is \decl{BcoDim.PRun.runSpecPS} in the formalization.
+\end{proof}

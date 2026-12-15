@@ -6,11 +6,11 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.SpecProduct
-public import BcoDim.Lib.Probability.Median.MedianTrick
-public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
-public import Mathlib.Probability.Independence.Integration
-public import Aesop.Main
-public import Mathlib.Tactic.Lemma
+import BcoDim.Lib.Probability.Median.MedianTrick
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # The product test: proofs

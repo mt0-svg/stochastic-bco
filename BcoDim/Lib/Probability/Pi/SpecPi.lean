@@ -5,6 +5,7 @@ Authors: mt0-svg
 -/
 module
 
+public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Independence.Basic
 

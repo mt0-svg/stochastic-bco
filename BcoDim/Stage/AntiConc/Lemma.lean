@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 /-!
-# Lemma 5.3 of the paper, item 1
+# Lemma 4.3 of the paper
 
 `lemmaAntiConc : LemmaAntiConc` (BcoDim/Stage/Spec/AntiConc.lean), at the gradient map `gh = steinGrad φ s`
 (Gradient.lean). With `Δ(W) = φ(y + sW) - φ(y - sW)` and `X = (κ/2) Δ(W) W`:

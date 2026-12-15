@@ -6,6 +6,7 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Bandit.N3.Calculus
+public import BcoDim.Lib.Bandit.N3.Play
 
 /-!
 # Potentials through composed machines, under a class of noise laws closed under the shift

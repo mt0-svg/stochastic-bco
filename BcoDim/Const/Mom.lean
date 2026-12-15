@@ -5,11 +5,8 @@ Authors: mt0-svg
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Expect
-public import Mathlib.Algebra.Order.Field.Power
-public import Mathlib.Analysis.Complex.Order
-public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Data.EReal.Inv
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Data.Nat.Factorial.Basic
 
 @[expose] public section
 

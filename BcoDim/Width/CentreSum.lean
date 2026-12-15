@@ -17,7 +17,7 @@ global minimiser `x⋆`, `‖x⋆‖ ≤ d^{1/2}`, except on an event of probabi
 `y` with `‖S_T(y - μ_T)‖ ≤ D₁`,
 `(η/2) Σ_{1 ≤ t < T} ⟨ḡ_t, μ_t - y⟩ ≤ (d/2)‖y‖² + Ξ + (η/2) Σ_{1 ≤ t < T} (2 tr M_t + φ(y) - F_t)` (`CentreIneq`).
 
-* `Blk.centreSum_path`: the inequality on the path of `ω`, off the events of Theorem 4.2 of the paper,
+* `Blk.centreSum_path`: the inequality on the path of `ω`, off the events of Theorem 3.3 of the paper,
   Lemma C.2 of the paper, `G_J`, the mixture, `G_A` and `G_B`.
 * The probability, `6/n + 3/n + n⁻² + 1/n + 1/n + 1/n ≤ 13/n`.
 -/
@@ -47,7 +47,7 @@ namespace Blk
 variable {k : LGConst} {n : ℕ} (hb : Blk k d n)
 include hb
 
-/-- **Lemma C.5 of the paper** on the path of `ω`: off the events of Theorem 4.2 of the paper, Lemma C.2 of the paper,
+/-- **Lemma C.5 of the paper** on the path of `ω`: off the events of Theorem 3.3 of the paper, Lemma C.2 of the paper,
 `G_J`, the mixture, `G_A`, `G_B`. -/
 theorem centreSum_path (hBA : BiasAN) (hBB : BiasBN) (hFY : FocusY) {φ : Euc d → ℝ} (hφ : Continuous φ)
     (hφc : ConvexOn ℝ Set.univ φ) (hφl : LipschitzWith 1 φ) {σ : ℝ} (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) {xs : Euc d}

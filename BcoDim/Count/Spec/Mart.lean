@@ -6,6 +6,8 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Solve.Spec
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 

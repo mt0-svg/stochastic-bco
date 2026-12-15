@@ -6,9 +6,7 @@ Authors: mt0-svg
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
-public import BcoDim.Vendor.AdversarialBco.Lemmas
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.TypeStar
+import BcoDim.Vendor.AdversarialBco.Lemmas
 
 /-!
 # The positive part of a Gaussian linear form

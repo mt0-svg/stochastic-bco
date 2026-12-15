@@ -6,10 +6,12 @@ project:
   description: >-
     Stochastic bandit convex optimisation on the unit ball of R^d over n rounds, with convex 1-Lipschitz losses
     observed through independent centred 1-subgaussian noise of unknown laws. Some learner has expected regret at most
-    a constant times d^(13/9) sqrt(n) log^C(2dn) against every loss and every sequence of noise laws, chosen after the
+    a constant times d^(17/12) sqrt(n) log^C(2dn) against every loss and every sequence of noise laws, chosen after the
     learner. This contradicts Conjecture 4.4 of Rajaraman and Han, which predicts the order d^(3/2) sqrt(n) for
     n >= d^4; with the adversarial lower bound of adversarial-bco and the upper bound of Bakhtiari, Jamieson, Lattimore
-    and Ratliff, the dimension exponent of the stochastic problem is strictly below that of the adversarial one.
+    and Ratliff, the dimension exponent of the stochastic problem is strictly below that of the adversarial one. The same
+    bound holds for losses drawn independently from one law on the convex 1-Lipschitz functions with values in
+    [0, 1], for the regret against the best point for the realised losses (Theorem 10.1 of the paper).
   authors: [mt0-svg]
   license: "Apache-2.0"
 
@@ -32,7 +34,7 @@ sources:
     authors: [mt0-svg]
     id: "https://github.com/mt0-svg/stochastic-bco"
     type: original-proof
-    location: "paper/main.tex, Theorem 1.1, in the form of Section 10"
+    location: "paper/main.tex, Theorems 1.1 and 10.1, in the form of Section 12"
     relationship: formalizes
     author_endorsement: n/a
 
@@ -46,19 +48,31 @@ classification:
   msc2020: ["68Q32", "90C25", "90C56", "62L05"]
 
 status:
-  scope: "Theorem 1.1 with its exponent 13/9, with no hypothesis beyond those of the statement; the other numbered statements, many in a form of their own (alignment, the notes of each entry)"
+  scope: "Theorems 1.1 and 10.1 with their exponent 17/12, with no hypothesis beyond those of the statements; the other numbered statements, many in a form of their own (alignment, the notes of each entry)"
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: "BcoDim.theoremOct18"
-      file: "BcoDim/Main/Theorem.lean"
+    - declaration: "BcoDim.theoremOct12"
+      file: "BcoDim/PMain/Theorem.lean"
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config.json"
       literature_dependencies: []
     - declaration: "BcoDim.Sanity.hyps_satisfiable"
       file: "BcoDim/Sanity.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config.json"
+      literature_dependencies: []
+    - declaration: "BcoDim.theoremField12"
+      file: "BcoDim/Field/PMain/Theorem.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config.json"
+      literature_dependencies: []
+    - declaration: "BcoDim.SanityField.fieldHyps_satisfiable"
+      file: "BcoDim/SanityField.lean"
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config.json"
@@ -77,23 +91,23 @@ fidelity:
     integrability of x -> exp(lambda x) for every real lambda. A learner is a probability space and, for each round, a
     jointly measurable map from the seed and the earlier observations to the ball. The noises of the first n rounds
     are drawn from the product of their laws, in product with the law of the seed. The theorem asserts the
-    integrability of the regret and the bound on its expectation, with d^(13/9) a real power; the loss and the laws
-    are chosen after the learner. The statement is written in two files, BcoDim/Statement.lean (the game) and BcoDim/Theorem.lean (RegretBound at a real exponent, TheoremOct18 at 13/9). The other statements have their counterparts in the proof, many in a form of their own (Section 10 of the paper).
+    integrability of the regret and the bound on its expectation, with d^(17/12) a real power; the loss and the laws
+    are chosen after the learner. The statement is written in three files, BcoDim/Statement.lean (the game), BcoDim/Theorem.lean (RegretBound at a real exponent) and BcoDim/TheoremOct12.lean (TheoremOct12 at 17/12). Theorem 10.1 is stated in BcoDim/TheoremField.lean over the definitions of BcoDim/Statement.lean: a random loss is a map from a measurable space of parameters to the losses with values in [0, 1] on the ball, measurable at each point, under any law of the parameters, the parameters of the rounds independent of that law and of the seed, and the regret is taken against the best point for the realised losses. The other statements of the proofs of Theorems 1.1 and 10.1 have their counterparts in Lean, many in a form of their own (Section 12 of the paper).
 
 review:
   status: agent-reviewed
-  notes: "the proof was refereed by agents with fresh context; Comparator checks the main theorem and the witness against their challenge, copies of the two statement files and a file that states the two theorems, which import only Mathlib."
+  notes: "the proof was refereed by agents with fresh context; Comparator checks the two main theorems and their witnesses against their challenge, copies of the four statement files and a file that states the four theorems, which import only Mathlib."
 alignment:
   namespace: "BcoDim"
   statements:
     - source: "Theorem 1.1"
-      lean: "BcoDim.theoremOct18"
-      module: "BcoDim/Main/Theorem.lean"
+      lean: "BcoDim.theoremOct12"
+      module: "BcoDim/PMain/Theorem.lean"
       status: proved
-      note: "BcoDim.theoremOct18 : BcoDim.TheoremOct18 (BcoDim/Main/Theorem.lean); BcoDim.TheoremOct18, RegretBound (BcoDim/Theorem.lean) over the game of BcoDim/Statement.lean; BcoDim.Main.theoremOct18_of (BcoDim/Main/TheoremOf.lean); BcoDim.Count.run_spec (BcoDim/Count/RunMain.lean); BcoDim.Count.runBill_spec (BcoDim/Count/RunBill.lean); BcoDim.Main.billAsymp (BcoDim/Main/BillAsymp.lean)"
+      note: "BcoDim.theoremOct12 : BcoDim.TheoremOct12 (BcoDim/PMain/Theorem.lean); TheoremOct12 = RegretBound (17 / 12) (BcoDim/TheoremOct12.lean, frozen), over the game of BcoDim/Statement.lean and BcoDim/Theorem.lean"
     - source: "Lemma 2.1"
-      lean: "BcoDim.Lib.Bandit.subG_integral_eq_zero"
-      module: "BcoDim/Lib/Bandit/N3/Class.lean"
+      lean: "BcoDim.Lib.Bandit.noiseOf_wsum_ge"
+      module: "BcoDim/Lib/Bandit/N3/Moments.lean"
       status: proved
       note: "BcoDim.Lib.Bandit.subG_integral_eq_zero, subG_integral_sq_le, complPM_mem (BcoDim/Lib/Bandit/N3/Class.lean); BcoDim.Lib.Bandit.noiseOf_wsum_ge, noiseOf_wsum_abs (BcoDim/Lib/Bandit/N3/Moments.lean)"
     - source: "Lemma 2.2"
@@ -107,7 +121,7 @@ alignment:
       status: proved
       note: "BcoDim.Lib.Bandit.OctaveSucceedsN, stagePriceN, octavePriceN (BcoDim/Lib/Bandit/Octave.lean)"
     - source: "Lemma 2.4"
-      lean: "BcoDim.Lib.Bandit.ScreenPar.noiseOf_not_good_le"
+      lean: "BcoDim.Lib.Bandit.Machine.screen_olawN_compl_le"
       module: "BcoDim/Lib/Bandit/Screen.lean"
       status: proved
       note: "BcoDim.Lib.Bandit.ScreenPar.noiseOf_not_good_le, est_spec, est_of_le, le_of_AB_succ, BcoDim.Lib.Bandit.Machine.screen_olawN_compl_le, BcoDim.Lib.Bandit.Machine.screen_ecostN_le (BcoDim/Lib/Bandit/Screen.lean)"
@@ -132,212 +146,202 @@ alignment:
       status: proved
       note: "BcoDim.octaveBound_anchorAloneN (BcoDim/Anchor/Alone.lean)"
     - source: "Lemma 2.9"
-      lean: "BcoDim.octaveBound18_of_ranges"
-      module: "BcoDim/Main/Ranges.lean"
+      lean: "BcoDim.PMain.octaveBound12_of_ranges"
+      module: "BcoDim/PMain/Ranges.lean"
       status: proved
-      note: "BcoDim.octaveBound18_of_ranges (BcoDim/Main/Ranges.lean)"
+      note: "BcoDim.PMain.octaveBound12_of_ranges : BcoDim.PMain.OctaveRanges12Spec (BcoDim/PMain/Ranges.lean), constants rangesConst12 and rangesPow12 (BcoDim/PMain/Spec/Ranges.lean); used in the proof of BcoDim.theoremOct12"
     - source: "Theorem 2.10"
-      lean: "BcoDim.StageRangeBound18"
-      module: "BcoDim/Main/Ranges.lean"
+      lean: "BcoDim.PMain.stageRange12_of_run"
+      module: "BcoDim/PMain/Run.lean"
       status: proved
-      note: "BcoDim.StageRangeBound18 (BcoDim/Main/Ranges.lean), proved in BcoDim.Main.theoremOct18_of_run (BcoDim/Main/Assembly.lean) by BcoDim.stageRange_of_run (BcoDim/Main/StageRange.lean) from its bill at every large $d$ (BcoDim.Main.billAsymp, BcoDim/Main/BillAsymp.lean)"
+      note: "BcoDim.PMain.stageRange12_of_run : StageRangeBound12 from RunAt12 (BcoDim/PMain/Run.lean), with RunAt12 at every large d of the range by BcoDim.PMain.runAt12_of_point (BcoDim/PMain/Final12.lean), at c1 = 1/30, s = 30 and C = PSAt.Bill.CS, inside BcoDim.PMain.theoremOct12_of_run"
     - source: "Lemma 3.1"
-      lean: "BcoDim.Lib.abs_inner_le_mul_max_of_convexOn"
-      module: "BcoDim/Lib/Convex/SublevelDilation.lean"
-      status: proved
-      note: "BcoDim.Lib.abs_inner_le_mul_max_of_convexOn : BcoDim.Lib.SublevelDilationSpec (BcoDim/Lib/Convex/SublevelDilation.lean, BcoDim/Lib/Convex/Spec.lean); form: on a real inner product space, with any bound $N$ of the form on the cut set, the paper's $N_p$ an instance"
-    - source: "Lemma 3.2"
       lean: "BcoDim.Lib.gaussianWidth_le_of_dilate"
       module: "BcoDim/Lib/Probability/Gaussian/Width.lean"
       status: proved
       note: "BcoDim.Lib.gaussianWidth_le_of_dilate : BcoDim.Lib.DilateWidthSpec (BcoDim/Lib/Probability/Gaussian/Width.lean, BcoDim/Lib/Probability/Gaussian/WidthSpec.lean); form: $K$ need not be convex, and the bound on $\\bar w$ is assumed at every real level, a stronger hypothesis than the paper's levels $\\ell\\ge\\phi_\\star$"
-    - source: "Lemma 3.3"
-      lean: "BcoDim.Lib.gaussianWidth_convexHull_insert_le"
-      module: "BcoDim/Lib/Probability/Gaussian/Width.lean"
-      status: proved
-      note: "BcoDim.Lib.gaussianWidth_convexHull_insert_le : BcoDim.Lib.HullWidthSpec (BcoDim/Lib/Probability/Gaussian/Width.lean, BcoDim/Lib/Probability/Gaussian/WidthSpec.lean); form: $K$ bounded with $o\\in K$, not necessarily convex"
-    - source: "Lemma 3.4"
-      lean: "BcoDim.Lib.inner_integral_le_lead"
-      module: "BcoDim/Lib/Convex/Lead.lean"
-      status: proved
-      note: "BcoDim.Lib.inner_integral_le_lead : BcoDim.Lib.Lead2Spec (BcoDim/Lib/Convex/Lead.lean, BcoDim/Lib/Convex/Spec.lean), the paper's statement (the terms in $\\phi_\\star$ cancel), proved outside the cone of the theorem; the proof of the theorem uses its case $r=\\frac12$, $o=0$, $V=W$: BcoDim.Main.inner_steinGrad_le_lead (BcoDim/Main/RunFrame.lean)"
-    - source: "Algorithm 4.1"
+    - source: "Algorithm 3.2"
       lean: "BcoDim.Anchor.LGConst"
       module: "BcoDim/Anchor/Defs.lean"
       status: proved
       note: "BcoDim.Anchor.LGConst, LGPar, anchorPar, LGState, LGPar.run (BcoDim/Anchor/Defs.lean)"
-    - source: "Theorem 4.2"
+    - source: "Theorem 3.3"
       lean: "BcoDim.Anchor.theoremMODN"
       module: "BcoDim/Anchor/Learner/Mod.lean"
       status: proved
       note: "BcoDim.Anchor.theoremMODN : TheoremMODN (BcoDim/Anchor/Learner/Mod.lean); BcoDim.Anchor.existsValid (BcoDim/Anchor/Learner/Exists.lean)"
-    - source: "Lemma 4.3"
+    - source: "Lemma 3.4"
       lean: "BcoDim.Anchor.lemmaREGTN"
       module: "BcoDim/Anchor/Learner/Reg.lean"
       status: proved
       note: "BcoDim.Anchor.lemmaREGTN : LemmaREGTN (BcoDim/Anchor/Learner/Reg.lean)"
-    - source: "Lemma 4.4"
+    - source: "Lemma 3.5"
       lean: "BcoDim.Anchor.lemmaAnchorMN"
       module: "BcoDim/Anchor/Learner/AnchorM.lean"
       status: proved
       note: "BcoDim.Anchor.lemmaAnchorMN : LemmaAnchorMN (BcoDim/Anchor/Learner/AnchorM.lean)"
-    - source: "Algorithm 4.5"
+    - source: "Algorithm 3.6"
       lean: "BcoDim.Link1.link1Machine"
       module: "BcoDim/Link1/Link1N.lean"
       status: proved
       note: "BcoDim.Link1.link1Machine (BcoDim/Link1/Link1N.lean); BcoDim.Link1.recMachine (BcoDim/Link1/Run.lean); BcoDim.Link1.selMachine (BcoDim/Link1/Sel.lean); BcoDim.Link1.selK, selN (BcoDim/Link1/Good.lean)"
-    - source: "Theorem 4.6"
-      lean: "BcoDim.Link1.link1N"
+    - source: "Theorem 3.7"
+      lean: "BcoDim.Link1.link1_on"
       module: "BcoDim/Link1/Link1N.lean"
       status: proved
-      note: "BcoDim.Link1.link1N (BcoDim/Link1/Link1N.lean); BcoDim.Width.propAnchorWidthN (BcoDim/Width/AnchorWidth.lean); BcoDim.Link1N (BcoDim/Link1/Spec.lean)"
-    - source: "Definition 5.1"
+      note: "BcoDim.PMain.link1N_kStar6 : BcoDim.Link1N kStar C 6 for some C (BcoDim/PMain/Params/Link1Six.lean), by BcoDim.Link1.link1_on (BcoDim/Link1/Link1N.lean) and BcoDim.PMain.propAnchorWidthN6_of_p1N (BcoDim/PMain/Params/Link1Six.lean); BcoDim.Link1N (BcoDim/Link1/Spec.lean); form: at the constants of Lemma B.1, with $a=6$"
+    - source: "Definition 4.1"
       lean: "BcoDim.Count.partitionFn"
       module: "BcoDim/Count/Defs.lean"
       status: proved
       note: "BcoDim.Count.partitionFn, freeEnergy, gibbsMean (BcoDim/Count/Defs.lean)"
-    - source: "Lemma 5.2"
+    - source: "Lemma 4.2"
       lean: "BcoDim.Stage.lemmaSmoothPhi"
       module: "BcoDim/Stage/SmoothPhi/Lemma.lean"
       status: proved
       note: "BcoDim.Stage.lemmaSmoothPhi : BcoDim.Count.LemmaSmoothPhi (BcoDim/Stage/SmoothPhi/Lemma.lean); BcoDim.Stage.GibbsHyp.convexOn_freeEnergy (BcoDim/Stage/SmoothPhi/Convex.lean); BcoDim.Stage.GibbsHyp.freeEnergy_descent (BcoDim/Stage/SmoothPhi/Descent.lean); BcoDim.Stage.GibbsHyp.firstOrder_freeEnergy, fh_add_gibbsMean_le, freeEnergy_le, sq_norm_gibbsMean_le (BcoDim/Stage/SmoothPhi/Gibbs.lean)"
-    - source: "Lemma 5.3"
-      lean: "BcoDim.Stage.hasGradientAt_smoothed"
-      module: "BcoDim/Stage/AntiConc/Gradient.lean"
+    - source: "Lemma 4.3"
+      lean: "BcoDim.Stage.integral_norm_sub_pairEst_le"
+      module: "BcoDim/Stage/AntiConc/Lemma.lean"
       status: proved
       note: "BcoDim.Stage.hasGradientAt_smoothed (BcoDim/Stage/AntiConc/Gradient.lean); BcoDim.Stage.integrable_pairEst, integral_pairEst, integral_norm_sub_pairEst_le (BcoDim/Stage/AntiConc/Lemma.lean)"
-    - source: "Algorithm 5.4"
+    - source: "Algorithm 4.4"
       lean: "BcoDim.Stage.N3.stageN"
       module: "BcoDim/Stage/N3/Machine.lean"
       status: proved
       note: "BcoDim.Stage.N3.stageN, stageStepN, stepPtN, stepXN (BcoDim/Stage/N3/Machine.lean); BcoDim.Stage.N3.padP, statX (BcoDim/Stage/N3/Stat.lean)"
-    - source: "Lemma 5.5"
-      lean: "BcoDim.Stage.Mom.lemmaStage'"
-      module: "BcoDim/Stage/Mom/Item3.lean"
+    - source: "Lemma 4.5"
+      lean: "BcoDim.Stage.lemmaStage_at"
+      module: "BcoDim/Stage/Centre/Lemma.lean"
       status: proved
-      note: "BcoDim.Stage.Mom.lemmaStage' : BcoDim.Stage.LemmaStage', StageSpec', StageGood', StageFrame' (BcoDim/Stage/Mom/Item3.lean, BcoDim/Stage/Spec/Lift.lean, BcoDim/Stage/Spec/BatchUla.lean); form: the plays, the bill and the bounds (S2) to (S4) with (S2) and (S4) as one bound on $|e|$, $K_{\\rm out}$ bounded, holding $0$, inside $B(0,3D)$ and of width at most $w$; (S1) is not a conclusion; the failure is a bound on the law of the sampler's output under every noise of $\\mathcal N$"
-    - source: "Lemma 5.6"
-      lean: "BcoDim.Count.finalM"
-      module: "BcoDim/Count/FinalStage.lean"
+      note: "BcoDim.Stage.lemmaStage_at : StageSpecAt (BcoDim/Stage/Centre/Lemma.lean, Spec.lean), at every centre level $\\Lambda G$, the good event by BcoDim.Stage.stage_goodN_at (BcoDim/Stage/Centre/Good.lean); read at $\\Lambda=C_JK^2$ by BcoDim.PMain.stageHypPS_of_at and stageBillPS_of_at (BcoDim/PMain/BridgeStage.lean); form: $\\cK$ a bounded set holding 0, $U$ a subspace of dimension at most $d_S$; the plays bounded by a count of its own"
+    - source: "Lemma 4.6"
+      lean: "BcoDim.Count.finalM_valueN"
+      module: "BcoDim/Count/FinalIter.lean"
       status: proved
-      note: "BcoDim.Count.finalM, prox_step (BcoDim/Count/FinalStage.lean); BcoDim.Count.pair_coreN (BcoDim/Count/FinalBound.lean); BcoDim.Count.finalM_valueN, finalM_costN (BcoDim/Count/FinalIter.lean)"
-    - source: "Algorithm 6.1"
-      lean: "BcoDim.Count.Run.runM"
-      module: "BcoDim/Count/RunDefs.lean"
+      note: "BcoDim.Count.finalM, prox_step (BcoDim/Count/FinalStage.lean); BcoDim.Count.pair_coreN (BcoDim/Count/FinalBound.lean); BcoDim.Count.finalM_valueN, finalM_costN (BcoDim/Count/FinalIter.lean); on the ball B(c, rho) of the learner: BcoDim.PRun.final_value_cmp_rho, final_bill_cmp_rho, and at c = R xi_N with Phi(c) - f* <= X G: final_value_rho (1.06 (Phi(c) - f*) + 0.006675 G), final_bill_lin_rho (BcoDim/PRun/Final.lean)"
+    - source: "Definition 5.1"
+      lean: "BcoDim.Lib.perspObj"
+      module: "BcoDim/Lib/Convex/Persp/SpecOp.lean"
       status: proved
-      note: "BcoDim.Count.Run.runM, stageM, setTilt, center, famOf, stepUpd, abortRec, outOf (BcoDim/Count/RunDefs.lean), steps 3 and 4; BcoDim.Main.topM, topFlagOut (BcoDim/Main/Top/Machine.lean), steps 1, 2 and 5; form: the Lean's step $k$ is the paper's step $k+1$"
-    - source: "Lemma 7.1"
-      lean: "BcoDim.Count.inner_step_sub_self_eq"
-      module: "BcoDim/Count/CountStep.lean"
+      note: "BcoDim.Lib.perspObj, perspCone, perspOut, chiPen (BcoDim/Lib/Convex/Persp/SpecOp.lean, Spec.lean); the operation BcoDim.Lib.perspV at the minimiser BcoDim.Lib.perspMin (BcoDim/Lib/Convex/Persp/OpDef.lean), at the data of the solve BcoDim.Persp.psV (BcoDim/Persp/Spec/Solve.lean); form: $\\psi$ convex and continuous on $E$, $\\mathcal P\\ge0$ on $[0,2]$ with $\\mathcal P(0)=0$, $b\\ge0$"
+    - source: "Lemma 5.2"
+      lean: "BcoDim.Lib.perspMin_spec"
+      module: "BcoDim/Lib/Convex/Persp/Min.lean"
       status: proved
-      note: "BcoDim.Count.inner_step_sub_self_eq, inner_step_sub_of_mem_eq, inner_step_sub_comp_eq (BcoDim/Count/CountStep.lean); BcoDim.Count.PathFacts.momentum (BcoDim/Count/Induction.lean); BcoDim.Count.energy_stage_le, grad_bound_of_energy (BcoDim/Count/StepEnergy.lean); BcoDim.Count.pot_stage_le (BcoDim/Count/StepPot.lean); form: the three products as equalities, (1) as a coefficient in $[-1,1]$, (2) and (4) as inequalities of the energy and potential steps"
-    - source: "Definition 7.2"
-      lean: "BcoDim.FarBody.kout"
-      module: "BcoDim/FarBody/Spec.lean"
+      note: "BcoDim.Lib.perspMin_spec : BcoDim.Lib.PerspMinSpec (the unique minimiser; BcoDim/Lib/Convex/Persp/Min.lean), BcoDim.Lib.persp_lead : BcoDim.Lib.PerspLeadSpec ((i), (iii); Lead.lean), BcoDim.Lib.persp_sign : BcoDim.Lib.PerspSignSpec ((ii), (iv); Sign.lean); the bridge to the count BcoDim.PRun.vOpBridge"
+    - source: "Procedure 6.1"
+      lean: "BcoDim.Lib.sadNext"
+      module: "BcoDim/Lib/StochApprox/Saddle/SpecRun.lean"
       status: proved
-      note: "BcoDim.FarBody.kout, lcut (BcoDim/FarBody/Spec.lean)"
+      note: "BcoDim.Lib.sadNext, sadStep, sadG, sadOut (BcoDim/Lib/StochApprox/Saddle/SpecRun.lean, SpecStep.lean); at the solve's data BcoDim.Persp.psNext, psState, psRunOut (BcoDim/Persp/Spec/Run.lean), with the screened read BcoDim.Persp.psRead (BcoDim/Persp/Spec/Read.lean); form: a chain of $N'$ transitions frozen outside the ball, which reads nothing once frozen"
+    - source: "Procedure 6.2"
+      lean: "BcoDim.Persp.psClassIn"
+      module: "BcoDim/Persp/Spec/Tele.lean"
+      status: proved
+      note: "the schedule BcoDim.Persp.psSeedLaw, psClassIn, psHat, psBillHat (BcoDim/Persp/Spec/Tele.lean); the machine BcoDim.Persp.MachineAux.svM, specified by BcoDim.Persp.psMachine_spec_of : PSMachineSpec (BcoDim/Persp/Machine/Main.lean)"
+    - source: "Theorem 6.3"
+      lean: "BcoDim.Persp.psSolve_of"
+      module: "BcoDim/Persp/Solve.lean"
+      status: proved
+      note: "BcoDim.Persp.psSolve_of : PSMachineSpec -> PSTeleSpec -> PSTeleBillSpec -> PSSolveSpec (BcoDim/Persp/Solve.lean), closed by BcoDim.PMain.psSolveSpec_of_leaves (BcoDim/PMain/Leaves12.lean) at psMachine_spec_of, psTele_of and psTeleBill_of; form: the output square integrable, one machine for every input and noise sequence"
+    - source: "Proposition 6.4"
+      lean: "BcoDim.PMain.solveRegime"
+      module: "BcoDim/PMain/SolveRegime.lean"
+      status: proved
+      note: "(a): BcoDim.PMain.solveRegime : BcoDim.PMain.SolveRegimeSpec (BcoDim/PMain/SolveRegime.lean); (b): the window from BcoDim.PMain.learnerKR_K_le, learnerKR_K_sq_le, learnerKR_K_sq_le_R_sq in BcoDim.PMain.eventually12_valid, and $V_{\\rm s}$, the plays and the rate at $s=2\\ln(2d/G)$ by BcoDim.PMain.solve_V_le, solve_plays_le, solve_rate_le (BcoDim/PMain/Params/BillSolve.lean) in BcoDim.PMain.eventually12_bill; form: the constants explicit, $10^{29}s^4$, $10^{46}s^3$ and $2\\cdot10^{11}s$ at $s=2\\mathcal L$; computed: code/checks/prop64.gp, prop64.out (every number of the proof)"
+    - source: "Algorithm 7.1"
+      lean: "BcoDim.PMain.topRunPS"
+      module: "BcoDim/PMain/TopAt.lean"
+      status: proved
+      note: "BcoDim.PMain.topRunPS (BcoDim/PMain/TopAt.lean): the phases BcoDim.PMain.topPS (BcoDim/PMain/Top.lean), the loop BcoDim.PRun.loopM (BcoDim/PRun/LoopDefs.lean), at the parameters BcoDim.PMain.psPointAt (BcoDim/PMain/Params/Defs.lean); the anchor and the solve are machines given by Link1N and PSSolveSpec; form: $\\delta_1=G^2/d^4$, $k_{\\rm ref}=\\lceil8\\ln(d^4/G^2)\\rceil$ and $M=\\lceil\\ln(10^6C_0d)\\rceil$ (Section 12)"
+    - source: "Lemma 7.2"
+      lean: "BcoDim.PMain.psFrame_at"
+      module: "BcoDim/PMain/BridgeFrame.lean"
+      status: proved
+      note: "the event $\\cA_1$: Link1Good at the level $h_1$, its failure by BcoDim.Link1N (BcoDim/Link1/Spec.lean) at BcoDim.PMain.link1N_kStar6; the facts: BcoDim.PMain.cutPS_anchor (BcoDim/PMain/CutPS.lean), BcoDim.PMain.psFrame_at : PSFrame (BcoDim/PMain/BridgeFrame.lean), BcoDim.PMain.psFrame_grad_sq (BcoDim/PMain/TopFinal.lean); form: the facts in the scaled coordinates of the count, with the reference value's event as a hypothesis"
     - source: "Lemma 7.3"
-      lean: "BcoDim.FarBody.kout_admissible"
-      module: "BcoDim/FarBody/Kout.lean"
+      lean: "BcoDim.PRun.ref_dev"
+      module: "BcoDim/PRun/Ref.lean"
       status: proved
-      note: "BcoDim.FarBody.kout_admissible : BcoDim.FarBody.KOutSpec (BcoDim/FarBody/Kout.lean, BcoDim/FarBody/Spec.lean); form: (a) to (c) as stated; (d) with the width bound in the Lean's constants, from a width hypothesis on the level sets, in place of $w_dd(28.5+C_b)+3D_1/(2\\pi)^{1/2}$"
+      note: "BcoDim.PRun.ref_dev : BcoDim.PRun.RefDevSpec, ref_bill : RefBillSpec, refStat_measurable (BcoDim/PRun/Ref.lean); form: one frame, the deviation 2(v/N)^{1/2} off e^{-J/8} for v >= 1 + L^2/2, which is h/4 at N = N_ref and v = 1.07 >= 1 + 25/(4d) for d >= 90; at the point the failure e^{-k_ref/8} is at most 1/d^4 (BcoDim.PMain.PSAt.Shares.topPRef_le)"
     - source: "Lemma 7.4"
-      lean: "BcoDim.Origin.exists_originHP_machine"
-      module: "BcoDim/Origin/OriginHP.lean"
+      lean: "BcoDim.PRun.cut_psHyp"
+      module: "BcoDim/PRun/CutSolve.lean"
       status: proved
-      note: "BcoDim.Origin.exists_originHP_machine : BcoDim.Origin.OriginHPSpecN, OriginEvent (BcoDim/Origin/OriginHP.lean, BcoDim/Origin/Spec/OriginHP.lean); form: a machine whose output lies in the event off probability $\\delta_o$, with the absolute constants of BcoDim.abs18 ($28\\eta_o$, $18.5\\,h$, and $|o|\\le\\rho_oD_1$ with $\\rho_o=1$)"
-    - source: "Lemma 7.5"
-      lean: "BcoDim.Origin.exists_tilt_machine"
-      module: "BcoDim/Origin/Tilt.lean"
-      status: proved
-      note: "BcoDim.Origin.exists_tilt_machine : BcoDim.Origin.TiltSpecN (BcoDim/Origin/Tilt.lean, BcoDim/Origin/Spec/Tilt.lean); BcoDim.Count.tiltClip_le : BcoDim.Count.TiltClipSpec (BcoDim/Count/TiltClip.lean); form: the tilt's accuracy and the clip as two statements, the bound $|\\hat c_{{\\rm cl},k}|\\le28\\eta_o$ as the clip's radius in the count"
-    - source: "Lemma 7.6"
-      lean: "BcoDim.Origin.tilt_sizes_le"
-      module: "BcoDim/Origin/Sizes.lean"
-      status: proved
-      note: "BcoDim.Origin.tilt_sizes_le : BcoDim.Origin.TiltSizesSpec (BcoDim/Origin/Sizes.lean, BcoDim/Origin/Spec/Sizes.lean); form: for every $p$ with $|p|\\le(2|o|+|u|)/\\lambda'$, with $\\rho_o$ in the constants ($\\rho_o=1$ gives the paper's)"
-    - source: "Lemma 7.7"
-      lean: "BcoDim.Count.le_inner_sub_of_prox_tilt"
-      module: "BcoDim/Count/Sign.lean"
-      status: proved
-      note: "BcoDim.Count.le_inner_sub_of_prox_tilt : BcoDim.Count.SignPathTSpec; BcoDim.Count.neg_sub_le_inner_of_dilation : BcoDim.Count.NoiseStepSpec (BcoDim/Count/Sign.lean, BcoDim/Count/Spec/Sign.lean); form: the constants written as the peel's parameters, the tilt event and the proximal property as hypotheses"
-    - source: "Lemma 7.8"
-      lean: "BcoDim.Count.sum_negPart_sign_le"
-      module: "BcoDim/Count/SignSums.lean"
-      status: proved
-      note: "BcoDim.Count.sum_negPart_sign_le : BcoDim.Count.SignSumsSpec (BcoDim/Count/SignSums.lean, BcoDim/Count/Spec/Sign.lean); BcoDim.Count.PathFacts.sign_sum_le (BcoDim/Count/Induction.lean); form: the per-step facts as hypotheses, $X_{\\max}$ and $c_{\\rm sign}$ as the Lean's constants"
-    - source: "Proposition 7.9"
-      lean: "BcoDim.Solve.solveHyp_of_solve"
-      module: "BcoDim/Solve/SolveHyp.lean"
-      status: proved
-      note: "BcoDim.Solve.solveHyp_of_solve : BcoDim.Solve.SolveHypSpec (BcoDim/Solve/SolveHyp.lean, BcoDim/Solve/SpecHyp.lean); BcoDim.Count.SolveOutC (BcoDim/Count/Spec/Run.lean); BcoDim.Solve.lemmaSolveN : BcoDim.Solve.LemmaSolveN (BcoDim/Solve/Proof.lean, BcoDim/Solve/Spec.lean); BcoDim.Count.ledger_levels : BcoDim.Count.LedgerLevelSpec (BcoDim/Count/LedgerLevel.lean); form: the bias, the second moment and the tail at every admissible input, the law of the output projected on $S_k^\\perp$"
-    - source: "Lemma 7.10"
-      lean: "BcoDim.Count.SignStageSpec"
-      module: "BcoDim/Count/Spec/Frame.lean"
-      status: proved
-      note: "BcoDim.Count.SignStageSpec (BcoDim/Count/Spec/Frame.lean), proved in BcoDim/Count/SignStage.lean outside the cone of the theorem; BcoDim.Count.norm_sub_two_smul_prox_le : BcoDim.Count.ReflectProxSpec (BcoDim/Count/Resolvent.lean); form: the second display as $\\Gamma+2|\\bar\\varsigma_k|$; the Lean's induction reads the sign terms through its ledgers instead"
-    - source: "Lemma 7.11"
-      lean: "BcoDim.Count.PathFacts.energy"
-      module: "BcoDim/Count/Induction.lean"
-      status: proved
-      note: "BcoDim.Count.PathFacts.energy (BcoDim/Count/Induction.lean); BcoDim.Count.energy_path_le : BcoDim.Count.EnergyPathSpec (BcoDim/Count/EnergyPath.lean, BcoDim/Count/Spec/Path.lean); form: on a path whose step events and ledgers are hypotheses, the event $\\cA$ read as those hypotheses"
-    - source: "Lemma 7.12"
-      lean: "BcoDim.Count.leadGap_nonneg_and_inner_le"
-      module: "BcoDim/Count/LeadStage.lean"
-      status: proved
-      note: "BcoDim.Count.leadGap_nonneg_and_inner_le : BcoDim.Count.LeadStageSpec, leadGap (BcoDim/Count/LeadStage.lean, BcoDim/Count/Spec/Lead.lean); form: the frame centred at $0$, the comparator's level as $C_1h+G/40$ with $C_1=1$, the first-order inequality of the kernel as a hypothesis"
-    - source: "Lemma 7.13"
-      lean: "BcoDim.Count.leadGap_le_of_noise"
-      module: "BcoDim/Count/LambdaBound.lean"
-      status: proved
-      note: "BcoDim.Count.leadGap_le_of_noise : BcoDim.Count.LambdaBoundSpec (BcoDim/Count/LambdaBound.lean, BcoDim/Count/Spec/Lead.lean); form: with a radius $R$ for $2D$, the cut bound and the split of the gradient as hypotheses"
-    - source: "Lemma 7.14"
-      lean: "BcoDim.Count.mul_sum_lead_le"
-      module: "BcoDim/Count/LeadSum.lean"
-      status: proved
-      note: "BcoDim.Count.mul_sum_lead_le : BcoDim.Count.LeadSumSpec (BcoDim/Count/LeadSum.lean, BcoDim/Count/Spec/Lead.lean); BcoDim.Count.PathFacts.lead_sum (BcoDim/Count/Induction.lean); form: an abstract bound from per-step bounds, $c$ as the Lean's constant at the instance"
-    - source: "Lemma 7.15"
-      lean: "BcoDim.Count.pot_path_le"
-      module: "BcoDim/Count/PotPath.lean"
-      status: proved
-      note: "BcoDim.Count.pot_path_le : BcoDim.Count.PotPathSpec (BcoDim/Count/PotPath.lean, BcoDim/Count/Spec/Path.lean); BcoDim.Count.PathFacts.potential (BcoDim/Count/Induction.lean); form: the summation by parts replaced by a weighted ledger, $P_{\\max}$ by the post-fixed point $\\bar P=2.1$"
-    - source: "Lemma 7.16"
-      lean: "BcoDim.Count.sub_le_of_potential"
-      module: "BcoDim/Count/Output.lean"
-      status: proved
-      note: "BcoDim.Count.sub_le_of_potential : BcoDim.Count.OutputSpec (BcoDim/Count/Output.lean, BcoDim/Count/Spec/Lead.lean); BcoDim.Count.PathFacts.output (BcoDim/Count/Induction.lean); form: the constants as parameters, $c'_{\\rm pot}$ at $\\bar P$"
-    - source: "Proposition 7.17"
-      lean: "BcoDim.Count.path_induction"
-      module: "BcoDim/Count/Induction.lean"
-      status: proved
-      note: "BcoDim.Count.path_induction : BcoDim.Count.PathInductionSpec (BcoDim/Count/Induction.lean, BcoDim/Count/Spec/Induction.lean); BcoDim.Count.Run.pathFacts_of_run (BcoDim/Count/RunEvents.lean); form: on a path whose step events and ledgers are hypotheses (the event $\\cA$ on the accelerated learner), $P_{\\max}$ as $\\bar P$"
-    - source: "Theorem 7.18"
-      lean: "BcoDim.Count.run_spec"
-      module: "BcoDim/Count/RunMain.lean"
-      status: proved
-      note: "BcoDim.Count.run_spec : BcoDim.Count.RunSpec (BcoDim/Count/RunMain.lean, BcoDim/Count/Spec/Run.lean); BcoDim.Main.final_fail_frame (BcoDim/Main/Top/At.lean); form: the first claim as $\\Prob\\{\\Phi(x_K)-F_\\star>c_{\\rm out}G\\}\\le Kp_{\\rm smp}+2\\delta_c+d^{-5}+\\delta_T$ at a good origin; the final phase from a good start in the top machine"
+      note: "(a): BcoDim.PRun.cut_psHyp, the setting (S1) to (S7) at gamma_max = 1, with norm_centre_le (BcoDim/PRun/CutSolve.lean); (b): BcoDim.PMain.cut_half (BcoDim/PMain/CutPS.lean); (c): BcoDim.PMain.cut_sub (BcoDim/PMain/CutPS.lean); (d): BcoDim.PMain.width_cut_le (BcoDim/PMain/CutWidth.lean); (c) and (d) as the sampler's frame: BcoDim.PMain.stageFrame_at (BcoDim/PMain/BridgeKout.lean); $D_1\\le KR\\le2D_1$ at the point: BcoDim.PMain.PSAt.Scales.D1_le_KR, BcoDim.PMain.PSAt.Scales.KR_le (BcoDim/PMain/Params/Scales.lean)"
     - source: "Lemma 8.1"
-      lean: "BcoDim.Count.run_spec"
-      module: "BcoDim/Count/RunMain.lean"
+      lean: "BcoDim.PRun.stepPot_main"
+      module: "BcoDim/PRun/Step.lean"
       status: proved
-      note: "BcoDim.Count.run_spec (BcoDim/Count/RunMain.lean); BcoDim.Count.Run.fail0_init_le, Run.indicator_bad_le_runPot (BcoDim/Count/RunFail.lean); form: the bound for the event $\\{\\Phi(x_K)-F_\\star>c_{\\rm out}G\\}$ that $\\cA$ contains, at a good origin ($\\delta_o$ in the top machine)"
+      note: "(i): BcoDim.PRun.stepPot_main (BcoDim/PRun/Step.lean), packaged outside the proof as stepPot : StepPotSpec; (iii): BcoDim.PRun.stepPotCrude : StepPotCrudeSpec (same file); (ii) in the pathwise form on the good event of Lemma 8.3, for the potential $\\Psi+AJ(\\bar u)$: BcoDim.PRun.stepGood : StepGoodSpec (BcoDim/PRun/StepGood.lean); form: $J$ through its two first-order inequalities, the projection any point no farther from $\\bar u$"
     - source: "Lemma 8.2"
-      lean: "BcoDim.Count.peel_level_le_of_sign"
-      module: "BcoDim/Count/Bill/Level.lean"
+      lean: "BcoDim.PRun.invB_xi_le"
+      module: "BcoDim/PRun/LoopInv.lean"
       status: proved
-      note: "BcoDim.Count.peel_level_le_of_sign (BcoDim/Count/Bill/Level.lean); BcoDim.Count.path_induction (BcoDim/Count/Induction.lean), its bound on $\\sum_k(Z^{\\rm ex}_k)_+$; BcoDim.Solve.ecostN_hypSv_good_le, ecostN_hypSv_adm_le (BcoDim/Solve/HypBill.lean); form: the level step by step with $\\rho<1$, its sum through the solve's bill"
+      note: "(b) to (d) at every state the loop reaches: BcoDim.PRun.invB_xi_le, invB_cen_le, invB_J_cen on the invariant InvB (BcoDim/PRun/LoopInv.lean), used in the proof of runSpecPS; (b) at the end of the loop: BcoDim.PRun.loopPath. The aborts of (a) are the loop's definition (BcoDim/PRun/LoopDefs.lean), v_max is the hypothesis VOpHyp.size discharged by BcoDim.PMain.vOpHyp_of_persp, and (e) enters through the stage's bill hypothesis StageBillPS, discharged by BcoDim.PMain.stageBillPS_of_at; computed: code/checks/constants.bc, constants.out (the constant $C_J$ of (d))"
     - source: "Lemma 8.3"
-      lean: "BcoDim.Count.runBill_spec"
-      module: "BcoDim/Count/RunBill.lean"
+      lean: "BcoDim.PMain.stageHypPS_of_at"
+      module: "BcoDim/PMain/BridgeStage.lean"
       status: proved
-      note: "BcoDim.Count.runBill_spec : BcoDim.Count.RunBillSpec (BcoDim/Count/RunBill.lean, BcoDim/Count/Spec/RunBill.lean); BcoDim.Main.topM_at (BcoDim/Main/Top/At.lean); BcoDim.Main.eventually_topFail_le (BcoDim/Main/Top/FailSmall.lean); BcoDim.Main.billAsymp : BcoDim.Main.BillAsympSpec (BcoDim/Main/BillAsymp.lean, BcoDim/Main/Spec/Bill.lean); form: the bill of the accelerated learner against $Cd^{26/9}\\mathcal L^s$, with existential $C$ and $s$"
+      note: "the event: BcoDim.PRun.StageGood, StageHypPS (BcoDim/PRun/Spec/Run.lean); from the sampler at the centre level $C_JK^2G$: BcoDim.PMain.stageHypPS_of_at, stageGood_of_at (BcoDim/PMain/BridgeStage.lean), the shares by BcoDim.PMain.PSAt.Shares.bFAt_le, bSAt_le, eNorm_le (BcoDim/PMain/Params/Shares.lean); the consequences: BcoDim.PRun.stepGood_p1, stepGood_sign, stepGood_inner_proj (BcoDim/PRun/StepGood.lean); form: $|\\epsilon_t|\\le1$ directly, $|\\ip{\\epsilon_t,z_t}|\\le2b_U|z_t|/K$"
+    - source: "Lemma 8.4"
+      lean: "BcoDim.PRun.stageM_drift"
+      module: "BcoDim/PRun/LoopMean.lean"
+      status: proved
+      note: "BcoDim.PRun.stageM_drift (BcoDim/PRun/LoopMean.lean), through BcoDim.PRun.psiH_advance_good, drift_consts (BcoDim/PRun/LoopStep.lean) and BcoDim.PRun.driftMom (BcoDim/PRun/Moments.lean); form: the recursion of Theorem 8.5 (a) for the potential $\\Psi_t+A_tJ(\\bar u)$"
+    - source: "Theorem 8.5"
+      lean: "BcoDim.PRun.runSpecPS"
+      module: "BcoDim/PRun/LoopFail.lean"
+      status: proved
+      note: "BcoDim.PRun.runSpecPS : RunSpecPS (BcoDim/PRun/LoopFail.lean): BcoDim.PRun.stageM_drift for (a), loopLevel for (b), loopBill for the loop's part of (c), loopFail for (d) and (e); the final phase of (c) and (e) by BcoDim.PRun.final_value_rho and final_bill_lin_rho, read at the point by BcoDim.PMain.final_fail_at and final_bill_at (BcoDim/PMain/TopFinal.lean); form: the samplers billed at $G(2.2J(y_t)+\\frac{29}{60C_0})$ a play"
+    - source: "Lemma 9.1"
+      lean: "BcoDim.PMain.runAt12_of_point"
+      module: "BcoDim/PMain/Final12.lean"
+      status: proved
+      note: "the run at every large d: BcoDim.PMain.runAt12_of_point (BcoDim/PMain/Final12.lean) from BcoDim.PMain.topPS_at (BcoDim/PMain/TopAt.lean), with BcoDim.PMain.eventually12_valid, eventually12_fail and eventually12_bill (BcoDim/PMain/Params/Valid.lean, Fail.lean, Bill.lean) at $c_1=\\frac1{30}$, $s_0=30$ and C = PSAt.Bill.CS, assembled in BcoDim.PMain.theoremOct12_of_parts; the rows are the terms of BcoDim.PMain.PSPoint.topBill12 (BcoDim/PMain/TopDef.lean); form: the samplers billed at $G(2.2J(y_t)+\\frac{29}{60C_0})$ a play"
+    - source: "Theorem 10.1"
+      lean: "BcoDim.theoremField12"
+      module: "BcoDim/Field/PMain/Theorem.lean"
+      status: proved
+      note: "BcoDim.theoremField12 : BcoDim.TheoremField12 (BcoDim/Field/PMain/Theorem.lean); TheoremField12 = RegretBoundField (17 / 12) (BcoDim/TheoremField.lean, frozen), over the definitions of BcoDim/Statement.lean; form: a random loss is a map $L$ from a measurable space $\\Theta$ of parameters to the functions on $\\R^d$, each $L(\\theta)$ convex and $1$-Lipschitz on $\\Ball$ with values in $[0,1]$ there and $\\theta\\mapsto L(\\theta)(x)$ measurable at every $x\\in\\Ball$, under any law on $\\Theta$; the Borel laws of the theorem are the case where $\\Theta$ is the compact set of those functions"
+    - source: "Lemma 10.2"
+      lean: "BcoDim.Field.gapSpec"
+      module: "BcoDim/Field/Gap/Main.lean"
+      status: proved
+      note: "the gap: BcoDim.Field.gapSpec : BcoDim.Field.GapSpec (BcoDim/Field/Gap/Main.lean, BcoDim/Field/Spec/Gap.lean); $\\E l_t(x_t)=\\E f(x_t)$ for a machine: BcoDim.Lib.Bandit.Machine.lintegral_obs_playPt (BcoDim/Lib/Bandit/Field/Pseudo.lean); the two in BcoDim.regretBoundField_of_octaveBoundF (BcoDim/Field/Learner/Equivalence.lean); form: the gap $n\\fs-\\E\\min_x\\sum_tl_t(x)$ stated alone, for every random loss of Theorem 10.1"
+    - source: "Lemma 10.3"
+      lean: "BcoDim.Lib.Bandit.RandLoss.oracle_centred"
+      module: "BcoDim/Lib/Bandit/Field/Class.lean"
+      status: proved
+      note: "(a): BcoDim.Lib.Bandit.RandLoss.oracle_centred (BcoDim/Lib/Bandit/Field/Class.lean), the mean and the moment generating function as the class BcoDim.Lib.Bandit.ROracle.Centred, from BcoDim.Lib.Bandit.RandLoss.integral_obs (Model.lean) and hasSubgaussianMGF_noise (Noise.lean), and the range of a value through BcoDim.PMain.frameOracle_range (BcoDim/Field/PMain/TopHyps.lean); the proved counterparts off the route of the formal proof: BcoDim.Lib.Bandit.RandLoss.integral_noise, abs_noise_le, integral_noise_sq_le (Noise.lean); (b): BcoDim.Lib.Bandit.ROracle.seqLaw_wsum_ge, seqLaw_wsum_abs (BcoDim/Lib/Bandit/Field/Moments.lean); (c): the Lipschitz bound of the observation, BcoDim.PMain.frameOracle_lip, read through frameOracle_stageOracleF (TopHyps.lean); the proved counterpart off the route of the formal proof: BcoDim.Lib.Bandit.RandLoss.noise_lip (Noise.lean); (d): the semantics BcoDim.Lib.Bandit.Machine.trajF, which reads the round $t$ at the parameter $\\theta_t$ of a sequence of law $P^{\\otimes\\mathbb N}$, and BcoDim.Lib.Bandit.map_consP_infinitePi (BcoDim/Lib/Bandit/Field/Run.lean); form: (b) at points and weights fixed given the seed, the case of every use in the formalization"
+    - source: "Lemma 10.4"
+      lean: "BcoDim.Lib.Bandit.Machine.screen_olawF_compl_le"
+      module: "BcoDim/Lib/Bandit/Field/Screen.lean"
+      status: proved
+      note: "(a): BcoDim.Lib.Bandit.Machine.screen_olawF_compl_le, with BcoDim.Lib.Bandit.ScreenPar.seqLaw_not_goodF_le (BcoDim/Lib/Bandit/Field/Screen.lean); (b): BcoDim.Lib.Bandit.octavePriceF_le_near (BcoDim/Lib/Bandit/Field/Near/Stage.lean); (c): BcoDim.PRun.ref_devF : RefDevSpecF, ref_billF : RefBillSpecF (BcoDim/Field/PRun/Ref.lean); (d): BcoDim.Persp.ReadAux.psReadF_spec : BcoDim.Persp.PSReadSpecF (BcoDim/Field/Persp/Read/Main.lean); (e): BcoDim.PRun.final_value_rhoF, final_bill_lin_rhoF (BcoDim/Field/PRun/Final.lean); form: each against a random oracle centred at the loss with proxy $\\frac14$ (ROracle.Centred), the frame's oracle being BcoDim.Main.frameOracle (BcoDim/Field/Main/Sim.lean)"
+    - source: "Algorithm 10.5"
+      lean: "BcoDim.Stage.N3.stageF"
+      module: "BcoDim/Field/Stage/Machine.lean"
+      status: proved
+      note: "BcoDim.Stage.N3.stageF (BcoDim/Field/Stage/Machine.lean); form: a machine of the frame, whose seed holds the fresh directions $W'_i$"
+    - source: "Lemma 10.6"
+      lean: "BcoDim.Stage.lemmaStage_atF"
+      module: "BcoDim/Field/Stage/Lemma.lean"
+      status: proved
+      note: "BcoDim.Stage.lemmaStage_atF : StageSpecAtF (BcoDim/Field/Stage/Lemma.lean) at every frame, under the regime of the sampler and BcoDim.StageParams.RegimeF (BcoDim.StageParams.regimeF_of, BcoDim/Field/Stage/Regime.lean), the good event by BcoDim.Stage.stageF_goodAt (BcoDim/Field/Stage/Good.lean), read by the assembly through BcoDim.PMain.lemmaStageAtStageF (BcoDim/Field/PMain/Theorem.lean); the proved counterpart off the route of the formal proof: BcoDim.Stage.lemmaStageAtF : LemmaStageAtF; the failure BcoDim.StageParams.pstF; at the point N_pstF_le (BcoDim/Field/PMain/Params/Fail.lean); form: the form of Lemma 4.5, against every random oracle of BcoDim.Stage.StageOracleF, with the bias $c_b=(\\ell_\\xi/\\kappa)^2/2$, $\\ell_\\xi=5C_Ld^{-1/2}$, of the calibration in place of $4/(d\\kappa^2)$, $b_4$ in place of $0.21\\,b_4$ in the three bounds, and at the point $Np^{\\rm F}_{\\rm smp}\\le\\frac1{10}$"
+    - source: "Lemma 10.7"
+      lean: "BcoDim.Stage.N3.item4PathF"
+      module: "BcoDim/Field/Stage/Lemma.lean"
+      status: proved
+      note: "BcoDim.Stage.N3.item4PathF (BcoDim/Field/Stage/Lemma.lean), from BcoDim.Stage.N3.item4_tail (BcoDim/Field/Stage/Item4.lean) on the ledger chain BcoDim.Stage.N3.ledPath (Item4Chain.lean); at the point BcoDim.PMain.eventually12_regimeF (BcoDim/Field/PMain/RegimeF.lean); form: with $1-(1-a')^2\\ge a'$ and $e^x\\le1+2x$ on $[0,1]$, so the constants $24$, $\\frac38$, $16$ and $32T_B$ in place of $10.575$, $0.1923$, $8.205$ and $4.208/a'$, the bias $c_b$ of the calibration in place of $4/(d\\kappa^2)$ in $\\mu_Y$ and $t_\\ast$, and at the point $r_4\\le1$ in place of $r_4\\le0.21$; computed: code/checks/field.gp, field.out line 1 (the limit of $r_4$)"
     - source: "Lemma A.1"
-      lean: "BcoDim.Lib.Bandit.exists_stage_of_octavePrice_le"
+      lean: "BcoDim.Lib.Bandit.boostStage_spec"
       module: "BcoDim/Lib/Bandit/Boost.lean"
       status: proved
       note: "BcoDim.Lib.Bandit.exists_stage_of_octavePrice_le, boostPar_noise_le, boostPar_scr_le, boostStage_spec (BcoDim/Lib/Bandit/Boost.lean)"
     - source: "Lemma B.1"
-      lean: "BcoDim.Anchor.existsValid"
+      lean: "BcoDim.Anchor.kStar_valid"
       module: "BcoDim/Anchor/Learner/Exists.lean"
       status: proved
       note: "BcoDim.Anchor.existsValid : ExistsValid, kStar_valid, kStar_horizonOK (BcoDim/Anchor/Learner/Exists.lean)"
@@ -347,10 +351,10 @@ alignment:
       status: proved
       note: "BcoDim.Anchor.Blk.measure_not_stabRun_le (BcoDim/Anchor/Learner/Stab.lean); BcoDim.Anchor.Blk.measure_badRead_le (BcoDim/Anchor/Learner/StabC.lean); BcoDim.Anchor.Blk.measure_badTrace_le (BcoDim/Anchor/Learner/StabTr.lean); BcoDim.Anchor.Blk.measure_badNet_le, BcoDim.Anchor.lower_of_net (BcoDim/Anchor/Learner/StabNet.lean)"
     - source: "Proposition C.1"
-      lean: "BcoDim.Width.propAnchorWidthN"
-      module: "BcoDim/Width/AnchorWidth.lean"
+      lean: "BcoDim.PMain.propAnchorWidthN6_of_p1N"
+      module: "BcoDim/PMain/Params/Link1Six.lean"
       status: proved
-      note: "BcoDim.Width.propAnchorWidthN : BcoDim.Anchor.PropAnchorWidthN, propAnchorWidthN_of_p1N (BcoDim/Width/AnchorWidth.lean); BcoDim.Anchor.PropAnchorWidthN (BcoDim/Anchor/Statements.lean)"
+      note: "BcoDim.PMain.propAnchorWidthN6_of_p1N : BcoDim.PMain.PropAnchorWidthN6 (BcoDim/PMain/Params/Link1Six.lean), at BcoDim.Anchor.p1N"
     - source: "Lemma C.2"
       lean: "BcoDim.Width.Blk.lemmaS"
       module: "BcoDim/Width/Sandwich.lean"
@@ -395,22 +399,22 @@ alignment:
       lean: "BcoDim.Stage.Mom.item3Mom"
       module: "BcoDim/Stage/Mom/Item3.lean"
       status: proved
-      note: "BcoDim.Stage.Mom.item3Mom : BcoDim.Stage.Item3MomSpec (BcoDim/Stage/Mom/Item3.lean, BcoDim/Stage/Spec/Item3Mom.lean); BcoDim.Stage.Mom.batchMom : BcoDim.Stage.Mom.BatchMomSpec (BcoDim/Stage/Mom/Batch.lean); BcoDim.Lib.integral_norm_sub_smul_pow_le : BcoDim.Lib.OneStepMomentSpec (BcoDim/Lib/Probability/Moments/OneStep.lean); form: item 1 integrated under conditional moment hypotheses, item 2 for independent copies with the constant $(2\\cdot4^q/q)^q$, item 3 by an explicit contraction, item 4 as the tail bound with explicit constants in place of $\\Lambda_q\\iota$"
+      note: "BcoDim.Stage.Mom.item3Mom : BcoDim.Stage.Item3MomSpec (BcoDim/Stage/Mom/Item3.lean, BcoDim/Stage/Spec/Item3Mom.lean); BcoDim.Stage.Mom.batchMom : BcoDim.Stage.Mom.BatchMomSpec (BcoDim/Stage/Mom/Batch.lean); BcoDim.Lib.norm_sub_smul_pow_le : BcoDim.Lib.OneStepPathwiseSpec (BcoDim/Lib/Probability/Moments/OneStep.lean), the one-step inequality in pathwise form; form: item 1 integrated under conditional moment hypotheses, item 2 for independent copies with the constant $(2\\cdot4^q/q)^q$, item 3 by an explicit contraction, item 4 as the tail bound with explicit constants in place of $\\Lambda_q\\iota$"
     - source: "Lemma D.3"
       lean: "BcoDim.Stage.N3.noiseN_not_good_le"
       module: "BcoDim/Stage/N3/NoiseEv.lean"
       status: proved
-      note: "BcoDim.Stage.N3.noiseN_not_good_le, BcoDim.Stage.N3.NoiseGoodN (BcoDim/Stage/N3/NoiseEv.lean); BcoDim.Stage.N3.item4N_mean_le_sqrt (BcoDim/Stage/Lift/Items.lean); form: the conditional probability given $\\mathcal F_{k-1}$ as the law of the noise sequence under $\\mathcal N$, the conditional mean as the integral over the directions; lifted to the sampler in BcoDim/Stage/Lift/Good.lean"
+      note: "BcoDim.Stage.N3.noiseN_not_good_le, BcoDim.Stage.N3.NoiseGoodN (BcoDim/Stage/N3/NoiseEv.lean); BcoDim.Stage.N3.item4N_mean_le_sqrt (BcoDim/Stage/Lift/Items.lean); form: the conditional probability given $\\mathcal G$ as the law of the noise sequence under $\\mathcal N$, the conditional mean as the integral over the directions; lifted to the sampler in BcoDim/Stage/Lift/Good.lean"
     - source: "Lemma D.4"
-      lean: "BcoDim.Stage.N3.itemFiveN"
-      module: "BcoDim/Stage/N3/Item5.lean"
+      lean: "BcoDim.Stage.itemFiveN_at"
+      module: "BcoDim/Stage/Centre/Item5.lean"
       status: proved
-      note: "BcoDim.Stage.N3.itemFiveN (Stage/N3/Item5.lean, Burnin.lean, Stage/Item5/*.lean), parametric in $B_0$ under RegimeCore, the bound with $W_2^2={}$OctParams.W2sq"
+      note: "BcoDim.Stage.itemFiveN_at, norm_gibbsMean_le_at (BcoDim/Stage/Centre/Item5.lean), at every centre level $\\Lambda G$, with the items of BcoDim/Stage/Item5/ and Burnin.lean; BcoDim.StageParams.gG_b5_bbuAt for the shares $b_5+b_{\\rm bu}$; used in the proof of BcoDim.theoremOct12 through stage_goodN_at"
     - source: "Lemma D.5"
       lean: "BcoDim.Stage.integral_supportFn_sub_le"
       module: "BcoDim/Stage/Gauss/Pisier.lean"
       status: proved
-      note: "BcoDim.Stage.integral_supportFn_sub_le, measureReal_supportFn_ge_le, integral_supportFn_symm_le (Stage/Gauss/Pisier.lean), integral_supportFn_subspace_ball_le (Stage/Gauss/Span.lean); item (2): BcoDim.Stage.N3.fluctN_lip, lipZN_le_L0, lipZN, fluctMapN (BcoDim/Stage/N3/Fluct.lean); form: a Lipschitz constant lipZN of the map that depends on the noise, at most $L_0$ when $\\sum_mX_m\\le\\frac52b$, the first condition of $\\cE_\\zeta$"
+      note: "BcoDim.Stage.integral_supportFn_sub_le, measureReal_supportFn_ge_le, integral_supportFn_symm_le (Stage/Gauss/Pisier.lean), integral_supportFn_subspace_ball_le (Stage/Gauss/Span.lean); item (2): BcoDim.Stage.N3.fluctN_lip, lipZN_le_L0, lipZN, fluctMapN (BcoDim/Stage/N3/Fluct.lean); form: a Lipschitz constant lipZN of the map that depends on the noise, at most $L_0$ when $\\sum_mX_m\\le\\frac52T_{\\rm h}$, the first condition of $\\cE_\\zeta$"
     - source: "Algorithm E.1"
       lean: "BcoDim.Lib.Bandit.nearStep"
       module: "BcoDim/Lib/Bandit/Near/Step.lean"
@@ -422,127 +426,82 @@ alignment:
       status: proved
       note: "BcoDim.Lib.Bandit.smooth_sub_ge, smooth_fderiv, integral_norm_four (BcoDim/Lib/Bandit/Near/Smooth.lean); BcoDim.Lib.Bandit.smooth_lipschitz (BcoDim/Lib/Bandit/Near/Potential.lean)"
     - source: "Lemma E.3"
-      lean: "BcoDim.Lib.Bandit.NearPar.grad_hist"
-      module: "BcoDim/Lib/Bandit/Near/Iter.lean"
+      lean: "BcoDim.Lib.Bandit.nearStep_potential"
+      module: "BcoDim/Lib/Bandit/Near/Potential.lean"
       status: proved
       note: "BcoDim.Lib.Bandit.NearPar.grad_hist, integral_noise_step, BcoDim.Lib.Bandit.nearStep_ecost_le (BcoDim/Lib/Bandit/Near/Iter.lean); BcoDim.Lib.Bandit.gauss_step, nearStep_potential (BcoDim/Lib/Bandit/Near/Potential.lean)"
     - source: "Lemma F.1"
-      lean: "BcoDim.Origin.norm_steinGrad_sub_le"
-      module: "BcoDim/Origin/Gauss/Hess.lean"
+      lean: "BcoDim.Lib.sad_dist"
+      module: "BcoDim/Lib/StochApprox/Saddle/SadAux.lean"
       status: proved
-      note: "BcoDim.Origin.norm_steinGrad_sub_le : BcoDim.Origin.SteinGradLipSpec, BcoDim.Origin.smoothed_le_add_inner_add_sq : BcoDim.Origin.SmoothUpperSpec (BcoDim/Origin/Gauss/Hess.lean, BcoDim/Origin/Spec/Gauss.lean); BcoDim.Stage.hasGradientAt_smoothed (BcoDim/Stage/AntiConc/Gradient.lean); BcoDim.Stage.convexOn_smoothed (BcoDim/Stage/BatchUla/Moments.lean); form: for an $L$-Lipschitz $\\phi$, convexity and differentiability as separate declarations"
+      note: "the maximiser: BcoDim.Lib.sad_exists_max, sad_max_strong, sad_max_lip (BcoDim/Lib/StochApprox/Saddle/Sad.lean); the distances: BcoDim.Lib.sad_dist : BcoDim.Lib.SadDistSpec (SadAux.lean); used in BcoDim.Persp.psRunHyp_of"
     - source: "Lemma F.2"
-      lean: "BcoDim.Origin.memLp_estVal_and_integral_eq"
-      module: "BcoDim/Origin/Gauss/Est.lean"
+      lean: "BcoDim.Lib.sad"
+      module: "BcoDim/Lib/StochApprox/Saddle/Sad.lean"
       status: proved
-      note: "BcoDim.Origin.memLp_estVal_and_integral_eq, integral_inner_estVal_sub_sq_le (Origin/Gauss/Est.lean; statements EstMeanSpec, EstDirSpec of Origin/Spec/Gauss.lean with the constant 10)"
+      note: "BcoDim.Lib.sad : BcoDim.Lib.SadSpec (BcoDim/Lib/StochApprox/Saddle/Sad.lean), from BcoDim.Lib.sad_vi, sadL_convex_first and sadL_concave_first (Sad.lean, SadAux.lean)"
     - source: "Lemma F.3"
-      lean: "BcoDim.Lib.integral_norm_step_sub_sq_le"
-      module: "BcoDim/Lib/StochApprox/Round.lean"
+      lean: "BcoDim.Lib.cap_step"
+      module: "BcoDim/Lib/StochApprox/Saddle/Proj.lean"
       status: proved
-      note: "BcoDim.Lib.integral_norm_step_sub_sq_le : BcoDim.Lib.RoundStepSpec, BcoDim.Lib.sum_inv_add_le_log : BcoDim.Lib.SumInvLogSpec (BcoDim/Lib/StochApprox/Round.lean, BcoDim/Lib/StochApprox/SpecDescent.lean); BcoDim.Lib.Descent.Setting.round_real (BcoDim/Lib/StochApprox/Descent.lean); form: the one-step inequality and the sum of the logarithms; the summed bound inside the descent's setting"
+      note: "BcoDim.Lib.cap_step : BcoDim.Lib.CapSpec (BcoDim/Lib/StochApprox/Saddle/Proj.lean), with the constants from BcoDim.Persp.psPen_facts (BcoDim/Persp/RunPen.lean); along a run BcoDim.Lib.sadPath : BcoDim.Lib.SadPathSpec (BcoDim/Lib/StochApprox/Saddle/Run.lean); form: the condition on $\\mathcal P''$ as a Lipschitz bound on $\\mathcal P'$"
     - source: "Lemma F.4"
-      lean: "BcoDim.Lib.recur_bounds"
-      module: "BcoDim/Lib/StochApprox/Recur.lean"
+      lean: "BcoDim.Lib.sadStep_spec"
+      module: "BcoDim/Lib/StochApprox/Saddle/Step.lean"
       status: proved
-      note: "BcoDim.Lib.recur_bounds : BcoDim.Lib.RecurSpec (BcoDim/Lib/StochApprox/Recur.lean, BcoDim/Lib/StochApprox/SpecRecur.lean); BcoDim.Lib.exists_lipschitz_recurReg_min : BcoDim.Lib.RecurMinSpec (BcoDim/Lib/StochApprox/RecurMin.lean); form: item (3) at the minimiser of the regularised objective only"
-    - source: "Theorem F.5"
-      lean: "BcoDim.Lib.exists_descent_machine"
-      module: "BcoDim/Lib/StochApprox/Descent.lean"
+      note: "BcoDim.Lib.sadStep_spec : BcoDim.Lib.SadStepSpec (BcoDim/Lib/StochApprox/Saddle/Step.lean), on the exact projection BcoDim.Lib.sadProj_spec : BcoDim.Lib.SadProjSpec (Step.lean) and BcoDim.Lib.coneProj_z_ge (Proj.lean); form: (i) as the cone membership of the projection"
+    - source: "Lemma F.5"
+      lean: "BcoDim.Lib.sadLevel"
+      module: "BcoDim/Lib/StochApprox/Saddle/Level.lean"
       status: proved
-      note: "BcoDim.Lib.exists_descent_machine : BcoDim.Lib.DescentSpecN (BcoDim/Lib/StochApprox/DescentMachine.lean, BcoDim/Lib/StochApprox/SpecDescentN.lean); BcoDim.Lib.descent_items_of_rate : BcoDim.Lib.DescentItemsSpec, BcoDim.Lib.descent_rate_of_rounds : BcoDim.Lib.DescentRateSpec (BcoDim/Lib/StochApprox/Descent.lean, BcoDim/Lib/StochApprox/SpecDescent.lean); form: a machine on an unbiased oracle of variance $\\sigma^2$, with the hypotheses $\\lambda_D\\le\\beta_D$, $\\beta_D/\\lambda_D\\le2^{N_D}$, $N_D\\ge1$; item 2 as its bill"
+      note: "pathwise: BcoDim.Lib.sadLevel_read_sum and sadLevel_z_sum (BcoDim/Lib/StochApprox/Saddle/LevelPath.lean) with BcoDim.Lib.recip_step (Proj.lean); in expectation inside BcoDim.Lib.sadLevel : BcoDim.Lib.SadLevelSpec (BcoDim/Lib/StochApprox/Saddle/Level.lean); form: the second-order terms through the dual norm, with the coefficient $\\eta\\sigma_q^{1/2}/(2r_0^2)+2\\eta\\sigma_q/r_0^3$"
     - source: "Lemma F.6"
-      lean: "BcoDim.Lib.measureReal_med_inner_mean_pi_dev_gt_le_exp"
-      module: "BcoDim/Lib/Probability/Median/ProductPi.lean"
+      lean: "BcoDim.Persp.psRead_spec"
+      module: "BcoDim/Persp/Read/EstPS.lean"
       status: proved
-      note: "BcoDim.Lib.measureReal_med_inner_mean_pi_dev_gt_le_exp : BcoDim.Lib.ProductTestPiSpec (BcoDim/Lib/Probability/Median/ProductPi.lean, BcoDim/Lib/Probability/Median/SpecMeanPi.lean); BcoDim.Origin.grad_test_accept_reject : BcoDim.Origin.GradDecideSpec (BcoDim/Origin/Sizes.lean, BcoDim/Origin/Spec/Sizes.lean); form: the groups as a finite product of laws, the thresholds as the constants of BcoDim.abs18"
-    - source: "Procedure F.7"
-      lean: "BcoDim.Origin.originHP"
-      module: "BcoDim/Origin/OriginHP.lean"
+      note: "BcoDim.Persp.psRead_spec : BcoDim.Persp.PSReadSpec (BcoDim/Persp/Read/EstPS.lean), from BcoDim.Persp.ReadAux.rawValue_spec, rawGrad_spec ((a), (b); BcoDim/Persp/Read/Raw.lean), screen_spec ((c); Read/Screen.lean), point_spec ((d); Read/Point.lean); form: (a) and (b) unscaled, for an $L$-Lipschitz loss in the frame, the screened moments stated directly"
+    - source: "Lemma F.7"
+      lean: "BcoDim.Persp.psRunHyp_of"
+      module: "BcoDim/Persp/RunHyp.lean"
       status: proved
-      note: "BcoDim.Origin.originHP, originRound, originAccept, originOut, gradTest, valTest (BcoDim/Origin/OriginHP.lean, BcoDim/Origin/Tests.lean); form: every round makes all its plays whatever the earlier rounds decided, the thresholds are the constants of BcoDim.abs18"
-    - source: "Proposition F.8"
-      lean: "BcoDim.Origin.exists_originHP_machine"
-      module: "BcoDim/Origin/OriginHP.lean"
+      note: "BcoDim.Persp.psRunHyp_second, psRunHyp_bound, psRunHyp_bias (BcoDim/Persp/RunHyp.lean), from the rows BcoDim.Persp.psRows_sq, psRows_bound (RunRows.lean) and psRows_bias (RunPen.lean), in BcoDim.Persp.psRunHyp_of : PSRunHypSpec; form: the bias as $\\|b_i\\|_{{\\rm s},*}\\le\\beta$, the range at every input"
+    - source: "Lemma F.8"
+      lean: "BcoDim.Lib.sadMS"
+      module: "BcoDim/Lib/StochApprox/Saddle/MS.lean"
       status: proved
-      note: "BcoDim.Origin.exists_originHP_machine : BcoDim.Origin.OriginHPSpecN, OriginEvent (BcoDim/Origin/OriginHP.lean, BcoDim/Origin/Spec/OriginHP.lean); form: the constants of BcoDim.abs18 for $28\\eta_o$, $18.5\\,h$ and $96h/\\eta_o$"
+      note: "BcoDim.Lib.sadMS : BcoDim.Lib.SadMSSpec (BcoDim/Lib/StochApprox/Saddle/MS.lean), with BcoDim.Lib.sadPath : BcoDim.Lib.SadPathSpec for the multiplier (Saddle/Run.lean); at the solve in BcoDim.Persp.psRun_of; form: at every $n$, under $\\eta\\omega\\le1$"
     - source: "Lemma F.9"
-      lean: "BcoDim.Origin.exists_originHP_machine"
-      module: "BcoDim/Origin/OriginHP.lean"
+      lean: "BcoDim.Persp.sadExit"
+      module: "BcoDim/Persp/SadExit.lean"
       status: proved
-      note: "BcoDim.Origin.exists_originHP_machine : BcoDim.Origin.OriginHPSpecN (BcoDim/Origin/OriginHP.lean, BcoDim/Origin/Spec/OriginHP.lean), clause (c); form: the bill before the roundings $2.06$, $33.01$, $69.02$, which the paper takes at $d_{\\rm M}=1.03$, $N_g\\le c_0d^{1/2}/\\eta_o^2+1$ and $h\\le1$"
-    - source: "Procedure F.10"
-      lean: "BcoDim.Origin.tilt"
-      module: "BcoDim/Origin/Tilt.lean"
+      note: "BcoDim.Persp.sadExit : BcoDim.Lib.SadExitSpec (BcoDim/Persp/SadExit.lean), with Bennett's step BcoDim.Count.lintegral_exp_mul_le_of_le and Chernoff's bound BcoDim.Count.measure_le_exp_neg_of_lintegral_exp"
+    - source: "Lemma F.10"
+      lean: "BcoDim.Persp.psLevels"
+      module: "BcoDim/Persp/Levels.lean"
       status: proved
-      note: "BcoDim.Origin.tilt, tiltOut, tiltTarget (BcoDim/Origin/Tilt.lean); BcoDim.Count.Run.setTilt (BcoDim/Count/RunDefs.lean); BcoDim.Lib.norm_clipBall_le_and_norm_sub_le : BcoDim.Lib.ClipBallSpec (BcoDim/Lib/Convex/Clip.lean, BcoDim/Lib/Convex/Spec.lean); form: the machine returns the unclipped vector, the accelerated learner clips it"
+      note: "the levels: BcoDim.Persp.psLevels (BcoDim/Persp/Levels.lean); the run: BcoDim.Persp.psRun_of : PSRunHypSpec -> PSParamPosSpec -> PSMSCondSpec -> PSExitCondSpec -> PSRunSpec (BcoDim/Persp/Run.lean), at the levels $j_0\\le j\\le j_1$ of the regime, closed by BcoDim.Persp.psParam_pos, psMS_cond, psExit_cond (RunParams.lean)"
     - source: "Lemma F.11"
-      lean: "BcoDim.Origin.exists_tilt_machine"
-      module: "BcoDim/Origin/Tilt.lean"
+      lean: "BcoDim.Persp.psTele_of"
+      module: "BcoDim/Persp/Tele.lean"
       status: proved
-      note: "BcoDim.Origin.exists_tilt_machine : BcoDim.Origin.TiltSpecN (BcoDim/Origin/Tilt.lean, BcoDim/Origin/Spec/Tilt.lean); BcoDim.Lib.measureReal_norm_sum_med_smul_dev_gt_le : BcoDim.Lib.CoordMedianOrthonormalSpec (BcoDim/Lib/Probability/Median/CoordMedian.lean); form: the unclipped vector within $\\delta_t$ of the projected gradient off probability $re^{-J_t/8}$; the clipped form through the clip of the accelerated learner"
+      note: "BcoDim.Persp.psTele_of : PSRunSpec -> PSTeleSpec (BcoDim/Persp/Tele.lean), the law of a run in its class BcoDim.Persp.psSlot_law (SlotLaw.lean); the lengths and the plays: BcoDim.Persp.psPlays (Levels.lean)"
+    - source: "Lemma F.12"
+      lean: "BcoDim.Persp.psRunLevel_of"
+      module: "BcoDim/Persp/RunLevel.lean"
+      status: proved
+      note: "BcoDim.Lib.sadLevel : BcoDim.Lib.SadLevelSpec (BcoDim/Lib/StochApprox/Saddle/Level.lean); at the solve's levels BcoDim.Persp.psRunLevel_of : PSRunLevelSpec (BcoDim/Persp/RunLevel.lean) with the constant by BcoDim.Persp.psLevel_cond (RunParams.lean), and the bill BcoDim.Persp.psRunBill_of : PSRunBillSpec (RunBill.lean)"
     - source: "Lemma G.1"
-      lean: "BcoDim.Lib.sgd_rate_and_regret"
-      module: "BcoDim/Lib/StochApprox/Sgd.lean"
+      lean: "BcoDim.PMain.PSAt.Shares.bFAt_le"
+      module: "BcoDim/PMain/Params/Shares.lean"
       status: proved
-      note: "BcoDim.Lib.sgd_rate_and_regret : BcoDim.Lib.SgdSpec (BcoDim/Lib/StochApprox/Sgd.lean, BcoDim/Lib/StochApprox/SpecSgd.lean); BcoDim.Lib.memLp_and_integral_sq_le_of_dualAverage : BcoDim.Lib.SgdMomentSpec, BcoDim.Lib.smul_iterate_eq_dualAverage : BcoDim.Lib.DualAveragingSpec (BcoDim/Lib/StochApprox/DualAveraging.lean); BcoDim.Lib.sum_integral_sub_le_of_rate : BcoDim.Lib.LevelSumSpec (BcoDim/Lib/StochApprox/LevelSum.lean, BcoDim/Lib/StochApprox/SpecLevel.lean); form: the noise hypothesis as $\\E\\ip{\\gamma_t-G(X_t),X_t-x}=0$ and $\\E|\\gamma_t|^2\\le\\nu^2$, which (O) implies"
+      note: "the shares as functions of the parameters: BcoDim.StageParams.b4, b3, b5, bbu, bng, bLip, pst (BcoDim/Const/Stage.lean), at the centre level: bbuAt, bngAt, bFAt, bSAt (BcoDim/Stage/Centre/Spec.lean); at the point for every large d: BcoDim.PMain.PSAt.Shares.W2sq_le, b4_eq, b4_le, b5_le, bLip_le, bbuAt_le, bngAt_le, bFAt_le, bSAt_le (BcoDim/PMain/Params/Shares.lean) and BcoDim.PMain.PSAt.Shares.N_pst_le, item3Fail_eq (BcoDim/PMain/Params/Fail.lean); computed: code/checks/constants.bc, constants.out, last part (the arithmetic of the bounds)"
     - source: "Lemma G.2"
-      lean: "BcoDim.Lib.sum_rtLaw_smul_telescope"
-      module: "BcoDim/Lib/StochApprox/RandomTelescope.lean"
+      lean: "BcoDim.PMain.PSAt.Shares.stage_regime"
+      module: "BcoDim/PMain/Params/StageReg.lean"
       status: proved
-      note: "BcoDim.Lib.sum_rtLaw_smul_telescope : BcoDim.Lib.RtUnbiasedSpec, BcoDim.Lib.rtMeasure_prod : BcoDim.Lib.RtProdSpec (BcoDim/Lib/StochApprox/RtProd.lean, BcoDim/Lib/StochApprox/RandomTelescope.lean); BcoDim.Lib.sqrt_integral_rt_sub_sq_le : BcoDim.Lib.RtSecondMomentSpec; BcoDim.Lib.integral_comp_randomIndex : BcoDim.Lib.RandomIndexSpec, BcoDim.Lib.sum_rtLaw_tail : BcoDim.Lib.RtTailSpec; BcoDim.Lib.sum_rtLaw_mul_le : BcoDim.Lib.RtAverageSpec (BcoDim/Lib/StochApprox/LevelSum.lean); form: the four items as separate declarations"
+      note: "the sampler's conditions as BcoDim.StageParams.Regime' (BcoDim/Const/Stage.lean, BcoDim/Stage/Core.lean) at the point: BcoDim.PMain.PSAt.Shares.stage_regime (BcoDim/PMain/Params/StageReg.lean) under Base and Absorb, which hold at every large d (BcoDim.PMain.PSAt.eventually12_base, eventually12_absorb); the frame's condition: the field rho of PSPoint.Valid in BcoDim.PMain.PSAt.Shares.valid (BcoDim/PMain/Params/Valid.lean); $K\\ge8$: BcoDim.PMain.PSAt.Scales.eight_le_K; the whole: BcoDim.PMain.eventually12_valid; form: the conditions in the form of RegimeCore, with $T_{\\rm smp}/B_0\\ge10$ and without $\\sigma_G$"
     - source: "Lemma G.3"
-      lean: "BcoDim.Lib.exists_majority_ball_and_norm_sub_le"
-      module: "BcoDim/Lib/Probability/Median/Vote.lean"
+      lean: "BcoDim.PMain.PSAt.Shares.count_valid"
+      module: "BcoDim/PMain/Params/CountValid.lean"
       status: proved
-      note: "BcoDim.Lib.exists_majority_ball_and_norm_sub_le : BcoDim.Lib.VoteSpec (BcoDim/Lib/Probability/Median/Vote.lean); BcoDim.Lib.measureReal_voteRule_dev_gt_le_exp : BcoDim.Lib.VoteProbSpec (BcoDim/Lib/Probability/Median/VoteProb.lean); BcoDim.Solve.vote_facts (BcoDim/Solve/Vote.lean)"
-    - source: "Procedure G.4"
-      lean: "BcoDim.Solve.solveM"
-      module: "BcoDim/Solve/Machine.lean"
-      status: proved
-      note: "BcoDim.Solve.solveM (BcoDim/Solve/Machine.lean); BcoDim.Solve.solveBill, devR (BcoDim/Solve/Spec.lean)"
-    - source: "Proposition G.5"
-      lean: "BcoDim.Solve.lemmaSolveN"
-      module: "BcoDim/Solve/Proof.lean"
-      status: proved
-      note: "BcoDim.Solve.lemmaSolveN : BcoDim.Solve.LemmaSolveN, SolveSpecN, SolveOut (BcoDim/Solve/Proof.lean, BcoDim/Solve/Spec.lean); form: (a) to (c) with the parameters left as symbols, (c) at the radius $6t_0^{1/2}+c_{\\rm cl}+b_{\\rm sv}G/D$, (d) as $2N_0(m_{\\rm sv}+2^{L_{\\rm sv}})$ plays, (e) as the bill solveBill; the mean number of steps is not stated"
-    - source: "Lemma G.6"
-      lean: "BcoDim.Lib.partialMin_attained_and_prox"
-      module: "BcoDim/Lib/Convex/PartialMin.lean"
-      status: proved
-      note: "BcoDim.Lib.partialMin_attained_and_prox : BcoDim.Lib.PartialMinSpec, BcoDim.Lib.convexOn_partialMin : BcoDim.Lib.PartialMinConvexSpec, BcoDim.Lib.existsUnique_jointObj_min : BcoDim.Lib.JointProxSpec (BcoDim/Lib/Convex/PartialMin.lean, BcoDim/Lib/Convex/SpecPartialMin.lean); BcoDim.Solve.peelLevel_convex_differentiable, isMin_solveObj_iff (BcoDim/Solve/HypProx.lean); form: the gradient identities as the subgradient inequality and the first-order condition"
-    - source: "Lemma G.7"
-      lean: "BcoDim.Solve.oracleAnti_spec"
-      module: "BcoDim/Solve/Oracle.lean"
-      status: proved
-      note: "BcoDim.Solve.oracleAnti_spec : BcoDim.Solve.OracleAntiSpec (BcoDim/Solve/Oracle.lean, BcoDim/Solve/SpecOracle.lean); BcoDim.Solve.oracleAnti_grad : BcoDim.Solve.OracleAntiGradSpec (BcoDim/Solve/OracleGrad.lean); BcoDim.Main.solveBridge (BcoDim/Main/Valid/Bridge.lean); form: the second moment with $3e\\ell_F^2$ in place of $4\\ell_F^2$ (the fourth moment of a centred Lipschitz function as $3e^2\\ell_F^4$, not $16\\ell_F^4$); the last clause $\\nu^2\\le2\\nu_\\chi^2$ at the parameters of the accelerated learner, for every large $d$"
-    - source: "Lemma G.8"
-      lean: "BcoDim.Solve.norm_sub_le_of_isMin_solveObj"
-      module: "BcoDim/Solve/HypRadius.lean"
-      status: proved
-      note: "BcoDim.Solve.norm_sub_le_of_isMin_solveObj, norm_le_of_isMin_solveObj, level_le_of_isMin_solveObj (BcoDim/Solve/HypRadius.lean); form: for an abstract level, $d_{\\rm good}$ and $d_{\\rm bad}$ its instances"
-    - source: "Lemma H.1"
-      lean: "BcoDim.StageParams.b4"
-      module: "BcoDim/Const/Stage.lean"
-      status: proved
-      note: "BcoDim.StageParams.b4, b3, b5, bbu, bng, bLip, bF, bS, pst (BcoDim/Const/Stage.lean); BcoDim.Main.sharesSpec : BcoDim.Main.SharesSpec (BcoDim/Main/Valid/SharesBound.lean, BcoDim/Main/Spec/Valid.lean); form: the shares as definitions, $b_{\\rm Lip}$ with the width bound $w$ for $w^\\sharp$; the orders as the bound $b_F,b_S,b_{\\rm ng}\\le Cd^{-\\rho}\\mathcal L^2$ at every large $d$"
-    - source: "Lemma H.2"
-      lean: "BcoDim.StageParams.Regime'"
-      module: "BcoDim/Const/Stage.lean"
-      status: proved
-      note: "BcoDim.StageParams.Regime' (BcoDim/Const/Stage.lean); BcoDim.Main.stageRegime : BcoDim.Main.StageRegimeSpec (BcoDim/Main/Valid/StageRegime.lean); BcoDim.Main.stageFail : BcoDim.Main.StageFailSpec (BcoDim/Main/Valid/StageFail.lean); form: the conditions at every large $d$ in the Lean's form (the step condition with $(2/\\pi)^{1/2}$ in $L_U$, $T_B\\ge10$), the two conditions on $K(3\\delta'+p_\\zeta)$ as the budget $Kr^2p_{\\rm smp}\\le10^{-3}$"
-    - source: "Lemma H.3"
-      lean: "BcoDim.PeelParams.Valid"
-      module: "BcoDim/Const/Peel.lean"
-      status: proved
-      note: "BcoDim.PeelParams.Valid, PeelParams.ρ (BcoDim/Const/Peel.lean); BcoDim.Main.peelValid (BcoDim/Main/Valid/Peel.lean); form: $C_b$ a parameter with the two lower bounds and the cap, the bounds $\\rho\\le\\frac12$ and $\\rho\\cdot28\\eta_o\\le\\delta_t$ deterministic; the bound $N_{e,k}\\le2b_FG$ a hypothesis of the sign step"
-    - source: "Lemma H.4"
-      lean: "BcoDim.Count.norm_sub_le_of_prox_pair"
-      module: "BcoDim/Count/KeptSize.lean"
-      status: proved
-      note: "BcoDim.Count.norm_sub_le_of_prox_pair : BcoDim.Count.KeptSizeSpec (BcoDim/Count/KeptSize.lean, BcoDim/Count/Spec/Sign.lean); BcoDim.Main.peel_kept_all (BcoDim/Main/Valid/Peel.lean); form: an abstract bound on two proximal points, at the accelerated learner's points through peel_kept_all"
-    - source: "Lemma H.5"
-      lean: "BcoDim.Abs.budgetLim"
-      module: "BcoDim/Const/Abs.lean"
-      status: proved
-      note: "BcoDim.Abs.budgetLim, BcoDim.abs18_budgetLim_le (BcoDim/Const/Abs.lean); BcoDim.Abs.LimValid, BcoDim.abs18_limValid (BcoDim/Const/AbsLim.lean); form: the limits as closed formulas in the absolute constants, with the inequalities (BUD-B) below $1.06$, $P\\le2.1$ and $c_{\\rm fin}\\le\\frac15$; the limits as $d\\to\\infty$ enter as bounds at every large $d$ (BcoDim/Main/Spec/Valid.lean), and the values of $m_u$, $c$, $c_{\\rm out}$, $p_{\\rm succ}$ are not stated"
+      note: "BcoDim.PMain.PSAt.CJ_ge_of, grad_of, blead_le, vmax_le, proviso_of, sign_of (BcoDim/PMain/Params/CountValid.lean), assembled in BcoDim.PMain.PSAt.Shares.count_valid and BcoDim.PMain.eventually12_valid (Valid.lean); BcoDim.PMain.PSAt.epsRun_le_of and topPFin_le_of (BcoDim/PMain/Params/Fail.lean); computed: code/checks/constants.bc, constants.out (every number of the statement and the proof)"

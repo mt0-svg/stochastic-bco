@@ -7,9 +7,7 @@ module
 
 public import BcoDim.Lib.Probability.Median.Spec
 public import Mathlib.Probability.Moments.SubGaussian
-public import Aesop.Main
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Probability.Independence.Basic
 
 /-!
 # The count of failures of the median trick

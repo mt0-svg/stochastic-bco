@@ -8,6 +8,10 @@ module
 public import BcoDim.Origin.Spec.Gauss
 public import BcoDim.Stage.Item5.Rot
 public import BcoDim.Stage.N3.Cost
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 /-!
 # The Gaussian smoothing of a convex function grows with the scale

@@ -14,6 +14,9 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd); pkg=$(cd "$here/../.." && pwd); cd "$pkg" || exit 1
 out=$here
+# config.json names nanoda by its command, nanoda_bin, which lake comparator looks up on PATH; the toolchain ships it
+# in its bin directory, which elan does not put on PATH.
+PATH="$(lean --print-prefix)/bin:$PATH"
 tmp=$(mktemp -d "$pkg/.lake/replay.XXXXXX")
 cg=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
 kernels='leanchecker-paranoid|lean4lean|nanoda_bin|con-leche|con-ron|leanchecker|leanexport'

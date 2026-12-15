@@ -14,7 +14,7 @@ public import BcoDim.Stage.BatchUla.Cost
 /-!
 # One step of the calibrated stage: the second moment (class N3)
 
-The one-step bill of the calibrated stage (Algorithm 5.4 of the paper) for `stageStepN`: from the point
+The one-step bill of the calibrated stage (Algorithm 4.4 of the paper) for `stageStepN`: from the point
 `x` at the centre `y`, with
 `h' = h/2`, `a' = 1/(2 T_B)`, `g = ∇f̂(y + x)`, `X` the antithetic estimate and a noise `N ∈ noiseN3`,
 

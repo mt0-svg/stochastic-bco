@@ -6,7 +6,11 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Lib.Probability.Median.SpecProduct
-public import Mathlib.Tactic.Lemma
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Probability.Moments.Variance
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Directional second moments: proofs

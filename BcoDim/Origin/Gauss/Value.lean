@@ -6,8 +6,13 @@ Authors: mt0-svg
 module
 
 public import BcoDim.Origin.Spec.Value
+public import BcoDim.Count.Defs
+public import BcoDim.Stage.Gauss.Transfer
 public import BcoDim.Vendor.AdversarialBco.Poly.GaussConcProof
 public import BcoDim.Lib.Bandit.N3.Class
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Probability.Moments.Variance
 
 /-!
 # The value test's difference: its mean and its variance

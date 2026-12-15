@@ -5,10 +5,11 @@ Authors: mt0-svg
 -/
 module
 
+public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Defs
-public import Mathlib.Tactic.TypeStar
+public import Mathlib.Probability.Notation
 
 /-!
 # The radial clip, the proximal point, the dilation of a sublevel set, the sign step, the lead:
